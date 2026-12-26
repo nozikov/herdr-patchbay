@@ -4,7 +4,7 @@ import { KEY_BINDINGS } from "./lib/session-binding.js";
 import { hoveredAfter } from "./lib/view.js";
 import { closedByThisPress, placeOf } from "./lib/place.js";
 import { SESSION_NUMBERS, spendBarOn } from "./lib/settings.js";
-import { toggleAllOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleShowBars, toggleOtherMachines, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
+import { toggleAllOnBar, toggleFolded, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleShowBars, toggleShowLeft, toggleOtherMachines, toggleShowResetTime, toggleShowRunOut, toggleSpendOnBar, toggleWindow } from "./lib/prefs.js";
 
 export const KEY_STATE = "usage-limits.state";
 export const KEY_PREFS = "usage-limits.prefs";
@@ -100,11 +100,14 @@ function panelActions(view) {
 function prefsActions(view) {
   const save = (change) => setShared(KEY_PREFS, change(view.prefs()));
   return {
-    togglePanel: (id) => save((p) => togglePanel(p, id)),
+    togglePanel: (id, windowIds) => save((p) => togglePanel(p, id, windowIds)),
+    togglePanelWindow: (providerId, windowId, windowIds) => save((p) => togglePanelWindow(p, providerId, windowId, windowIds)),
     toggleProvider: (id) => save((p) => toggleProvider(p, id)),
     toggleWindow: (providerId, windowId, offBarByDefault) => save((p) => toggleWindow(p, providerId, windowId, offBarByDefault)),
     toggleSpendBar: (id) => save((p) => toggleSpendOnBar(p, id, spendBarOn(p, states(), id, view.providers))),
     toggleResetTime: () => save(toggleShowResetTime),
+    toggleRunOut: () => save(toggleShowRunOut),
+    toggleLeft: () => save(toggleShowLeft),
     toggleBars: () => save(toggleShowBars),
     toggleOtherMachines: () => save(toggleOtherMachines),
     toggleOnBar: (row) => save((p) => toggleOnBar(p, row)),

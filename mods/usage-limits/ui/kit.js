@@ -45,6 +45,11 @@ export const glyph = (name, color, look, size = look.size.icon) => cell(look, sv
 
 export const smallText = (text, color) => div().text_size(SMALL).text_color(color).child(text);
 
+const HOURGLASS = 11;
+
+export const runOutTime = (text, level, c) => h_flex().gap(3).items_center().flex_none().whitespace_nowrap().text_size(SMALL).text_color(levelColor(level, c, c.fg3))
+  .child(svg(modIcon("run-out")).size(HOURGLASS).text_color(levelColor(level, c, c.fg3))).child(text);
+
 export const nameText = (text, color) => div().flex_1().min_w(0).truncate().text_color(color).child(text);
 
 export const row = (id, look) => h_flex().id(id).min_h(look.size.row).flex_none().px(GAP).gap(GAP).items_center();

@@ -35,10 +35,10 @@ function expandable(el, id, win) {
     .child(glyph(expanded === id ? "chevron-down" : "chevron-right", look.color.fg3, look));
 }
 
-function partRow({ id, name, on, onToggle }, look) {
+function partRow({ id, name, on, onToggle, panel }, look) {
   const c = look.color;
-  return row(id, look).child(cell(look)).child(nameText(name, onToggle ? c.fg2 : c.fg3))
-    .child(columns(boxCell({ id: `${id}-bar`, on, onToggle }, look), column()));
+  return row(id, look).child(cell(look)).child(nameText(name, onToggle || panel?.on ? c.fg2 : c.fg3))
+    .child(columns(boxCell({ id: `${id}-bar`, on, onToggle }, look), panel ? boxCell({ id: `${id}-panel`, ...panel }, look) : column()));
 }
 
 function agentRow({ id, icon, name, dim, reason, parts, bar, panel }, win) {
@@ -57,14 +57,16 @@ function agentRow({ id, icon, name, dim, reason, parts, bar, panel }, win) {
 function providerRows(r, win) {
   const { look, act } = win;
   const p = r.provider;
+  const windowIds = r.windows.map((w) => w.id);
   return agentRow({
     id: p.id, name: p.name, dim: r.dim, reason: r.reason,
     icon: providerIcon(p.id, p.icon, r.dim ? look.color.fg3 : look.color.fg),
     bar: { on: r.on, onToggle: () => (r.kind === "spend" ? act.toggleSpendBar(p.id) : act.toggleProvider(p.id)) },
-    panel: { on: r.inPanel, onToggle: () => act.togglePanel(p.id) },
+    panel: { on: r.inPanel, onToggle: () => act.togglePanel(p.id, windowIds) },
     parts: r.windows.map((w) => ({
       id: `w-${p.id}-${w.id}`, name: w.long, on: w.on,
       onToggle: r.on ? () => act.toggleWindow(p.id, w.id, w.offBarByDefault) : null,
+      panel: { on: w.inPanel, onToggle: () => act.togglePanelWindow(p.id, w.id, windowIds) },
     })),
   }, win);
 }
@@ -97,6 +99,8 @@ export function settingsWindow(canGoBack, states, win) {
   const { look, act, prefs } = win;
   const options = [
     ["opt-reset-time", "Always show time to reset", prefs.showResetTime, act.toggleResetTime],
+    ["opt-run-out", "Show run-out time", prefs.showRunOut, act.toggleRunOut],
+    ["opt-left", "Show percent left", prefs.showLeft, act.toggleLeft],
     ["opt-bars", "Show bars", prefs.showBars, act.toggleBars],
     ["opt-other-machines", "Read agents on other machines", prefs.otherMachines, act.toggleOtherMachines],
   ];
