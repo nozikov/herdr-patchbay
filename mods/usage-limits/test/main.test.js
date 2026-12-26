@@ -369,6 +369,42 @@ test("the window asks no agent and reads no session: it shows what the bar found
   assert.equal(helpers.filter((h) => h === "claude-usage.sh").length, 1, "asked once, by the bar");
 });
 
+test("the new boxes there and back: run-out time, percent left and a limit's Window box change the window and the bar, then leave them as they were", async () => {
+  const s = session({ helpers: ALL_OK });
+  const click = async (id) => {
+    await s.press(id);
+    await s.frame(id);
+  };
+  const drawn = async () => {
+    await click("ul-back");
+    const { tree, window } = s.frames.at(-1);
+    await click("ul-settings");
+    return { bar: JSON.stringify(tree), window: JSON.stringify(window) };
+  };
+  s.start();
+  await s.frame("start");
+  await s.openWindow();
+  await s.frame("open");
+  await click("ul-settings");
+  await click("p-claude");
+  const before = await drawn();
+  for (const [id, inBar] of [["opt-left", true], ["opt-run-out", false], ["w-claude-session-panel", false]]) {
+    await click(id);
+    const ticked = await drawn();
+    assert.notEqual(ticked.window, before.window, id);
+    assert.equal(ticked.bar !== before.bar, inBar, `${id} on the bar, where every limit here lasts until its reset`);
+    await click(id);
+    assert.deepEqual(await drawn(), before, id);
+  }
+  const limits = ["w-claude-session-panel", "w-claude-weekly_all-panel", "w-claude-weekly_scoped:Fable-panel"];
+  for (const id of limits) await click(id);
+  const without = await drawn();
+  assert.doesNotMatch(without.window, /ul-head-claude/);
+  assert.equal(without.bar, before.bar);
+  await click("p-claude-panel");
+  assert.deepEqual(await drawn(), before);
+});
+
 test("props.border false drops the line above the bar, for a layout whose status row is drawn without lines; by default the line stays", async () => {
   const lined = (tree) => tree.style.some(([name]) => name === "border_t");
   for (const [props, want] of [[null, true], [{ border: true }, true], [{ border: false }, false]]) {

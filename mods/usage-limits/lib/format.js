@@ -37,6 +37,24 @@ export function pace(w, now) {
   return { elapsed, verdict: verdict(w.percent, elapsed * 100) };
 }
 
+const RUN_OUT_AFTER_SHARE = 0.2;
+const RUN_OUT_HOT_S = 3600;
+
+function runsOutAt(w, observedAt) {
+  if (w.resetsAt == null || !w.durationSec || w.percent <= 0 || w.percent >= 100) return null;
+  const elapsed = w.durationSec - (w.resetsAt - observedAt);
+  if (elapsed < w.durationSec * RUN_OUT_AFTER_SHARE) return null;
+  const at = observedAt + ((100 - w.percent) * elapsed) / w.percent;
+  return at < w.resetsAt ? at : null;
+}
+
+export function runOut(w, observedAt, now) {
+  const at = observedAt == null ? null : runsOutAt(w, observedAt);
+  if (at == null || at <= now) return null;
+  const text = timeLeft(at - now);
+  return { text, brief: text.split(" ")[0], level: at - now < RUN_OUT_HOT_S ? "hot" : "warn" };
+}
+
 export function ago(epoch, now) {
   const s = Math.max(0, now - epoch);
   if (s < 90) return "just now";

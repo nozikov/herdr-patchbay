@@ -1,6 +1,6 @@
 import { div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { DIMMED, SMALL, activeAccountDot, levelColor, modIcon, numberColor, providerIcon, usageBar } from "./kit.js";
+import { DIMMED, SMALL, activeAccountDot, levelColor, modIcon, numberColor, providerIcon, runOutTime, usageBar } from "./kit.js";
 import { DENSITY } from "../lib/view.js";
 
 const BAR_W = 30;
@@ -27,7 +27,8 @@ function segment(s, density, c) {
   return segmentRow()
     .when(density < DENSITY.NO_LABELS, (e) => e.child(label(s.short, c)))
     .when(density === DENSITY.FULL, (e) => e.child(usageBar(BAR_W, s, c)))
-    .child(value(density === DENSITY.BRIEF ? s.brief : s.text, numberColor(s.level, s.text, c, c.fg2)));
+    .child(value(density === DENSITY.BRIEF ? s.brief : s.text, numberColor(s.level, s.text, c, c.fg2)))
+    .when(s.runOut != null, (e) => e.child(runOutTime(density === DENSITY.BRIEF ? s.runOut.brief : s.runOut.text, s.runOut.level, c)));
 }
 
 function providerGroup(g, density, c) {

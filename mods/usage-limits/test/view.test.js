@@ -110,21 +110,21 @@ test("chooseDensity: with bars off it never picks the bars, and still narrows", 
 });
 
 test("showResetTime: a calm window shows its time too", () => {
-  assert.equal(segmentView(W(), NOW, true).text, "50% · 2d 10h");
+  assert.equal(segmentView(W(), NOW, { showResetTime: true }).text, "50% · 2d 10h");
 });
 
 test("showResetTime off: a calm window stays percent only", () => {
-  assert.equal(segmentView(W(), NOW, false).text, "50%");
+  assert.equal(segmentView(W(), NOW, { showResetTime: false }).text, "50%");
 });
 
 test("brief drops the time of a calm window only", () => {
-  assert.equal(segmentView(W(), NOW, true).brief, "50%");
-  assert.equal(segmentView(W({ percent: 74 }), NOW, true).brief, "74% · 2d 10h");
+  assert.equal(segmentView(W(), NOW, { showResetTime: true }).brief, "50%");
+  assert.equal(segmentView(W({ percent: 74 }), NOW, { showResetTime: true }).brief, "74% · 2d 10h");
 });
 
 test("showResetTime: no reset known, or already passed, adds no time", () => {
-  assert.equal(segmentView(W({ resetsAt: null }), NOW, true).text, "50%");
-  const s = segmentView(W({ resetsAt: NOW - 1 }), NOW, true);
+  assert.equal(segmentView(W({ resetsAt: null }), NOW, { showResetTime: true }).text, "50%");
+  const s = segmentView(W({ resetsAt: NOW - 1 }), NOW, { showResetTime: true });
   assert.deepEqual([s.text, s.brief], ["—", "—"]);
 });
 

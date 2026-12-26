@@ -1,6 +1,7 @@
 import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { DIMMED, GAP, SMALL, activeAccountDot, cell, glyph, groupHead, listBlock, nameText, numberColor, providerIcon, row, smallText, usageBar } from "./kit.js";
+import { RUN_OUT_EXTRA_W } from "../lib/view.js";
+import { DIMMED, GAP, SMALL, activeAccountDot, cell, glyph, groupHead, listBlock, nameText, numberColor, providerIcon, row, runOutTime, smallText, usageBar } from "./kit.js";
 
 const LIMIT_BAR_W = 110;
 const FOLDED_BAR_W = 44;
@@ -18,7 +19,8 @@ export const numberText = (text, level, look) => div().flex_none().whitespace_no
 
 const percentCell = (r, look) => div().w(PERCENT_W).flex_none().flex().justify_end().child(numberText(r.percent, r.level, look));
 
-const leftCell = (r, look) => div().w(LEFT_W).flex_none().flex().justify_end().whitespace_nowrap().text_size(SMALL).text_color(look.color.quiet).child(r.left);
+const leftCell = (r, g, look) => div().w(g.runOutColumn ? LEFT_W + RUN_OUT_EXTRA_W : LEFT_W).flex_none().flex().justify_end().whitespace_nowrap().text_size(SMALL).text_color(look.color.quiet)
+  .child(r.leftLevel ? runOutTime(r.left, r.leftLevel, look.color) : r.left);
 
 const beforeNumbers = (r, look) => (r.detail === ""
   ? usageBar(LIMIT_BAR_W, r, look.color)
@@ -31,7 +33,7 @@ function limitRow(r, g, look) {
     .child(nameText(r.long, look.color.fg2))
     .child(beforeNumbers(r, look))
     .child(percentCell(r, look))
-    .when(r.detail === "", (e) => e.child(leftCell(r, look)));
+    .when(r.detail === "", (e) => e.child(leftCell(r, g, look)));
 }
 
 const messageRow = (g, name, text, color, look) => row(`ul-${name}-${g.providerId}`, look).py(MESSAGE_PADDING)
@@ -79,7 +81,7 @@ function foldedNumbers(g, look) {
   return faded(h_flex().gap(GAP).items_center().flex_none(), g.dim)
     .when(!g.failed, (e) => e.child(usageBar(FOLDED_BAR_W, s, look.color)))
     .child(percentCell(s, look))
-    .child(leftCell(s, look));
+    .child(leftCell(s, g, look));
 }
 
 function foldedHead(head, g, look) {

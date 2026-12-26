@@ -1,5 +1,5 @@
-import { timeLeft, level, pace, ago, tokens } from "./format.js";
-import { isShown, inPanel, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
+import { timeLeft, level, pace, ago, tokens, runOut } from "./format.js";
+import { isShown, anyInPanel, inPanel, inPanelWindow, isFolded, spendOnBar, effectivePrefs } from "./prefs.js";
 import { PROVIDERS } from "../providers/index.js";
 
 const STALE_AFTER_S = 15 * 60;
@@ -16,21 +16,35 @@ const usedThisWeek = (reading) => reading?.spend?.week > 0;
 const isStale = (reading, now) => now - reading.observedAt > STALE_AFTER_S;
 const shownReading = (st) => (st?.report?.status === "ok" ? st.report : st?.lastGood ?? null);
 
-export function segmentView(w, now, showResetTime = false) {
+function runOutFrom(st, now, prefs) {
+  const report = st?.report;
+  return prefs.showRunOut && report?.status === "ok" && !isStale(report, now) ? report.observedAt : null;
+}
+
+const percentShown = (w, prefs) => (prefs.showLeft ? Math.max(0, 100 - w.percent) : w.percent);
+
+function gauge(w, elapsed, prefs) {
+  const tick = elapsed != null && prefs.showLeft ? 1 - elapsed : elapsed;
+  return { level: level(w.percent), fill: fillOf(percentShown(w, prefs)), tick };
+}
+
+function segmentText(w, now, prefs, early) {
+  const percent = `${percentShown(w, prefs)}%`;
+  if (early) return { text: percent, brief: percent, runOut: early };
+  const timed = w.resetsAt != null ? `${percent} · ${timeLeft(w.resetsAt - now)}` : percent;
+  const brief = level(w.percent) !== "ok" ? timed : percent;
+  return { text: prefs.showResetTime ? timed : brief, brief };
+}
+
+export function segmentView(w, now, prefs = {}, observedAt = null) {
   if (passed(w, now)) {
     return { id: w.id, short: w.short, text: NO_READING, brief: NO_READING, level: "ok", fill: 0, tick: null, expired: true };
   }
-  const lv = level(w.percent);
-  const timeToReset = w.resetsAt != null ? ` · ${timeLeft(w.resetsAt - now)}` : "";
-  const brief = `${w.percent}%${lv !== "ok" ? timeToReset : ""}`;
   return {
     id: w.id,
     short: w.short,
-    text: showResetTime ? `${w.percent}%${timeToReset}` : brief,
-    brief,
-    level: lv,
-    fill: fillOf(w.percent),
-    tick: pace(w, now)?.elapsed ?? null,
+    ...segmentText(w, now, prefs, runOut(w, observedAt, now)),
+    ...gauge(w, pace(w, now)?.elapsed ?? null, prefs),
     expired: false,
   };
 }
@@ -39,25 +53,34 @@ const capitalized = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const VERDICT = { "on pace": "you're on pace", ahead: "you're using it up too fast", under: "you have room to spare" };
 
-function tickHint(percent, p) {
+function tickHint(w, p, prefs, early) {
   if (!p) return null;
-  return `Tick: ${Math.round(p.elapsed * 100)}% of the time has passed.\nYou've used ${percent}%, so ${VERDICT[p.verdict]}.`;
+  const passedPercent = Math.round(p.elapsed * 100);
+  const [time, limit] = prefs.showLeft
+    ? [`${100 - passedPercent}% of the time is left`, `You have ${percentShown(w, prefs)}% left`]
+    : [`${passedPercent}% of the time has passed`, `You've used ${w.percent}%`];
+  if (early) return `Tick: ${time}.\n${limit}, so ${VERDICT.ahead}:\nat this pace it runs out before it resets.`;
+  return `Tick: ${time}.\n${limit}, so ${VERDICT[p.verdict]}.`;
 }
 
-function cardRow(w, now) {
+function timeCell(w, now, early) {
+  if (early) return { left: early.text, leftLevel: early.level };
+  return { left: w.resetsAt != null ? timeLeft(w.resetsAt - now) : "" };
+}
+
+function cardRow(w, now, prefs, observedAt) {
   if (passed(w, now)) {
     return { id: w.id, long: w.long, percent: NO_READING, level: "ok", fill: 0, tick: null, hint: null, left: "", detail: "reset, waiting for a new reading" };
   }
   const p = pace(w, now);
+  const early = runOut(w, observedAt, now);
   return {
     id: w.id,
     long: w.long,
-    percent: `${w.percent}%`,
-    level: level(w.percent),
-    fill: fillOf(w.percent),
-    tick: p?.elapsed ?? null,
-    hint: tickHint(w.percent, p),
-    left: w.resetsAt != null ? timeLeft(w.resetsAt - now) : "",
+    percent: `${percentShown(w, prefs)}%`,
+    ...gauge(w, p?.elapsed ?? null, prefs),
+    hint: tickHint(w, p, prefs, early),
+    ...timeCell(w, now, early),
     detail: "",
   };
 }
@@ -118,29 +141,32 @@ const NAME_CHAR_W = 7.5;
 const PLAN_CHAR_W = 6;
 const PLAN_PAD_W = 16;
 const FOLDED_LABEL_CHAR_W = 6;
+export const RUN_OUT_EXTRA_W = 16;
 
-function foldedLabel(name, plan, w) {
+function foldedLabel(name, plan, w, room) {
   if (!w) return null;
   const header = NAME_CHAR_W * name.length + (plan ? PLAN_CHAR_W * plan.length + PLAN_PAD_W : 0);
-  return FOLDED_LABEL_CHAR_W * w.long.length <= FOLDED_ROOM_W - header ? w.long : w.short;
+  return FOLDED_LABEL_CHAR_W * w.long.length <= room - header ? w.long : w.short;
 }
 
 const planOf = (report) => (report?.status === "ok" && report.plan ? capitalized(report.plan) : null);
 
 function limitsGroup(p, st, now, prefs) {
   const { report = null, lastGood = null } = st ?? {};
-  const windows = (report?.status === "ok" ? report.windows : lastGood?.windows) ?? [];
+  const windows = (shownReading(st)?.windows ?? []).filter((w) => inPanelWindow(prefs, p.id, w.id));
+  const row = (w) => cardRow(w, now, prefs, runOutFrom(st, now, prefs));
   const closest = tightest(windows, now);
   const plan = planOf(report);
   return {
     providerId: p.id, name: p.name, icon: p.icon,
     plan,
     ...(report ? readingStatus(report, lastGood, now) : LOADING),
-    rows: report ? windows.map((w) => cardRow(w, now)) : [],
+    rows: report ? windows.map(row) : [],
     kind: "limits",
     folded: isFolded(prefs, p.id),
-    summary: report && closest ? cardRow(closest, now) : null,
-    foldedLabel: foldedLabel(p.name, plan, closest),
+    summary: report && closest ? row(closest) : null,
+    foldedLabel: foldedLabel(p.name, plan, closest, FOLDED_ROOM_W - (prefs.showRunOut ? RUN_OUT_EXTRA_W : 0)),
+    ...(prefs.showRunOut ? { runOutColumn: true } : {}),
   };
 }
 
@@ -148,7 +174,8 @@ const marked = (p, active) => (p.id === active ? { active: true } : {});
 const tagged = (p) => (p.tag ? { tag: p.tag } : {});
 
 function panelGroup(p, st, now, prefs) {
-  if (!inPanel(prefs, p.id) || st?.installed === false) return null;
+  const windowIds = (shownReading(st)?.windows ?? []).map((w) => w.id);
+  if (!anyInPanel(prefs, p.id, windowIds) || st?.installed === false) return null;
   return isSpend(p) ? spendGroup(p, st, now) : limitsGroup(p, st, now, prefs);
 }
 
@@ -196,7 +223,7 @@ function limitsBarGroup(p, st, now, prefs, active) {
   const { mark, source } = barReading(st?.report ?? null, st?.lastGood ?? null);
   const segments = (source?.windows ?? [])
     .filter((w) => isShown(prefs, p.id, w.id, w.offBarByDefault === true))
-    .map((w) => segmentView(w, now, prefs.showResetTime));
+    .map((w) => segmentView(w, now, prefs, runOutFrom(st, now, prefs)));
   const dim = mark === FAILED_MARK || (source != null && isStale(source, now));
   return { providerId: p.id, name: p.name, icon: p.icon, mark, dim, segments, ...tagged(p), ...marked(p, active) };
 }
@@ -222,8 +249,15 @@ const LABEL_GAP_W = 8;
 
 const spendWidth = (g) => LABEL_GAP_W + LABEL_CHAR_W * "today".length + CHAR_W * g.spend.length + GAP_W;
 
+const RUN_OUT_ICON_W = 19;
+
+function runOutWidth(s, density) {
+  if (!s.runOut) return 0;
+  return RUN_OUT_ICON_W + LABEL_CHAR_W * (density === DENSITY.BRIEF ? s.runOut.brief : s.runOut.text).length;
+}
+
 function segmentWidth(s, density) {
-  const text = CHAR_W * (density === DENSITY.BRIEF ? s.brief : s.text).length + GAP_W;
+  const text = CHAR_W * (density === DENSITY.BRIEF ? s.brief : s.text).length + runOutWidth(s, density) + GAP_W;
   if (density >= DENSITY.NO_LABELS) return text;
   const label = LABEL_GAP_W + LABEL_CHAR_W * s.short.length;
   return density === DENSITY.NO_BARS ? label + text : label + SEGMENT_BAR_W + text;

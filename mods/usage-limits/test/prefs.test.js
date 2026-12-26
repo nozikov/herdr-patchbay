@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { effectivePrefs, inPanel, isFolded, isOnBar, isShown, spendOnBar, toggleAllOnBar, toggleFolded, toggleOnBar, togglePanel, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowResetTime, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
+import { anyInPanel, effectivePrefs, inPanel, inPanelWindow, isFolded, isOnBar, isShown, spendOnBar, toggleAllOnBar, toggleFolded, toggleOnBar, togglePanel, togglePanelWindow, toggleProvider, toggleOtherMachines, toggleShowBars, toggleShowLeft, toggleShowResetTime, toggleShowRunOut, toggleSpendOnBar, toggleWindow } from "../lib/prefs.js";
 
 test("layout presets apply until saved prefs exist", () => {
   const props = { hidden: ["codex"], hiddenWindows: ["claude:session"] };
-  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
-  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, props), { hidden: ["codex"], hiddenWindows: ["claude:session"], shownWindows: [], showResetTime: false, showRunOut: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], panelHiddenWindows: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs({ hidden: [], hiddenWindows: [] }, props), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showRunOut: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], panelHiddenWindows: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(null, {}), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showRunOut: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], panelHiddenWindows: [], folded: [], spendOnBar: {} });
+  assert.deepEqual(effectivePrefs(undefined, undefined), { hidden: [], hiddenWindows: [], shownWindows: [], showResetTime: false, showRunOut: false, showLeft: false, showBars: true, otherMachines: false, sessionOnBar: [], panelHidden: [], panelHiddenWindows: [], folded: [], spendOnBar: {} });
 });
 
 test("anything not listed is shown, including new windows", () => {
@@ -160,4 +160,50 @@ test("otherMachines: off unless saved on, and toggles", () => {
   const on = toggleOtherMachines(effectivePrefs(null, null));
   assert.equal(on.otherMachines, true);
   assert.equal(toggleOtherMachines(on).otherMachines, false);
+});
+
+test("run-out time and percent left: off unless saved on, each flips alone", () => {
+  const p = effectivePrefs({ hidden: ["codex"], showResetTime: true, showRunOut: "yes", showLeft: 1 }, undefined);
+  assert.deepEqual([p.showRunOut, p.showLeft], [false, false]);
+  assert.deepEqual(toggleShowRunOut(p), { ...p, showRunOut: true });
+  assert.deepEqual(toggleShowLeft(p), { ...p, showLeft: true });
+  assert.deepEqual([toggleShowRunOut(toggleShowRunOut(p)), toggleShowLeft(toggleShowLeft(p))], [p, p]);
+});
+
+const LIMITS = ["session", "weekly_all", "fable"];
+const inWindow = (p) => LIMITS.filter((w) => inPanelWindow(p, "claude", w));
+
+test("a limit's Window box takes that limit only, and never touches the bar", () => {
+  const p = effectivePrefs({ hiddenWindows: ["claude:session"], panelHidden: ["pi"] }, undefined);
+  const off = togglePanelWindow(p, "claude", "fable", LIMITS);
+  assert.deepEqual(inWindow(off), ["session", "weekly_all"]);
+  assert.deepEqual([off.hidden, off.hiddenWindows, off.panelHidden], [[], ["claude:session"], ["pi"]]);
+  assert.deepEqual(togglePanelWindow(off, "claude", "fable", LIMITS), p);
+});
+
+test("the last limit's box takes the agent out of the window, and the agent's box brings every limit back", () => {
+  const p = effectivePrefs(null, undefined);
+  const none = LIMITS.reduce((q, w) => togglePanelWindow(q, "claude", w, LIMITS), p);
+  assert.deepEqual([none.panelHidden, inWindow(none), anyInPanel(none, "claude", LIMITS)], [["claude"], [], false]);
+  assert.deepEqual(togglePanel(none, "claude", LIMITS), p);
+});
+
+test("the agent's box remembers which limits were in the window", () => {
+  const some = togglePanelWindow(effectivePrefs(null, undefined), "claude", "fable", LIMITS);
+  const off = togglePanel(some, "claude", LIMITS);
+  assert.deepEqual(inWindow(off), []);
+  assert.deepEqual(togglePanel(off, "claude", LIMITS), some);
+});
+
+test("a limit's box ticked while its agent is out brings back that limit alone", () => {
+  const off = effectivePrefs({ panelHidden: ["claude", "pi"] }, undefined);
+  const one = togglePanelWindow(off, "claude", "weekly_all", LIMITS);
+  assert.deepEqual([one.panelHidden, inWindow(one)], [["pi"], ["weekly_all"]]);
+});
+
+test("every known limit hidden one by one still leaves the agent's box able to bring them back", () => {
+  const p = effectivePrefs({ panelHiddenWindows: LIMITS.map((w) => `claude:${w}`) }, undefined);
+  assert.equal(anyInPanel(p, "claude", LIMITS), false);
+  assert.deepEqual(inWindow(togglePanel(p, "claude", LIMITS)), LIMITS);
+  assert.deepEqual(inWindow(togglePanel({ ...p, panelHidden: ["claude"] }, "claude", LIMITS)), LIMITS);
 });

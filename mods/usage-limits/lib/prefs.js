@@ -5,10 +5,13 @@ const normalize = (p) => ({
   hiddenWindows: listOf(p, "hiddenWindows"),
   shownWindows: listOf(p, "shownWindows"),
   showResetTime: p?.showResetTime === true,
+  showRunOut: p?.showRunOut === true,
+  showLeft: p?.showLeft === true,
   showBars: p?.showBars !== false,
   otherMachines: p?.otherMachines === true,
   sessionOnBar: listOf(p, "sessionOnBar"),
   panelHidden: listOf(p, "panelHidden"),
+  panelHiddenWindows: listOf(p, "panelHiddenWindows"),
   folded: listOf(p, "folded"),
   spendOnBar: { ...(p?.spendOnBar ?? {}) },
 });
@@ -42,6 +45,14 @@ export function toggleShowResetTime(prefs) {
   return { ...normalize(prefs), showResetTime: !prefs.showResetTime };
 }
 
+export function toggleShowRunOut(prefs) {
+  return { ...normalize(prefs), showRunOut: !prefs.showRunOut };
+}
+
+export function toggleShowLeft(prefs) {
+  return { ...normalize(prefs), showLeft: !prefs.showLeft };
+}
+
 export function toggleShowBars(prefs) {
   return { ...normalize(prefs), showBars: !prefs.showBars };
 }
@@ -64,9 +75,29 @@ export function toggleAllOnBar(prefs, rows) {
 
 export const inPanel = (prefs, id) => !(prefs.panelHidden ?? []).includes(id);
 
-export function togglePanel(prefs, id) {
+export const inPanelWindow = (prefs, providerId, windowId) => inPanel(prefs, providerId) && !(prefs.panelHiddenWindows ?? []).includes(windowKey(providerId, windowId));
+
+export const anyInPanel = (prefs, id, windowIds) => inPanel(prefs, id) && (windowIds.length === 0 || windowIds.some((w) => inPanelWindow(prefs, id, w)));
+
+function withPanelWindows(prefs, providerId, windowIds, shownIds) {
+  const keys = windowIds.map((w) => windowKey(providerId, w));
+  const others = prefs.panelHiddenWindows.filter((key) => !keys.includes(key));
+  const hidden = shownIds.length ? windowIds.filter((w) => !shownIds.includes(w)).map((w) => windowKey(providerId, w)) : [];
+  const otherAgents = prefs.panelHidden.filter((id) => id !== providerId);
+  return { ...prefs, panelHidden: shownIds.length ? otherAgents : [...otherAgents, providerId], panelHiddenWindows: [...others, ...hidden] };
+}
+
+export function togglePanel(prefs, id, windowIds = []) {
   const n = normalize(prefs);
-  return { ...n, panelHidden: flip(n.panelHidden, id) };
+  if (anyInPanel(n, id, windowIds)) return { ...n, panelHidden: [...n.panelHidden, id] };
+  const back = { ...n, panelHidden: n.panelHidden.filter((x) => x !== id) };
+  return anyInPanel(back, id, windowIds) ? back : withPanelWindows(back, id, windowIds, windowIds);
+}
+
+export function togglePanelWindow(prefs, providerId, windowId, windowIds) {
+  const n = normalize(prefs);
+  const shown = windowIds.filter((w) => inPanelWindow(n, providerId, w));
+  return withPanelWindows(n, providerId, windowIds, flip(shown, windowId));
 }
 
 export const isFolded = (prefs, providerId) => (prefs.folded ?? []).includes(providerId);
