@@ -113,13 +113,14 @@ For OpenCode, Pi and Antigravity the second line also names the agent and the mo
 ## Choose what the bar shows
 
 <p align="center">
-  <img src="assets/settings.png" width="440" alt="The settings in the same window: a back arrow, a row per provider and one for This session, each with a Bar and a Window checkbox, Antigravity opened to its four limits with a Bar checkbox each and its two others limits off the bar, then Always show time to reset, Show bars and Read agents on other machines">
+  <img src="assets/settings.png" width="440" alt="The settings in the same window: a back arrow, a row per provider and one for This session, each with a Bar and a Window checkbox, Claude opened to its three limits with both checkboxes each and Weekly · Fable out of the window, then Always show time to reset, Show run-out time, Show percent left, Show bars and Read agents on other machines">
 </p>
 
 Click ⚙ in the window. Each provider is a row with two boxes: **Bar** is about the bar,
 **Window** is about the window. They are separate, and by default the window shows
 everything. Click a provider's row to open its limits and choose which of them are on the
-bar. "This session" is a row too, and opens to context, calls and compactions. A provider
+bar and which in the window. A provider with all its limits out of the window isn't in it;
+its own box brings them back. "This session" is a row too, and opens to context, calls and compactions. A provider
 on neither the bar nor the window isn't asked, and the session isn't read while its block
 is out of the window and none of its numbers is on the bar. Every choice, and every fold, is
 remembered across restarts.
@@ -129,11 +130,17 @@ remembered across restarts.
 - **Antigravity** is on by default when `agy` is installed: Gemini's 5-hour and weekly. Its `others` limits are in the window and off the bar until you tick them.
 - **OpenCode and Pi** put today's tokens on the bar: `today 240k`. They're off the bar by default, unless no provider with limits has any numbers; then they're on.
 - **Always show time to reset** adds the time to every limit, calm ones too.
+- **Show run-out time** (off by default) puts an hourglass and the time a limit has left where its time to reset was, when at your average pace it runs out before it resets. Amber, or red under an hour; on the bar for calm limits too. It waits until a fifth of the limit's time has passed, and says nothing from an old or failed reading.
+- **Show percent left** (off by default) turns the numbers, bars and ticks round: `8%` left instead of `92%` used. The colors stay as they were.
 - **Show bars** keeps a bar beside each limit. Untick it for numbers only.
 - **This session** puts the numbers on the bar: `ctx` for context, then calls and compactions, each with its icon.
 
 <p align="center">
   <img src="assets/reset-time.png" width="100%" alt="Two status bars: by default only amber and red limits show their time to reset; with the option ticked, every limit does">
+</p>
+
+<p align="center">
+  <img src="assets/run-out.png" width="100%" alt="Two status bars with Show run-out time on: an hourglass and the time left beside each limit that runs out before it resets; in the second bar Show percent left is on too, so 92% reads 8%">
 </p>
 
 <p align="center">
@@ -152,7 +159,7 @@ remembered across restarts.
   require a choice. The folder only filters the list; it never selects a conversation.
 - **No session rather than the wrong one.** OpenCode and Pi don't say which session a terminal shows, so the mod ties them by folder and start time, and shows nothing when that isn't certain. With one copy of the agent in the folder, `/new` takes the block away. OpenCode's then stays away until you restart it, as it does after another OpenCode wrote in that folder. Pi's is away whenever another session in the folder was written after the one this Pi started with: after another Pi that has since quit wrote in that folder (it comes back at this Pi's next reply), and after `/new` (until Pi is restarted). Right after OpenCode compacts, the block isn't shown until its next reply, as OpenCode itself has no count then. Antigravity holds its conversation's folder open, so that one is read; when it holds two (or none), nothing is shown. Two gaps are left: an OpenCode that hasn't sent anything since it started can show a session another short-lived OpenCode wrote in that folder, until its own first message; and with several Pi in one folder, a terminal whose Pi did `/new` keeps showing that terminal's previous session, because nothing on disk tells that apart from another Pi writing.
 - **A failing token count says so too.** It keeps its last good numbers, dimmed.
-- **Narrow window?** Bars go first, then labels, then the time on calm windows. Percents and providers stay.
+- **Narrow window?** Bars go first, then labels, then the time on calm windows, and a run-out time keeps only its largest unit (`1d 14h` → `1d`). Percents and providers stay.
 
 ## Install
 
@@ -324,6 +331,8 @@ row in `lib/session-agents.js`, keyed by its Herdr name.
 The approach for Claude's `get_usage` comes from
 [jmalicki/herdr-mod-ai-usage](https://github.com/jmalicki/herdr-mod-ai-usage) (MIT).
 Screenshots are the real mod in a demo window, with sample numbers.
+The run-out estimate and the percent left are ideas from
+[PhilipChng's fork](https://github.com/PhilipChng/herdr-usage-limits) (MIT).
 The window's icons are from [Lucide](https://lucide.dev) (ISC).
 
 ## License

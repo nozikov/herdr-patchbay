@@ -43,6 +43,20 @@ key and, when there is none, OpenCode's own sign-in.
   same on the bar and in the window. Amber and red also color the text and add
   the time to reset: `92% · 38m`, `74% · 2d 10h`. With "Always show time to reset"
   ticked, calm windows add it too.
+- "Show run-out time" ticked: a window that, at its average pace since it began,
+  runs out before its reset shows an 11px hourglass and the time until then in
+  place of the time to reset, on the bar and in the window, calm windows too:
+  amber, red under an hour. Never both times. Worked out from the reading's
+  `observedAt`, counted down to now. Not shown before a fifth of the window has
+  passed, at 0% or 100%, with no reset or duration, once that time has passed,
+  or from a stale or failed reading. The time column in the window is 16px
+  wider while the option is on, so the columns stay aligned. Resting on such a row says
+  "you're using it up too fast: at this pace it runs out before it resets",
+  never "on pace".
+- "Show percent left" ticked: percent, fill and tick are turned round (8% for
+  92%) on the bar and in the window, and the tick's tooltip speaks of what is
+  left. Colors and the tightest window still go by the percent used. Session
+  numbers don't change.
 - The pointer over the limits does nothing: no window, highlight or tooltip. A
   click opens the window above the bar, its right edge on the limits' right
   edge; a second click, a click outside and Esc close it, and the click that
@@ -94,12 +108,18 @@ key and, when there is none, OpenCode's own sign-in.
   answered once, and an explicit click always wins.
 - ⚙ swaps the window, in place, to settings: a head with ←, `Settings` and the
   column names `Bar` and `Window`; a row per provider with the two boxes. A
-  provider with windows opens on a click to a row per window with a Bar box (one
-  open at a time; dimmed and dead while the provider is off the bar); for
+  provider with windows opens on a click to a row per window with the same two
+  boxes (one open at a time; the Bar box is dead while the provider is off the
+  bar). A window's Window box takes it out of the window only. The provider's
+  Window box is ticked while any of its windows shows; unticking the last one
+  takes the provider out, ticking the provider brings back the windows it had, or all
+  of them if none was left, and ticking one window of a provider that is out brings back
+  that one alone. For
   OpenCode and Pi the Bar box is "today's tokens on the bar". "This session" is
   the last row: its Bar box takes all its numbers off the bar, or puts them all
   on, and it opens to one row per number. A second block: "Always show time to
-  reset" (off by default), "Show bars" (on by default, off leaves numbers only)
+  reset", "Show run-out time" and "Show percent left" (off by default),
+  "Show bars" (on by default, off leaves numbers only)
   and "Read agents on other machines" (off by default). ← swaps back, and the
   window opens on limits again next time. ↻ has a 30 s cooldown.
 
@@ -129,7 +149,9 @@ key and, when there is none, OpenCode's own sign-in.
 - Readings older than 15 minutes are dimmed (55% opacity).
 - A window whose reset time has passed shows `—` until the next reading: never
   a guessed 0%.
-- Narrow window: bars go first, then labels; percents and providers stay.
+- Narrow window: bars go first, then labels, then the time on calm windows, and
+  a run-out time keeps its largest unit only (`1d 14h` → `1d`); percents and
+  providers stay.
 - Everything hidden: a small gauge icon remains, and a click on it opens the
   window as usual. With nothing for the window (no CLI installed, or the session
   and every provider taken out of it), it opens on settings.
@@ -139,7 +161,7 @@ key and, when there is none, OpenCode's own sign-in.
 - Choices are opt-out lists, so a new window (another model limit) or a CLI
   installed later shows up by itself. The one exception: a window its provider
   marks `offBarByDefault` (agy's `3p-*`, third-party models) is opt-in for the
-  bar, in `shownWindows`; the window always shows it. Folds and bar/window choices are stored
+  bar, in `shownWindows`; the window shows it like any other. Folds and bar/window choices are stored
   and survive a restart; only explicit clicks are stored.
 
 ## Built from
@@ -156,12 +178,14 @@ key and, when there is none, OpenCode's own sign-in.
 
   Optional presets in `content.props`: `{ "hidden": ["codex"],
   "hiddenWindows": ["claude:session"], "shownWindows": ["agy:3p-5h"], "showResetTime": true,
+  "showRunOut": true, "showLeft": true, "panelHiddenWindows": ["claude:weekly_all"],
   "sessionOnBar": ["context", "calls", "compactions"], "panelHidden": ["session"],
   "folded": ["claude"], "spendOnBar": { "opencode": true } }` (used until the person
   changes anything in the settings). `hidden` and `hiddenWindows` mean "hidden from
   the bar"; `shownWindows` lists the windows marked off the bar by default that
   were ticked onto it (`hiddenWindows` doesn't apply to those, and a hidden
   provider hides them too); `panelHidden` lists providers, and `"session"`, left out of the window;
+  `panelHiddenWindows` lists single windows left out of it;
   `folded` lists folded providers; `spendOnBar` holds an explicit bar choice per
   spend provider. Every key is optional, so older prefs and presets read as before.
   `claudeAccounts: [{ configDir, name?, id? }]` is read once at start and is not a
@@ -220,9 +244,9 @@ key and, when there is none, OpenCode's own sign-in.
     in to agy to see its limits"; `unreachable` → error, "agy couldn't reach
     Antigravity". A `status` other than `SUCCESS` is an error.
   - `icons/`: the mod's own (`gauge`, `refresh`, `gear`, `back`,
-    `chevron-down`, `chevron-right`, `session`); the agents' icons come from Herdr's.
+    `chevron-down`, `chevron-right`, `session`, `run-out`); the agents' icons come from Herdr's.
   - `lib/`: pure, tested with `node --test`: `report.js` (shapes below),
-    `format.js` (time, colors, pace), `prefs.js` (opt-out lists, flags, panel,
+    `format.js` (time, colors, pace, run-out), `prefs.js` (opt-out lists, flags, panel,
     folds, spend on the bar), `session.js` (session line and block),
     `session-agents.js` (the agents "This session" reads, by Herdr's
     `status.app`: the helper's mode, a name for the ones whose line shows the
@@ -388,6 +412,9 @@ key and, when there is none, OpenCode's own sign-in.
   lists, so anything new shows by itself, except windows marked
   `offBarByDefault`, opt-in like session numbers on the bar. `showResetTime`:
   every window shows its time to reset, not only amber and red ones.
+  `showRunOut` and `showLeft` are off unless saved as `true`. A bar segment
+  carries `runOut: { text, brief, level }`, a window row `leftLevel`, only when
+  there is a run-out to show, so with the options off the models are as before.
 
 ## Code
 
@@ -638,6 +665,9 @@ key and, when there is none, OpenCode's own sign-in.
 - ⚙ swaps it to settings; unticking Codex removes it from the bar and it
   stays removed after restarting Herdr. The same for its Window box and the
   window, and for a fold.
+- Each new box there and back: a window's Window box, "Show run-out time" and
+  "Show percent left" change the window and the bar at once, and with them off
+  both look as before.
 - A click on a header folds and unfolds it, and the window stays open.
 - In light and dark, and with nothing in `shared("patchbay.ui")`, the window is
   readable and follows the theme.
