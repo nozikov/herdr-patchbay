@@ -1,0 +1,35 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "herdr-chat-4",
+    "method": "turn/start",
+    "params": {
+      "threadId": "01a1de87-ff4a-7700-93e1-07827b579d34",
+      "input": [
+        {
+          "type": "text",
+          "text": "Run this shell command and show its output: curl -sI https://example.com | head -1",
+          "text_elements": []
+        }
+      ],
+      "approvalPolicy": "on-request"
+    }
+  },
+  "response": {
+    "id": "herdr-chat-4",
+    "result": {
+      "turn": {
+        "id": "01a1de89-349c-7123-9b52-4bbdbc24d5f5",
+        "rootTurnId": "01a1de89-349c-7123-9b52-4bbdbc24d5f5",
+        "items": [],
+        "itemsView": "notLoaded",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": null,
+        "completedAt": null,
+        "durationMs": null
+      }
+    }
+  },
+  "note": "approvalPolicy was overridden for the spike only (the chat never changes settings)"
+}

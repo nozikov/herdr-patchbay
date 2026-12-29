@@ -1,0 +1,70 @@
+{
+ "about": "Карточка сессии при наведении: указатель полсекунды на строке сессии в «Статусе» или «Мирах» — справа от панели окно с самой сессией, её помощниками, последними словами, задачей и папкой. Щелчок по строке закрывает карточку.",
+ "note": {
+  "done": "Закончившая сессия: итог одной строкой и папка с веткой.",
+  "children": "Работающая сессия с помощниками: у каждого статус и задание."
+ },
+ "done": {
+  "session": {
+   "id": "pk1",
+   "name": "Поиск по истории",
+   "state": "done",
+   "cwd": "{home}/IdeaProjects/herdr-patchbay",
+   "branch": "history-pages",
+   "task": "#211 Страницы истории",
+   "program": {
+    "key": "claude",
+    "icon": "icons/claude.svg"
+   },
+   "children": []
+  },
+  "row": {
+   "project": "herdr-patchbay",
+   "full": "Добавил страницы по 50 и догрузку при прокрутке. Какой вариант смотрится лучше?"
+  }
+ },
+ "children": {
+  "session": {
+   "id": "pk2",
+   "name": "Переменные окружения",
+   "state": "working",
+   "said": "Проверяю, откуда берутся переменные в новой сессии.",
+   "cwd": "{home}/IdeaProjects/herdr-patchbay",
+   "program": {
+    "key": "claude",
+    "icon": "icons/claude.svg"
+   },
+   "children": [
+    {
+     "id": "c1",
+     "kind": "task",
+     "name": "Повторное ревью",
+     "state": "working",
+     "task": "Перечитать исправления последней волны: только чтение, без правок и запусков."
+    },
+    {
+     "id": "c2",
+     "kind": "terminal",
+     "name": "Сборка",
+     "state": "done",
+     "what": "npm test",
+     "program": {
+      "key": "codex",
+      "name": "Codex"
+     }
+    },
+    {
+     "id": "c3",
+     "kind": "task",
+     "name": "Поиск примеров",
+     "state": "done",
+     "task": "Найти три готовые строки статуса."
+    }
+   ]
+  },
+  "row": {
+   "project": "herdr-patchbay",
+   "lineKind": "helpers"
+  }
+ }
+}

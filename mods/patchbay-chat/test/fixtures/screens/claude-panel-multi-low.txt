@@ -1,0 +1,13 @@
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Fruits
+
+  Which fruits do you like?
+  ❯ 1. [ ] Apple
+           crisp
+    2. [ ] Banana
+           soft
+  ↓ 3. [ ] Cherry
+           small
+       Submit
+  +1 more option
+  ↑/↓ to navigate · space to toggle · esc to cancel

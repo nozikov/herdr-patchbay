@@ -1,0 +1,37 @@
+import { ASK } from "./access.js";
+
+export const PERMITS_FILE = ".claude/settings.json";
+
+const COMMANDS = ["state", "start", "close", "ask", "report", "beside", "idea"];
+const HC_ALLOWED = ["read", "get", "send"];
+const GIT_READS = ["status", "log", "show"];
+const GIT_DIFFS = ["diff", "diff --stat", "diff HEAD", "diff HEAD --stat", "diff --cached", "diff --cached --stat"];
+const ASKED_ALWAYS = ["hc send *--force*", "git *--output*", "git *--ext-diff*", "git *--no-index*", "*.claude*"];
+const ASKED = ["patchbay-secret", "patchbay-unblock", "hc keys", "hc kill", "hc server", "git push", "git -C * push", "rm"];
+
+const bash = (command) => `Bash(${command})`;
+const withArguments = (command) => [bash(command), bash(`${command} *`)];
+const under = (folder) => `/${folder}/**`;
+
+const worldFolders = (world) => [...new Set((world.projects ?? []).flatMap((p) => [p.folder, ...(p.repos ?? []), ...(p.worktreeRoots ?? [])])
+  .filter((folder) => typeof folder === "string" && folder.startsWith("/")))];
+
+export function coordinatorPermits(world, folder) {
+  const folders = worldFolders(world);
+  return `${JSON.stringify({ permissions: {
+    allow: [
+      ...COMMANDS.flatMap((name) => withArguments(`patchbay-${name}`)),
+      ...HC_ALLOWED.flatMap((verb) => withArguments(`hc ${verb}`)),
+      ...folders.flatMap((f) => GIT_READS.flatMap((verb) => withArguments(`git -C ${f} ${verb}`))),
+      ...folders.flatMap((f) => GIT_DIFFS.map((form) => bash(`git -C ${f} ${form}`))),
+      ...folders.map((f) => `Read(${under(f)})`),
+      `Read(${under(folder)})`,
+      `Edit(${under(folder)})`,
+    ],
+    ask: [...ASKED.flatMap(withArguments), ...ASKED_ALWAYS.map(bash)],
+    deny: [`Edit(${under(`${folder}/.claude`)})`],
+    additionalDirectories: folders,
+  } }, null, 2)}\n`;
+}
+
+export const permitsFor = (access, world, folder) => (access === ASK ? coordinatorPermits(world, folder) : null);

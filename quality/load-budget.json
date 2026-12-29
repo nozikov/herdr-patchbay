@@ -1,0 +1,39 @@
+{
+  "timers per second": {
+    "all views": 4.61,
+    "patchbay-chat/chat": 0.2,
+    "patchbay-chat/side": 0.2,
+    "patchbay-files": 0.1,
+    "patchbay-ports": 0.1,
+    "patchbay/brand": 0.03,
+    "patchbay/keys": 1.8,
+    "patchbay/sidebar": 2.18
+  },
+  "sleep wakes per second": 0.92,
+  "redraws per second": 0.08,
+  "animation frames per second": {
+    "sessions at work": 2.17
+  },
+  "host calls per second": {
+    "agents": 1.38,
+    "focused": 1.16,
+    "layout": 1.65,
+    "settings": 2.27,
+    "shared": 43.63,
+    "spaces": 2.55,
+    "terminals": 2.43,
+    "window": 1.35
+  },
+  "processes per minute": 13.8,
+  "processes per minute for each session more": 0.2,
+  "file operations per minute": 47.2,
+  "setShared per minute": 0,
+  "shared kilobytes published per minute": {
+    "sessions at work": 1.42
+  },
+  "shared keys written": 14,
+  "shared kilobytes": {
+    "all keys": 77,
+    "largest key": 37
+  }
+}

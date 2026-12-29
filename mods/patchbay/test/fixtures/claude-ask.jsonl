@@ -1,0 +1,4 @@
+{"type":"user","timestamp":"2026-11-02T09:00:00.000Z","cwd":"/Users/a/q","gitBranch":"main","sessionId":"s2","message":{"role":"user","content":"Подготовь миграцию"}}
+{"type":"assistant","timestamp":"2026-11-02T09:00:10.000Z","cwd":"/Users/a/q","gitBranch":"main","sessionId":"s2","message":{"role":"assistant","content":[{"type":"text","text":"Нужно уточнить."}],"stop_reason":"end_turn"}}
+{"type":"user","timestamp":"2026-11-02T09:01:00.000Z","cwd":"/Users/a/q","gitBranch":"main","sessionId":"s2","message":{"role":"user","content":"Давай"}}
+{"type":"assistant","timestamp":"2026-11-02T09:01:10.000Z","cwd":"/Users/a/q","gitBranch":"main","sessionId":"s2","message":{"role":"assistant","content":[{"type":"tool_use","id":"ask1","name":"AskUserQuestion","input":{"questions":[{"question":"Какую схему?"}]}}],"stop_reason":"tool_use"}}

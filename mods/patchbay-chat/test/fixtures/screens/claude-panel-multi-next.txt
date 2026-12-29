@@ -1,0 +1,12 @@
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Size ✔   Shape ✔   Toppings ✔   Submit
+
+  Pick toppings?
+    1. [✔] Cheese
+           melty
+    2. [ ] Olives
+           salty
+    3. [✔] ham
+  ❯    Next
+
+  ↑/↓ to navigate · enter to confirm · esc to cancel

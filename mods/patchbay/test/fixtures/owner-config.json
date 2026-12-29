@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "language": "en",
+  "theme": "dark",
+  "defaultAgent": "claude",
+  "sidebar": {
+    "expandOnlyCurrent": true,
+    "hidePreviews": false
+  },
+  "worlds": [
+    {
+      "id": "northwind",
+      "name": "Northwind",
+      "hue": 305,
+      "projects": [
+        {
+          "id": "ledger",
+          "name": "ledger",
+          "type": "code-work",
+          "folder": "~/Work/Northwind/ledger-api",
+          "repos": [
+            "~/Work/Northwind/ledger-web"
+          ],
+          "worktreeRoots": [
+            "~/orca/workspaces/ledger-api",
+            "~/.herdr/worktrees/ledger-api",
+            "~/.herdr/worktrees/ledger-web"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "hue": 250,
+      "projects": [
+        {
+          "id": "atlas",
+          "name": "Atlas",
+          "type": "code-product",
+          "folder": "~/Work/Atlas",
+          "repos": [],
+          "worktreeRoots": []
+        },
+        {
+          "id": "atlas-app",
+          "name": "atlas-app",
+          "type": "code-product",
+          "folder": "~/Work/Atlas/atlas-app",
+          "repos": [],
+          "worktreeRoots": [
+            "~/orca/workspaces/atlas-app",
+            "~/.herdr/worktrees/atlas-app"
+          ]
+        },
+        {
+          "id": "atlas-backend",
+          "name": "Atlas-backend",
+          "type": "code-product",
+          "folder": "~/Work/Atlas/Atlas-backend",
+          "repos": [],
+          "worktreeRoots": [
+            "~/.herdr/worktrees/Atlas-backend"
+          ]
+        },
+        {
+          "id": "atlas-docs",
+          "name": "atlas-docs",
+          "type": "code-product",
+          "folder": "~/Work/Atlas/atlas-docs",
+          "repos": [],
+          "worktreeRoots": [
+            "~/.herdr/worktrees/atlas-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-source",
+      "name": "Open source",
+      "hue": 210,
+      "projects": [
+        {
+          "id": "tiny-cli",
+          "name": "tiny-cli",
+          "type": "code-product",
+          "folder": "~/Code/tiny-cli",
+          "repos": [],
+          "worktreeRoots": [
+            "~/.herdr/worktrees/tiny-cli"
+          ]
+        },
+        {
+          "id": "dotfiles",
+          "name": "dotfiles",
+          "type": "code-product",
+          "folder": "~/Code/dotfiles",
+          "repos": [],
+          "worktreeRoots": []
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "name": "Своё",
+      "hue": 335,
+      "projects": [
+        {
+          "id": "garden",
+          "name": "Garden",
+          "type": "code-product",
+          "folder": "~/Code/garden",
+          "repos": [],
+          "worktreeRoots": [
+            "~/.herdr/worktrees/garden"
+          ]
+        },
+        {
+          "id": "recipes",
+          "name": "recipes",
+          "type": "no-git",
+          "folder": "~/Notes/recipes",
+          "repos": [],
+          "worktreeRoots": []
+        },
+        {
+          "id": "notes",
+          "name": "Заметки",
+          "type": "no-git",
+          "folder": "~/Notes/journal",
+          "repos": [],
+          "worktreeRoots": []
+        },
+        {
+          "id": "site",
+          "name": "site",
+          "type": "code-product",
+          "folder": "~/Code/site",
+          "repos": [],
+          "worktreeRoots": [
+            "~/.herdr/worktrees/site"
+          ]
+        }
+      ]
+    }
+  ]
+}

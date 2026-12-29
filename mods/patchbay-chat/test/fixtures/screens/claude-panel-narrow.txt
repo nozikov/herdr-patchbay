@@ -1,0 +1,13 @@
+────────────────────────────────────────────────────────────
+  Ask  Persistence layer   Toppings   Submit
+
+  │ Which persistence technology should the new lending
+  │ service rely on?
+  ❯ 1. PostgreSQL with logical replication enabled and a
+       read replica
+       relational
+    2. Oracle
+       existing
+    3. Type something else
+
+  ←/→ to switch · enter to select · esc to cancel

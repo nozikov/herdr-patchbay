@@ -1,0 +1,24 @@
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Switch Model
+
+  Search:
+          ────────────────────
+
+> Gemini Neon       (current)
+  Gemini Carbon
+  Gemini Helium
+  Gemini Hydrogen
+  Orchestrator
+  Claude Opus 5.5
+  Claude Sonnet 5.5
+
+  Effort  ◂      ●━━━━━━━━━━●━━━━━━━━━━●━━━━━━━━━━◉      ▸
+                low      medium      high       xhigh
+            Extra-deep reasoning for demanding problems — slower than high
+
+Keyboard: ↑/↓ Navigate  ←/→ Effort  enter Select  esc Go Back
+
+                                                                                                                    auto · Gemini Neon · xhigh
+[hc] incomplete: older output may be missing

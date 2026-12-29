@@ -1,340 +1,218 @@
-<p align="center">
-  <img src="assets/hero.png" width="100%" alt="Always on the bar, everything on click: the status bar with Claude Code, Codex and Antigravity limits, and above it the Limits window with the session, Claude's limits in full, and Codex, Antigravity and OpenCode Go folded to one line each">
-</p>
-
-<h1 align="center">Usage limits for Herdr</h1>
-
-<p align="center"><strong>Know how much Claude Code and Codex you have left, and what OpenCode and Pi have spent, without leaving your agents.</strong></p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8E929A?style=flat-square&labelColor=1F1F22" alt="MIT license"></a>
-  <a href="https://herdr.dev/mods"><img src="https://img.shields.io/badge/herdr-mod-D97757?style=flat-square&labelColor=1F1F22" alt="Herdr mod"></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-8E929A?style=flat-square&labelColor=1F1F22" alt="macOS and Linux">
-  <a href="https://github.com/nozikov/herdr-usage-limits/actions/workflows/macos.yml"><img src="https://img.shields.io/github/actions/workflow/status/nozikov/herdr-usage-limits/macos.yml?branch=main&event=push&label=macOS&style=flat-square&labelColor=1F1F22" alt="Tests and quality checks on macOS"></a>
-  <a href="https://github.com/nozikov/herdr-usage-limits/actions/workflows/linux.yml"><img src="https://img.shields.io/github/actions/workflow/status/nozikov/herdr-usage-limits/linux.yml?branch=main&event=push&label=Linux&style=flat-square&labelColor=1F1F22" alt="Tests and quality checks on Linux"></a>
-  <img src="https://img.shields.io/badge/uses-no%20model%20time-7FB77E?style=flat-square&labelColor=1F1F22" alt="Uses no model time">
-</p>
-
-<p align="center">
-  <a href="#install">Install</a> · <a href="#read-the-bar">Read it</a> · <a href="#click-for-everything">Click</a> · <a href="#choose-what-the-bar-shows">Settings</a> · <a href="#what-it-runs">What it runs</a> · <a href="RECIPE.md">Recipe</a>
-</p>
-
-<br>
-
-See how much Claude Code and Codex you have left, right in Herdr's status bar:
-
-- **Your limits:** 5-hour, weekly and per-model, each with a bar and a percent.
-- **Everything on click:** click the limits for the full picture.
-- **Your current session:** how full the context is, how many messages you've sent, how many times it was compacted.
-- **OpenCode and Pi:** the tokens they used today and over the last 7 days. They have no limits to show.
-- **OpenCode Go:** your 5-hour, weekly and monthly allowance, with a bar and a percent each.
-- **Antigravity:** Gemini's 5-hour and weekly limits, asked from your `agy` CLI.
-- **Several Claude accounts:** each with its own limits, and a dot on the one your session runs on.
-
-OpenCode session statistics support both legacy and current SQLite storage automatically.
-Both appear as the same **OpenCode** block, with the same settings and counters; there is
-no version selector. Schema adapters handle message and compaction differences internally.
-
-It asks your own `claude` and `codex` CLIs, asks OpenCode's usage endpoint for Go, reads
-OpenCode's local database and Pi's session files, so there is no model usage to pay for.
-The only credentials it touches are the OpenCode Go key OpenCode or Pi already stores
-and, when there is none, OpenCode's own sign-in.
-
-## Read the bar
-
-<p align="center">
-  <img src="assets/states.gif" width="100%" alt="The status bar as the limits fill up: gray at first, then amber, then red">
-</p>
-
-- **The bar** is how much of the limit you've used.
-- **The tick** is how much of the time has passed. Bar past the tick? You're using it up too fast.
-
 <div align="center">
 
-| ⚪ Under 70% | 🟡 70–89% | 🔴 90% and up |
-|:---:|:---:|:---:|
-| `41%` | `74% · 2d 10h` | `92% · 38m` |
+![Patchbay](preview.png)
+
+# Patchbay for Herdr
+
+**All your agents, projects and tasks on one board.**
+
+[![license MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![herdr layout and mods](https://img.shields.io/badge/herdr-layout%20%2B%20mods-333)
+![platform macOS](https://img.shields.io/badge/platform-macOS-lightgrey)
+[![tests](https://github.com/nozikov/herdr-patchbay/actions/workflows/macos.yml/badge.svg)](https://github.com/nozikov/herdr-patchbay/actions/workflows/macos.yml)
+
+[Install](#install) · [What you get](#what-you-get) · [Mods](#mods) · [What it runs](#what-it-runs) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
-From amber on, you also see the time left until the limit resets.
+If you run many coding agents at once, you lose track of who is waiting for you. Patchbay puts them all in one
+window, sorted by the parts of your life they belong to: your job, your product, your open source.
 
-The colors, sizes and font are your Herdr theme's, light or dark. With
-the Patchbay mods installed they are Patchbay's; you don't need those.
+[Herdr](https://herdr.dev) is a desktop app that runs coding agents in terminals and takes layouts and mods that change its window; Patchbay is one such layout with its mods. Below, "your Herdr agent" means any coding agent running in a terminal inside Herdr.
 
-## Click for everything
+## What you get
 
-<p align="center">
-  <img src="assets/card.png" width="440" alt="The Limits window: its head with the time of the last update, refresh and settings buttons, an OpenCode session with its model, calls, compactions and context, then Claude and Codex with their plan and one row per limit with a bar, percent and time to reset, and OpenCode and Pi with their tokens today and over 7 days">
-</p>
+- **Worlds and projects.** Every agent has its place, and its colour says whether it works, waits or is done.
+- **A chat for every agent.** Read and answer Claude Code, Codex, OpenCode, Pi and Antigravity without the
+  terminal noise. The New session form lists more agents that Herdr knows, such as oh-my-pi: they have no chat here
+  and are untested with Patchbay.
+- **A coordinator per world.** Hand it the work: it starts sessions, checks them and tells you what needs you.
+- **Tasks next to the code.** GitHub issues and Jira (Server or Data Center), one click to start an agent on its own branch.
 
-Click the limits. A window opens above the bar with every limit and when it resets. Click the
-limits again, click outside or press Esc to close it. In the window, rest the pointer on a
-limit to see what its tick means in numbers. ↻ refreshes, ⚙ opens the settings.
+## Mods
 
-Click a provider's name to fold it to one line: its tightest limit, with the bar, percent
-and time to reset. Click again to open it. Everything starts open, and a fold is
-remembered. An arrow beside the name shows while the pointer is on it, and always on a
-folded line. A long list scrolls under the window's head.
+Each one has its own page with pictures and settings.
 
-<p align="center">
-  <img src="assets/fold.png" width="440" alt="The same window with Claude, Codex, Antigravity and OpenCode Go folded: each on one line with its tightest limit, and OpenCode and Pi with their tokens">
-</p>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="chat"><img src="chat/preview.png" alt="Chat"></a><br>
+<b><a href="chat">Chat</a></b><br>
+The agent's conversation, with its model menu and pictures.<br>
+<sub><i>works without Patchbay</i></sub>
+</td>
+<td width="50%" valign="top">
+<a href="code"><img src="code/preview.png" alt="Code"></a><br>
+<b><a href="code">Code</a></b><br>
+A file in a tab: reading, changes against git, jumps.<br>
+<sub><i>works without Patchbay</i></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="files"><img src="files/preview.png" alt="Files"></a><br>
+<b><a href="files">Files</a></b><br>
+The project tree, with what the agent changed.<br>
+<sub><i>works without Patchbay</i></sub>
+</td>
+<td width="50%" valign="top">
+<a href="disk"><img src="disk/preview.png" alt="Disk space"></a><br>
+<b><a href="disk">Disk space</a></b><br>
+What your agents left on the disk.<br>
+<sub><i>works without Patchbay, as a report</i></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="ports"><img src="ports/preview.png" alt="Ports"></a><br>
+<b><a href="ports">Ports</a></b><br>
+Every local server and the session that started it.<br>
+<sub><i>works without Patchbay</i></sub>
+</td>
+<td width="50%" valign="top">
+<a href="notices"><img src="notices/preview.png" alt="Notices"></a><br>
+<b><a href="notices">Notices</a></b><br>
+Herdr's notifications as a stack of cards.<br>
+<sub><i>works without Patchbay</i></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="usage-limits"><img src="usage-limits/preview.png" alt="Usage limits"></a><br>
+<b><a href="usage-limits">Usage limits</a></b><br>
+How much of Claude Code, Codex and others you have left.<br>
+<sub><i>works without Patchbay</i></sub>
+</td>
+<td width="50%" valign="top">
+<a href="issues"><img src="issues/preview.png" alt="Issues"></a><br>
+<b><a href="issues">Issues</a></b><br>
+GitHub issues and Jira tasks, one click to an agent.<br>
+<sub><i>works without Patchbay; installed on its own</i></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="mods/patchbay"><img src="mods/patchbay/preview.png" alt="Patchbay"></a><br>
+<b><a href="mods/patchbay">Patchbay</a></b><br>
+Worlds, status, tasks, coordinators, history, search.<br>
+<sub><i>it is the layout</i></sub>
+</td>
+<td width="50%" valign="top">
+<a href="mods/patchbay-models"><img src="mods/patchbay-models/preview.png" alt="Model menu"></a><br>
+<b><a href="mods/patchbay-models">Model menu</a></b><br>
+Switch the agent's model and effort from the chat.<br>
+<sub><i>part of Patchbay and of Chat</i></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="mods/patchbay-picture"><img src="mods/patchbay-picture/preview.png" alt="Picture"></a><br>
+<b><a href="mods/patchbay-picture">Picture</a></b><br>
+A picture or a page from the chat, at full size.<br>
+<sub><i>part of Patchbay and of Chat</i></sub>
+</td>
+<td width="50%" valign="top">
+<a href="mods/patchbay-tabs"><img src="mods/patchbay-tabs/preview.png" alt="Tabs"></a><br>
+<b><a href="mods/patchbay-tabs">Tabs</a></b><br>
+Session tabs, the tool stripe and the status line.<br>
+<sub><i>part of Patchbay</i></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="mods/patchbay-pane"><img src="mods/patchbay-pane/preview.png" alt="Pane header"></a><br>
+<b><a href="mods/patchbay-pane">Pane header</a></b><br>
+The line above the terminal, with Terminal and Chat.<br>
+<sub><i>part of Patchbay</i></sub>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
-OpenCode and Pi get one row each: `Tokens`, with today's and the last 7 days' numbers. They
-don't fold. One you haven't used in 7 days isn't shown.
+## You need
 
-**OpenCode Go** is a separate block: its rolling 5-hour window, the weekly window that
-resets Monday 00:00 UTC, and the monthly allowance, each with the percent OpenCode
-reports. When no key is found in OpenCode's database or in OpenCode's or Pi's `auth.json`,
-or the key's workspace doesn't subscribe to Go, the block is left out rather than guessed at.
-
-Codex's session block includes context, calls and compactions. Embedded Codex and older
-child app-servers are detected automatically. If Codex uses a shared daemon, choose the
-conversation open in your terminal from **Choose Codex session** in the window.
-Service subagents are excluded from detection; they do not make their parent's session
-ambiguous. The conversation list stays collapsed until you click the selection button.
-The choice expires when that terminal's Codex process restarts; **Change Codex session**
-lets you update it after `/new` or a switch to another conversation. A confirmed manual
-choice in Patchbay Chat is also recognised, unless you chose a session in this mod.
-Process-bound Patchbay choices survive interface reloads and are revalidated against
-Codex's OS process start time, so an idle conversation keeps its statistics.
-After compaction, context is hidden until Codex records fresh token usage.
-
-The block at the top is the session in the terminal you're focused on, and it changes
-when you switch terminals:
-
-- **Context:** how much of it is filled. Codex shows a percent. Claude Code, OpenCode, Pi and Antigravity show tokens, because their session records don't say how big the window is.
-- **Calls:** how many messages you've sent.
-- **Compactions:** how many times the conversation was compacted. Claude Code and OpenCode, for now.
-
-For OpenCode, Pi and Antigravity the second line also names the agent and the model: `Pi · demo-model · 2 calls`.
-
-## Choose what the bar shows
-
-<p align="center">
-  <img src="assets/settings.png" width="440" alt="The settings in the same window: a back arrow, a row per provider and one for This session, each with a Bar and a Window checkbox, Claude opened to its three limits with both checkboxes each and Weekly · Fable out of the window, then Always show time to reset, Show run-out time, Show percent left, Show bars and Read agents on other machines">
-</p>
-
-Click ⚙ in the window. Each provider is a row with two boxes: **Bar** is about the bar,
-**Window** is about the window. They are separate, and by default the window shows
-everything. Click a provider's row to open its limits and choose which of them are on the
-bar and which in the window. A provider with all its limits out of the window isn't in it;
-its own box brings them back. "This session" is a row too, and opens to context, calls and compactions. A provider
-on neither the bar nor the window isn't asked, and the session isn't read while its block
-is out of the window and none of its numbers is on the bar. Every choice, and every fold, is
-remembered across restarts.
-
-- **Claude, Codex and their limits** are on by default. Untick what you don't watch.
-- **OpenCode Go** is on by default when a key is found: rolling 5-hour, weekly and monthly, each from OpenCode's own usage endpoint.
-- **Antigravity** is on by default when `agy` is installed: Gemini's 5-hour and weekly. Its `others` limits are in the window and off the bar until you tick them.
-- **OpenCode and Pi** put today's tokens on the bar: `today 240k`. They're off the bar by default, unless no provider with limits has any numbers; then they're on.
-- **Always show time to reset** adds the time to every limit, calm ones too.
-- **Show run-out time** (off by default) puts an hourglass and the time a limit has left where its time to reset was, when at your average pace it runs out before it resets. Amber, or red under an hour; on the bar for calm limits too. It waits until a fifth of the limit's time has passed, and says nothing from an old or failed reading.
-- **Show percent left** (off by default) turns the numbers, bars and ticks round: `8%` left instead of `92%` used. The colors stay as they were.
-- **Show bars** keeps a bar beside each limit. Untick it for numbers only.
-- **This session** puts the numbers on the bar: `ctx` for context, then calls and compactions, each with its icon.
-
-<p align="center">
-  <img src="assets/reset-time.png" width="100%" alt="Two status bars: by default only amber and red limits show their time to reset; with the option ticked, every limit does">
-</p>
-
-<p align="center">
-  <img src="assets/run-out.png" width="100%" alt="Two status bars with Show run-out time on: an hourglass and the time left beside each limit that runs out before it resets; in the second bar Show percent left is on too, so 92% reads 8%">
-</p>
-
-<p align="center">
-  <img src="assets/session-bar.png" width="100%" alt="The status bar with context, calls and compactions on its left: ctx 182k, 32 calls, 2 compactions, then the limits">
-</p>
-
-## It doesn't guess
-
-- **A failing provider says so.** Offline or signed out, it shows a dim `!` on the bar; in the window the reason is a row in its block, with its last good reading under it, dimmed, with its age.
-- **Old numbers look old.** Anything over 15 minutes old is dimmed.
-- **A passed reset shows `—`** until the next reading, never a made-up 0%.
-- **Codex's session log is only a fallback.** It's marked as a past reading, never as live.
-- **Codex sessions are identified explicitly.** An open rollout or writer-lock identifies
-  an embedded session. Multiple open rollouts are ambiguous; the mod offers a choice,
-  rather than following whichever conversation wrote last. Shared-daemon sessions also
-  require a choice. The folder only filters the list; it never selects a conversation.
-- **No session rather than the wrong one.** OpenCode and Pi don't say which session a terminal shows, so the mod ties them by folder and start time, and shows nothing when that isn't certain. With one copy of the agent in the folder, `/new` takes the block away. OpenCode's then stays away until you restart it, as it does after another OpenCode wrote in that folder. Pi's is away whenever another session in the folder was written after the one this Pi started with: after another Pi that has since quit wrote in that folder (it comes back at this Pi's next reply), and after `/new` (until Pi is restarted). Right after OpenCode compacts, the block isn't shown until its next reply, as OpenCode itself has no count then. Antigravity holds its conversation's folder open, so that one is read; when it holds two (or none), nothing is shown. Two gaps are left: an OpenCode that hasn't sent anything since it started can show a session another short-lived OpenCode wrote in that folder, until its own first message; and with several Pi in one folder, a terminal whose Pi did `/new` keeps showing that terminal's previous session, because nothing on disk tells that apart from another Pi writing.
-- **A failing token count says so too.** It keeps its last good numbers, dimmed.
-- **Narrow window?** Bars go first, then labels, then the time on calm windows, and a run-out time keeps only its largest unit (`1d 14h` → `1d`). Percents and providers stay.
+| What | Why | If you don't have it |
+| --- | --- | --- |
+| macOS | the only system Patchbay is tested on | |
+| [Herdr app](https://herdr.dev), started once | Patchbay is a layout and mods for it (tried with 0.1.21). On first start Herdr also asks to install `herdr-core`: let it | update Herdr |
+| Node.js 22.15 or newer | the install and the agent commands | `brew install node` |
+| git and python3 | projects, branches, changes; small helpers | `xcode-select --install` |
+| At least one agent: Claude Code, Codex, OpenCode, Pi or Antigravity, signed in | the sessions | follow the agent's own guide |
+| ripgrep, optional | history search and code jumps | `brew install ripgrep` |
+| GitHub CLI signed in, or a token for Jira Server / Data Center (not Jira Cloud) or GitLab, optional | tasks | `brew install gh && gh auth login` |
 
 ## Install
 
-Ask your Herdr agent to add this repository:
+Ask your Herdr agent:
 
-```text
-Add the Herdr mod github.com/nozikov/herdr-usage-limits to my status bar
+```
+Add the Herdr layout github.com/nozikov/herdr-patchbay
 ```
 
-Or by hand, on macOS or Linux, with the `claude` or `codex` CLI signed in, OpenCode
-or Pi installed (OpenCode's session block also needs `sqlite3`), or an OpenCode Go key
-in OpenCode's or Pi's `auth.json`:
+Or do it yourself:
 
 ```sh
-git clone https://github.com/nozikov/herdr-usage-limits.git
-cp -R herdr-usage-limits/mods/usage-limits ~/.config/herdr-app/mods/
-herdr-app do layout.clone '{"name":"main","as":"my-main"}'
+git clone https://github.com/nozikov/herdr-patchbay
+cd herdr-patchbay
+scripts/install.sh
 ```
 
-Then, in `~/.config/herdr-app/layouts/my-main.json`, replace the `status` block with
-this row:
+The script copies the mods, the layout and the themes into `~/.config/herdr-app`, adds Patchbay's keys for its own
+layout, links the agent commands into `~/.local/bin`, and adds the `patchbay-sessions` skill to `~/.claude/skills`
+and `~/.agents/skills`, so your agents, in every project, know how to start and report sessions. Anything it replaces goes to
+`~/.config/herdr-app/.patchbay-backup` first. Your other layouts, themes and keys stay as they are. Then switch to the
+`patchbay` layout (ask your Herdr agent, or run the line below) and follow [First steps](docs/first-steps.md).
+`herdr-app` is found in a terminal inside Herdr; in another terminal, use its full path `~/.local/bin/herdr-app`.
 
-```json
-{ "id": "status-row", "type": "row", "size": { "px": 28 }, "resizable": false, "children": [
-  { "id": "status", "type": "block", "size": { "weight": 1 }, "content": { "mod": "workspace-status" } },
-  { "id": "usage-limits", "type": "block", "size": { "weight": 2.2 }, "min": 130,
-    "content": { "mod": "usage-limits" } } ] }
+```sh
+herdr-app do layout.switch '{"name":"patchbay"}'
 ```
 
-Give the block more weight if you want the bars to stay when a window gets tight.
-If your status row is drawn without lines, `"props": { "border": false }` in the
-`usage-limits` content drops the line above the bar.
+To update: `git pull && scripts/install.sh`. To remove: `scripts/uninstall.sh`. If the open window shows the
+`patchbay` layout, the script first switches it to Herdr's own `main` layout; if it cannot, it removes nothing and says
+what to do. Sessions and coordinators that are running keep running in their terminals; close them there if you do not
+want them.
 
-### Several Claude accounts
+Removal leaves these behind; delete them yourself if you want them gone:
 
-If you run Claude Code with more than one config folder (`CLAUDE_CONFIG_DIR`), list them
-in the block's props. Each one is its own provider: its own group on the bar, its own
-section in the window with its plan, its own row in the settings.
+- your worlds, settings and copies of conversations: `~/.config/herdr-app/data/patchbay`, `~/.local/share/patchbay`
+  and `~/.herdr/coordinators`;
+- the mods' own folders `~/.config/herdr-app/data/patchbay-*` and `data/usage-limits`, and the `patchbay.*` and
+  `usage-limits.*` keys in `~/.config/herdr-app/shared.json`;
+- the backups in `~/.config/herdr-app/.patchbay-backup`;
+- git working copies made for sessions, in `~/.herdr/worktrees`;
+- tracker tokens in the keychain (service `patchbay`);
+- the folders the install made, now empty, if you did not have them before: `~/.claude/skills`, `~/.agents/skills`,
+  `~/.local/bin`;
+- with `--with-secrets`, the secrets program if it still holds secrets (the script says so).
 
-<p align="center">
-  <img src="assets/accounts-bar.png" width="100%" alt="The status bar with two Claude accounts: the second named work, with a dot before its icon because the focused session runs on it">
-</p>
-
-<p align="center">
-  <img src="assets/accounts-card.png" width="440" alt="The Limits window with two Claude accounts, Claude on Max and Claude Work on Pro, the second marked with a dot and this session, then Codex and OpenCode">
-</p>
-
-```json
-{ "id": "usage-limits", "type": "block", "size": { "weight": 2.2 }, "min": 130,
-  "content": { "mod": "usage-limits", "props": { "claudeAccounts": [
-    { "configDir": "~/.claude" },
-    { "configDir": "~/.claude-work", "name": "Claude Work" } ] } } }
-```
-
-- `configDir` is required; `~/` is your home. `name` and `id` are optional. The first
-  account keeps the id `claude` and the name Claude, and so your saved choices for it;
-  the others get `claude-<suffix>` from the folder, e.g. `claude-work` and Claude Work.
-- On the bar the first account looks as before. The others add a short name after
-  the icon: `work`.
-- The account the focused terminal's Claude Code runs on gets a dot before its icon,
-  and a dot and "this session" in its header in the window. Another agent, or none: no dot.
-- Each account's `claude` is asked on its own, every 5 minutes.
-- `~/.claude` is asked with `CLAUDE_CONFIG_DIR` unset, as Claude Code's default sign-in
-  expects.
-- Without `claudeAccounts`, nothing changes: one Claude, from Herdr's own environment.
-
-### Antigravity (agy)
-
-<p align="center">
-  <img src="assets/agy-bar.png" width="100%" alt="The status bar with Claude, Codex and Antigravity: Gemini's 5-hour and weekly limits">
-</p>
-
-<p align="center">
-  <img src="assets/agy-card.png" width="440" alt="The Limits window with Antigravity: 5-hour and weekly for Gemini, and 5-hour and weekly for the other models">
-</p>
-
-Nothing to set up: install `agy` (1.1.11 or newer), sign in once, and its limits are there.
-
-- The bar shows Gemini's 5-hour and weekly limits. The window adds `others`: the Claude
-  and GPT models you run inside Antigravity, on Antigravity's quota, not your own Claude
-  subscription. They're off the bar by default; tick them in the settings to put them there.
-- Every 5 minutes the mod asks `agy -p "/usage"`, with no prompt sent: no tokens, no
-  conversation. Your plan decides which limits there are: Starter has weekly ones only.
-- For the plan badge (agy 1.5+), on start, on Refresh and hourly, it reopens your oldest
-  saved conversation that no agy has open through `agy acp` and closes it, with no turn:
-  no new conversation, none changed. With no such conversation there's no badge. After an
-  error or a sign-out the badge waits for a fresh ask instead of showing the old plan.
-- Before asking it checks that agy is signed in (`agy models`), because a signed-out agy
-  would open its sign-in page in your browser. Signed out, the window says so instead.
-- Set up the status line hook of an earlier version? Remove `statusLine` from
-  `~/.gemini/antigravity-cli/settings.json`; its script is gone.
-- Without agy installed (`agy` on your PATH or in `~/.local/bin`), Antigravity stays off
-  the bar and out of the window, as Codex does.
+**Came for usage limits?** This repository was `herdr-usage-limits`. The mod now lives in
+[usage-limits/](usage-limits) and still works alone: ask your Herdr agent to add the Herdr mod
+`github.com/nozikov/herdr-patchbay/tree/main/usage-limits` to your status bar, or after `git pull` run
+`npm run install-mod` inside `usage-limits/`.
 
 ## What it runs
 
-- `sh`, your `claude` CLI, your `codex` CLI and your `agy` CLI, each briefly, every 5 minutes. They use their own sign-ins and talk to Anthropic, OpenAI and Google. Apart from the OpenCode Go request below, the mod makes no network requests itself.
-- `curl`, once every 5 minutes, to `https://opencode.ai/zen/go/v1/usage`, with the
-  personal API key from `$HERDR_USAGE_OPENCODE_GO_KEY`, from the file
-  `HERDR_USAGE_OPENCODE_GO_AUTH` picks, from the OpenCode Go key OpenCode 2 has selected
-  in `opencode.db` (read-only, through `sqlite3`), or from the `opencode-go` (or
-  `opencode`) entry of `~/.local/share/opencode/auth.json`, `~/.config/opencode/auth.json`
-  or `~/.pi/agent/auth.json`, in that order. OpenCode 2 can leave an old key in `auth.json`,
-  which is why its database comes first. With no Go key anywhere, it uses the `opencode`
-  sign-in OpenCode 2 has selected in the same database, with that sign-in's workspace: a
-  key, or an OAuth access token with more than 5 minutes left. The mod never refreshes or
-  writes it; OpenCode renews it while you use OpenCode, and until then the block is left
-  out. `HERDR_USAGE_OPENCODE_GO_ORG` sets the workspace header. The key goes to curl on
-  stdin and stays out of `ps` and disk.
-  This is the only request the mod makes itself; only percentages and reset times come back.
-- OpenCode's local database, read-only, for today's and seven calendar days' tokens.
-  This works for both storage formats, including OpenCode installed through NVM and
-  legacy CLIs without `stats --json`. Only numeric totals reach the mod. If no database
-  exists, it falls back to `opencode stats --days 0 --json` and `--days 7 --json`.
-  An explicit `HERDR_USAGE_OPENCODE_BIN` override also selects that CLI path.
-- `hc`, to find the agent in the focused terminal, `lsof`, to find Codex's open session file and the conversations an Antigravity holds open (read for the session block, never reopened for the plan), and `ps` and `lsof`, to find an OpenCode or Pi process's folder and start time. `ps` also lists your processes, to count the copies of that agent in the folder; their names and arguments stay on your machine.
-- `python3` (standard library only) for Codex session statistics: it inspects the
-  terminal process and its children, reads the identified rollout as JSON, and uses
-  Codex's `state_*.sqlite` index read-only for writer-lock lookup and the session picker.
-  The picker passes session IDs and titles to the mod; rollout message text stays in
-  the helper. The session block, titles in the picker included, is kept in Herdr's own
-  shared state on your machine, which is how the window gets it from the bar.
-  `CODEX_HOME` and `CODEX_SQLITE_HOME` are respected.
-- It reads no token or credential file other than the OpenCode Go key and OpenCode's sign-in above.
-- It reads the focused session's log (`~/.claude/projects/`, `~/.codex/sessions/`), which holds your conversation. `helpers/session.sh` passes on numbers only. `~/.codex/sessions/**/*.jsonl` is also the fallback for Codex's limits.
-- For OpenCode's session it reads OpenCode's database (`$XDG_DATA_HOME/opencode/opencode.db`, by default `~/.local/share/opencode/opencode.db`) with `sqlite3`, read-only. For Pi it reads Pi's session files (`~/.pi/agent/sessions/`): the focused session's, and those written in the last 8 days for the tokens. Both hold your conversation. `helpers/session.sh` and `helpers/pi-spend.sh` pass on only numbers (counts and times) and a model id. It never runs `pi`. For Antigravity it reads the focused conversation's `~/.gemini/antigravity-cli/brain/<id>/.system_generated/logs/transcript.jsonl`, which holds your conversation; only numbers and a model id leave `helpers/session.sh`.
+Mods are programs with your user's rights, so read this before you install.
 
-  OpenCode's storage adapters live in `helpers/opencode/`: `legacy.sql` reads
-  `session` / `message` / `part`, and `current.sql` reads `session_v2` / `session_message`.
-  `opencode-db.sh` detects available schemas, and `session.sql` applies one shared
-  selection and counting policy. Empty migration tables do not override legacy messages;
-  duplicate migrated session IDs are deduplicated, and distinct sessions remain ambiguous.
-  The helper creates connection-local TEMP views in a read-only transaction and never
-  changes OpenCode's database. Legacy compaction requests and synthetic continuations
-  are excluded from user-call counts; only successful compactions reset context.
-  Separate spend adapters include paid compactions and subagents, aggregate from local
-  midnight (today and six previous days), and deduplicate migrated session IDs.
-- It sends no prompt and starts no turn, so it uses no model time.
-- With `claudeAccounts`, each account's `claude` is asked with its own `CLAUDE_CONFIG_DIR`, and the focused session's log is looked up in each account's folder.
-- For Antigravity it runs `agy --version`, `agy models`, `agy -p "/usage"` and (on agy 1.5+, at most hourly unless you Refresh) `agy acp`, with their log sent to a temporary folder that is deleted after. `agy acp` lists your saved conversations' titles there; what reaches the mod is the reopened conversation's reply (its id, models and modes, no titles or messages), and only the plan's name is used. agy keeps its own small state files, as on any run.
-- It changes no Claude Code, Codex, OpenCode, Pi or Antigravity settings.
-- **Other machines** (off by default; Settings → "Read agents on other machines"). When the focused terminal runs on another machine connected to Herdr, its session is read on that machine; a limits CLI missing here is asked on the connected machines. To do this, the mod copies its `helpers/` folder to `~/.cache/herdr-usage-limits/` on that machine and runs it there with `sh`. Limits read this way are those of the account the CLI is signed in to on that machine, which may not be the one signed in here; the CLI installed here always runs first and is used whenever it exists. Older copies of `helpers/` in that cache folder are removed when a new one is copied.
+- **Your agents**, in Herdr terminals. New agents start asking before they run commands or change files, where the agent can: Claude Code and Codex are started in their asking mode and Antigravity asks by its own rules. **OpenCode and Pi do not ask**: Pi has no such mode; OpenCode asks only if you tell it to in `~/.config/opencode/opencode.json` (`{"permission": {"edit": "ask", "bash": "ask"}}`, then `opencode service restart`). Full access is yours to turn on, per session or for all in Settings → General.
+  With **Ask**, a Claude Code coordinator still does its ordinary work without questions: Patchbay's own commands, reading and messaging terminals, reading the files and git history of its world's projects (of `git diff`, only the forms that name no path), and writing in its own folder. It asks for everything else, and always for secrets, unblocking, keys sent into a terminal, `hc send --force`, push and delete. The list is written only into the coordinator's folder (`.claude/settings.json`), never into your own settings; it works once you accept that folder's trust question. It cannot edit that list itself. It guards against mistakes and is not a security boundary: `hc send` types and presses Enter in any terminal, an ordinary shell included, so a coordinator can run a command there without being asked. The sessions it starts ask as usual, and a coordinator running another agent asks by that agent's own rules.
+- **git**, **gh** and **rg** in your project folders; **lsof** and **ps** to find servers and processes.
+- **Your agents' own logs** under your home folder, to show chats and history.
+- **The network:** GitHub, GitLab and Jira for tasks, `git fetch` to your repositories' servers, the usage pages of
+  your agents' providers for limits, and a site you name to take a project's picture. A picture with a web address
+  in a Markdown preview may be fetched from its server. There is no telemetry.
+- **Sleep:** a session nobody used for 4 hours is closed and woken again with a click. It can be turned off.
+- **Secrets**, optional and off by default: a small program that hands secrets to agents after your Touch ID. It is
+  installed only by `scripts/install.sh --with-secrets` and needs Xcode tools. See [docs/secrets.md](docs/secrets.md).
 
-> [!NOTE]
-> `get_usage` is an internal Claude Code interface, checked on 2.1.317. If an update changes it, Claude shows `!` with the error instead of numbers.
+The page of every mod lists its own programs and files.
 
-## Develop
+## Contributing
 
-```sh
-npm test                                    # node --test, no dependencies
-npm run install-mod                         # copy, check and reload in Herdr
-```
-
-`npm run install-mod` copies the mod without `test/` into
-`~/.config/herdr-app/mods/usage-limits` (`HERDR_APP_HOME` picks another home), removes
-files the repo no longer has, runs `herdr-app check` on it, then switches the open
-window's layout away and back, since Herdr doesn't hot-reload a mod.
-
-Copy the mod, don't symlink it: Herdr won't load icons through a link that leaves its
-home, so ↻ and ⚙ would be blank.
-
-[RECIPE.md](RECIPE.md) is the brief to build the mod from scratch. A new provider is
-one file in `providers/` plus its helper; `kind: "spend"` makes it count tokens instead
-of limits. A new agent for "This session" is a mode in `helpers/session.sh` and a
-row in `lib/session-agents.js`, keyed by its Herdr name.
-
-## Credits
-
-The approach for Claude's `get_usage` comes from
-[jmalicki/herdr-mod-ai-usage](https://github.com/jmalicki/herdr-mod-ai-usage) (MIT).
-Screenshots are the real mod in a demo window, with sample numbers.
-The run-out estimate and the percent left are ideas from
-[PhilipChng's fork](https://github.com/PhilipChng/herdr-usage-limits) (MIT).
-The window's icons are from [Lucide](https://lucide.dev) (ISC).
+I build Patchbay for my own daily work, and share it because it may help with yours. Bug fixes are very welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Parts of it began as other people's work: see [NOTICE](NOTICE).

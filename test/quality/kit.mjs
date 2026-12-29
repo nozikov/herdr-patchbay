@@ -1,15 +1,19 @@
-import { spawnSync } from 'node:child_process';
-import { join } from 'node:path';
-import { ROOT } from '../../tools/quality/files.mjs';
+import { test } from 'node:test';
 
-export function tool(name, args, options = {}) {
-  const run = spawnSync(join(ROOT, 'node_modules', '.bin', name), args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options });
-  if (run.error) throw new Error(`${name} is missing, run npm install`, { cause: run.error });
-  return run;
+const OWN_ENV = (name) => name.startsWith('QUALITY_') || name.startsWith('GIT_');
+
+export async function pristine(run) {
+  const saved = Object.fromEntries(Object.entries(process.env).filter(([name]) => OWN_ENV(name)));
+  for (const name of Object.keys(saved)) delete process.env[name];
+  try { return await run(); } finally {
+    for (const name of Object.keys(process.env)) if (OWN_ENV(name)) delete process.env[name];
+    Object.assign(process.env, saved);
+  }
 }
 
-export function system(name, args, hint) {
-  const run = spawnSync(name, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (run.error) throw new Error(`${name} is missing: ${hint}`, { cause: run.error });
-  return run;
-}
+export const envForIndependentTestRun = () => {
+  const { NODE_TEST_CONTEXT: _, ...env } = process.env;
+  return env;
+};
+
+export const fixture = (name, run) => test(name, () => pristine(run));

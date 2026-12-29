@@ -1,0 +1,450 @@
+{
+  "config": {
+    "version": 1,
+    "language": "en",
+    "theme": "dark",
+    "defaultAgent": "claude",
+    "sidebar": {
+      "expandOnlyCurrent": false,
+      "grouping": "auto"
+    },
+    "chat": {
+      "defaultView": "chat",
+      "defaultModel": "opus",
+      "defaultEffort": "high"
+    },
+    "worlds": [
+      {
+        "id": "job",
+        "name": "Day job",
+        "hue": 250,
+        "projects": [
+          {
+            "id": "payments-api",
+            "name": "payments-api",
+            "type": "code-work",
+            "folder": "~/code/payments-api"
+          },
+          {
+            "id": "storefront",
+            "name": "storefront",
+            "type": "code-work",
+            "folder": "~/code/storefront"
+          }
+        ]
+      },
+      {
+        "id": "product",
+        "name": "My product",
+        "hue": 305,
+        "projects": [
+          {
+            "id": "mobile",
+            "name": "mobile",
+            "type": "code-product",
+            "folder": "~/code/mobile"
+          },
+          {
+            "id": "website",
+            "name": "website",
+            "type": "code-product",
+            "folder": "~/code/website"
+          }
+        ]
+      },
+      {
+        "id": "oss",
+        "name": "Open source",
+        "hue": 210,
+        "projects": [
+          {
+            "id": "tiny-charts",
+            "name": "tiny-charts",
+            "type": "code-product",
+            "folder": "~/code/tiny-charts"
+          }
+        ]
+      }
+    ]
+  },
+  "current": "mobile",
+  "newTasks": 2,
+  "ideas": 4,
+  "ports": 4,
+  "sessions": [
+    [
+      "job",
+      null,
+      "",
+      "done",
+      20,
+      {
+        "coordinates": "job"
+      }
+    ],
+    [
+      "job",
+      "payments-api",
+      "Refund by email",
+      "working",
+      2,
+      {
+        "activity": {
+          "key": "run",
+          "params": {
+            "cmd": "npm test"
+          }
+        }
+      }
+    ],
+    [
+      "job",
+      "payments-api",
+      "Faster search",
+      "done",
+      9,
+      {
+        "agent": "codex"
+      }
+    ],
+    [
+      "job",
+      "storefront",
+      "Checkout on phones",
+      "idle",
+      50
+    ],
+    [
+      "product",
+      null,
+      "",
+      "seen",
+      1,
+      {
+        "coordinates": "product"
+      }
+    ],
+    [
+      "product",
+      "mobile",
+      "Sign-in screen",
+      "waiting",
+      4,
+      {
+        "question": "Keep the magic link button?"
+      }
+    ],
+    [
+      "product",
+      "mobile",
+      "Dark theme",
+      "working",
+      0.5,
+      {
+        "activity": {
+          "key": "edit",
+          "params": {
+            "name": "theme.js"
+          }
+        }
+      }
+    ],
+    [
+      "product",
+      "website",
+      "Pricing page",
+      "done",
+      15
+    ],
+    [
+      "oss",
+      "tiny-charts",
+      "Axis labels",
+      "working",
+      3,
+      {
+        "agent": "codex"
+      }
+    ],
+    [
+      "oss",
+      "tiny-charts",
+      "Issue triage",
+      "idle",
+      140
+    ]
+  ],
+  "asks": [
+    {
+      "session": "Sign-in screen",
+      "minutes": 4,
+      "text": "Keep the old magic link button, or drop it?",
+      "why": "One person in ten still signs in with it. Both versions are ready.",
+      "options": [
+        "Keep it",
+        "Drop it"
+      ]
+    },
+    {
+      "session": "Pricing page",
+      "minutes": 15,
+      "text": "Publish the pricing page today?",
+      "why": "The page is ready and checked on a phone.",
+      "options": [
+        "Publish",
+        "Wait"
+      ]
+    }
+  ],
+  "chat": {
+    "ask": "What needs me before lunch?",
+    "answer": "Two short answers, both in the list below. The rest is on its way:\n\n- **Dark theme** is halfway, 14 of 22 screens\n- **Offline mode** starts after the sign-in screen"
+  },
+  "files": {
+    "project": "mobile",
+    "tree": {
+      "": [
+        "assets/",
+        "src/",
+        "test/",
+        "app.json",
+        "package.json",
+        "README.md"
+      ],
+      "src": [
+        "screens/",
+        "theme/",
+        "App.js"
+      ],
+      "src/screens": [
+        "Home.js",
+        "Settings.js",
+        "SignIn.js"
+      ],
+      "src/theme": [
+        "dark.js",
+        "light.js"
+      ],
+      "test": [
+        "signin.test.js"
+      ]
+    },
+    "marks": {
+      "src/screens/SignIn.js": "M",
+      "src/theme/dark.js": "A",
+      "src/App.js": "M",
+      "test/signin.test.js": "A"
+    }
+  },
+  "tabs": {
+    "names": [
+      "Sign-in screen",
+      "Dark theme",
+      "Pricing page"
+    ],
+    "shown": "Dark theme",
+    "toolsBelowTasks": 4,
+    "tip": "Tasks",
+    "tipKey": "⌘⇧K",
+    "pane": {
+      "program": "claude",
+      "status": "working",
+      "folder": "mobile",
+      "lines": [
+        [
+          "> Finish the dark theme",
+          "fg"
+        ],
+        [
+          ""
+        ],
+        [
+          "● Read(src/theme/light.js)"
+        ],
+        [
+          "  ⎿  Read 64 lines",
+          "fg3"
+        ],
+        [
+          ""
+        ],
+        [
+          "● Write(src/theme/dark.js)"
+        ],
+        [
+          "  ⎿  Wrote 71 lines",
+          "fg3"
+        ],
+        [
+          ""
+        ],
+        [
+          "● Update(src/screens/Settings.js)"
+        ],
+        [
+          "  ⎿  Added 6 lines, removed 9 lines",
+          "fg3"
+        ],
+        [
+          ""
+        ],
+        [
+          "● 14 of 22 screens use the new colours."
+        ],
+        [
+          "  Next: Home and SignIn."
+        ]
+      ]
+    }
+  },
+  "panes": [
+    {
+      "program": "claude",
+      "status": "blocked",
+      "folder": "mobile",
+      "hovered": true,
+      "lines": [
+        [
+          "● Both versions of the sign-in screen are ready."
+        ],
+        [
+          ""
+        ],
+        [
+          "Keep the magic link button?",
+          "fg"
+        ],
+        [
+          "❯ 1. Keep it",
+          "acc"
+        ],
+        [
+          "  2. Drop it"
+        ]
+      ]
+    },
+    {
+      "program": "codex",
+      "status": "working",
+      "folder": "payments-api",
+      "lines": [
+        [
+          "• Added an index for the order search",
+          "fg"
+        ],
+        [
+          "  └ 420 ms → 35 ms",
+          "fg3"
+        ],
+        [
+          ""
+        ],
+        [
+          "• Running npm test"
+        ],
+        [
+          "  └ 48 of 48 pass",
+          "done"
+        ]
+      ]
+    },
+    {
+      "program": "zsh",
+      "status": "idle",
+      "folder": "mobile",
+      "lines": [
+        [
+          "~/code/mobile $ npm start",
+          "fg"
+        ],
+        [
+          ""
+        ],
+        [
+          "  Ready in 312 ms",
+          "done"
+        ],
+        [
+          "  Local: http://localhost:3000"
+        ]
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "kind": "waiting",
+      "session": "Sign-in screen",
+      "project": "mobile",
+      "world": "product",
+      "program": true,
+      "ago": 1,
+      "said": "Keep the magic link button, or drop it?"
+    },
+    {
+      "kind": "done",
+      "session": "Refund by email",
+      "project": "payments-api",
+      "world": "job",
+      "program": true,
+      "ago": 3,
+      "count": 2,
+      "said": "Refunds now send an email, tests pass."
+    },
+    {
+      "kind": "error",
+      "title": "The first message was not sent",
+      "body": "\"Axis labels\" did not answer in 30 seconds",
+      "ago": 14
+    }
+  ],
+  "noticesPane": {
+    "program": "claude",
+    "status": "working",
+    "folder": "mobile",
+    "lines": [
+      [
+        "> Finish the dark theme",
+        "fg"
+      ],
+      [
+        ""
+      ],
+      [
+        "● Read(src/theme/light.js)"
+      ],
+      [
+        "  ⎿  Read 64 lines",
+        "fg3"
+      ],
+      [
+        ""
+      ],
+      [
+        "● Write(src/theme/dark.js)"
+      ],
+      [
+        "  ⎿  Wrote 71 lines",
+        "fg3"
+      ],
+      [
+        ""
+      ],
+      [
+        "● Update(src/screens/Settings.js)"
+      ],
+      [
+        "  ⎿  Added 6 lines, removed 9 lines",
+        "fg3"
+      ],
+      [
+        ""
+      ],
+      [
+        "● 14 of 22 screens use the new colours."
+      ],
+      [
+        "  Next: Home and SignIn."
+      ]
+    ]
+  }
+}

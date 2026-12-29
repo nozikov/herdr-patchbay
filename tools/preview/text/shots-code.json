@@ -1,0 +1,59 @@
+{
+  "project": "payments-api",
+  "file": "src/refunds/notify.js",
+  "lines": [
+    "import { queue } from \"../queue.js\";",
+    "import { templates } from \"./templates.js\";",
+    "",
+    "const RETRIES = 3;",
+    "",
+    "export async function notifyRefund(refund) {",
+    "  const { order, amount } = refund;",
+    "  if (!order.email) return false;",
+    "",
+    "  const mail = templates.refund({",
+    "    number: order.number,",
+    "    amount,",
+    "  });",
+    "  await queue.add(\"mail\", mail, {",
+    "    to: order.email,",
+    "    retries: RETRIES,",
+    "  });",
+    "",
+    "  return true;",
+    "}",
+    "",
+    "// A failed email never blocks the refund",
+    "export function onRefund(refund, log) {",
+    "  return notifyRefund(refund).catch((error) => {",
+    "    log.warn(\"refund email failed\", error);",
+    "    return false;",
+    "  });",
+    "}"
+  ],
+  "open": 1,
+  "changes": [
+    {
+      "kind": "added",
+      "line": 4,
+      "count": 1,
+      "old": []
+    },
+    {
+      "kind": "modified",
+      "line": 14,
+      "count": 4,
+      "old": [
+        "  await mailer.send(order.email, mail);"
+      ]
+    },
+    {
+      "kind": "modified",
+      "line": 23,
+      "count": 7,
+      "old": [
+        "export const onRefund = notifyRefund;"
+      ]
+    }
+  ]
+}

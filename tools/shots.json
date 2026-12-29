@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "target": "preview.png",
+    "title": "Every agent.",
+    "muted": "One board.",
+    "lead": "Your worlds, projects,<br>chats and tasks<br>in one Herdr window",
+    "textWidth": 215,
+    "window": {"width": 580, "right": 26}
+  },
+  "patchbay": {
+    "target": "mods/patchbay/preview.png",
+    "window": {"width": 790}
+  },
+  "chat": {
+    "target": "chat/preview.png",
+    "title": "Read the answer.",
+    "muted": "Skip the noise.",
+    "lead": "Claude Code, Codex, OpenCode,<br>Pi and Antigravity as a chat,<br>next to the terminal, in Herdr",
+    "window": {"width": 368}
+  },
+  "files": {
+    "target": "files/preview.png",
+    "title": "See what your<br>agent touched.",
+    "muted": "At a glance.",
+    "lead": "The project tree with new and<br>changed files marked, in Herdr",
+    "window": {"width": 340}
+  },
+  "code": {
+    "target": "code/preview.png",
+    "title": "Read the change.",
+    "muted": "Keep it or undo it.",
+    "lead": "A file with its Git changes<br>and jumps between names,<br>in a tab of its own, in Herdr",
+    "window": {"width": 440}
+  },
+  "disk": {
+    "target": "disk/preview.png",
+    "title": "Old copies pile up.",
+    "muted": "Clear them safely.",
+    "lead": "What your agents left on the disk,<br>and which copies can go, in Herdr",
+    "window": {"width": 400}
+  },
+  "ports": {
+    "target": "ports/preview.png",
+    "title": "Which agent<br>holds port 3000?",
+    "muted": "Now you know.",
+    "lead": "Every local server and the session<br>that started it, in Herdr",
+    "window": {"width": 420}
+  },
+  "notices": {
+    "target": "notices/preview.png",
+    "title": "An agent needs you.",
+    "muted": "You see it at once.",
+    "lead": "Notifications that stay<br>until you answer, in Herdr",
+    "window": {"width": 450}
+  },
+  "models": {
+    "target": "mods/patchbay-models/preview.png",
+    "title": "Change the model.",
+    "muted": "Keep the chat.",
+    "lead": "Models and reasoning levels<br>behind one button of the chat",
+    "window": {"width": 346}
+  },
+  "picture": {
+    "target": "mods/patchbay-picture/preview.png",
+    "title": "Your agent drew it.",
+    "muted": "See it full size.",
+    "lead": "Pictures and HTML pages<br>from the chat, in one large view",
+    "window": {"width": 440}
+  },
+  "tabs": {
+    "target": "mods/patchbay-tabs/preview.png",
+    "title": "Every session,<br>by name.",
+    "muted": "Every tool at hand.",
+    "lead": "Session tabs, the tool stripe<br>and the status line of Patchbay",
+    "window": {"width": 460}
+  },
+  "pane": {
+    "target": "mods/patchbay-pane/preview.png",
+    "title": "Whose terminal<br>is this?",
+    "muted": "Read the header.",
+    "lead": "The agent, its state and folder<br>above every terminal in Patchbay",
+    "window": {"width": 440}
+  },
+  "usage-limits": {
+    "target": "usage-limits/preview.png",
+    "title": "Always on the bar.",
+    "muted": "Everything on click.",
+    "lead": "Usage for Claude Code, Codex,<br>Antigravity, OpenCode and Pi,<br>plus your session's context, in Herdr",
+    "asset": {"package": "usage-limits", "file": "assets/card.png", "crop": [37, 24, 838, 893]},
+    "window": {"width": 394}
+  },
+  "issues": {
+    "target": "issues/preview.png",
+    "title": "Your issues.",
+    "muted": "One click to an agent.",
+    "lead": "GitHub issues and Jira tasks<br>next to your agents, in Herdr",
+    "asset": {"package": "issues", "file": "assets/panel.png", "crop": [2, 2, 729, 966]},
+    "window": {"width": 318}
+  }
+}

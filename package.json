@@ -1,20 +1,22 @@
 {
   "private": true,
-  "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.15"
   },
+  "type": "module",
   "scripts": {
-    "test": "node --test \"mods/*/test/*.test.js\" \"test/*.test.js\" && node --test \"test/quality/*.test.js\"",
-    "lint": "eslint .",
-    "install-mod": "node tools/install-mod.mjs"
+    "pretest": "node tools/host-types/restore.mjs",
+    "test": "node --test \"mods/*/test/*.test.js\" \"test/*.test.js\" \"test/quality/*.test.js\"",
+    "debt:shrink": "node tools/quality/debt-shrink.mjs",
+    "vendor:pele": "node tools/vendor-pele.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.15.0",
     "eslint-plugin-sonarjs": "4.2.2",
     "globals": "17.14.0",
-    "jscpd": "5.4.3"
+    "jscpd": "5.4.3",
+    "pele": "1.13.0"
   },
   "overrides": {
     "eslint-plugin-sonarjs": {

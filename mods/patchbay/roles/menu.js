@@ -1,0 +1,121 @@
+import { props, setShared, openOverlay, closeOverlay } from "herdr";
+import { MENU, stepItem, menuHeight, rowsHeight, menuOrigin } from "../lib/menu.js";
+import { sessionMenuView, moveMenuView } from "../ui/menu.js";
+import { tok, MENU_ACT } from "./shared.js";
+import { knownId } from "../lib/session-id.js";
+
+const BEFORE_FIRST_ROW = -1;
+const litIndex = (at) => (at === "back" ? BEFORE_FIRST_ROW : at);
+
+const KEY_HANDLED = Symbol("handled"), KEY_LEFT_LIST = Symbol("left-list"), KEY_NOT_OURS = Symbol("not-ours");
+
+function menuViewKey(view, e, cx) {
+  const m = view.mn;
+  const name = m.items[m.at];
+  if (e.key === "down") m.at = stepItem(m.items, m.at, 1);
+  else if (e.key === "up") m.at = stepItem(m.items, Math.max(m.at, 0), -1);
+  else if (e.key === "enter" && !name) return KEY_NOT_OURS;
+  else if (e.key === "enter" && name !== "move") view.menuChoose(name, {}, cx);
+  else if ((e.key === "enter" || e.key === "right") && name === "move") { m.press = null; view.openMove(); }
+  else return KEY_NOT_OURS;
+  return KEY_HANDLED;
+}
+
+function moveViewKey(view, e, cx) {
+  const m = view.mn;
+  const at = litIndex(m.at);
+  if (e.key === "down") m.at = view.moveAt(m.rows, at + 1, 1);
+  else if (e.key === "up") m.at = view.moveAt(m.rows, at - 1, -1);
+  else if (e.key === "left" || (e.key === "enter" && m.at === "back")) { view.backToMenu(); cx.stop_propagation(); return KEY_LEFT_LIST; }
+  else if (e.key === "enter") view.pickMove(m.rows[m.at]);
+  else return KEY_NOT_OURS;
+  return KEY_HANDLED;
+}
+
+export const menuCopyMethods = {
+  initMenu(cx) {
+    const p = props() ?? {};
+    const rows = Array.isArray(p.rows) ? p.rows : [];
+    const items = Array.isArray(p.items) ? p.items : [];
+    this.mn = { view: p.view === "move" ? "move" : "menu", kind: p.kind ?? "session", id: p.id ?? null, rows, items, lang: p.lang ?? "en",
+      sessionId: typeof p.sessionId === "string" ? p.sessionId : null, copyId: knownId(p.copyId),
+      dark: p.dark !== false, density: p.density, handle: cx.focus_handle(),
+      at: p.view === "move" ? this.moveAt(rows, rows.findIndex((r) => r.checked), 0) : items.indexOf(p.lit), press: null,
+      origin: p.origin ?? "pointer" };
+    this.mn.handle.focus();
+    cx.timer.after(0, () => this.mn.handle.focus());
+  },
+
+  moveAt(rows, i, step) {
+    const n = rows.length;
+    if (!n) return -1;
+    for (let k = 0; k < n; k++) {
+      const j = ((Math.max(i, 0) + k * (step || 1)) % n + n) % n;
+      if (rows[j].kind === "project") return j;
+    }
+    return -1;
+  },
+
+  menuChoose(name, extra = {}, cx = null) {
+    if (name === "copyId") {
+      if (this.mn.copyId) cx?.write_to_clipboard(this.mn.copyId);
+      closeOverlay(props().overlay);
+      return;
+    }
+    const sid = this.mn.sessionId ? { sessionId: this.mn.sessionId } : {};
+    setShared(MENU_ACT, { name, kind: this.mn.kind, id: this.mn.id, ...sid, ...extra, at: Date.now() });
+    closeOverlay(props().overlay);
+  },
+
+  openMove() {
+    const m = this.mn;
+    const own = props().overlay;
+    const e = m.press;
+    const rowH = tok(false, m.density).size.row;
+    const row = e?.position ? { x: e.position.x - (e.local_position?.x ?? 0), y: e.position.y - (e.local_position?.y ?? 0) } : null;
+    const origin = menuOrigin(row, m.items, "move", rowH);
+    openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: rowsHeight(m.rows, rowH), at: origin,
+      props: { role: "menu", view: "move", kind: m.kind, id: m.id, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.rows, items: m.items, origin, lang: m.lang, dark: m.dark, density: m.density } });
+    closeOverlay(own);
+  },
+
+  backToMenu() {
+    const m = this.mn;
+    const own = props().overlay;
+    openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: menuHeight(m.items, tok(false, m.density).size.row), at: m.origin,
+      props: { role: "menu", view: "menu", kind: m.kind, id: m.id, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.rows, items: m.items, lit: "move", lang: m.lang, dark: m.dark, density: m.density } });
+    closeOverlay(own);
+  },
+
+  pickMove(r) {
+    if (!r || r.kind !== "project") return;
+    if (r.checked) { closeOverlay(props().overlay); return; }
+    this.menuChoose("move", { projectId: r.id });
+  },
+
+  menuKeys(e, cx) {
+    if (e.key === "escape") closeOverlay(props().overlay);
+    else {
+      const outcome = this.mn.view === "menu" ? menuViewKey(this, e, cx) : moveViewKey(this, e, cx);
+      if (outcome !== KEY_HANDLED) return;
+    }
+    cx.stop_propagation();
+    cx.notify();
+  },
+
+  renderMenu() {
+    const m = this.mn;
+    const tk = tok(m.dark, m.density);
+    const ui = { handle: m.handle, at: m.at };
+    const onKeys = (e, cx) => this.menuKeys(e, cx);
+    const pointerLights = (i, cx) => { if (m.at !== i) { m.at = i; cx.notify(); } };
+    if (m.view === "move") return moveMenuView(m.rows, ui, tk, m.lang, { over: pointerLights, back: () => this.backToMenu(), pick: (r) => this.pickMove(r), keys: onKeys });
+    return sessionMenuView({ handle: m.handle, items: m.items, at: m.items[m.at] }, tk, m.lang, {
+      over: (name, cx) => pointerLights(m.items.indexOf(name), cx),
+      pick: (name, cx) => this.menuChoose(name, {}, cx),
+      press: (e) => { m.press = e; },
+      move: () => this.openMove(),
+      keys: onKeys,
+    });
+  },
+};

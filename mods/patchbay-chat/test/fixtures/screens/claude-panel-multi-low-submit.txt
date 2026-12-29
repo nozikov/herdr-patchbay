@@ -1,0 +1,12 @@
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Fruits
+
+  Which fruits do you like?
+  ↑ 2. [ ] Banana
+           soft
+    3. [ ] Cherry
+           small
+    4. [ ] Type something else
+  ❯    Submit
+  +1 more option
+  ↑/↓ to navigate · enter to confirm · esc to cancel

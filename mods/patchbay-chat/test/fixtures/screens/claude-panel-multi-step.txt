@@ -1,0 +1,12 @@
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Size ✔   Shape ✔   Toppings   Submit
+
+  Pick toppings?
+  ❯ 1. [ ] Cheese
+           melty
+    2. [ ] Olives
+           salty
+    3. [ ] Type something else
+       Next
+
+  ↑/↓ to navigate · ←/→ to switch · space to toggle · esc to cancel

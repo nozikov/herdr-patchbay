@@ -1,0 +1,47 @@
+import { hc } from "herdr";
+import { boxOf, boxWords, lastTouched } from "../lib/sleep-rules.js";
+import { suggestionPossible, afterSpace } from "../lib/box-probe.js";
+import { screenOf } from "../io.js";
+
+const SETTLE_MS = 1000;
+const NOT_NOW = new Set(["working", "waiting"]);
+
+const press = (address, key) => hc(["keys", address, key, "--json"]).then((r) => r?.code === 0, () => false);
+
+function untouched(view, { id, address }) {
+  const s = view.sessions().find((x) => x.id === id);
+  return Boolean(s) && s.address === address && !s.shown && !s.blocking && !NOT_NOW.has(s.state);
+}
+
+const touchedAt = (view, id) => lastTouched(view.sessions().find((s) => s.id === id) ?? {}, view.store?.records?.[id]);
+
+function firstLook(view, { id }, words) {
+  view.boxProbes ??= new Map();
+  const touched = touchedAt(view, id), was = view.boxProbes.get(id);
+  if (was?.words === words && was.touched === touched) return false;
+  for (const known of view.boxProbes.keys()) if (!view.live.some((a) => a.id === known)) view.boxProbes.delete(known);
+  view.boxProbes.set(id, { words, touched });
+  return true;
+}
+
+async function pressAndTakeBack(view, target, before, cx) {
+  if (!await press(target.address, "space")) return "unreadable";
+  await cx.sleep(SETTLE_MS);
+  const seen = afterSpace(before, boxWords(target.agent, await screenOf(target.address)));
+  if (seen === "changed" || !untouched(view, target)) return "typed";
+  if (!await press(target.address, "backspace")) return "unreadable";
+  if (seen !== "suggestion") return seen === "draft" ? "typed" : "unreadable";
+  await cx.sleep(SETTLE_MS);
+  const left = boxWords(target.agent, await screenOf(target.address));
+  if (left === null) return "unreadable";
+  return (left === "" || left === before) && untouched(view, target) ? "empty" : "typed";
+}
+
+export async function boxWithoutSuggestion(view, target, cx) {
+  const screen = await screenOf(target.address);
+  const box = boxOf(target.agent, screen);
+  if (box !== "typed") return box;
+  const words = boxWords(target.agent, screen);
+  if (!suggestionPossible(target.agent, words) || !untouched(view, target) || !firstLook(view, target, words)) return box;
+  return pressAndTakeBack(view, target, words, cx);
+}

@@ -1,0 +1,11 @@
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Size ✔   Shape   Toppings   Submit
+
+  Pick a shape?
+  ❯ 1. Circle
+       round
+    2. Square
+       angular
+    3. Type something else
+
+  ↑/↓ to navigate · ←/→ to switch · enter to select · esc to cancel

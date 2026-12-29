@@ -1,0 +1,15 @@
+Patchbay
+MIT License, Copyright (c) 2026 Anton Nozikov (see LICENSE).
+
+Parts of Patchbay began as other people's work:
+
+- The chat (mods/patchbay-chat) and its model menu (mods/patchbay-models) began as the `chat` and `chat-models`
+  mods of Shepherdr, MIT, Copyright (c) 2026 Elias Stravik, and have been rewritten since: see their NOTICE files.
+- The chat includes code adapted from harns, MIT, Copyright (c) 2026 azaeldrm, and a copy of Pele, MIT,
+  Copyright (c) 2026 kepano: see mods/patchbay-chat/NOTICE.
+- The layout (layouts/patchbay.json) and the mods patchbay-files, patchbay-code, patchbay-pane and patchbay-tabs
+  began as the layout and built-in mods of the Herdr app (https://github.com/herdrdev/herdr-app), Apache License
+  2.0: see licenses/Apache-2.0.txt. They have been changed since.
+- tools/host-types holds the type files the Herdr app writes for mod authors, Apache License 2.0.
+- Several icons come from Lucide and Feather, ISC and MIT: see licenses/Lucide.txt.
+- Inter (mods/patchbay/fonts) is under the SIL Open Font License: see mods/patchbay/fonts/Inter-LICENSE.txt.

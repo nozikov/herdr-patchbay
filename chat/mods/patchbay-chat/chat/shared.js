@@ -1,0 +1,24 @@
+import { HeldSet } from "../busy-hold.js";
+
+const RESTART_HELD_MS = 180000, ANSWER_HELD_MS = 180000;
+export const DEBUG_KEY = "patchbay.chat.debug";
+export const DEBUG = false;
+export const SENDREQ = "patchbay.chat.sendreq", VIEW_ACT = "patchbay.view.act", MENU_ACT = "patchbay.menu.act";
+export const VIEW_SHOWN = "patchbay.view.debug";
+export const SESSIONS = "patchbay.sessions";
+export const OWNER_ASKS = "patchbay.owner.asks";
+export const SLATES = "patchbay.slates", WROTE = "patchbay.chat.wrote";
+export const SEEN = "patchbay.chat.seen";
+export const PREFS = "patchbay.chat.prefs";
+export const SIDE = "patchbay.side", SIDE_ACTS = "patchbay.side.acts";
+export const SIDE_SENT = "patchbay.chat.side.sent";
+export const RESTARTREQ = "patchbay.chat.restartreq", RESTARTING = "patchbay.chat.restarting";
+export const restarting = new HeldSet(RESTART_HELD_MS);
+export const answering = new HeldSet(ANSWER_HELD_MS);
+export const pressed = new Map();
+export const permitRuns = new Map();
+export const branchKey = (b) => (b ? String(b.id ?? "list") : "");
+export const stopUntil = new Map();
+export const stopHeld = (addr) => (stopUntil.get(addr) ?? 0) > Date.now();
+export const stopMarks = new Set();
+export const stopMarked = (addr) => stopMarks.has(addr);

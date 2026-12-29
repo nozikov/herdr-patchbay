@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+const fs = process.getBuiltinModule("node:fs/promises");
+const os = process.getBuiltinModule("node:os");
+const path = process.getBuiltinModule("node:path");
+const crypto = process.getBuiltinModule("node:crypto");
+const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
+
+const USAGE = `usage: patchbay-ask "<question>" [--why "<what the owner must know>"] [--option "<ready answer>"]... [--session <address, name or id>]
+       patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id>]
+       patchbay-ask --done <id>
+  Put a question for the owner on the list "Waits for you" of your world; it stays there until the owner answers or you take it off.
+  The answer comes to you as a message with the question. Only the coordinator of a world has the list. patchbay-state shows it.
+  --change <id>  change a question on the list; its place stays
+  --done <id>    take off a question that settled itself
+`;
+const DEFAULT_WAIT_MS = 10000;
+const VALUE_FLAGS = new Map([["--why", "why"], ["--session", "session"], ["--change", "change"], ["--done", "done"]]);
+
+const POLL_MS = 100;
+
+async function writeAsk(asks, kind, args, at, wait) {
+  const name = `${at}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
+  const ask = { kind, terminal: process.env.HC_TERMINAL_ID || null, pid: process.pid,
+    cwd: process.cwd(), args, at, until: at + wait };
+  const file = path.join(asks, `${name}.json`);
+  await fs.writeFile(`${file}.tmp`, JSON.stringify(ask), { mode: 0o600 });
+  await fs.rename(`${file}.tmp`, file);
+  return name;
+}
+
+async function readAnswer(file) {
+  try { return JSON.parse(await fs.readFile(file, "utf8")); } catch { return null; }
+}
+
+async function waitAnswer(file, until) {
+  for (;;) {
+    const answer = await readAnswer(file);
+    if (answer) return answer;
+    if (Date.now() >= until) return null;
+    await sleep(POLL_MS);
+  }
+}
+
+const removeQuietly = (file) => fs.unlink(file).catch(() => {});
+
+function printAnswer(prefix, answer, wait) {
+  if (!answer) {
+    process.stderr.write(`${prefix}: Patchbay did not answer in ${wait / 1000} s; is the Herdr app with Patchbay running?\n`);
+    process.exitCode = 1;
+    return;
+  }
+  if (answer.ok) {
+    process.stdout.write(`${answer.text}\n`);
+    return;
+  }
+  process.stderr.write(`${prefix}: ${answer.error}\n`);
+  process.exitCode = 1;
+}
+
+async function askWorld(kind, args, prefix, defaultWait) {
+  const home = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
+  const dir = path.join(home, "data", "patchbay");
+  const asks = path.join(dir, "agent-asks");
+  const answers = path.join(dir, "agent-answers");
+  await fs.mkdir(asks, { recursive: true, mode: 0o700 });
+  await fs.mkdir(answers, { recursive: true, mode: 0o700 });
+  const wait = Number(process.env.PATCHBAY_ASK_WAIT_MS) || defaultWait;
+  const at = Date.now();
+  const name = await writeAsk(asks, kind, args, at, wait);
+  const answerFile = path.join(answers, `${name}.json`);
+  const answer = await waitAnswer(answerFile, at + wait);
+  await removeQuietly(answer ? answerFile : path.join(asks, `${name}.json`));
+  printAnswer(prefix, answer, wait);
+}
+
+async function cliMain(kind, prefix, defaultWait, parseRun) {
+  const argv = process.argv.slice(2);
+  if (argv.includes("-h") || argv.includes("--help")) {
+    process.stdout.write(USAGE);
+    return;
+  }
+  const askArgs = await parseRun(argv);
+  if (askArgs === null) {
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  if (askArgs.error) {
+    process.stderr.write(`${prefix}: ${askArgs.error}\n`);
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  await askWorld(kind, askArgs, prefix, defaultWait);
+}
+
+function takeFlag(args, flag, value) {
+  if (value === undefined) return `${flag} needs a value`;
+  if (flag === "--option") args.options = [...(args.options ?? []), value];
+  else if (args[VALUE_FLAGS.get(flag)] != null) return `${flag} is given twice`;
+  else args[VALUE_FLAGS.get(flag)] = value;
+  return null;
+}
+
+function parseArgs(argv) {
+  const args = { text: null, why: null, options: null, session: null, change: null, done: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    const word = argv[i];
+    if (word === "--option" || VALUE_FLAGS.has(word)) {
+      i += 1;
+      const error = takeFlag(args, word, argv[i]);
+      if (error) return { error };
+    } else if (word.startsWith("--")) return { error: `unknown argument "${word}"` };
+    else if (args.text != null) return { error: "give the question as one quoted argument" };
+    else args.text = word;
+  }
+  return args;
+}
+
+function askRun(argv) {
+  const parsed = parseArgs(argv);
+  if (parsed.error) return parsed;
+  const { change, done, ...words } = parsed;
+  if (done != null) {
+    return change != null || Object.values(words).some((v) => v != null) ? { error: "--done stands alone" } : { action: "done", id: done };
+  }
+  if (change != null) return { action: "change", id: change, ...words };
+  return words.text?.trim() ? { action: "put", ...words } : { error: "the question is empty" };
+}
+
+async function main() {
+  await cliMain("question", "patchbay-ask", DEFAULT_WAIT_MS, askRun);
+}
+
+main().catch((e) => {
+  process.stderr.write(`patchbay-ask: ${e?.message ?? e}\n`);
+  process.exitCode = 1;
+});

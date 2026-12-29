@@ -1,0 +1,8 @@
+{
+  "chat": ["patchbay-chat", "patchbay-models", "patchbay-picture", "patchbay-code"],
+  "code": ["patchbay-code"],
+  "files": ["patchbay-files", "patchbay-code"],
+  "disk": ["patchbay-disk"],
+  "ports": ["patchbay-ports"],
+  "notices": ["patchbay-notices"]
+}

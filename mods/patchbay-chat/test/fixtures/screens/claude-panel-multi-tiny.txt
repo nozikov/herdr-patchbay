@@ -1,0 +1,9 @@
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Fruits
+
+  Which fruits do you like?
+  ❯ 1. [ ] Apple
+           crisp
+       Submit
+  +3 more options
+  ↑/↓ to navigate · space to toggle · esc to cancel

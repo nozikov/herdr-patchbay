@@ -1,0 +1,8 @@
+{
+  "method": "serverRequest/resolved",
+  "params": {
+    "threadId": "01a1de87-ff4a-7700-93e1-07827b579d34",
+    "requestId": 0
+  },
+  "emittedAtMs": 1794734915443
+}

@@ -1,0 +1,5 @@
+{
+  "mods/patchbay/lib/trackers.js": "Agent prompts (start, review, estimate, ideaIssue) in Russian, sent to the agent as the session's first message in the owner's language; prompts, not labels drawn by Patchbay.",
+  "mods/patchbay/lib/tasks.js": "Tracker column and status names (\"В работе\", \"Аналитика\", \"Проанализировать\") and issue types (\"эпик\", \"история\") matched as-is against what Jira/GitLab return; changing them breaks the board.",
+  "tools/preview/design-system.mjs": "The design-system artifact's own Russian prose (token usage, type scale, card captions); documentation built into the artifact, not app labels."
+}

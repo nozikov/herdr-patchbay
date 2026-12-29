@@ -1,0 +1,90 @@
+ │ python3 -c "print('line 31 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 32 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 33 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 34 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 35 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 36 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 37 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 38 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 39 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 40 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 41 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 42 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 43 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 44 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 45 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 46 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 47 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 48 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 49 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 50 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 51 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 52 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 53 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 54 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 55 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 56 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 57 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 58 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 59 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 60 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 61 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 62 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 63 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 64 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 65 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 66 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 67 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 68 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 69 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+ │ python3 -c "print('line 70 of the long note')" >>
+ │  /tmp/pb-perm-note.txt
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: python3 *
+   3. Yes, and switch to auto mode · auto mode handles these prompts for
+      you
+   4. No
+ ↑ 126 more lines
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel

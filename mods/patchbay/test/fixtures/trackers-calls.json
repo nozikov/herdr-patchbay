@@ -1,0 +1,8745 @@
+{
+ "plain": {
+  "calls": "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+  "count": 645,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "f369a4590471",
+    null,
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "a8b5150640ac",
+    null,
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "0781214380b620c26ceee9815f3f858aa9f458119b97af7a300d915d1fcc5c74",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "5c995b1296440096cc99b434aa62ceb944ac4e6d0542944fe85226665a5e2221",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "370b5d596586",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "b0ba66728cd411e558e018505d1b81233c9c087a361e904d72d7d9d240c47dac",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "661562f9a52899854536f6cdfaa2315b2daf7cd174a3a01e7d8eb74a27519c53",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "2a5aaf692021e58ee7e962e3c67bae751692b7927d11974615ab95b45e70273e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "5f416eafba92f77f2ef7a3e0092d1256e841480273493ceedde833b3afa8799a",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "df8a85e97015",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "20905acf606d",
+    null,
+    "75e999f4da0135ddf3288e20bf4508cf42ac0d2c3208e0aa6637e523a776cf05",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "d5ff1501bdbc",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "e48e3ff4936b",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "923e3621f1be",
+    null,
+    "9917e0a0cb90f649daaaf012a694d5fc17a6845f1b7d19f832ddd5371b21daac",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e0fc1476e2f6",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "8efb186d48d8",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "65507f78890f",
+    null,
+    "d75ac3a4c6ba26556a45b9d55e641e75d3b4b5519abf6e58904d062f97850e9a",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "4c6a6d1d6d0e",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "19e7ad5be12e",
+    null,
+    "4ce2049dba3f72914aa33b1dd2ae2f32c7904a8e7cdd2403e7ff88c82084c7bb",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "e7f23203db6c",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "3204c0764612",
+    null,
+    "c0c97f61c80091662d18c9b0c472fa8331c002beedd93ef336ae8d8d89847d58",
+    0,
+    null
+   ]
+  ]
+ },
+ "plain-ru": {
+  "calls": "5b3dc9250f900916ea3b6f606b62f5eb465d7a309e1e1b647304817271dd7832",
+  "count": 645,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Откуда берутся задачи",
+   "Patchbay только читает трекеры. Токены лежат в связке ключей macOS, в файлах их нет. Сброс раздела не трогает адреса, репозитории и токены.",
+   "проверяется…",
+   "Сменить токен",
+   "Jira",
+   "Задачи на тебе",
+   "проверяется…",
+   "Сменить токен",
+   "GitLab",
+   "Твои и чужие MR",
+   "github.com",
+   "gh не найден или не вошёл: выполните в терминале gh auth login",
+   "GitHub",
+   "Issues и PR",
+   "Доска",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Репозитории для «Ждут ревью»",
+   "Чужие открытые MR и PR берутся отсюда",
+   "7 дней",
+   "14 дней",
+   "30 дней",
+   "Свежие MR",
+   "Старше — под «ещё N старых»",
+   "5 мин",
+   "15 мин",
+   "Вручную",
+   "Обновлять",
+   "И всегда при открытии окна задач",
+   "Тексты первого сообщения",
+   "Этот текст попадает в поле первого сообщения, когда задача берётся с доски. Подстановки: {url}, {key}, {title}, {branch}. Пустое поле — пустое сообщение.",
+   "Начать",
+   "Кнопка «Начать» на задаче",
+   "Ревью",
+   "Кнопка «Ревью» на MR",
+   "Оценка",
+   "Кнопка «Оценить» на задаче"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": []
+ },
+ "none": {
+  "calls": "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+  "count": 591,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "not connected",
+   "Connect",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Connect",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "eb574a5f0a8a",
+    null,
+    "fcdb471b84368ad529d3774cb9f44b9f62d4aab82aba7267880c24a96f7f0705",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "052ae5fcc4de",
+    null,
+    "4b7d17141e3a08f2bab64d18c5101ff7ef238d44e079c12c9659d1ffc898746e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "6da80dbe1ef9",
+    null,
+    "05738cc12eec9f94c7f4900794234848f706f1a4174d0cad21fa2ade16c5464b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"7f187bfc3a90\",63],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "b71b6959ba6670fa0fc07e33d3f129cf9380034b8cb5ecbf42635b8aadeafb94",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"bb3d54b75d2a\",64],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "3cbb9b9ff231bfbdd75b02fe6d455c37c8d9a9b0042df830400d4ad08858e5f3",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"dda7e2c4a48c\",61],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "92b319e952bdd74f362ced2a70b05cbfaa1763de9fb15c6a8dfc37c08c38a6dd",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"cf269b449d84\",61],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "9e718d5c6a7041bb1ac155f2f1697e7d9a42927d134022d5ea34c231c823954b",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[]",
+    "95f4ca9c787f",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"]]",
+    "898633a94b80",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "608aea3d56eb",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[]",
+    "e052c9b816c1",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"]]",
+    "c66c3b8c05d7",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "3ff25129f0a2",
+    null,
+    "aa8ba9972ce7d534586b451f492acdbf77a54ed02cd05af16487bd41b1f8d0f8",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "96d66244a132",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "96fd1d2bdeaf",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "bd09b294891b",
+    null,
+    "70cffe8506c26ed3a7fde8239cdfc80105b96b8db928769cb8b2a831c3a45225",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "0998d19da581",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "b368994bb824",
+    null,
+    "1a73bea471e1c7d7da342e2d9ef1f7d38d8f5f4350b6f1de60fe09332d72d046",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "d87fdd26d126",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "06fd1ee4980f",
+    null,
+    "11962cd402d9f0003af340810df584f928d55659b6caf7849e4a52dff1a5d853",
+    0,
+    null
+   ]
+  ]
+ },
+ "checking": {
+  "calls": "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+  "count": 645,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "f369a4590471",
+    null,
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "a8b5150640ac",
+    null,
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "0781214380b620c26ceee9815f3f858aa9f458119b97af7a300d915d1fcc5c74",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "5c995b1296440096cc99b434aa62ceb944ac4e6d0542944fe85226665a5e2221",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "370b5d596586",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "b0ba66728cd411e558e018505d1b81233c9c087a361e904d72d7d9d240c47dac",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "661562f9a52899854536f6cdfaa2315b2daf7cd174a3a01e7d8eb74a27519c53",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "2a5aaf692021e58ee7e962e3c67bae751692b7927d11974615ab95b45e70273e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "5f416eafba92f77f2ef7a3e0092d1256e841480273493ceedde833b3afa8799a",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "df8a85e97015",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "20905acf606d",
+    null,
+    "75e999f4da0135ddf3288e20bf4508cf42ac0d2c3208e0aa6637e523a776cf05",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "d5ff1501bdbc",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "e48e3ff4936b",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "923e3621f1be",
+    null,
+    "9917e0a0cb90f649daaaf012a694d5fc17a6845f1b7d19f832ddd5371b21daac",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e0fc1476e2f6",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "8efb186d48d8",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "65507f78890f",
+    null,
+    "d75ac3a4c6ba26556a45b9d55e641e75d3b4b5519abf6e58904d062f97850e9a",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "4c6a6d1d6d0e",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "19e7ad5be12e",
+    null,
+    "4ce2049dba3f72914aa33b1dd2ae2f32c7904a8e7cdd2403e7ff88c82084c7bb",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "e7f23203db6c",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "3204c0764612",
+    null,
+    "c0c97f61c80091662d18c9b0c472fa8331c002beedd93ef336ae8d8d89847d58",
+    0,
+    null
+   ]
+  ]
+ },
+ "known": {
+  "calls": "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+  "count": 648,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "connected",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "error: HTTP 500",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "signed in via gh",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "f369a4590471",
+    null,
+    "afcaa995b97752fc586069c941075fad15935585bd1f18073add21290d61f9ce",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "a8b5150640ac",
+    null,
+    "d2ac39e9ea368f4b22169b75d9466a68f70e2723fd1a484b150277697bc359e6",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "a1cb93ca88f69d8ada25aa3813fe43ada29c4aba521c7f4a4702f998320a604b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "9e4751dfff24c7b019e9ef32c471ada6634a2a9e1630dce7a7a231e4160aa702",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "370b5d596586",
+    null,
+    "bb11e34892beb38bdfb243b448e111c6368e3f6c4d874d5b4b5c1fac0d8e1602",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "f66f64b246eaf04b1c306f67f9b124a80a07ed692a7f0c61b1176aca7068401d",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "ea8e0f28b102a61cc84847b431f829edf766a114b87113a40a3bc6576896470d",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "f38db63b5137b76055e6ec90ef21f5230b3c7d4193a4bef3b5544fe09a74015e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "34a9211287e515495837083bddb809b4bac7f77953ba3d52ee546cd9baf0317d",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "df8a85e97015",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "20905acf606d",
+    null,
+    "f206d13e84523c55234c91996211a28f915c7be78685a767487fbd1dccb3ecc5",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "d5ff1501bdbc",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "e48e3ff4936b",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "923e3621f1be",
+    null,
+    "d049527b4174c3c00ac746bc21be92efd2914998316c1ea8c684b206b5dcd186",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e0fc1476e2f6",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "8efb186d48d8",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "65507f78890f",
+    null,
+    "bc187471bc5642a366f3a36e399d124da9da56dfcd944449d7e8c7916da78131",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "4c6a6d1d6d0e",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "19e7ad5be12e",
+    null,
+    "4fac7119d90503cf82687b538ca7b94f9749c401ab23b5692ed0e79ca956cbda",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "e7f23203db6c",
+    null,
+    "165d4c1152fcfc485d1d644d6459113278db2f215134ad17624a367c81880bc9",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "3204c0764612",
+    null,
+    "2cb3cadbf077d457df5b18b72dc3fffce87de19a760ee71f82574f358d5a08fc",
+    0,
+    null
+   ]
+  ]
+ },
+ "known-cold": {
+  "calls": "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+  "count": 645,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "not connected",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "f369a4590471",
+    null,
+    "af0730ecd06e625543ca9015f0d9e6d2df54e7bc41acf5a95fb259c4593b4f06",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "a8b5150640ac",
+    null,
+    "9d814cf1bc4ce50187c75960fe0fe36d0d18f45e9bc544cf3d27959274107dad",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "36067a50a31a2de44df740d53d660acdfa2f08a7ba44f30192afe6e2746880a6",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "e6abb20c6a7c4b23ec1e608209d7c86d743d7dd27cc29f98d743abc2fd703214",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "370b5d596586",
+    null,
+    "11f168911de7fc5c02269f3a7fe2f9f79711912edba24921e0251a4fb6db3468",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "739c8c5fced8706a7636a60ac47a4ba357a10b948ddf1e3fca8ea85ef62b1847",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "8de8dfb1ece387597b68ef6563d7e87d4b7786f4a6c7cabc9489b5820aa12c5e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "1f06e0d9ade7637aa6499eb52067cc6f7f74077f227a5fd22284c8ba6caa024e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "da110f1c832b21e41c699ac440e6c81b0887b3d55c69ac78824fbd360ef26bda",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "df8a85e97015",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "20905acf606d",
+    null,
+    "c1718730ccec5d9cf9199b8774d1d1b96a2dd0f46953799d94b208103b87b532",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "d5ff1501bdbc",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "e48e3ff4936b",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "923e3621f1be",
+    null,
+    "2fec0b26250e8911e319997f1c9b3189d64b66693840f77bd88e4da216cfbdda",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e0fc1476e2f6",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "596e26a1ef92",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "8efb186d48d8",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "65507f78890f",
+    null,
+    "a8c29fd12eddb5cbc0e77f47031e8b6c7c1585c4b0c46e339adbe5c3867b0f88",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "4c6a6d1d6d0e",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "19e7ad5be12e",
+    null,
+    "3d4413c15f533c8bcf42d0c141fe4f28acf5c87a102c9207bf5bc1c95bba4538",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "596e26a1ef92",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "e7f23203db6c",
+    null,
+    "6306dc66915ed2a64f13cf874d60194a89e6f0ed5d5e64e895fe49510b93fc6e",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "3204c0764612",
+    null,
+    "7920580c1d164223d57e689d830273f85ec85b26281f5f2777b3f701bbb7ae89",
+    0,
+    null
+   ]
+  ]
+ },
+ "known-nourl": {
+  "calls": "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+  "count": 592,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "not connected",
+   "Connect",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Connect",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "signed in via gh",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "db7516b58e8b",
+    null,
+    "5c51d10a1805bae552c0b393203161eb469979b0137493ed107d7fa6d09623c6",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "8ef32a1a81ad",
+    null,
+    "2682608f7418dd6a24d3114e5268e995b38b2a6fd8e5436cdf9af5188bc8f179",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "fe37871ce11b",
+    null,
+    "c3946cffb3ac145156fcdb09ad41792b529a24455406551d5520bb6fb239ac9e",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"c9ecb507584b\",97],[\"notify\"]]",
+    "ac011778c507",
+    null,
+    "98127d5eb82c7b925518132179adac6b3f5674273d8beb7038bb7b33683adfc6",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"8a3109680a36\",98],[\"notify\"]]",
+    "ac011778c507",
+    null,
+    "20f0f46740d085474d4300f2b8814d751a58c42de0431b76e4666c73b6a34219",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"4f860c510a31\",95],[\"notify\"]]",
+    "ac011778c507",
+    null,
+    "a0df200865249219f545cfb60b92d216ff993687c72c7c584c7131dad0c5fd8b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"61a739c3836f\",95],[\"notify\"]]",
+    "ac011778c507",
+    null,
+    "a64621830a5d9fbf8727769cde064482b6f2bcaff1250ceb96aab7956c78ded4",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[]",
+    "c59be54dd4b7",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"]]",
+    "2194d1cebaa0",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "066fb91e893d",
+    null,
+    "08f6024803da52cdfc73dc04333d6779f53098942b1690519cfe27a798816943",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[]",
+    "7a82530d009d",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"]]",
+    "e5074f137b1b",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "aa84183232ed",
+    null,
+    "c4f65aec553f9968485a2c652cd52a55c721367d06383d462147ee3a84f5ca8e",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "7c3b53990c34",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "ac011778c507",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "ac011778c507",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "ac011778c507",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "16e9d3e2d3a3",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "d8f67541b885",
+    null,
+    "b64f3a4a96450dcdca881683f6a774e17bcf85a7c180cca039df752c765b20e3",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "ac011778c507",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "8b45cf0d0aee",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "e002a681c673",
+    null,
+    "ea09044796db7316b918b4c4010693f10d6cd6ef4276b2058eea7d21a6a2a056",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "ac011778c507",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "1731c4dbf139",
+    null,
+    "345f2cb48466419fd68588c8ff279935e3f30cf357153b84598b08aa7b6184b8",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "ecda69e1d545",
+    null,
+    "7318e1e72204f9a6ee00a45ca364883facc26c8546effe13b5783d7d592d2f1d",
+    0,
+    null
+   ]
+  ]
+ },
+ "jira-no-token": {
+  "calls": "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+  "count": 592,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "connected",
+   "Connect",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Connect",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "13e58cf789c6",
+    null,
+    "fcdb471b84368ad529d3774cb9f44b9f62d4aab82aba7267880c24a96f7f0705",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "2d57a8000a55",
+    null,
+    "cc27082066e2d4be52d76b5cc6ba4b319ba906b09c9f0940e594f7f4133d4548",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "a80b92269eb7",
+    null,
+    "68ece1b3e61c85da8676a95595a2c5b607a1105c53e73e2eed202ffc3c6d26ea",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"82137fa0812f\",120],[\"notify\"]]",
+    "11952d4de0e5",
+    null,
+    "29e42253d4c4d2c1a7f269b0244729e923a5efb946c783af0f3be6009012f245",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"5a4050bcf705\",121],[\"notify\"]]",
+    "11952d4de0e5",
+    null,
+    "d703dce18aec96315ee7aeac13221bedc5be79b611202e758fb426c7db1dd982",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"c9727d6e6e76\",118],[\"notify\"]]",
+    "11952d4de0e5",
+    null,
+    "e7d9643d54db3d7c24d420c83621518792245f204dabfba01bc30b416dbca466",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"33d0011a17cb\",118],[\"notify\"]]",
+    "11952d4de0e5",
+    null,
+    "c1709c0250a5fadc3563d897ccdbc118b2c5a43df4705f2c3ce40bf5ad7ea937",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "56a564716e64",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "c22f2475a75e",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "5da3d984afed",
+    null,
+    "61df9ab2764cc56aadd10bf10653901bcee808c2eceb1e0d1e9cf03b19023fab",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[]",
+    "f18c4500de9d",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"]]",
+    "b6e22e716ce5",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "81becfc838a5",
+    null,
+    "e142e5b56ff57d68674fb53ca2170234c5ca494983887690ce97f80cec0988db",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "74dd8e9f0331",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "11952d4de0e5",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "11952d4de0e5",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "11952d4de0e5",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "33532f3a5e6f",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "8fc2a733b708",
+    null,
+    "5dc716a6200132bd1347aa8d38726b7dd90466d6772a92adbe2b6c4d83f60302",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "11952d4de0e5",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "d69536c53edf",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "ae42264a7b88",
+    null,
+    "7778314aaa3778ad6b8f6434d08af832e02a577b3a3c6deb94f4dc0bebbb6596",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "11952d4de0e5",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "7e36fd4bc921",
+    null,
+    "da71a21c4e128e4110a93dcc2837dbea803b9ebcbe03370f16c4dd6c1b11a214",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "c1c25551e453",
+    null,
+    "233a68e3fb10597417831b63ecf392a39a9d80fe7023b0f16076820de5d05bef",
+    0,
+    null
+   ]
+  ]
+ },
+ "token-jira": {
+  "calls": "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-field",
+   "pb-tr-jira-save",
+   "pb-tr-jira-cancel",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "Save",
+   "Cancel",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-save",
+    "[[\"tokens.save\",\"jira\",\"tok-jira\"],[\"askRefresh\"],[\"notify\"]]",
+    "35e0a058c140",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-jira-cancel",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "86af05a8c57b",
+    [
+     "",
+     1,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "519b6fbc2e6485deb6d4c28046984b1cc4f795e3b34833d04ee32528ee55c0bc",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "d895f40be983949140c3456989bbc48b34416f3ac027aa7816986cd84ba503f3",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "540970bda225",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "0dd6c2fa6efcb223118008c4dc7d003b554977a8b2d70c94ce107c6e5a2add9a",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "4e582ea52b1d917f44191cac4d299a76386deaeeb7d9a53deb8332e6f74f5dab",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "3797f5baf1ef5a770f865be7bc75ff5f17da4369c07056ce75a38b5d4a0188db",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "af6d755bcd6f2e494f546244f59ce40a80bc8a7dbc4e7434e9150751300b5c57",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "af265b49d024",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "3d0a805df6c0",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "0f1f1e844bd4",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "5f444e062c40",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "db2b701531ea",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "7afea49ca9d0",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "8568d0fd6993",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "b3a97823fba9",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "5d165d7ad78b5935c9abf790fa36664fc114eb143312c14a68e2ba14dcce050e",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "78662123aa79",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "5c30ba06a247",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "2ecd7c1594454f26cd4922a5d6dc113c26c7dee103a491bcfbd74fd2de795f67",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "9b4dc69cb8b5",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "759cb736f5e6",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "7f071525aad59f8bf0f2661b5cf3f7cdd774a42a463a40c97095bde7abaf6337",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[[\"tokens.save\",\"jira\",\"tok-jira\"],[\"askRefresh\"],[\"notify\"]]",
+    "35e0a058c140",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "1d6408b6191b",
+    [
+     "tok-jira",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ]
+  ]
+ },
+ "token-gitlab": {
+  "calls": "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-field",
+   "pb-tr-gitlab-save",
+   "pb-tr-gitlab-cancel",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "Save",
+   "Cancel",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "f661ed5f2c48",
+    [
+     "",
+     1,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-save",
+    "[[\"tokens.save\",\"gitlab\",\"tok-gitlab\"],[\"askRefresh\"],[\"notify\"]]",
+    "d5ff1501bdbc",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-cancel",
+    "[[\"notify\"]]",
+    "d5ff1501bdbc",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "c0954509539eb7020056f9e623a58f4f8bfb7fb73beb3164b64071f76b46c836",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "e19c1c65ee712ff6ed9e9049dc82e3df60ab6ef860fa7e9bfa28a7fc859bca94",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "51e6f1eca805",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "7d9ad29aa2c3c8043166f46bb65efb6830bc4babfa7479c79f55123d16de8447",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "162c47ebb6e20498386632cd3a3092dfde0dfc2cc058a623802bb9249081c0fc",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "0c88aeb829e8f46bfa4f64242e2bf805559dc72bdebf3c6de343aa5d987ae986",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "ce06f23a94aac1ac221bf90749c560fcbd4ac7142325322b05b3f0198ff128f0",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "5d39dcb0f221459d5593270f0edd19c50dfd4fcbd9a79535668e106e6dc44085",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "77d1e1f95515",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "77497a0a4775",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "ea1773b36237",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "d6a0824b10db662b0c4cca22abbe839a19186b5be10ed6b247007be45ac5320a",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "ae2a8e091bfc",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "52c2ca223c48",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "1334425c2aad",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "323c0a01b31f",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "564863c26a04",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "763395a9b89e62cd63cb2512980bb0f80b00ed4743f253351955a64393d9c3a3",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "f82f9fc481f8",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "1d63d776da87",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "e52f1c4c5ad3d5fef26c7132014fed89cff45854c4711ca68b7bbb93a2c45885",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "fe968e467fff",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "bdff40238b6e",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "f7cd401093cfc05e2decb9b7cd15d2f4c50913ba72bbc482a160ccbaa4ebd8a8",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[[\"tokens.save\",\"gitlab\",\"tok-gitlab\"],[\"askRefresh\"],[\"notify\"]]",
+    "d5ff1501bdbc",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "b946cbd2c584",
+    [
+     "tok-gitlab",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ]
+  ]
+ },
+ "token-bad": {
+  "calls": "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-field",
+   "pb-tr-jira-save",
+   "pb-tr-jira-cancel",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "Save",
+   "Cancel",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-save",
+    "[[\"tokens.save\",\"jira\",\"tok-bad\"],[\"notify\"]]",
+    "9262f5e330c5",
+    [
+     "",
+     1,
+     true
+    ],
+    "a00d4b47f683315ede3b4c32decaf90f3167be7aa1533aea3b93e805f979a077",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-jira-cancel",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "86af05a8c57b",
+    [
+     "",
+     1,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "519b6fbc2e6485deb6d4c28046984b1cc4f795e3b34833d04ee32528ee55c0bc",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "d895f40be983949140c3456989bbc48b34416f3ac027aa7816986cd84ba503f3",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "e9ee9bdd855e",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "0dd6c2fa6efcb223118008c4dc7d003b554977a8b2d70c94ce107c6e5a2add9a",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "4e582ea52b1d917f44191cac4d299a76386deaeeb7d9a53deb8332e6f74f5dab",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "3797f5baf1ef5a770f865be7bc75ff5f17da4369c07056ce75a38b5d4a0188db",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "af6d755bcd6f2e494f546244f59ce40a80bc8a7dbc4e7434e9150751300b5c57",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "9ffaf5e11ea5",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "0de52c618916",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "0e60fabc9220",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "5f63e4683317",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "186a94ff329a",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e7f140f02871",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "f765b548c2bc",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "8ff6cf37635f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "5d165d7ad78b5935c9abf790fa36664fc114eb143312c14a68e2ba14dcce050e",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "ae90f9d726c3",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "416bc014f90a",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "2ecd7c1594454f26cd4922a5d6dc113c26c7dee103a491bcfbd74fd2de795f67",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "8128bf34c98e",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "6a2043b61fd8",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "7f071525aad59f8bf0f2661b5cf3f7cdd774a42a463a40c97095bde7abaf6337",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[[\"tokens.save\",\"jira\",\"tok-bad\"],[\"notify\"]]",
+    "9262f5e330c5",
+    [
+     "",
+     1,
+     true
+    ],
+    "a00d4b47f683315ede3b4c32decaf90f3167be7aa1533aea3b93e805f979a077",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "a9aa95236c9f",
+    [
+     "tok-bad",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ]
+  ]
+ },
+ "token-keychain": {
+  "calls": "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-field",
+   "pb-tr-gitlab-save",
+   "pb-tr-gitlab-cancel",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "Save",
+   "Cancel",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "f661ed5f2c48",
+    [
+     "",
+     1,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-save",
+    "[[\"tokens.save\",\"gitlab\",\"tok-kc\"],[\"notify\"]]",
+    "f7e540d6bfa5",
+    [
+     "",
+     1,
+     true
+    ],
+    "67224df3c613c977ca93b35e3347d572539c5ebcbcf9ed99861768fc09db9451",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-cancel",
+    "[[\"notify\"]]",
+    "d5ff1501bdbc",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "c0954509539eb7020056f9e623a58f4f8bfb7fb73beb3164b64071f76b46c836",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "e19c1c65ee712ff6ed9e9049dc82e3df60ab6ef860fa7e9bfa28a7fc859bca94",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "bc49b611a476",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "7d9ad29aa2c3c8043166f46bb65efb6830bc4babfa7479c79f55123d16de8447",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "162c47ebb6e20498386632cd3a3092dfde0dfc2cc058a623802bb9249081c0fc",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "0c88aeb829e8f46bfa4f64242e2bf805559dc72bdebf3c6de343aa5d987ae986",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "ce06f23a94aac1ac221bf90749c560fcbd4ac7142325322b05b3f0198ff128f0",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "5d39dcb0f221459d5593270f0edd19c50dfd4fcbd9a79535668e106e6dc44085",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "0c050474ff65",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "b512a55825e2",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "5d02075d57a8",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "d6a0824b10db662b0c4cca22abbe839a19186b5be10ed6b247007be45ac5320a",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "d86897a06ce6",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "a3c8483c4a0d",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "a1bb39b26d8b",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "c6642cce93dd",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "c678db28aa90",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "763395a9b89e62cd63cb2512980bb0f80b00ed4743f253351955a64393d9c3a3",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "e93e6b66b695",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "13ce4e99aaa1",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "e52f1c4c5ad3d5fef26c7132014fed89cff45854c4711ca68b7bbb93a2c45885",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "5c9d16e7b420",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "3597afddb4f9",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "f7cd401093cfc05e2decb9b7cd15d2f4c50913ba72bbc482a160ccbaa4ebd8a8",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[[\"tokens.save\",\"gitlab\",\"tok-kc\"],[\"notify\"]]",
+    "f7e540d6bfa5",
+    [
+     "",
+     1,
+     true
+    ],
+    "67224df3c613c977ca93b35e3347d572539c5ebcbcf9ed99861768fc09db9451",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "b708de824f77",
+    [
+     "tok-kc",
+     0,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    1,
+    null
+   ]
+  ]
+ },
+ "token-throws": {
+  "calls": "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-field",
+   "pb-tr-jira-save",
+   "pb-tr-jira-cancel",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "Save",
+   "Cancel",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-save",
+    "[[\"tokens.save\",\"jira\",\"tok-throw\"],[\"notify\"]]",
+    "261381907ea0",
+    [
+     "",
+     1,
+     true
+    ],
+    "8190ca13b49b78746b586d21e928850f59e7f9e0fa4952b7f754cd6c40a4b4c7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-jira-cancel",
+    "[[\"notify\"]]",
+    "35e0a058c140",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "86af05a8c57b",
+    [
+     "",
+     1,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "519b6fbc2e6485deb6d4c28046984b1cc4f795e3b34833d04ee32528ee55c0bc",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "d895f40be983949140c3456989bbc48b34416f3ac027aa7816986cd84ba503f3",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "6a906dd4a939",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "0dd6c2fa6efcb223118008c4dc7d003b554977a8b2d70c94ce107c6e5a2add9a",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "4e582ea52b1d917f44191cac4d299a76386deaeeb7d9a53deb8332e6f74f5dab",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "3797f5baf1ef5a770f865be7bc75ff5f17da4369c07056ce75a38b5d4a0188db",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "af6d755bcd6f2e494f546244f59ce40a80bc8a7dbc4e7434e9150751300b5c57",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "51142213699d",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "966f18894ea8",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "7b2f8a85c2e6",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "f1946084541f",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "b2c650d8a711",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "c6e572e25bb2",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "659c5a43fdb9",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "0c18f8248beb",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "5d165d7ad78b5935c9abf790fa36664fc114eb143312c14a68e2ba14dcce050e",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "83c79e2f8ac9",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "ebf37e8b59c0",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "2ecd7c1594454f26cd4922a5d6dc113c26c7dee103a491bcfbd74fd2de795f67",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "c625c39ba5ae",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "b46e30f209fd",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "7f071525aad59f8bf0f2661b5cf3f7cdd774a42a463a40c97095bde7abaf6337",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[[\"tokens.save\",\"jira\",\"tok-throw\"],[\"notify\"]]",
+    "261381907ea0",
+    [
+     "",
+     1,
+     true
+    ],
+    "8190ca13b49b78746b586d21e928850f59e7f9e0fa4952b7f754cd6c40a4b4c7",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "764d97663008",
+    [
+     "tok-throw",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ]
+  ]
+ },
+ "token-ru": {
+  "calls": "1d16e4d548ecea282e477993a26de2d7a2cc64a794ef9ab55f9082fbe26b8285",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-field",
+   "pb-tr-jira-save",
+   "pb-tr-jira-cancel",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Откуда берутся задачи",
+   "Patchbay только читает трекеры. Токены лежат в связке ключей macOS, в файлах их нет. Сброс раздела не трогает адреса, репозитории и токены.",
+   "Сохранить",
+   "Отмена",
+   "Jira",
+   "Задачи на тебе",
+   "проверяется…",
+   "Сменить токен",
+   "GitLab",
+   "Твои и чужие MR",
+   "github.com",
+   "gh не найден или не вошёл: выполните в терминале gh auth login",
+   "GitHub",
+   "Issues и PR",
+   "Доска",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Репозитории для «Ждут ревью»",
+   "Чужие открытые MR и PR берутся отсюда",
+   "7 дней",
+   "14 дней",
+   "30 дней",
+   "Свежие MR",
+   "Старше — под «ещё N старых»",
+   "5 мин",
+   "15 мин",
+   "Вручную",
+   "Обновлять",
+   "И всегда при открытии окна задач",
+   "Тексты первого сообщения",
+   "Этот текст попадает в поле первого сообщения, когда задача берётся с доски. Подстановки: {url}, {key}, {title}, {branch}. Пустое поле — пустое сообщение.",
+   "Начать",
+   "Кнопка «Начать» на задаче",
+   "Ревью",
+   "Кнопка «Ревью» на MR",
+   "Оценка",
+   "Кнопка «Оценить» на задаче"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": []
+ },
+ "token-saving": {
+  "calls": "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-field",
+   "pb-tr-jira-save",
+   "pb-tr-jira-cancel",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "Save",
+   "Cancel",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-save",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-jira-cancel",
+    "[[\"notify\"]]",
+    "38f4bd7b7eca",
+    [
+     "",
+     1,
+     true
+    ],
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "36666d0e0737",
+    [
+     "",
+     1,
+     true
+    ],
+    "94298859578e4f1145e308a0c37244e492b6c34f7143de9f1870de73bdfbe187",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "519b6fbc2e6485deb6d4c28046984b1cc4f795e3b34833d04ee32528ee55c0bc",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "d895f40be983949140c3456989bbc48b34416f3ac027aa7816986cd84ba503f3",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "3766cddc1554",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "0dd6c2fa6efcb223118008c4dc7d003b554977a8b2d70c94ce107c6e5a2add9a",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "4e582ea52b1d917f44191cac4d299a76386deaeeb7d9a53deb8332e6f74f5dab",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "3797f5baf1ef5a770f865be7bc75ff5f17da4369c07056ce75a38b5d4a0188db",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "af6d755bcd6f2e494f546244f59ce40a80bc8a7dbc4e7434e9150751300b5c57",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "2af58b256c95",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "1d0a2dca3d3d",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "17bb1c306d73",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "ed8007f9e96e",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "ed77e55fd830",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "341b68567691",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "f21de8b84a30",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "5587ca8f4044",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "5d165d7ad78b5935c9abf790fa36664fc114eb143312c14a68e2ba14dcce050e",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "fd9b9ca25716",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "2615f5248c02",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "2ecd7c1594454f26cd4922a5d6dc113c26c7dee103a491bcfbd74fd2de795f67",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "51d7934374c1",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "736be5fd4adc",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "7f071525aad59f8bf0f2661b5cf3f7cdd774a42a463a40c97095bde7abaf6337",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "79d08a9c1154",
+    [
+     "tok-busy",
+     0,
+     true
+    ],
+    "b5366e4d801841b689cb7ebe1336a4033ffb9f697940c7c7a201c3af1e8aad03",
+    1,
+    null
+   ]
+  ]
+ },
+ "addr-errors": {
+  "calls": "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+  "count": 655,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "The address must start with https://",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "This does not look like a token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "52dab7535f0d",
+    null,
+    "77a275e5a038f97f3ab170031dfa3e3296f343398e59a294538b53301c6d38cb",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "1e04e9f11b4a",
+    null,
+    "b85f16d1bdd2199c8cbb7aa0ada83fe080d7206af1cb946bab10dde32c82a170",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "85c3812e76df02f6c1f47ccf0b63ef8c57a1e4d653b56e197d03c223a329fb7a",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "7cf2cfc99aef04c94899b5a8aae832dceaa733651094a410a8190d8c75c4be21",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "d3be8130446b",
+    null,
+    "2fdbca66b6a732a4f376414a04786507915210bca4b4641349499d7b3b2e1430",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "da3ce167be7f17ccc376d67828ad825b5e22bb2373c503856529b8587c8175a5",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "0255242fb7a0ef2d307b27de0d1c2c7a95aabaaf05ab625f4a1ef1e9529ab786",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "9d4af7f1730efd3dbdd40fe33bbc9743d869ec330b466ac778ae802917d87f2c",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "a61472a0a5ea03e08fca61e572dd9fe5035c2d5543002f00c5f469c27507ec70",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "125cc9bf22e0",
+    null,
+    "be3ff61ff5ab0351cce59891968700acb04946446f9f2efa6f94052a7f1f6821",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "966d4f0deffe",
+    null,
+    "be3ff61ff5ab0351cce59891968700acb04946446f9f2efa6f94052a7f1f6821",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "afbe919833fe",
+    null,
+    "95eef42b6a30a81655fd0b860e2eaf7b53110481aaebd28765b5fbb706ba5ad8",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "a4a135c40231",
+    null,
+    "02b863fcaca9f55380165abc547e3cfab60dc37697b09bf6ef5c52e8dabf7e8b",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "5da55684d4e6",
+    null,
+    "02b863fcaca9f55380165abc547e3cfab60dc37697b09bf6ef5c52e8dabf7e8b",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "d60beb4b1b77",
+    null,
+    "2201e5234aed6e622d4ec8a860d0d4fd4e8d8cf452fee06f0c6583525908692b",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "f8adf41d12b0",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "1a41daab9029",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "1a41daab9029",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "1a41daab9029",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "e918362344ce",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "64ad3634d886",
+    null,
+    "5f1013377f551a1946a8d997866a7dec356763b9635763dfb5a5527f8f930365",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "1a41daab9029",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "56d789ca6392",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "25dbc0781681",
+    null,
+    "be046b98a7f2fb15d204c87dd5acdb6e1e7882c2ef639f0f5268ac5b571d320a",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "1a41daab9029",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "28bc9418ae7b",
+    null,
+    "174cdd65a09862198e852ff5155353e4f4b0d5d7c4a3475e27bb117647271870",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "ddcea003aab6",
+    null,
+    "819346a928e8e8f94323f8b9117c322c88a7fb7d82044dc10ec665511934e3d2",
+    0,
+    null
+   ]
+  ]
+ },
+ "addr-typed": {
+  "calls": "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+  "count": 649,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "bf5f864e317f",
+    null,
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "a8a49278ff11",
+    null,
+    "d6a0824b10db662b0c4cca22abbe839a19186b5be10ed6b247007be45ac5320a",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "4065b20046d7c95a2a35e2ec27db716b6047769e1868fc3dcdbded6951bd26ff",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "fad450ad4dc3f23d942a7ef1e06b1e6b06503be8f08ced3a8b360f5242734e42",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "6db926d8be48",
+    null,
+    "ece98d8dc416bb66be2b678aaf92664d6a5a3aa4d1077fbaaf63adbf6d7b5bab",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "94b0409b89f92ed1cd22c69d5da9df83f1e37de0b02438d9785c541a9f9500fd",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "23b4f311d9a305e1b0f215691bf9c90b3398df981c82954b40693632d8c6d902",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "f886665f0b99309cbd3ab9bb0450135f1487b755b0fffa4f19994f842e9c6167",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "7067f47ae214794f46b8be5c2e02eab1671b787dbc252fad72e1c41f4b49abfb",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"save\",\"7175857cc27d\",277],[\"askRefresh\"],[\"notify\"]]",
+    "589a2c69fad7",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"save\",\"7175857cc27d\",277],[\"notify\"],[\"askRefresh\"],[\"notify\"]]",
+    "966d61408c6a",
+    null,
+    "9917e0a0cb90f649daaaf012a694d5fc17a6845f1b7d19f832ddd5371b21daac",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"save\",\"d77cddd7a0e4\",275],[\"askRefresh\"],[\"notify\"]]",
+    "e35b3e900085",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"save\",\"d77cddd7a0e4\",275],[\"notify\"],[\"askRefresh\"],[\"notify\"]]",
+    "3666cc66ae71",
+    null,
+    "75e999f4da0135ddf3288e20bf4508cf42ac0d2c3208e0aa6637e523a776cf05",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "02020518270f",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "c52d9da83086",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "bea18f4955a5",
+    null,
+    "2bd334649bf4b53ce498f38ab65e1eaad9339132f2f4841b1bbe6e74672c43ef",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "ce9ca6da24f9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "745bc25c2325",
+    null,
+    "0adfcc3a4e18af204cf75dca28b1228dc83eecb51c53f2748007e76b8bf63ea6",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "a8f9123af232",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "2b6bd05081b9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "37a4ac33cef6",
+    null,
+    "f4888717e09afce0d6be681c79e226bfd0668008463848f117805fb3333a8716",
+    0,
+    null
+   ]
+  ]
+ },
+ "addr-bad": {
+  "calls": "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+  "count": 649,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "0b137ab4dc00",
+    null,
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "235e943f3b47",
+    null,
+    "d6a0824b10db662b0c4cca22abbe839a19186b5be10ed6b247007be45ac5320a",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "4065b20046d7c95a2a35e2ec27db716b6047769e1868fc3dcdbded6951bd26ff",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "fad450ad4dc3f23d942a7ef1e06b1e6b06503be8f08ced3a8b360f5242734e42",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "28e84a732cdd",
+    null,
+    "ece98d8dc416bb66be2b678aaf92664d6a5a3aa4d1077fbaaf63adbf6d7b5bab",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "94b0409b89f92ed1cd22c69d5da9df83f1e37de0b02438d9785c541a9f9500fd",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "23b4f311d9a305e1b0f215691bf9c90b3398df981c82954b40693632d8c6d902",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "f886665f0b99309cbd3ab9bb0450135f1487b755b0fffa4f19994f842e9c6167",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "7067f47ae214794f46b8be5c2e02eab1671b787dbc252fad72e1c41f4b49abfb",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "fa5bf60efbbd",
+    null,
+    "f53e6b1847edb815faa4b49d763c498ff502cd89efcabe8d5306b6bd7daad326",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "06ede4069558",
+    null,
+    "a5bc64527befeae04ecc54a8e1f0ca96e731ca317e68f8382d6d9bc1d411d1c4",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"save\",\"f1d982aebd0c\",233],[\"askRefresh\"],[\"notify\"]]",
+    "05534f90634a",
+    null,
+    "5bdacd811128d261312a71e078e0195b4dad114ff4b64f1ec72f2290fa9633cb",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"save\",\"f1d982aebd0c\",233],[\"notify\"],[\"askRefresh\"],[\"notify\"]]",
+    "416be9b77b02",
+    null,
+    "107323f27c750c11232b43be634579b43faacbc623e452c389ca6d5e07592654",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "9f04a1649a7a",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "1788192c25f1",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "486afaf03d5e",
+    null,
+    "2bd334649bf4b53ce498f38ab65e1eaad9339132f2f4841b1bbe6e74672c43ef",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "8a1866d661a6",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "a307e1584583",
+    null,
+    "0adfcc3a4e18af204cf75dca28b1228dc83eecb51c53f2748007e76b8bf63ea6",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "e8c1fed512b2",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "a5d651e1ee07",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "2cd094416e64",
+    null,
+    "f4888717e09afce0d6be681c79e226bfd0668008463848f117805fb3333a8716",
+    0,
+    null
+   ]
+  ]
+ },
+ "addr-same": {
+  "calls": "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+  "count": 649,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "39372ab1ccd7",
+    null,
+    "400e7d70b5d4cfb6d27cf78ad54fa872026b52df97bc34cb3079a65e3078230d",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "c5f49042ecc3",
+    null,
+    "d6a0824b10db662b0c4cca22abbe839a19186b5be10ed6b247007be45ac5320a",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "4065b20046d7c95a2a35e2ec27db716b6047769e1868fc3dcdbded6951bd26ff",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "fad450ad4dc3f23d942a7ef1e06b1e6b06503be8f08ced3a8b360f5242734e42",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "727686e88457",
+    null,
+    "ece98d8dc416bb66be2b678aaf92664d6a5a3aa4d1077fbaaf63adbf6d7b5bab",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "94b0409b89f92ed1cd22c69d5da9df83f1e37de0b02438d9785c541a9f9500fd",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "23b4f311d9a305e1b0f215691bf9c90b3398df981c82954b40693632d8c6d902",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "f886665f0b99309cbd3ab9bb0450135f1487b755b0fffa4f19994f842e9c6167",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "7067f47ae214794f46b8be5c2e02eab1671b787dbc252fad72e1c41f4b49abfb",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "365face8664a",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "6a3e97922977",
+    null,
+    "9917e0a0cb90f649daaaf012a694d5fc17a6845f1b7d19f832ddd5371b21daac",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "47f34ed1da5b",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "6062d9b1df9a",
+    null,
+    "75e999f4da0135ddf3288e20bf4508cf42ac0d2c3208e0aa6637e523a776cf05",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "83975a7f5cdd",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "ff6408e82bdf",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "6f2d514057fa",
+    null,
+    "2bd334649bf4b53ce498f38ab65e1eaad9339132f2f4841b1bbe6e74672c43ef",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "82a5348e75dc",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "d9afa39bab16",
+    null,
+    "0adfcc3a4e18af204cf75dca28b1228dc83eecb51c53f2748007e76b8bf63ea6",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "9be8704574e9",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "68ec5c29e98f",
+    null,
+    "e41790936849b0e0f97ee47357d344cf75e7afe52af4b64235216f99e938a0ca",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "f28d71560e66",
+    null,
+    "f4888717e09afce0d6be681c79e226bfd0668008463848f117805fb3333a8716",
+    0,
+    null
+   ]
+  ]
+ },
+ "addr-new": {
+  "calls": "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+  "count": 593,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "not connected",
+   "Connect",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Connect",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "57d5bb7069b6",
+    null,
+    "fcdb471b84368ad529d3774cb9f44b9f62d4aab82aba7267880c24a96f7f0705",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "8bb6bb813399",
+    null,
+    "1c8a991faf15a6ca818825ed0d547bf26d73097de1151b83f382a5c08842eddd",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "e86ca6db9745",
+    null,
+    "83c4b7cda410da4dfeab774a64c76bad84d5020db2367b6a95954503b127c42c",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"7f187bfc3a90\",63],[\"notify\"]]",
+    "11820cb55685",
+    null,
+    "e4e2333ea48018545b676bf014f896d6f2a7b346cd52bcb09f70e7c2a4cccfd7",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"bb3d54b75d2a\",64],[\"notify\"]]",
+    "11820cb55685",
+    null,
+    "71cbe91abe25fe00a4f1d755844155c10d77d6440f53be74ed4e52ea64224032",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"dda7e2c4a48c\",61],[\"notify\"]]",
+    "11820cb55685",
+    null,
+    "82d3f901ad75dc3d3d546591d0c4de52a81ab0b56646c14097f2ac07e956cb1f",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"cf269b449d84\",61],[\"notify\"]]",
+    "11820cb55685",
+    null,
+    "2cfae9dd259dd5214b036361f8590ddfc7d798c1d13c8bcfde173cc1e5b01b68",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"save\",\"51acc1e24275\",99],[\"askRefresh\"],[\"notify\"]]",
+    "b61588e39f75",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"save\",\"51acc1e24275\",99],[\"notify\"],[\"askRefresh\"],[\"notify\"]]",
+    "dccfb43ef525",
+    null,
+    "6c31c6fca5cb9f7c1e6089dd0b55f3fc1fe2ec588c9341ddf9754fbbf17b9ae4",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "11820cb55685",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[]",
+    "4e553105aeaa",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"]]",
+    "734e2150fe51",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "3090279b6e9c",
+    null,
+    "8c2d2d9836d5f07d544f33c4012a1c8fadc42a843451043534c930a952fa87c7",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e432bb14c931",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "11820cb55685",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "11820cb55685",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "11820cb55685",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "00bc8ef80221",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "f40080810a27",
+    null,
+    "ca71aff25cfeb35d12e9557315c07f5844e029347297bdf9e84e7320eabe9773",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "11820cb55685",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "d2b8ba9380ab",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "19a8441f0f93",
+    null,
+    "9bb4d3b12880f64aa43d90171179dfab947c7aed5a5445ecfe8aec4db5ea6748",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "11820cb55685",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "8cc32988e3f3",
+    null,
+    "19640954c8d1e78e259f88be6483570bb51c855d4b99e9d2011a239b5a0829ec",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "64f662777ce5",
+    null,
+    "9bd82241d0e777e4f4545bf8c2e38a2400c3979322a7b55e47d505752d750ff7",
+    0,
+    null
+   ]
+  ]
+ },
+ "repo-add": {
+  "calls": "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+  "count": 648,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repo-new",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "806e0120cfce",
+    null,
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "5628f8a5c6a6",
+    null,
+    "7d9ad29aa2c3c8043166f46bb65efb6830bc4babfa7479c79f55123d16de8447",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "06ca31e6f04019690e0e75f29b4b4906cca113bbba1b5ccd100f95167466e4ac",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "d6b6a586e103d874f680d696c272d3357c0d2cb94c973be9370ff08358a76fb4",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "2c69d5ff891d7c3c66e179b3de3c217844e4c975e4b4f4ed5ffec3a8a7b68c17",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "13cc249c13bd88e01dc12679567409f83fde29eae0fbd857bf0c499fd66a1719",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "400f17d2cee36e6277168ef22d7e83168f9e1a573344fc6a2a6ebde5419b0f8c",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "6bce6f4b5fa2fdf3eca10b967c3df39b7aa63745b9ebd298182778287cecc11e",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "2d7e77e3028c",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "57a70e31284e",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "c93152ac8cee",
+    null,
+    "c17f03224234a01b385376bd9b9794a8245ae30fd26806599b10702e3f38dbf2",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "0350e92c1e0f",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "a9936f3c46ff",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "55bc7137d960",
+    null,
+    "d54eae6f35660248189fa90cb37e46b610bc90c35c48db77eb2f339f2e69cb42",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"save\",\"f1fa1d65cfbb\",297],[\"notify\"]]",
+    "e0fc1476e2f6",
+    null,
+    "9cfc14fcf4453d8498eab8f44c17c912b1f82f33d7cad932a2394a5c28571083",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "3397e5f588f5",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "3397e5f588f5",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "3397e5f588f5",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "a728055515d8",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "4d545d07caec",
+    null,
+    "031e253ae52d70172805a86f9fc040215a6e97b3d423925ed7680180819b615c",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "3397e5f588f5",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "02e51b7788f6",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "f0595a19f834",
+    null,
+    "d7dd377f258a78998d1c8c0db9b3446798b4ca2db243a563f51d241d74b6f58e",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "3397e5f588f5",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "0fee5435357b",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "fe3e0707b1e9",
+    null,
+    "c1ec88012f6558bbc9e3fcda609ff52cf1ba09400edc3dbe8a68394eeb3f7a3e",
+    0,
+    null
+   ]
+  ]
+ },
+ "repo-dup": {
+  "calls": "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+  "count": 648,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repo-new",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "8c7b87890665",
+    null,
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "3969125005fe",
+    null,
+    "7d9ad29aa2c3c8043166f46bb65efb6830bc4babfa7479c79f55123d16de8447",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "06ca31e6f04019690e0e75f29b4b4906cca113bbba1b5ccd100f95167466e4ac",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "d6b6a586e103d874f680d696c272d3357c0d2cb94c973be9370ff08358a76fb4",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "2c69d5ff891d7c3c66e179b3de3c217844e4c975e4b4f4ed5ffec3a8a7b68c17",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "13cc249c13bd88e01dc12679567409f83fde29eae0fbd857bf0c499fd66a1719",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "400f17d2cee36e6277168ef22d7e83168f9e1a573344fc6a2a6ebde5419b0f8c",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "6bce6f4b5fa2fdf3eca10b967c3df39b7aa63745b9ebd298182778287cecc11e",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "2eb728f3121e",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "359fd6f4f6cc",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "01830cd101d9",
+    null,
+    "c17f03224234a01b385376bd9b9794a8245ae30fd26806599b10702e3f38dbf2",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "603a1bad5d4c",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "50c78e7d5d95",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "4d244c3472a6",
+    null,
+    "d54eae6f35660248189fa90cb37e46b610bc90c35c48db77eb2f339f2e69cb42",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "e0fc1476e2f6",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "ffd700399f7d",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "ffd700399f7d",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "ffd700399f7d",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "513c68ee03ed",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "fee4341f19c9",
+    null,
+    "031e253ae52d70172805a86f9fc040215a6e97b3d423925ed7680180819b615c",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "ffd700399f7d",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "562326cf9178",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "8b97ba92afa8",
+    null,
+    "d7dd377f258a78998d1c8c0db9b3446798b4ca2db243a563f51d241d74b6f58e",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "ffd700399f7d",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "72faaa819843",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "9fc7a6ec2a5f",
+    null,
+    "c1ec88012f6558bbc9e3fcda609ff52cf1ba09400edc3dbe8a68394eeb3f7a3e",
+    0,
+    null
+   ]
+  ]
+ },
+ "repo-bad": {
+  "calls": "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+  "count": 653,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repo-new",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Use gitlab:group/project, github:owner/name or github:owner/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "0dcaea92fa04",
+    null,
+    "2d54a86affd138a3c9b4e2090aef8c4a1eaa4e62791eb26e05300defbc257ca8",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "7dd1b1ae39db",
+    null,
+    "be8f38de367fe754171dde2f604ff460b638352cbeaa687d9dad4f4bdae79489",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "ba5d2cc037e2a13aa0c3799f5f3449dc5c4534e6fc2cfcbd565a01216f1073a2",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "7c7cfd16ea6923b647cae6eafa55b9902f5a853aa83aa70a7bca73170709ce85",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "8af2f265b6dbfcca2d526f560c227565efbe95eae95047e7366d3195fcd7b22b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "92c5e506c15f8fbc481d1516bfed458e2adb98721d63a552e68dbfbf1bc79218",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "644f5deef57598c9f2298b2e2de2af9c52c944d19d67cf9bf545d17c66c8db77",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "34d73fc4e7369e32961cb07608ce7f81ec08666d2fcc402adc0a349df7b4011f",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "eac7b5b22725",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "ee87b1719350",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "0c5351e45284",
+    null,
+    "4658d77c251e1ac6c1f8c5be38279b0b52ae8554936a9dea7b06e84f469b2919",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "52672a4d352b",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "e32facd887fb",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "9ef2ed8c3b96",
+    null,
+    "596dd8e9ded280e4e3bbcd9abcb5706142e2e39197cbdff2637842d729d949f2",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "46b9a15e6b59",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "46b9a15e6b59",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "46b9a15e6b59",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "e77ba0a6bdd1",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "373e8ddfc574",
+    null,
+    "3fbbcca79bcab2d1caf0a4be1bd8c0fe04fe537ff5a1a03eb853ad805b960e46",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "46b9a15e6b59",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "a9d67e820df6",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "509b70dbd8f4",
+    null,
+    "a467cce082b111f8acfb7cf0c0364653fa35db561f56facff675830182ef7804",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "46b9a15e6b59",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "735216b11feb",
+    null,
+    "a84ecb38b219971c0262908572b4aa697fc708ab540cb15ae384f369364463cf",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "455ee4634fae",
+    null,
+    "e2ab902e727f90219c6298c6d507d3d598669bfc753b14a0c2267d4060f32fa0",
+    0,
+    null
+   ]
+  ]
+ },
+ "repo-empty": {
+  "calls": "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+  "count": 648,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repo-new",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "checking…",
+   "Change token",
+   "Jira",
+   "Your tasks",
+   "checking…",
+   "Change token",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "a578b7f3eefa",
+    null,
+    "b66b6c0dee09e7f5253883c82ffd7c2cdb0a8763c63065a4bb077004858cf61b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "622eebdb922d",
+    null,
+    "7d9ad29aa2c3c8043166f46bb65efb6830bc4babfa7479c79f55123d16de8447",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "ad1bd8c2a1aa",
+    null,
+    "06ca31e6f04019690e0e75f29b4b4906cca113bbba1b5ccd100f95167466e4ac",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "ad1bd8c2a1aa",
+    null,
+    "d6b6a586e103d874f680d696c272d3357c0d2cb94c973be9370ff08358a76fb4",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "ad1bd8c2a1aa",
+    null,
+    "2c69d5ff891d7c3c66e179b3de3c217844e4c975e4b4f4ed5ffec3a8a7b68c17",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "ad1bd8c2a1aa",
+    null,
+    "13cc249c13bd88e01dc12679567409f83fde29eae0fbd857bf0c499fd66a1719",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "ad1bd8c2a1aa",
+    null,
+    "400f17d2cee36e6277168ef22d7e83168f9e1a573344fc6a2a6ebde5419b0f8c",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "ad1bd8c2a1aa",
+    null,
+    "6bce6f4b5fa2fdf3eca10b967c3df39b7aa63745b9ebd298182778287cecc11e",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "1ead620fbd01",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "08f5a9951416",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "5f34ef6f7bfd",
+    null,
+    "c17f03224234a01b385376bd9b9794a8245ae30fd26806599b10702e3f38dbf2",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "dbf146127117",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "9ce2ad9b2138",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "1c8e9d6931d6",
+    null,
+    "d54eae6f35660248189fa90cb37e46b610bc90c35c48db77eb2f339f2e69cb42",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "db0a86f6eecd",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "db0a86f6eecd",
+    null,
+    "bb9da048af5a9d6b715eda6b813a9f2c60938b6c7ae4706236140e07172bacb7",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "ad1bd8c2a1aa",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "ad1bd8c2a1aa",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "2d8bc4debadf",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "63dded7b36a1",
+    null,
+    "031e253ae52d70172805a86f9fc040215a6e97b3d423925ed7680180819b615c",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "ad1bd8c2a1aa",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "f41240de4790",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "a69f5e965698",
+    null,
+    "d7dd377f258a78998d1c8c0db9b3446798b4ca2db243a563f51d241d74b6f58e",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "ad1bd8c2a1aa",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "01c80b47022a",
+    null,
+    "6b99a2d6e68cde62dfd90acd999829f78cf178d19402a9b9b3adefc6d0135a5f",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "9cd05b011179",
+    null,
+    "c1ec88012f6558bbc9e3fcda609ff52cf1ba09400edc3dbe8a68394eeb3f7a3e",
+    0,
+    null
+   ]
+  ]
+ },
+ "repo-none": {
+  "calls": "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+  "count": 591,
+  "ids": [
+   "pb-tr-jira-url",
+   "pb-tr-jira-state",
+   "pb-tr-jira-token",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "not connected",
+   "Connect",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Connect",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-token",
+    "[[\"notify\"]]",
+    "eb574a5f0a8a",
+    null,
+    "fdaaa6998c3f06a702a1eeccbd49ec23961b909aab71c0a04c0ca965eb3f6869",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "052ae5fcc4de",
+    null,
+    "7754527b7c10b6b7ceeb14c936896148429613201fe3c8fa721bf8e2972d98c1",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "6da80dbe1ef9",
+    null,
+    "6c5037d9e662a1ecaa9a6c8dbb3bd0303bf5e73e114723cb65a80fd239b2fecb",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"4468b9183e75\",104],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "e0ad412170971e6420538bf3b07ec62122ce0c3b45e072f1f5675d9b59a7b0c9",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-fresh-14",
+    "[[\"save\",\"8e4510f69bb3\",105],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "9e718d5c6a7041bb1ac155f2f1697e7d9a42927d134022d5ea34c231c823954b",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"986c4c7585fa\",105],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "ddd2be374f74efa5742e4e9c2b7f45613ca0d8d419a6c2e3c5a3f0d8ae3ad1f8",
+    1,
+    null
+   ],
+   [
+    "click pb-tr-refresh-15",
+    "[[\"save\",\"5962e6d39aca\",106],[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "3cbb9b9ff231bfbdd75b02fe6d455c37c8d9a9b0042df830400d4ad08858e5f3",
+    1,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[]",
+    "95f4ca9c787f",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"]]",
+    "898633a94b80",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "608aea3d56eb",
+    null,
+    "c60b111493e0b0d54838ce189dba6bdbbda884342fbdf717f9ad7a97972522c0",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[]",
+    "e052c9b816c1",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"]]",
+    "c66c3b8c05d7",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "3ff25129f0a2",
+    null,
+    "431718a652d7922c20220fbcce69979f581ff199d10ae3ae856090b656fd39a9",
+    0,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "96d66244a132",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "d6dd19ed8e9e",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "96fd1d2bdeaf",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "bd09b294891b",
+    null,
+    "efc368b84be83cab5addeff759910099040fb31932daf0dd6fb40426c0936a51",
+    0,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "0998d19da581",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "b368994bb824",
+    null,
+    "47807c01d6248d35011388f491a2dca618c8f03161a4c1bf10c3f67a16f8aa98",
+    0,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "d6dd19ed8e9e",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "d87fdd26d126",
+    null,
+    "7c952cf559f2526c60fab40637d64ac26cd46322e1d1c11fc1309cac46e165d8",
+    0,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "06fd1ee4980f",
+    null,
+    "b45154d1b014c8db37b95f7ad8e612fb871d945bf1306c0065edb7fab52c4a4b",
+    0,
+    null
+   ]
+  ]
+ },
+ "token-first": {
+  "calls": "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+  "count": 641,
+  "ids": [
+   "pb-tr-jira-field",
+   "pb-tr-jira-save",
+   "pb-tr-jira-cancel",
+   "pb-tr-gitlab-url",
+   "pb-tr-gitlab-state",
+   "pb-tr-gitlab-token",
+   "pb-tr-github-url",
+   "pb-tr-github-state",
+   "pb-tr-repos",
+   "pb-tr-repos-x-gitlab:grp/proj",
+   "pb-tr-repos-x-github:acme/*",
+   "pb-tr-repos-add",
+   "pb-tr-fresh",
+   "pb-tr-fresh-7",
+   "pb-tr-fresh-14",
+   "pb-tr-fresh-30",
+   "pb-tr-refresh",
+   "pb-tr-refresh-5",
+   "pb-tr-refresh-15",
+   "pb-tr-refresh-0",
+   "pb-tr-first-start",
+   "pb-tr-first-review",
+   "pb-tr-first-estimate"
+  ],
+  "texts": [
+   "Where tasks come from",
+   "Patchbay only reads the trackers. Tokens live in the macOS keychain, not in files. Reset keeps addresses, repositories and tokens.",
+   "Save",
+   "Cancel",
+   "Jira",
+   "Your tasks",
+   "not connected",
+   "Connect",
+   "GitLab",
+   "Your MRs and others'",
+   "github.com",
+   "gh not found or not signed in: run gh auth login in a terminal",
+   "GitHub",
+   "Issues and PRs",
+   "Board",
+   "gitlab:grp/proj",
+   "github:acme/*",
+   "Repositories for \"Waiting for review\"",
+   "Open MRs and PRs of others are taken from here",
+   "7 days",
+   "14 days",
+   "30 days",
+   "Fresh MRs",
+   "Older ones go under \"N more old\"",
+   "5 min",
+   "15 min",
+   "Manual",
+   "Refresh",
+   "And always when the Tasks window opens",
+   "First message texts",
+   "This text goes into the first-message field when a task is taken from the board. Placeholders: {url}, {key}, {title}, {branch}. An empty field means an empty message.",
+   "Start",
+   "The Start button on a task",
+   "Review",
+   "The Review button on an MR",
+   "Estimate",
+   "The Estimate button on a task"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-tr-jira-save",
+    "[[\"tokens.save\",\"jira\",\"tok-first\"],[\"askRefresh\"],[\"notify\"]]",
+    "2bd76089d039",
+    [
+     "",
+     1,
+     true
+    ],
+    "97c0bc1273b9ad3b08fbfa4c288991c20c035a25ad75ffb0604114aae83f466c",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-jira-cancel",
+    "[[\"notify\"]]",
+    "6831a4f97f68",
+    [
+     "",
+     1,
+     true
+    ],
+    "196205d6af1c9b87a110485657c8059550a68a1aee925587ec17f6ed6678f45b",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-gitlab-token",
+    "[[\"notify\"]]",
+    "10c5ea41fe92",
+    [
+     "",
+     1,
+     true
+    ],
+    "98f218f7258ba19b78229c3c5a3ed4a4b42c59d3a25d20b5ba2642638d529b9c",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-gitlab:grp/proj",
+    "[[\"save\",\"3d99c6b8e5e0\",251],[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "5efac37c45c1708c2cc4a60475af8f6a1177fd4cae6a4e36e14ef236f4179970",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-x-github:acme/*",
+    "[[\"save\",\"0a5da9ac1d33\",253],[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "25ce25230c9ba80fb91341f3180cd52f476349ed70584884a2caad7d6172076d",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-repos-add",
+    "[[\"notify\"]]",
+    "64dd3dbd772c",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "928bf47f5c0b9114c5d5075ca2af6ba588bf568357132e0b6c335a70b44a5bb2",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-7",
+    "[[\"save\",\"a22b641ae5ee\",275],[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "3227b9bded6f02f645011506a02ddf8fc6d924b9988fdb3af46233cecbebcac0",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-fresh-30",
+    "[[\"save\",\"235ada682e92\",276],[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "c9db2c629eab6732926c88a4e08bcafd4bb73ca11819d3289f12c1d8f369199c",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-5",
+    "[[\"save\",\"f254e91c1fb7\",275],[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "d828486acdf2d84fe66f6f5280dbd20a2985dbae1094bc49ca0290cbdb29a433",
+    2,
+    null
+   ],
+   [
+    "click pb-tr-refresh-0",
+    "[[\"save\",\"4d25aee65d7c\",275],[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4686e867d934cd90992fa29d14513038b9921d35cbc82d2311d27136b5efc82a",
+    2,
+    null
+   ],
+   [
+    "jiraUrl submit",
+    "[[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "jiraUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "b538441c3784",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "jiraUrl focus",
+    "[[\"notify\"]]",
+    "596909a95ab6",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl submit",
+    "[[\"notify\"]]",
+    "9999a1ac6b5b",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "30501c3ed614",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "gitlabUrl focus",
+    "[[\"notify\"]]",
+    "33ec20de9f17",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "f450e0e4b5af19c45bbf15c2bc427c8079270393d695b0399689c8a009e0c11e",
+    1,
+    null
+   ],
+   [
+    "repo submit",
+    "[[\"notify\"]]",
+    "be836294dc6c",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "repo blur",
+    "[[\"notify\"]]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "repo focus",
+    "[]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstStart submit",
+    "[]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstStart blur",
+    "[[\"notify\"]]",
+    "b01c91f81f38",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstStart focus",
+    "[[\"notify\"]]",
+    "80b9a8ccf459",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "09e62d3c236c973f156147d1d145e4bd7c86658041acb8186574bc9d7bf26724",
+    1,
+    null
+   ],
+   [
+    "firstReview submit",
+    "[]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstReview blur",
+    "[[\"notify\"]]",
+    "1dbe84b59468",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstReview focus",
+    "[[\"notify\"]]",
+    "157b78e7120c",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "eed2858c6bd9fc6433f88ddc76aba8872239a3b2629263761b84e8af8343b9c2",
+    1,
+    null
+   ],
+   [
+    "firstEstimate submit",
+    "[]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstEstimate blur",
+    "[[\"notify\"]]",
+    "55e46455829d",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "firstEstimate focus",
+    "[[\"notify\"]]",
+    "b4c960acd2c3",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "ca30d10333d545cc55d3375ecda5b1c5b104ee5bd8a8b8e3c87de97ed8f90936",
+    1,
+    null
+   ],
+   [
+    "token submit",
+    "[[\"tokens.save\",\"jira\",\"tok-first\"],[\"askRefresh\"],[\"notify\"]]",
+    "2bd76089d039",
+    [
+     "",
+     1,
+     true
+    ],
+    "97c0bc1273b9ad3b08fbfa4c288991c20c035a25ad75ffb0604114aae83f466c",
+    1,
+    null
+   ],
+   [
+    "token blur",
+    "[]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ],
+   [
+    "token focus",
+    "[]",
+    "ed0182a42e62",
+    [
+     "tok-first",
+     0,
+     true
+    ],
+    "4ecea93a202fb5dd43eeba468c84c71a46b2ff9f8232df371e8af6f767b9e0ae",
+    1,
+    null
+   ]
+  ]
+ }
+}

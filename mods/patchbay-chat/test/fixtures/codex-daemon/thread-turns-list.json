@@ -1,0 +1,59 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "herdr-chat-3",
+    "method": "thread/turns/list",
+    "params": {
+      "threadId": "01a1de87-ff4a-7700-93e1-07827b579d34",
+      "limit": 1,
+      "sortDirection": "desc"
+    }
+  },
+  "response": {
+    "id": "herdr-chat-3",
+    "result": {
+      "data": [
+        {
+          "id": "01a1de88-99f8-7642-8ad0-fdbd9e3401b6",
+          "rootTurnId": "01a1de88-99f8-7642-8ad0-fdbd9e3401b6",
+          "items": [
+            {
+              "type": "userMessage",
+              "id": "01a1de88-9db7-7603-b45e-4628d134799c",
+              "clientId": "27fa9e24-17c8-4abc-b54a-06a9af087daf",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<hc from=\"t7r\">Say hi in one word. Do not run any commands.</hc>",
+                  "text_elements": []
+                }
+              ],
+              "startedAtMs": 1794734857657,
+              "completedAtMs": 1794734857657
+            },
+            {
+              "type": "agentMessage",
+              "moderation": null,
+              "id": "msg_00052d81615e1773016af97b0b310887d0ac127f7dbf16f0b7",
+              "text": "Hi!",
+              "phase": "final_answer",
+              "memoryCitation": null,
+              "delivery": null,
+              "questions": null,
+              "startedAtMs": 1794734859461,
+              "completedAtMs": 1794734859658
+            }
+          ],
+          "itemsView": "summary",
+          "status": "completed",
+          "error": null,
+          "startedAt": 1794734856,
+          "completedAt": 1794734859,
+          "durationMs": 3081
+        }
+      ],
+      "nextCursor": null,
+      "backwardsCursor": "{\"requestedThreadId\":\"01a1de87-ff4a-7700-93e1-07827b579d34\",\"rolloutOrdinal\":1,\"includeAnchor\":true,\"scope\":{\"kind\":\"turns\"}}"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Patchbay ports",
+  "overlay": { "kind": "popup", "width": 420, "height": 480 }
+}

@@ -1,0 +1,11 @@
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Cache
+
+  │ Which of these approaches should the cache layer of the session store use when the database is
+  │ slow to answer and the queue keeps growing without any limit at all?
+  ❯ 1. Use Redis with a write-behind queue and a bounded retry budget per key
+       a long explanation of this option that certainly will not fit on one line of a terminal
+       that is only so wide, so it wraps onto a second line
+  +4 more options
+  ↑/↓ to navigate · enter to select · esc to cancel

@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "remoteControl/status/changed",
+    "params": {
+      "status": "disabled",
+      "serverName": "my-mac",
+      "installationId": "00000000-0000-0000-0000-000000000000",
+      "environmentId": null
+    },
+    "emittedAtMs": 1794734859889
+  },
+  "response": {
+    "id": "herdr-chat-2",
+    "result": {
+      "data": [
+        "01a1de87-ff4a-7700-93e1-07827b579d34"
+      ],
+      "nextCursor": null
+    }
+  }
+}

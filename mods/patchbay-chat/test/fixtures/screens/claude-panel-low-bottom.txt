@@ -1,0 +1,16 @@
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask · Cache
+
+  │ Which of these approaches should the cache layer of the session store use when the database is
+  │ slow to answer and the queue keeps growing without any limit at all?
+  ↑ 2. Keep everything in process memory
+       fast
+    3. Write straight through to the database
+       simple
+    4. Do not cache
+       none
+  ❯ 5. Type something else
+  +1 more option
+  ↑/↓ to navigate · enter to submit · ctrl+g to edit in Vim · esc to cancel

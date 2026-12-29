@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+const fs = process.getBuiltinModule("node:fs/promises");
+const fsSync = process.getBuiltinModule("node:fs");
+const os = process.getBuiltinModule("node:os");
+const path = process.getBuiltinModule("node:path");
+const crypto = process.getBuiltinModule("node:crypto");
+const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
+
+const USAGE = `usage: patchbay-report --done|--stuck "<text>"
+  Tell the session that started you, or the coordinator of your world: --done when the work is finished, --stuck when something blocks you.
+  First line: one plain sentence for the owner, in the owner's language, what works now or what is in the way; no hashes, branches or paths.
+  Details below it, at most five short lines. Do not wait for an answer.
+`;
+const STATES = new Map([["--done", "done"], ["--stuck", "stuck"]]);
+const LOOKS_LIKE_AN_OPTION = /^--[a-z-]+$/;
+const DEFAULT_WAIT_MS = 10000;
+const REPORT_TEXT_MAX = 2000;
+
+const POLL_MS = 100;
+
+async function writeAsk(asks, kind, args, at, wait) {
+  const name = `${at}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
+  const ask = { kind, terminal: process.env.HC_TERMINAL_ID || null, pid: process.pid,
+    cwd: process.cwd(), args, at, until: at + wait };
+  const file = path.join(asks, `${name}.json`);
+  await fs.writeFile(`${file}.tmp`, JSON.stringify(ask), { mode: 0o600 });
+  await fs.rename(`${file}.tmp`, file);
+  return name;
+}
+
+async function readAnswer(file) {
+  try { return JSON.parse(await fs.readFile(file, "utf8")); } catch { return null; }
+}
+
+async function waitAnswer(file, until) {
+  for (;;) {
+    const answer = await readAnswer(file);
+    if (answer) return answer;
+    if (Date.now() >= until) return null;
+    await sleep(POLL_MS);
+  }
+}
+
+const removeQuietly = (file) => fs.unlink(file).catch(() => {});
+
+function printAnswer(prefix, answer, wait) {
+  if (!answer) {
+    process.stderr.write(`${prefix}: Patchbay did not answer in ${wait / 1000} s; is the Herdr app with Patchbay running?\n`);
+    process.exitCode = 1;
+    return;
+  }
+  if (answer.ok) {
+    process.stdout.write(`${answer.text}\n`);
+    return;
+  }
+  process.stderr.write(`${prefix}: ${answer.error}\n`);
+  process.exitCode = 1;
+}
+
+async function askWorld(kind, args, prefix, defaultWait) {
+  const home = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
+  const dir = path.join(home, "data", "patchbay");
+  const asks = path.join(dir, "agent-asks");
+  const answers = path.join(dir, "agent-answers");
+  await fs.mkdir(asks, { recursive: true, mode: 0o700 });
+  await fs.mkdir(answers, { recursive: true, mode: 0o700 });
+  const wait = Number(process.env.PATCHBAY_ASK_WAIT_MS) || defaultWait;
+  const at = Date.now();
+  const name = await writeAsk(asks, kind, args, at, wait);
+  const answerFile = path.join(answers, `${name}.json`);
+  const answer = await waitAnswer(answerFile, at + wait);
+  await removeQuietly(answer ? answerFile : path.join(asks, `${name}.json`));
+  printAnswer(prefix, answer, wait);
+}
+
+async function cliMain(kind, prefix, defaultWait, parseRun) {
+  const argv = process.argv.slice(2);
+  if (argv.includes("-h") || argv.includes("--help")) {
+    process.stdout.write(USAGE);
+    return;
+  }
+  const askArgs = await parseRun(argv);
+  if (askArgs === null) {
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  if (askArgs.error) {
+    process.stderr.write(`${prefix}: ${askArgs.error}\n`);
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  await askWorld(kind, askArgs, prefix, defaultWait);
+}
+
+function parseArgs(argv) {
+  const states = argv.filter((arg) => STATES.has(arg)), rest = argv.filter((arg) => !STATES.has(arg));
+  if (states.length > 1) return { error: "give one of --done and --stuck" };
+  const unknown = rest.find((arg) => LOOKS_LIKE_AN_OPTION.test(arg));
+  if (unknown) return { error: `unknown option ${unknown}` };
+  if (rest.length > 1) return { error: "give the text as one quoted argument" };
+  return { args: { text: rest[0] ?? null, state: STATES.get(states[0]) } };
+}
+
+function readText(args) {
+  if (args.text != null) return args.text;
+  if (!process.stdin.isTTY) {
+    try { return fsSync.readFileSync(0, "utf8"); } catch { return ""; }
+  }
+  return "";
+}
+
+function reportRun(argv) {
+  const parsed = parseArgs(argv);
+  if (parsed.error) return parsed;
+  const text = readText(parsed.args);
+  if (!text.trim()) return { error: "the text is empty" };
+  if (text.length > REPORT_TEXT_MAX) return { error: `the text has ${text.length} characters; at most ${REPORT_TEXT_MAX}` };
+  return { text, state: parsed.args.state };
+}
+
+async function main() {
+  await cliMain("report", "patchbay-report", DEFAULT_WAIT_MS, reportRun);
+}
+
+main().catch((e) => {
+  process.stderr.write(`patchbay-report: ${e?.message ?? e}\n`);
+  process.exitCode = 1;
+});

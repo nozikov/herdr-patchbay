@@ -1,0 +1,66 @@
+{
+  "about": "Поиск везде (⌘⇧F), как Search Everywhere в IDEA: одно поле и вкладки «Всё», «Сессии», «Файлы», «История», «Задачи», «Идеи», «Настройки»; Tab и ⇧Tab листают вкладки, ↑↓ выбирают строку, Enter открывает, Esc закрывает. ⌘K открывает его сразу на «Сессиях»; ⌘⇧F в открытом окне переключает «Вне git». Во «Всём» один список по совпадению, у строки значок её вида; справа, где лежит; внизу путь выбранной строки. Файлы ищутся по имени, неточно, в проекте открытой вкладки (во всех его репозиториях, в worktree сессии); по умолчанию только файлы git, «Вне git» добавляет неотслеживаемые и игнорируемые.",
+  "tabs": {
+    "all": "Всё",
+    "sessions": "Сессии",
+    "files": "Файлы",
+    "history": "История",
+    "tasks": "Задачи",
+    "ideas": "Идеи",
+    "settings": "Настройки"
+  },
+  "placeholder": "Искать везде: сессии, файлы, история, задачи, идеи, настройки",
+  "filesPlaceholder": "Искать файлы в {scope}",
+  "wide": "Вне git",
+  "open": "открыть",
+  "empty": "Ничего не найдено",
+  "searching": "Набрано, но источники ещё читаются: «Ищу…», а не «Ничего не найдено».",
+  "failed": "Поиск не закончился (программа не уложилась во время), и показать нечего: «Поиск не сработал».",
+  "noProject": "Откройте сессию проекта, чтобы искать его файлы",
+  "queries": ["", "плотн", "лимит", "квантовый", "loacon"],
+  "files": [
+    { "id": "f1", "repo": "OPC", "path": "src/main/java/com/ashdown/opc/dalford/LoanController.java" },
+    { "id": "f2", "repo": "OPC", "path": "src/main/java/com/ashdown/opc/dalford/DalfordService.java" },
+    { "id": "f3", "repo": "OPC", "path": "src/main/java/com/ashdown/opc/dalford/DalfordClient.java" },
+    { "id": "f4", "repo": "OPC", "path": "src/test/java/com/ashdown/opc/dalford/LoanControllerTest.java" },
+    { "id": "f5", "repo": "OPC", "path": "src/main/resources/db/migration/V42__dalford_points.sql" },
+    { "id": "f6", "repo": "OPC", "path": "src/main/resources/application.yml" },
+    { "id": "f7", "repo": "OPC", "path": "pom.xml" },
+    { "id": "f8", "repo": "SVC", "path": "src/main/java/com/ashdown/svc/session/SessionController.java" },
+    { "id": "f9", "repo": "SVC", "path": "src/main/java/com/ashdown/svc/session/SessionService.java" },
+    { "id": "f10", "repo": "SVC", "path": "src/main/resources/application.yml" },
+    { "id": "f11", "repo": "SVC", "path": "pom.xml" },
+    { "id": "f12", "repo": "OPC", "path": "target/classes/com/ashdown/opc/dalford/LoanController.class", "outside": true },
+    { "id": "f13", "repo": "OPC", "path": "dalford-notes.md", "outside": true },
+    { "id": "f14", "repo": "OPC", "path": ".env.local", "outside": true },
+    { "id": "f15", "repo": "SVC", "path": "target/svc-1.4.0.jar", "outside": true }
+  ],
+  "history": [
+    { "id": "h1", "title": "Плотность строк в доске задач", "sub": "Сделай строки доски ниже, как в «Плотной»", "project": "herdr-patchbay", "when": "вчера" },
+    { "id": "h2", "title": "Лимиты тарифов в отчёте", "sub": "Посчитай, где упираемся в лимит по тарифу", "project": "patrons", "when": "2 дня" },
+    { "id": "h3", "title": "Ретраи в prints-gateway", "sub": "Почему падает второй ретрай на таймауте", "project": "prints-gateway", "when": "3 дня" },
+    { "id": "h4", "title": "Схема индексов каталога", "sub": "Нарисуй, какие индексы нужны для поиска", "project": "backend", "when": "неделя" },
+    { "id": "h5", "title": "Тёмная тема для окна портов", "sub": "Окно портов в тёмной теме слишком контрастное", "project": "herdr-patchbay", "when": "неделя" }
+  ],
+  "tasks": [
+    { "id": "k1", "key": "HRD-41", "title": "Плотность чата как у боковой панели", "sub": "В работе · ветка feature/HRD-41", "project": "herdr-patchbay" },
+    { "id": "k2", "key": "AB-2028", "title": "Лимиты книг на руках", "sub": "Ревью · MR !482", "project": "patrons" },
+    { "id": "k3", "key": "AB-2040", "title": "Абонемент Dalford", "sub": "В работе · 2 сессии", "project": "patrons" },
+    { "id": "k4", "key": "EQ-318", "title": "Импорт каталога ночью", "sub": "К выполнению", "project": "backend" }
+  ],
+  "ideas": [
+    { "id": "i1", "title": "Плотность по проекту, а не на всё приложение", "sub": "Записано 26.11 из сессии «Ревью PR #482»", "project": "herdr-patchbay" },
+    { "id": "i2", "title": "Показывать лимиты агента в строке статуса", "sub": "Записано 24.11", "project": "herdr-patchbay" },
+    { "id": "i3", "title": "Сводка по выдачам за неделю", "sub": "Записано 20.11", "project": "patrons" }
+  ],
+  "note": {
+    "all": "Вкладка «Всё», ничего не набрано: живые сессии (ждущие сверху), потом недавняя история. Справа серым, где это лежит; внизу путь выбранной строки.",
+    "query": "Набрано «плотн»: одним списком всё, что подошло, у строки значок её вида. Настройка «Плотность» — справа «Настройки › Основные», Enter откроет настройки на этой строке.",
+    "files": "Вкладка «Файлы», окно открыто из сессии проекта patrons в worktree: ищем в worktree сессии и во втором репозитории проекта, это сказано в поле. Набрано «loacon»: буквы по порядку в имени, как в IDEA. Справа папка и репозиторий, внизу полный путь; Enter откроет файл в панели «Файлы».",
+    "files_wide": "Включено «Вне git» (или ⌘⇧F ещё раз): к файлам git добавились неотслеживаемые и игнорируемые, например собранный target.",
+    "files_none": "Окно открыто не из проекта (шелл или пустая вкладка): искать файлы негде.",
+    "settings": "Вкладка «Настройки»: каждая настройка отдельной строкой, ищется и по названию, и по подписи. Enter открывает окно настроек на разделе, прокручивает к строке и подсвечивает её.",
+    "sessions": "Вкладка «Сессии» (⌘K открывает окно сразу на ней): живые сессии всех миров, ждущие сверху, у строки значок агента; справа проект, внизу папка сессии. Enter переходит во вкладку сессии.",
+    "empty": "Набрано то, чего нигде нет."
+  }
+}

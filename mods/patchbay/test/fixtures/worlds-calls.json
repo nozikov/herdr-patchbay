@@ -1,0 +1,8347 @@
+{
+ "none": {
+  "calls": "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+  "count": 47,
+  "ids": [
+   "pb-w-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Add world",
+   "No worlds yet. Add one, then its projects"
+  ],
+  "svgs": [],
+  "handlers": [
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "a00dc198e8fa",
+    "031c88eef8f508dbe40c2533202cff13247d954aed4ffeb718cf6fa9dc51c43c",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"]]",
+    "244022b4182b",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "071693f46339",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "bb80822ac399",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "4094126c3f08",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "b3b24fdda931",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "cbc9321dbd4b",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "be3037c39548",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "e5a0e55e71ed",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "1c0b0a7dd0eb",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "841140b047c0",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "a3afda949e78",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "89d44d036ea8",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "06664b47a44c",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "55f135388c0d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "00397576e002",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "2454e274771c",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "af63bcc903b0",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "566b4bc441b7",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "a16eed42241d",
+    "f2618bb5f8623d84e0dd293d49e44e43806e7bf18bc00d5862d0192ac868642e",
+    0,
+    null
+   ]
+  ]
+ },
+ "plain": {
+  "calls": "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+  "count": 623,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "d48f67e49397",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "c279577f2a2e",
+    "704b19b5c6e5386de299b0cbc1d2aaf13ee028ffd7581b5a233a66af5ae3fcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "38a15dc1cf14",
+    "0b2e1b72af7bac922d1c9c2b2f50b929d3b85dbbccf5152cc9a5cfd1f737b4d8",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "38a15dc1cf14",
+    "8cde6695a80f8d27a77a99651399ee3476190f10d75469ec45f1dfee6dc11442",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "38a15dc1cf14",
+    "bad607d6dc73f00216f48cebb35c6afe202c75ded8cda473a5932a99caa61997",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "38a15dc1cf14",
+    "5115a51f7cf907dadfded1955a0241a0fcc3af1a9ac0faff0b308738e5b4a736",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "38a15dc1cf14",
+    "9606833d880b9e7cd224f3bdf8104b398b1bb5632c44056677c7fd8824f59ae2",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "38a15dc1cf14",
+    "5a5da5382dd5f2af431b1fafcdf4f977b0e69fa9a3db77958f2912a239f72a78",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "38a15dc1cf14",
+    "76c1198383cfe96b01c92fbadc9ff55fa4ff6748cfc462de65965dd685d586f3",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "38a15dc1cf14",
+    "9ef4cbef9243110dfb68510d003ce2ef5b93f32fe655abab738aeadb0f8f0692",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "38a15dc1cf14",
+    "fa66332bfd50dd02de9273f9a1d4c3ab5115fc4216753f2d470121e69ca9a41b",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "38a15dc1cf14",
+    "6077cd09f030628c2034897d9c2e3c7ea0bbd997e80b7cbf85d2adb707b07c9f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "38a15dc1cf14",
+    "e1630cd4ced6289b9a6a5e4f9fdee3324cefcdfcb44dca7d0aeaa6ec8682ae68",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "e20a94e920e9",
+    "deb05b3a9b004a0bf9324cc77a4c5d6cd4863f8de513dd84e66f4eed7ed3ab2e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "38a15dc1cf14",
+    "0616f3efdaf3f3d1b80690183adc3add4cbc342f170f6369760560a9b6a3f041",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "48134bbbb96f",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "54a40894201d",
+    "79cf40a665e55fb66da66763e7f789367339ea19eec70ea4847628dd79e01bab",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "dbf1ddb5cbac",
+    "48fd23c2581dfbe9f8e6dad680062094cf6e600edc653966ae081bff10c4fa7b",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "da0e1c52a6a7",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "f70f584f2d65",
+    "ac124a5de931d93238d671bdd16c276f5d87b65529e1178af0c86b67b21d48a2",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "2e479b303ade",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "91c96f47547f",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "f06397bdaf99",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "65cae8b4198a",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "ab52bbb33ebf",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "c592e0908def",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "55f888ad3fbe",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "703072f6fd85",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "73878ca53183",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "1edfe8296764",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "3a463e7ffb2c",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "d56e27b1a1ef",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "4d1cedd45433",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "1edfe8296764",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "1835a10a3fcb",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "dd80faa5df9a",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "e20a94e920e9",
+    "deb05b3a9b004a0bf9324cc77a4c5d6cd4863f8de513dd84e66f4eed7ed3ab2e",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "1af1c484cfae",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "3fcef6f753ec",
+    "890aca240be6796b3f776cd179df4fc1f74f68ad210214045391ccbfbc68a3e1",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "38a15dc1cf14",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    0,
+    null
+   ]
+  ]
+ },
+ "plain-ru": {
+  "calls": "3ab5b5fb8931ed676d1642d0d6026ba4560edfbd0b6b13a5cddbd1452b657c3e",
+  "count": 623,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Миры",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Добавить мир",
+   "Удалить",
+   "Мир",
+   "Название",
+   "Цвет канала",
+   "Выбрать файл…",
+   "Картинка",
+   "PNG, JPG, WebP, GIF, ICO или SVG",
+   "Найти",
+   "Картинка с сайта",
+   "Возьмём самую чёткую иконку",
+   "Свёрнут по умолчанию",
+   "Удалить мир",
+   "Только мир без проектов",
+   "Проекты",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Добавить проект"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": []
+ },
+ "own-world": {
+  "calls": "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+  "count": 559,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Projects",
+   "Add project"
+  ],
+  "svgs": [],
+  "handlers": []
+ },
+ "own-confirm": {
+  "calls": "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+  "count": 590,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete-yes",
+   "pb-w-delete-no",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete Own?",
+   "Delete",
+   "Cancel",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Folder not found",
+   "Delete world",
+   "Projects",
+   "Add project"
+  ],
+  "svgs": [],
+  "handlers": [
+   [
+    "click pb-w-sh",
+    "[[\"notify\"]]",
+    "4da6223b04cf",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "766a857ca45c",
+    "1a3fef462bb3cf31331f9bac187c5781f8ce7b9348e6779804881b6d6fa9de77",
+    1,
+    null
+   ],
+   [
+    "click pb-w-delete-yes",
+    "[[\"save\",\"e1c4f56c33\",631],[\"drop\",null]]",
+    "864d5d916972",
+    "74ba2ee5d23ad216d7cadbdb713d384e3031e94b559b0974f7084570c2675df5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-delete-no",
+    "[[\"notify\"]]",
+    "5bd6798841c7",
+    "7aba9b8e736026e1c89b87800bacba819757bcf970dd2d221304415ecae1769c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"3011d1e169\",721]]",
+    "9a8777d02b7a",
+    "2a9ae51c144901cb73420ace4bcc965bfade1e2c896509f993709d2625e608bd",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"b2900edb0a\",722]]",
+    "9a8777d02b7a",
+    "f78320601122fee4d902732f2076cb32df454325e3defe33d6f0a28160f9830c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"1d09087f56\",722]]",
+    "9a8777d02b7a",
+    "e0ceb22a9721a9526625f87dd22588b8d1121e38575da9bb1aca56d8f34f872d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"08d14f10dc\",722]]",
+    "9a8777d02b7a",
+    "16808c84af9596610c8591c70fe1d9a8c741133584844b84378f4f07640cd43d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"1f4aafc954\",723]]",
+    "9a8777d02b7a",
+    "27084030f0b5fdf94ee13ab57711b1431df8f4f7b4e73a4a9bd7023267b3eb81",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"556ca3f793\",723]]",
+    "9a8777d02b7a",
+    "e079671b2051b7956437337493efefeda30036b6af5a9c783e1726bc268d16a1",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"05b4110c35\",723]]",
+    "9a8777d02b7a",
+    "3c225975a20dc878c3c9226fd37a9bae647950afe43653450ebcef92ba1da8e0",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"c586b08530\",723]]",
+    "9a8777d02b7a",
+    "8200fae0a3b5cdb9d74e7474ea7e8613ff545a3ceb3b1b867aab12d68d5810f1",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"40ee5bdcbb\",723]]",
+    "9a8777d02b7a",
+    "73578a55e8b2ea7323bc5159d4356d7f9c7964a0741205dd8b8a54fc9c204c28",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"f5895e61ab\",723]]",
+    "9a8777d02b7a",
+    "1051edfcf760593b9363683eb340dcbb30d5473ec69282b56e9a2c2bfa74f1a9",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-305",
+    "[[\"save\",\"d326388334\",723]]",
+    "9a8777d02b7a",
+    "38f13b10acbb38f7728cd18ea5f534c4c2e8b74b975ae9a7c4c8e92bee03ac80",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "9cc1ef9c6f15",
+    "6c05835bf05dbaa560ca8aaadc60799417e7f78d1226b1eec615e88fdcb47c7c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"3765e0d1cf\",748]]",
+    "9a8777d02b7a",
+    "9a411f5a546bf130b47ac7bd4d35750200a03d3b16adf657f8d7570ae6b36890",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "1964801d2960",
+    "06c6fa3e195d25ca3b48d857eca2c42cbffbc0518afd6cd6b8049b1cd997c65d",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "4fcfdd4442cc",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "3f60c43e9529",
+    "25bb1ddd6ef10f0793204a741107f630839b1510e548ed8db3b00ea17322815b",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "3b0530f7bf51",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "20716c8b7db5",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "722eff237405",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "32cd05cf72af",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "31f558795d6d",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "cba113be4320",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "c73b50862b8d",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "a47805689ebc",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "5a25bcdea906",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "609384345486",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "e7e97a818d38",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "7de46b5044c9",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "4c328c3bcbc3",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "609384345486",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "194b2abe238f",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "6d050bc2129c",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "9cc1ef9c6f15",
+    "6c05835bf05dbaa560ca8aaadc60799417e7f78d1226b1eec615e88fdcb47c7c",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "817ba97cb79d",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "4a4989e22d98",
+    "40ae58d74317870baa320e9e6914f1cbe17971431aa9941b95fc1db6467f5f18",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "9a8777d02b7a",
+    "ea53b05257a62ed49da7a293bd6d3bace462fd1dc7559e3a40cd26a4a191f02b",
+    0,
+    null
+   ]
+  ]
+ },
+ "world-errors": {
+  "calls": "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+  "count": 661,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete-yes",
+   "pb-w-delete-no",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete Ashdown?",
+   "Delete",
+   "Cancel",
+   "World",
+   "Enter a name",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Folder not found",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "34aca7f6d216",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "c279577f2a2e",
+    "704b19b5c6e5386de299b0cbc1d2aaf13ee028ffd7581b5a233a66af5ae3fcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-delete-yes",
+    "[[\"save-error\",\"settings.worlds.err.hasProjects\"],[\"notify\"]]",
+    "fe6d1620ac9b",
+    "59875bb5fe58c3ee19633a8b564adb67b4b68acd47b287e855545a5113a706bd",
+    1,
+    null
+   ],
+   [
+    "click pb-w-delete-no",
+    "[[\"notify\"]]",
+    "cebbb29e1d47",
+    "f73825a5ee2235e204643e6a40b457a26ec49be055fbb09c19ae4d2651b63801",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "a0b5d3559291",
+    "a703cb888d7be60adaba4f17e1e048f350f6412eccc60f4914daa183bf61b1e0",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "a0b5d3559291",
+    "b0fcf808743f6ea1c9d458723a413bca2f2403b031eefb209942d7053392b58a",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "a0b5d3559291",
+    "6a856701de38d907a06023c4588b0c5320905e4390be6c367d7a0475d68d0ed5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "a0b5d3559291",
+    "ede20e72551e3b43471ec87641b4c6ebcce5370e9b4f1b650c5d5817cb8c6342",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "a0b5d3559291",
+    "16ec454c5a82e1532e443ae3fea62c98ae83e16363cc39ad45eb90b46959ebf6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "a0b5d3559291",
+    "26509c0c62b5d9cc1e24013f7ce0679859dab8f1cbb4ceaeffc3898d37ca5d42",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "a0b5d3559291",
+    "689bd55830d4f63cac3373edd140bd6b206c2f25373384fe7af496f15764a1c4",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "a0b5d3559291",
+    "bdfac05d50131fbed1cc9b43f50f8d2e6db7904c5baaf9656528d80b62cadfe2",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "a0b5d3559291",
+    "6592c5bcf6878ee36822887888e79851f133f7447de62cbaf3680e00cf31f0eb",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "a0b5d3559291",
+    "3ab06732c88a770919cb00c0ba8075868741982ba9a26ca7adeff6f63c9dfb0f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "a0b5d3559291",
+    "4485619a03d9eb6884553fc6e2ed4f2f7200e06c174ca477243cf562cd52f859",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "ff58ad4c7e03",
+    "57c9fd513f3a9ee1f287b63a038648f27590382df0ef20b58c60be5f42cdd08f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "a0b5d3559291",
+    "37a10eec1344503fc73ab13875a766858d8f662255d2e0a9da16b93f4bec976f",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "9b3db7fbddb9",
+    "ea8ab30fa3611788cbba71eaed53bae63b016dada950e7cccff0e42fd164c0cb",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "4729887b5c23",
+    "49e81eb50deac18aad6c81c2bb426314b38c04af8c7e6945fdb6b82e688d2c43",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "dbf1ddb5cbac",
+    "48fd23c2581dfbe9f8e6dad680062094cf6e600edc653966ae081bff10c4fa7b",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "33e40b27c284",
+    "541e436010f052f1b5584bf070031076ebe85f5bf0d390104429e5943728ad15",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "ec337976c2e0",
+    "541e436010f052f1b5584bf070031076ebe85f5bf0d390104429e5943728ad15",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "48448148eab2",
+    "873bc2b02d522fcb72e5d60d020986ea7557aa9a7c32b28b2bc5f9018134191d",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "0a98e04639fe",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "1e6d96d71348",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "5169a0e78d24",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "46bd4cf10908",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "01066eaa16fd",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "817d0f19310a",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "58a0e43ed40a",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "be0876b823a7",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "fcab254888a3",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "b8f3d9aec56a",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "67a9493ad141",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "018a17847949",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "41964fb73831",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "b8f3d9aec56a",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "650c3454728a",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "d6a81c12e2ff",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "ff58ad4c7e03",
+    "57c9fd513f3a9ee1f287b63a038648f27590382df0ef20b58c60be5f42cdd08f",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "8f3662e03a4e",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "fd93361579e1",
+    "a3cd2ba8a7ed12a478663f72d7cd33c4d844dab5c2117bb6df9f913e53ab3772",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "a0b5d3559291",
+    "683bb5ed8f360e391c81e97e910e365a1485401eacbf400879c4a72854771287",
+    0,
+    null
+   ]
+  ]
+ },
+ "open": {
+  "calls": "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+  "count": 1165,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Name",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Type",
+   "patrons-SVC",
+   "other",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "~/wt",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "9aa655b16fb1",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "4138f8491e81",
+    "da50c9a540ffaf701162c45a309f0e6bbf0ab08172a57ae87f06d1f6129c83f8",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "cc79bef70457",
+    "7032d7608ecc6fa50828a221213c9074f9773a98c7c73e9467f12f521e556e01",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "cc79bef70457",
+    "e5323079acfddaebb09961a79dc0efd49536c850cb5c11b1b48323e4030133df",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "cc79bef70457",
+    "0b6f7dc8473698ee960e81c37bc32bf7f351890387bf5049f0c15f92d43896c0",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "cc79bef70457",
+    "9e34c26eeabaa4c70a388668cc678a33a9f6630b3263d55d97396ba4a7850b1f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "cc79bef70457",
+    "9be12296621b9efcf7f431c5c436a2ce383c1a405e3d6fbefc510f5a08425522",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "cc79bef70457",
+    "5be45a3492bd491ebda02740b722b6562b14816e228c230f22e9b1d926417dbf",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "cc79bef70457",
+    "69c4699504fb710e9972e2caf1db8e36ea923466771d5e72f862bbc979828ca4",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "cc79bef70457",
+    "e750340bee51625c38bc6ecca36edb9959056ee46125e76f0e21a503adc9dcb9",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "cc79bef70457",
+    "24475b7e7c937367b0680c7f68e53479e87fd1caf4f433ca224659cf2240370c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "cc79bef70457",
+    "b31247156850822c3661930ec7abedefcd7118ae5846e195b000dba598053ce3",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "cc79bef70457",
+    "785a86ce0693a27d6b52ce8a7ba692145c6dc6189682f430f901771598ea9e47",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "b6913ddebe88",
+    "d3769736847b92846f1a212125210d5ad11225c092d3efda23fc9d29384add94",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "cc79bef70457",
+    "ac7a170548d94d734e05da35eb76431cbe849613e992563c4fa71acf4d7faadd",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "7dd5c1116ec4",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"3282be4210\",709],[\"notify\"]]",
+    "e8ab50169c61",
+    "5fefd6d6d36051a0d0d87380c7edf4f35d5e3cb8a329e0d45504e70429ed5905",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type",
+    "[[\"notify\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-0",
+    "[[\"save\",\"e14dc098a8\",681]]",
+    "cc79bef70457",
+    "68227ac24217f8350f073c11718cc27aef6216a1e151e9db66ddd19db2e459ef",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-1",
+    "[[\"save\",\"29213d17ee\",698]]",
+    "cc79bef70457",
+    "59c8f06291396ec91c2f4eb84816b97372f790ed2b53233e75d0fc79cc0f9aef",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"ea597dfa6a\",747],[\"notify\"]]",
+    "cc79bef70457",
+    "f30a3877576b65e1233490e87f504f48db917e0a407bca057b8dfc072ba02eb9",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-x-0",
+    "[[\"save\",\"5897e4e8f0\",693]]",
+    "cc79bef70457",
+    "98bebbfdafb91ef5f9c3d87ab8acd5eec173f1463c896b1629ee788cea274b43",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"a7a9b4150b\",747],[\"notify\"]]",
+    "cc79bef70457",
+    "6f6a6bc2694c85da978e4cc3bbe6bdcfd6c19fa292aa2f3e6be756036faf11c2",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktrees",
+    "[[\"worktrees\",\"patrons\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-default",
+    "[[\"save\",\"54d961ff3f\",691]]",
+    "cc79bef70457",
+    "303d7236ba12e1c6bab6889eb71df592b495e7c4dee5faf2cc8a92fab8bfb628",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-auto",
+    "[[\"save\",\"f913adf277\",721]]",
+    "cc79bef70457",
+    "c0029c9623adb6cfd9b6cda1b9dafb38d3705554f51d319c736ec2042cf72c7e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-never",
+    "[[\"save\",\"4a36c45172\",722]]",
+    "cc79bef70457",
+    "46cc5a32ff96e0ccae1404d25f563564aa004d5cc94bd01aa0b8a94f6a2b5b1e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove",
+    "[[\"notify\"]]",
+    "420307cb94cc",
+    "687f15cf4fbd36316c941d30f2478ed3cb6aa52226a53251b1d86d228dd1b18d",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "230b756bb7d3",
+    "79cf40a665e55fb66da66763e7f789367339ea19eec70ea4847628dd79e01bab",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "bb5326af995a",
+    "a649b2ec4514fb08a926f6ae1e17d3387eda9e18cf711f826c03c93985f70108",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "d23f474c34b9",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "ff4083442c83",
+    "7c64eb62654a06849a4d81000c6e67755da40fb747c44c358179fadad6eba13c",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[[\"notify\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "6632fae79ba1",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "c219bb7f2c05",
+    "7403371bb569a4e8cbd7e40e4973ec854658ec692930db93ba50336511f7e819",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[[\"notify\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "3ba5435c8b9f",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "557fd00d7493",
+    "2dc36c1c609371bf45ba9b44d474f04adf7efb390097c87ae3bd447f993e6d0f",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[[\"notify\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "6c3b7873650d",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "1e1614ace95c",
+    "ea99feb5e22235bf52fb191879f9645cfd1123ed28aa0bb697c6a41134d145fa",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "29eee8965cbf",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "d06a5bf962d0",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "c5ae5abdaa32",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "817d0a62c519",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "6e8e78422c1d",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "8856f4cad502",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "d586b13640a7",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "817d0a62c519",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "fdf7bdf8fe80",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "4663018e9efb",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "b6913ddebe88",
+    "d3769736847b92846f1a212125210d5ad11225c092d3efda23fc9d29384add94",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "af53a8b6abad",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "4170beb74fb0",
+    "355173daf67fb5772fe64543a82ada380cbe4cb13977b448e01cdb600b64a562",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    0,
+    null
+   ]
+  ]
+ },
+ "open-ru": {
+  "calls": "6b9dc095ed2c5b8c841b6e88e92b6408ef36fdf2652a5451b54ddb3dc55ee60e",
+  "count": 1165,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Миры",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Добавить мир",
+   "Удалить",
+   "Мир",
+   "Название",
+   "Цвет канала",
+   "Выбрать файл…",
+   "Картинка",
+   "PNG, JPG, WebP, GIF, ICO или SVG",
+   "Найти",
+   "Картинка с сайта",
+   "Возьмём самую чёткую иконку",
+   "Свёрнут по умолчанию",
+   "Удалить мир",
+   "Только мир без проектов",
+   "Проекты",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Название",
+   "Выбрать…",
+   "Папка",
+   "Код · работа",
+   "Тип",
+   "patrons-SVC",
+   "other",
+   "Второй репозиторий",
+   "Его ветка, MR и файлы видны в этом же проекте",
+   "~/wt",
+   "Папки worktree",
+   "Сессии из этих папок относятся к проекту",
+   "Базовая ветка",
+   "От неё создаются новые worktree; пусто — ветка по умолчанию в origin",
+   "Список worktree…",
+   "Уборка worktree",
+   "Какие можно убрать, а в каких есть что потерять",
+   "Как везде",
+   "Авто",
+   "Всегда",
+   "Никогда",
+   "Группировать сессии по задаче",
+   "Удалить",
+   "Удалить проект",
+   "Его сессии окажутся в «Другом». Файлы не трогаются",
+   "site",
+   "~/site",
+   "Добавить проект"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": []
+ },
+ "open-missing": {
+  "calls": "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+  "count": 1170,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Folder not found",
+   "Name",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Type",
+   "patrons-SVC",
+   "other",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "~/wt",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "282d39920695",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "5956b27db233",
+    "094455f6c3e769ae2a3f6fe15de946bfc32d5133485db51967202954dc6eeb10",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "a6c1544c3faa",
+    "3461ad8e96eb615f174baec258d113045aada737890730426d119d3783507278",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "a6c1544c3faa",
+    "96916d05ac97a27b47ad59f83b588a535532a8d36a09a93ac46012586c7596ca",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "a6c1544c3faa",
+    "f517d3158f80f5b0976e0aa24a4e1ecc454bb1e003c3e7fc0980ded5a4bfbaf1",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "a6c1544c3faa",
+    "5592bf2c57cfbdde0e05651e0d6b80d2bc121f845c28bb47d5b8d977b77d62ae",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "a6c1544c3faa",
+    "a13fc749d5da9c9afb62e5e1635bf2f0e413a66244c7e6397cc5bd73aca99da5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "a6c1544c3faa",
+    "0c81400eb3679a3dfc62f50f583a2b2c59b5fa74ca5a5bad5aca3ce509e64724",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "a6c1544c3faa",
+    "a33046a08eb2b05ce9182e5d9252c024d2b86f0497d1fa84b75041301ad78194",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "a6c1544c3faa",
+    "24bf72047d8af7a55d49dc90c79b763e2f5ab973bc9043dd4f953ffd29f382a3",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "a6c1544c3faa",
+    "54552b11f6d43e7c306fa74e91fd743037af2942858f27058f689f566bf3ce67",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "a6c1544c3faa",
+    "ca049c15ab3294d9c16eb832024cd0d6ee02d2d604ed2d7d31bf823f54d81c08",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "a6c1544c3faa",
+    "18feb5d33d1fd9ebb4b8a0a90313dfdb4dd6ca18118a57708a6c36cd43ae0fdb",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "df41076b4163",
+    "6f55c48ac85003318516bddacaf9e585ad2fc23ef9dd66954a01b139fcba48f5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "a6c1544c3faa",
+    "2cd25478349f7bbfba98a9d588f2b24fd56129d5fbcc6c93d3aab23e517b383d",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "79a6c47a2d69",
+    "5ba98f56457d978c3ea745ace546ff6e61b737e58b826584c67a31fdcb36488c",
+    1,
+    null
+   ],
+   [
+    "click pb-p-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"3282be4210\",709],[\"notify\"]]",
+    "42b8fe434d2a",
+    "5fefd6d6d36051a0d0d87380c7edf4f35d5e3cb8a329e0d45504e70429ed5905",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type",
+    "[[\"notify\"]]",
+    "e15d3adf5803",
+    "c405d252c219b6d46259b071567acd0aa8227a59f61947e852c15a92ce6166cc",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-0",
+    "[[\"save\",\"e14dc098a8\",681]]",
+    "a6c1544c3faa",
+    "0adc104b8b4b3bc528351dcf55a7ef550d4c56c42a02bf6c3713c3976d846195",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-1",
+    "[[\"save\",\"29213d17ee\",698]]",
+    "a6c1544c3faa",
+    "d43a16e7237b55b7215c4164db3885eb1ff7b95a854d4f3f8ac0c73332c81aff",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"ea597dfa6a\",747],[\"notify\"]]",
+    "a6c1544c3faa",
+    "4a80c513c3766b96cc044f72db9f308cf85fb2f533ecade6c4a545450e5de04f",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-x-0",
+    "[[\"save\",\"5897e4e8f0\",693]]",
+    "a6c1544c3faa",
+    "ff36271fe79742259ead066c1576e8849ceab2f6ce408c0d6965cf7e7616cc20",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"a7a9b4150b\",747],[\"notify\"]]",
+    "a6c1544c3faa",
+    "7fbae8e9ad36fe135d4fc710ebcb34d1c069f118c9d786a98450e178cad763b0",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktrees",
+    "[[\"worktrees\",\"patrons\"]]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-default",
+    "[[\"save\",\"54d961ff3f\",691]]",
+    "a6c1544c3faa",
+    "a2e0c057ba1ce87e3f0e800b3f933dc8db091717cc6ebcc7181ae582a8ee49ec",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-auto",
+    "[[\"save\",\"f913adf277\",721]]",
+    "a6c1544c3faa",
+    "72727308588ff458948fe3a8634df3be9be77a9b48e7734b7c6aee772f47948d",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-never",
+    "[[\"save\",\"4a36c45172\",722]]",
+    "a6c1544c3faa",
+    "9aa8b3c5a5a98b17d5ac4343adbe099455d149f8666b38ab4ba769c88bc4be33",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove",
+    "[[\"notify\"]]",
+    "35ddba2ddc03",
+    "810a2be7a3f3997fc29ff4663146fcc031bc712c9f332b0f5c9ca67bf30d4b4e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "44b2689d18a4",
+    "ac4c189948b91c8e5814920a809a5cb4d0db771fc42600392cf4e3259c082910",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "03db72651a20",
+    "123b2e8df560fb60753f1db4c45315acbc30a7b147beca1df1fdd3899627326e",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "29a630e28c01",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "110e220a5c1e",
+    "90ffc369d35c0f088cb9079a618888825939352fa81163dc683f88826b86d6ca",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[[\"notify\"]]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "4ead1184f12d",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "5122f4ee0b56",
+    "792d1c18515a43891f0d45dade9b3785bd338ea3142ccf51705d205d877b2090",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[[\"notify\"]]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "2f53bc6cc7bb",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "c15648775454",
+    "e0a6c18f282f64fa48d8e20b8f48faab75bdb90407b2127624ab96885c1688f2",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[[\"notify\"]]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "efee70178878",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "bc45a9751e5c",
+    "4ca93f2e3aad62213a21e3749cc427f40209f17ad4856aa0b7d65aa56d296e95",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "d6652179101a",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "57f89b3a675b",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "3193d1348a6f",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "97edd8c5840e",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "7b91d38f369d",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "0f18c0d52d39",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "c33832a3ac0a",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "97edd8c5840e",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "0a4427afec89",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "d1bcc712af9d",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "df41076b4163",
+    "6f55c48ac85003318516bddacaf9e585ad2fc23ef9dd66954a01b139fcba48f5",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "3c8f40863ae1",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "5c4cacd2da1b",
+    "2b3033040aa82702be49acc0672547104f0ee5f33c05165a9d3d2cb6f6cb460d",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "a6c1544c3faa",
+    "cb7b6f8367bb0e931f0d88fead48ca51f20e7ce68b184a217c48a752934600fa",
+    0,
+    null
+   ]
+  ]
+ },
+ "open-site": {
+  "calls": "79cf40a665e55fb66da66763e7f789367339ea19eec70ea4847628dd79e01bab",
+  "count": 1084,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Name",
+   "Choose…",
+   "Folder",
+   "No git",
+   "Type",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": []
+ },
+ "open-list": {
+  "calls": "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+  "count": 1232,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-type-list",
+   "pb-p-type-code-work",
+   "pb-p-type-code-product",
+   "pb-p-type-no-git",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Name",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Code · work",
+   "Code · product",
+   "No git",
+   "Type",
+   "patrons-SVC",
+   "other",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "~/wt",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "8e400150d23c",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "686314eceb90",
+    "ce5ee61d2989c21afef0559175f6cf5db1e8a43d256d888eb523946ccdc6f65a",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "aaf0f87b4876",
+    "ec5075de08add1a00c13f086c1afe4882d96d8b4b8c57d3045d15c9cc8c5a65f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "aaf0f87b4876",
+    "3275a748326969b94dc827e003b7b05cff2043bc55029a98bf0fac8346e3b2b5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "aaf0f87b4876",
+    "e80acff84bc03ca81edb7863dd31247d261e6302720145f91dc858f7da4a9a36",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "aaf0f87b4876",
+    "b1b15e6515a40f39a4fdfd1919d42fc67265b612bef1fd2c0aadcc8a73756c25",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "aaf0f87b4876",
+    "e1bc80086d1a06467fbf9629951997ac9ca501eca413a01fc2abdeb7f16b4422",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "aaf0f87b4876",
+    "b1f88af1846b281441b66f665c6cc1d14d8bdcc5d92a49eac104e13c962dc01d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "aaf0f87b4876",
+    "9223dc0c5ae07590ecdd137ebdf78afb71b114d86db13c5f5d56ac10a3736d68",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "aaf0f87b4876",
+    "ad6b8156785999d852f90324f09846b725496e57f304f2e5550ddd5d5436ba07",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "aaf0f87b4876",
+    "cb2920a090162414a442d152365a7e2678796a1dfa6a105519555b739367b649",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "aaf0f87b4876",
+    "b54406dd17035f943904dff8760768fbb13733ca8441f9b682ddab98996dae38",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "aaf0f87b4876",
+    "fd457387f7e220606aeccabfdaf76a37e03e8065b7af27739a7c96660ab0dc69",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "208cd813a7c9",
+    "e5bda857d9c4a39bcdc3b38d8ee75d1606e5412111272e581a8a77082884c360",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "aaf0f87b4876",
+    "2d04ce3da55d4aac4b8792fa2fce8d5b56c11b8f3dce40f35cbaa800fedc8256",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "7dd5c1116ec4",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"3282be4210\",709],[\"notify\"]]",
+    "12f35a712d81",
+    "d14a6583804b1aff8520c1d9b19457d5a774c7115ae81d9a41f2c4a4667ce617",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type",
+    "[[\"notify\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type-code-work",
+    "[[\"save\",\"e2c424e63d\",723],[\"notify\"]]",
+    "cc79bef70457",
+    "291c1891e28f3cd06f302d9c0fa3e08cb08a2ae1a78d7677ce510fcceb1ab3b7",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type-code-product",
+    "[[\"save\",\"82d41245d8\",726],[\"notify\"]]",
+    "cc79bef70457",
+    "c0b88d79a37d8bfcea1d803b604297eb158504125de921a54aab615a9c7ea9c8",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type-no-git",
+    "[[\"save\",\"51121a9a19\",720],[\"notify\"]]",
+    "cc79bef70457",
+    "c7242c9a5f433e6239e05afeea892c009f948f4dba6ed78d82bc4f0c3fcc3e48",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-0",
+    "[[\"save\",\"e14dc098a8\",681]]",
+    "aaf0f87b4876",
+    "a8dc7ec04f7e01e187e0320eae69617ad474ab1731110554eabd1e143b5ecb0b",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-1",
+    "[[\"save\",\"29213d17ee\",698]]",
+    "aaf0f87b4876",
+    "85e1831cea045028d65d4a4421e67e16481be5a9fc8163d58501f065d1a6c015",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"ea597dfa6a\",747],[\"notify\"]]",
+    "aaf0f87b4876",
+    "f26af972492d8e711163c0456f4516074e0037ecf7d2ea2f194dd9445e86540c",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-x-0",
+    "[[\"save\",\"5897e4e8f0\",693]]",
+    "aaf0f87b4876",
+    "f5abf9150279ceaca504e30f4c7295b5ee7ce22a7fc0209f89ca7caa352235bc",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"a7a9b4150b\",747],[\"notify\"]]",
+    "aaf0f87b4876",
+    "70ffd785cb0da9432915bcd777afedc0ebc31f915b5d7ecc21737759b88de283",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktrees",
+    "[[\"worktrees\",\"patrons\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-default",
+    "[[\"save\",\"54d961ff3f\",691]]",
+    "aaf0f87b4876",
+    "0e34ba3faf6831b9e89a8ed22014eea87c59e52a46a372184cb2efe1b70c5cba",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-auto",
+    "[[\"save\",\"f913adf277\",721]]",
+    "aaf0f87b4876",
+    "46de3a0bbf743ae504d6fc9616858e22e4599db92ab4b8c4fa41c6a754d69ae2",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-never",
+    "[[\"save\",\"4a36c45172\",722]]",
+    "aaf0f87b4876",
+    "35b411000a42554b5de764041cad6a33b9ed41b01182786228c4ce65d82fc191",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove",
+    "[[\"notify\"]]",
+    "9abc7514606a",
+    "f60be3081fc7c186c75f5416cb6584c911a37407886e64445819f6f901490114",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "230b756bb7d3",
+    "79cf40a665e55fb66da66763e7f789367339ea19eec70ea4847628dd79e01bab",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "c3b6f4d1f750",
+    "9d4513071fcd4f83a58538b02ee455ac56035fda20f88a752ecf0eee4be3ebde",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "a70f07a28f76",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "31693713acbc",
+    "43186de169a7e2a0093c645e49a6dcffc59a5b07498eb4e588388b8225a92e04",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[[\"notify\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "64dac9b1df1b",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "b293424634f5",
+    "33d0bf0e954ffa862d96e2e9d654259350f6d51f2ad55a8fe15f300f99f73074",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[[\"notify\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "12af7a7d0c4d",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "74955b5cacca",
+    "0d5e496f02e6e8337bb66eb88fe515ba4aeb33abd15d2e8e81ad80e7d68dd9fb",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[[\"notify\"]]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "0f9e03fbf5a2",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "f77f94f843d2",
+    "f85c72d7932c993982393071e22001de2c473e0812c47a947960ca74df04e3db",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "77d4deea47de",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "0b54023f59f5",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "62b052064935",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "8f0bf948e70d",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "3269612fc504",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "a86ef150a321",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "ebd2dce92b60",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "8f0bf948e70d",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "aaacde611a3a",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "15c6d36adad8",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "208cd813a7c9",
+    "e5bda857d9c4a39bcdc3b38d8ee75d1606e5412111272e581a8a77082884c360",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "6d1f834ac2dc",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "da7ce049a758",
+    "2526cf10c1721d69f7acf1b2d28211f6bdfbf9f2b565c8aa3805b40f0cae25d7",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "aaf0f87b4876",
+    "55edb8f4beaeeaeb944a3f667f78c8b9030892d858de647b64a7e52f671ebcaa",
+    0,
+    null
+   ]
+  ]
+ },
+ "open-removing": {
+  "calls": "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+  "count": 1196,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove-yes",
+   "pb-p-remove-no",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Name",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Type",
+   "patrons-SVC",
+   "other",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "~/wt",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove patrons?",
+   "Remove",
+   "Cancel",
+   "Folder not found",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "39aed2aa16c1",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "b9fa6e0812c3",
+    "8e81adc7518a07e745c913f210053184bd467a371713a26fb71b3e9aa1e11553",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "363e3482bd55",
+    "fd6608f9acc6aebab28990372ee3bb103c36aa5e5251ae4e7e369eac178e8d44",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "363e3482bd55",
+    "e47e7adafa738288b98904236a33b46a2bf263bfdee6de7b0353afb84bce1506",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "363e3482bd55",
+    "c5d3a217cc9ca6e9a65f459b38271463f16296aca64c649b21f4b8bf9c0c602d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "363e3482bd55",
+    "696b336c21ea52be026b694700aba8ba7704b2125b8ffbd8706d43ea49622bdf",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "363e3482bd55",
+    "25910cf568e3ad51e884223043243750a9020ff0e9347e226ce1c4416b6b963e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "363e3482bd55",
+    "d2a96658266c59835e414798c45b0e5172f894473cc953213bb3cf8dffa6675c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "363e3482bd55",
+    "fc5d89a506f8ce75b97245ac54fd92434f9da7ca1f449617dab4323eb6ff4cf2",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "363e3482bd55",
+    "6fe6ff9c37d30ba9f94dffb2b69c9dd67204ce086ed7db9a4f778843d46b6a92",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "363e3482bd55",
+    "bb5569ae214f413fadb981b2e7993c9c77df11f47e93ae9dac4cdf7583702c6b",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "363e3482bd55",
+    "476352b4da58a4ccb8167d78dfcd90be65a1d3bf3f28b2e1ae8e16bd9b88a9d6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "363e3482bd55",
+    "ee4bce40494a00894e36a27f1a80741bb0bc5a2409abbc802d59af3344d616a7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "ac43ff2a95b6",
+    "94ab3813694f42e70288e20b45a9b9a8c70104d7c335cace0b88e546d7c552ee",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "363e3482bd55",
+    "57f288bc0b23f14678ef928b709f6111ba9a7e87c59bee3499c51cb1e524a383",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "7dd5c1116ec4",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"3282be4210\",709],[\"notify\"]]",
+    "c09a4c8336db",
+    "c529b07a35e3e75049c49fd9c2609b022ccc5c53c113035fa8ee9ece565d214d",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type",
+    "[[\"notify\"]]",
+    "5abef36d3879",
+    "1908569f5f7411bf99fb5f04af87beee4ce53a6e13f097f172bcd9efe184b296",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-0",
+    "[[\"save\",\"e14dc098a8\",681]]",
+    "363e3482bd55",
+    "11590b4d24131613a76bb33cf62a2932de9036ef9cd55c70cfda10fd200a00c4",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-1",
+    "[[\"save\",\"29213d17ee\",698]]",
+    "363e3482bd55",
+    "6222e7e25c54a1107439d10e568b6efe2eb1523b2bc3cdb978a319b215a1c244",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"ea597dfa6a\",747],[\"notify\"]]",
+    "363e3482bd55",
+    "05f1cc6f5447308f05023ad6b7edec8ee45ab023421a6e569a5551ec619b49dc",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-x-0",
+    "[[\"save\",\"5897e4e8f0\",693]]",
+    "363e3482bd55",
+    "b986280944c2a2f793c31203e6718c3ae9587303559233b83d9bb6bdcf75298f",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"a7a9b4150b\",747],[\"notify\"]]",
+    "363e3482bd55",
+    "a0182a7c7502a66ec28314a39ed2626c525278a55021757c9087d906d585e563",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktrees",
+    "[[\"worktrees\",\"patrons\"]]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-default",
+    "[[\"save\",\"54d961ff3f\",691]]",
+    "363e3482bd55",
+    "f11e50895420f7c588432f68b2f8cc9b350903c40200f956d8ad484855e0f510",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-auto",
+    "[[\"save\",\"f913adf277\",721]]",
+    "363e3482bd55",
+    "7cb1ccaf0b6f15f584f5a702e3b7070a427546d8d20ff2c84fb7ba6cc49b98ee",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-never",
+    "[[\"save\",\"4a36c45172\",722]]",
+    "363e3482bd55",
+    "b49031bdd10c8dea1fe5bf37226df0f6f224b94803a5a14c4c8fae21e932f55d",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove-yes",
+    "[[\"save\",\"b7273c36cf\",342]]",
+    "d05ff26b6f76",
+    "96dc1dad4607e38de8ad42692bf012001985d55223ee99853b10b2e16a6e0d73",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove-no",
+    "[[\"notify\"]]",
+    "f9d4e4922149",
+    "9f620ceac8a9f7c723a84f89781c189fe5c7b41be72447c177f3c9b5de23c960",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "230b756bb7d3",
+    "79cf40a665e55fb66da66763e7f789367339ea19eec70ea4847628dd79e01bab",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "c9d20dd9eb3c",
+    "1092b540cc0b65ca3818741b777e531ff088226fd59ab5242319ff5b482bae99",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "fdc3fe96daed",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "74268a6a8e3c",
+    "f85539f9893a9d6fa43a35c48765f2c5a8bf1546cc3fa0af983e959a329e7ae2",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[[\"notify\"]]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "7ecc3e1674dd",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "2414eeaa4552",
+    "826f9fa9dd13158f7fdf1b61d34ee6dee0d17466ea6753878f4bb44999908f93",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[[\"notify\"]]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "44df7d866261",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "b514d0111bc1",
+    "c1233482019305e382e732fc793b16f16a28e2fb0b1c0908272e1897fff75b1c",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[[\"notify\"]]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "a73a729edf0e",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "bd0d5c15ab27",
+    "49002063323ca7cbe9cc036d327b0619e3df1d7fbcb7931c3ec3b6d1401ff05a",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "b9928b9648a4",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "0f3f80293f1e",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "6df2d29f8299",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "9f3186bd5a3c",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "6e82fa2a55d9",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "e190d86d3b44",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "61da01409c19",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "9f3186bd5a3c",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "3b22ce0010b8",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "cd6c89f23400",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "ac43ff2a95b6",
+    "94ab3813694f42e70288e20b45a9b9a8c70104d7c335cace0b88e546d7c552ee",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "9658141740ea",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "756f7feb9659",
+    "3034fdc32d877b0da53939ff2f39f844eaffdcac6f895cae898b4fdec62e1915",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "363e3482bd55",
+    "74e915210b1ccec723e88a8929e0fbc43357c0013323fd172995e1d97ddeac1e",
+    0,
+    null
+   ]
+  ]
+ },
+ "open-errors": {
+  "calls": "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+  "count": 1186,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Enter a name",
+   "Name",
+   "Choose…",
+   "Choose a folder",
+   "Folder",
+   "Code · work",
+   "Type",
+   "patrons-SVC",
+   "other",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "~/wt",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "git won't take this branch name",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "e5ad3b804bf8",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "82485312b1d8",
+    "f43852fddaecc31f7b8d9e224b1fff8c2a07aeb380ec53c46dbd25f79a96bdab",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "b760f6a4aac1",
+    "5e5b315acbb69025083868905bfb46cb929cb8dab65d042fea085509820730b7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "b760f6a4aac1",
+    "70648ba468a034d95751d3fc127386741e159178b7d51b920688bac3ad65e227",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "b760f6a4aac1",
+    "1f2f52516a1519438f9c7613fb049eafad01d6d4db056d8e270921f90a9d5d26",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "b760f6a4aac1",
+    "93da2b46806e12262e62c7d61c68e22405c68f0f0e91e01bc41ee6a510e8aa38",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "b760f6a4aac1",
+    "da86e513a1052f742cb05a373bbecc633c66e565c88b88aa3906e2881e937f31",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "b760f6a4aac1",
+    "323ea421a5e5cccebb1f1a40822c7e673bcb690cfd6767b0bc7cedf709480743",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "b760f6a4aac1",
+    "767320c5a438821afb93a968c29e2cc58a1dbe8f7c975ada224508619e3eca46",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "b760f6a4aac1",
+    "aa83d70dfa12bc889bd801ddf17f0a40049d270625c67668db356a4821479412",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "b760f6a4aac1",
+    "e00be38e298a4b1028f172c38a077ec6b59f08c6569a13073defa4440707e90d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "b760f6a4aac1",
+    "fe826a58036351ad63c326b2296b02590e2a98b2250e2f94555e47eb66c09b1c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "b760f6a4aac1",
+    "515466138457101fe60702cec1953a178a42fd522f00ecb07350ed04bf168716",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "1d28c1cc06ec",
+    "bcadc56c50896fdfdec18744a02f39fb5af0185ea802a69960195c673061111b",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "b760f6a4aac1",
+    "74ff5c07e1370d717ccaa66e59c8c3a4103b25b792922071e1a2b1cb371ece96",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "3608a3d942e2",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"3282be4210\",709],[\"notify\"]]",
+    "1830cf82fcc8",
+    "4ee521e86984f92dce7d0139242c4e8ac96c112c5b3e12a1b8f00675adb64b45",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type",
+    "[[\"notify\"]]",
+    "64889a2cad64",
+    "b0d517040ab30ad69b094238aee7112c6367d76fcf9a7be823f64872c7dce750",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-0",
+    "[[\"save\",\"e14dc098a8\",681]]",
+    "b760f6a4aac1",
+    "5d404b44c9dbc5d8825574c299491206445b9df907ff5041a2b6e1184022590f",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-1",
+    "[[\"save\",\"29213d17ee\",698]]",
+    "b760f6a4aac1",
+    "1c79dad8ea899857f348afa42ea2355e453239a99240b410113b419d53627c33",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"ea597dfa6a\",747],[\"notify\"]]",
+    "b760f6a4aac1",
+    "ed16ebb994a25979baad01843c2f8219e5c59bea088f7b13ddbd04085130b398",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-x-0",
+    "[[\"save\",\"5897e4e8f0\",693]]",
+    "b760f6a4aac1",
+    "27e47b35986d604b83ce7643055dcc7608bdce2251aff071b759e61f3b1f72c6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"a7a9b4150b\",747],[\"notify\"]]",
+    "b760f6a4aac1",
+    "2e249eed00f96483209ce2dd7186f6d98973a1834b3cbe4c8f659191bd56330c",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktrees",
+    "[[\"worktrees\",\"patrons\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-default",
+    "[[\"save\",\"54d961ff3f\",691]]",
+    "b760f6a4aac1",
+    "a36979282bbda7f5a2effa2c7e314054045e8512af09e6b0aa030349bbd7acfa",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-auto",
+    "[[\"save\",\"f913adf277\",721]]",
+    "b760f6a4aac1",
+    "b839164e1d9309f80f133a88dca08e1cd503233435047fb0410faac4bfe466ea",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-never",
+    "[[\"save\",\"4a36c45172\",722]]",
+    "b760f6a4aac1",
+    "39b603db80c5fdfe20f74595eac1fbb6bd687885ba37e9910530db02196e79d7",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove",
+    "[[\"notify\"]]",
+    "26dc114e1262",
+    "15e7503eafd53bc7d9a579b3d284b78f6bc1c68a6f5e9479adf6047aa40117c2",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "23461e7b4705",
+    "690443ac2609521554f0777d1006a00229213593c84fa0b523a2c2dc518222e5",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "3d95a4e3da70",
+    "ffd74004cb9370aa43785ea41b051912a4e4a4ba14c4c4cbd787d09427e28c95",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "243f28f9344a",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "181f9a3d0a7f",
+    "7ea9aefb0228b528435cb890c2ebf6badac0cb5ae933b65cf0af5c97b0ea6794",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[[\"notify\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "8677f3cd03b2",
+    "1359b10562296c1a10258f429f62b655f917746d8feddab2620267b09ca45bef",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[[\"notify\"],[\"isFolder\",\"~/gone\"],[\"notify\"]]",
+    "313f0fd5faca",
+    "3d27c60f2415ec0cbe519d90fcdadff6b22dfc26a0325f7a52d05b2acd0f59ef",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"],[\"isFolder\",\"~/gone\"],[\"notify\"],[\"notify\"]]",
+    "cb6300bf7211",
+    "69f493f50da6ab16a615ce0802bfb2cf8519694ebca856bf7a9cba9e21ff7585",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[[\"notify\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "ccec05a0152f",
+    "7c1e624506f5af0d1f650f27bd560c7cdf3ababc2bf5c50298566024c79ef1cd",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "d9b645056076",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "ff5f133d795d",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "941d48e470ac",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "3c85b31ce1d2",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "ae7283b2b9f0",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "c42f3d88930e",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "85e764cc5a23",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "3c85b31ce1d2",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "fd8036f50baf",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "90a526e96cba",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "1d28c1cc06ec",
+    "bcadc56c50896fdfdec18744a02f39fb5af0185ea802a69960195c673061111b",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "c4a7e9f4387a",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "a6c6e46301db",
+    "cb1a2745920adc0261ad183e4d33d372ab55823426a8f54d2529cf958c84980b",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "b760f6a4aac1",
+    "f83452c7c311a67b38423d968b03b1501e234e5c877d7836904cc3ef4e221b2e",
+    0,
+    null
+   ]
+  ]
+ },
+ "open-typed": {
+  "calls": "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+  "count": 1171,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-name",
+   "pb-p-folder",
+   "pb-p-choose",
+   "pb-p-type",
+   "pb-p-type-pop",
+   "pb-p-repos",
+   "pb-p-repos-x-0",
+   "pb-p-repos-x-1",
+   "pb-p-repos-add",
+   "pb-p-worktreeRoots",
+   "pb-p-worktreeRoots-x-0",
+   "pb-p-worktreeRoots-add",
+   "pb-p-base",
+   "pb-p-worktrees",
+   "pb-p-grouping",
+   "pb-p-grouping-default",
+   "pb-p-grouping-auto",
+   "pb-p-grouping-always",
+   "pb-p-grouping-never",
+   "pb-p-remove",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "Name",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Type",
+   "patrons-SVC",
+   "other",
+   "Second repository",
+   "Its branch, MR and files show in the same project",
+   "~/wt",
+   "Worktree folders",
+   "Sessions from these folders belong to this project",
+   "Base branch",
+   "New worktrees start from it; empty: origin's default branch",
+   "Worktree list…",
+   "Worktree cleanup",
+   "Which can go and which hold work you would lose",
+   "Default",
+   "Auto",
+   "Always",
+   "Never",
+   "Group sessions by task",
+   "Remove",
+   "Remove project",
+   "Its sessions then show under Other. Files stay",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "2fb1cd8683fe",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "063f1faa8e0c",
+    "f43852fddaecc31f7b8d9e224b1fff8c2a07aeb380ec53c46dbd25f79a96bdab",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "f9992719bb48",
+    "7cf3d6cc94cfedb42851be101182980d403785d1e26d4276e5f596e0cfd01471",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "f9992719bb48",
+    "dea86c1cdef913e2c5df1b322ad39c6f9f1b57caa6582585cac9ebb50ae24643",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "f9992719bb48",
+    "d043c0756ff3a08ae7009091d2ae630fe4ceede582a4c085f77e04f241d3b6ff",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "f9992719bb48",
+    "2373abf67d7ee1446ea1da3c2387165bdfc675c1b206db7cc6d37cef02812d78",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "f9992719bb48",
+    "771e4f634ccb757a398a0822f1e53ff2cf16dd0e7204c72ec8658c3e33d7b8c2",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "f9992719bb48",
+    "3da6ea570f9463668a9fdf7e64231e3cf438461ade35acd6f05e949b0806dae5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "f9992719bb48",
+    "2638e74930caa0f7d48116e2eec77a8deb8e5692dff54ef721892a56ef730b67",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "f9992719bb48",
+    "181524a3b5103d6f6129589c43f55bcb70a2347332e65098241de1f8d4daf393",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "f9992719bb48",
+    "ff111afd3bd9f25ee68d325d744fa5b2ff21b82b0d84f88456c78778829b09aa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "f9992719bb48",
+    "3c16b219b7ce223de07308f284523f736e19e3ae0957d9ac8a743f2a68d34415",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "f9992719bb48",
+    "7703ea7f6ed0ddc0b83494ea6e27c7e1d15af6311d797ede780a760bb4572689",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "d8edfe8c7a13",
+    "4c9eaa393f466826a2bc5cc99d61fb1884f9d6742962d62d1e69daa07ddfe523",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "f9992719bb48",
+    "4720cf8ba17f36275e7e626003355a91fbcfe44f2e522b04c7bb2a4edd5c0d8a",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "7ff39c9de1fa",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"3282be4210\",709],[\"notify\"]]",
+    "e59cb6c0218f",
+    "050277d18ef46d2057eee835ad020a40636250f5bd128420893df58f7a04f0c4",
+    1,
+    null
+   ],
+   [
+    "click pb-p-type",
+    "[[\"notify\"]]",
+    "ff9da5e9c476",
+    "22c77705d51b65585a86073ec4e623fb1aa58493eb719c7069867b276efef5b5",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-0",
+    "[[\"save\",\"e14dc098a8\",681]]",
+    "f9992719bb48",
+    "76a072916fabf6b8a1c9a7efb95958832c794a21f3d6ea10d45b13ac5f57e0a1",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-x-1",
+    "[[\"save\",\"29213d17ee\",698]]",
+    "f9992719bb48",
+    "2c1677a61bab1be43e6a8ae1f892d9e8ee8f3b104829f8e1a91ee3e24781489a",
+    1,
+    null
+   ],
+   [
+    "click pb-p-repos-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"ea597dfa6a\",747],[\"notify\"]]",
+    "f9992719bb48",
+    "f26c0ff0d81493b3ab33d5c0ec220d1f76cbf3e12abd8d15901bc0c9aba38843",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-x-0",
+    "[[\"save\",\"5897e4e8f0\",693]]",
+    "f9992719bb48",
+    "8d0c6ec8df9318468a451c59e903606210d1ebb8a109361bf84a7ef8d4ea77b9",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktreeRoots-add",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"save\",\"a7a9b4150b\",747],[\"notify\"]]",
+    "f9992719bb48",
+    "d92f46f4046bbd5e7c3600d9682c07777b442c6bf0eba8a176bc7e86ef5a9f98",
+    1,
+    null
+   ],
+   [
+    "click pb-p-worktrees",
+    "[[\"worktrees\",\"patrons\"]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-default",
+    "[[\"save\",\"54d961ff3f\",691]]",
+    "f9992719bb48",
+    "43afd6621c73a23d595bff82a9be6720e623a5bfd220817302a56e28cac445bd",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-auto",
+    "[[\"save\",\"f913adf277\",721]]",
+    "f9992719bb48",
+    "8ee546921fd5d6e2c2bbed212378ad0c3360f240c606b1af30b9bcffdb114dd0",
+    1,
+    null
+   ],
+   [
+    "click pb-p-grouping-never",
+    "[[\"save\",\"4a36c45172\",722]]",
+    "f9992719bb48",
+    "3412a68860873932c47b1f895506a8aad03fec716c7e9e666fb13ad2cfe5196c",
+    1,
+    null
+   ],
+   [
+    "click pb-p-remove",
+    "[[\"notify\"]]",
+    "6a2d4d27d676",
+    "573f50c8496031b173a928974d5306132394acf1ab4a2be2f6332f1db1ad37c8",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "3b7936c72e04",
+    "690443ac2609521554f0777d1006a00229213593c84fa0b523a2c2dc518222e5",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "c7a6b4ce3fd1",
+    "ffd74004cb9370aa43785ea41b051912a4e4a4ba14c4c4cbd787d09427e28c95",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "047d9ae12298",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "54df57e05bf6",
+    "6817711bd17274498aec8f69d617fb351cb2e6455f102e37ec02c300d5fcabe0",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[[\"notify\"],[\"save\",\"05489f8192\",721]]",
+    "f9992719bb48",
+    "8b462fffc1829674bf8b8bdf60fc706ffe0d1ce4f02ef8d8a0eb172eccf0ae4e",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"],[\"save\",\"05489f8192\",721],[\"notify\"]]",
+    "71f6843c84c5",
+    "f31403631cb84d6eb38a49a83c03dfb878e39360e7e11e37040b4b5deedcc8f1",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[[\"notify\"],[\"isFolder\",\"~/site\"],[\"notify\"],[\"save\",\"00e846eba0\",707]]",
+    "4a548d94bbc1",
+    "15cf1247e09c7cbdc912d048e2044fe2eca41c11bb3f5715bf283dfd26ee3807",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"],[\"isFolder\",\"~/site\"],[\"notify\"],[\"notify\"],[\"save\",\"00e846eba0\",707]]",
+    "8e6abea5dc36",
+    "bd085a5be6cb2f316b10b54b91137fc04b1d970c2fd685bfaa97a48650847cd5",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[[\"notify\"],[\"save\",\"a1fc8f015d\",688]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"],[\"save\",\"a1fc8f015d\",688],[\"notify\"]]",
+    "5ed44b0642c7",
+    "986ed21409f5f21b189f9043e01a96492637551bd7f300a0881e01f3b06ce6d9",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "cc6de4c05a13",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "6998e966bc35",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "557383d36c3b",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "e06fe7025a83",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "bd258ba247fd",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "4cd928613e38",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "9ad34d7fb2ca",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "e06fe7025a83",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "3512444f0b20",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "f233c93c9488",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "d8edfe8c7a13",
+    "4c9eaa393f466826a2bc5cc99d61fb1884f9d6742962d62d1e69daa07ddfe523",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "95547d1c6494",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "d3448ce2b9db",
+    "1a826c25fb859555aaa5d8aa9fe1bfd5e8b9c4c58fb02c71542146e36c16c82c",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "f9992719bb48",
+    "9e5291cb5122d59d3668669b8fcf47f75db917658577c7403f59c425a44da9b8",
+    0,
+    null
+   ]
+  ]
+ },
+ "add-world": {
+  "calls": "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+  "count": 669,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-new",
+   "pb-w-new-add",
+   "pb-w-new-cancel",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Enter a name",
+   "Add",
+   "Cancel",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "660a71591756",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-new-add",
+    "[[\"notify\"],[\"save\",\"5aa3cd4f1f\",831]]",
+    "c621edddb2ef",
+    "f0db218855c8550f80bca6c96f5961abd012ae1609130250a8898f500f4899bc",
+    1,
+    null
+   ],
+   [
+    "click pb-w-new-cancel",
+    "[[\"notify\"]]",
+    "fcaac76e873f",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "128d1edc9b94",
+    "d9add3aba0d92544a5bbeae5f681265be853cff805ac081725810ffb3498ef00",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "128d1edc9b94",
+    "5d16146b841bd798416f914ce59a5f1360ce18ace980601f184140097c7ff4b9",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "128d1edc9b94",
+    "14d87e6c44eecba8665bc350915187a16fd0ede514226adf281c57dc53263803",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "128d1edc9b94",
+    "f125299cd307906b262201e2c5062a1ec838713796199c59b8423feb9f99cb1f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "128d1edc9b94",
+    "f582bcf841f01eef0f4acbf916988defeecbdc3c354d025c59b1edabee0ca583",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "128d1edc9b94",
+    "a77017e85d283f83ee563be964be43b3896a14ffd09288931108f1428c3cb717",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "128d1edc9b94",
+    "15576837e4b0027fd9f1d555c14b02e0e9b3b8c7e568635fe9ac86c15af4d3d7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "128d1edc9b94",
+    "c90ff86feaffbb363de41a8972000d2b7117638549efae9a604364eb110d44f7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "128d1edc9b94",
+    "01ba68d5448a8f4fa1f04b3145607aa89a71ba1abf27c4be5d2baad2712cfc30",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "128d1edc9b94",
+    "90e963bb9d8a1c4de82c42bfecbb5d6ea68900be8f8261a78569e2df4aa243be",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "128d1edc9b94",
+    "88a66897c2ba107136cd0fc01b3608fffb5d42c986345c6aa2c9bf5c11df182c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "155deaec8187",
+    "578ee6ebd4fa5f901e5927bc29d5dc02682f56d0bbd2e18216396685f106a058",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "128d1edc9b94",
+    "7aa34c1cdf24fea3c570924a0cb942380b903f4316ab4680c46d941f441ed07b",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "0b72e6ab8b4d",
+    "e97f2827bf4d36e3d1c2decb47a018575897d6189b1cf57bb9cc97e22c7abf35",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "fd3a40f0de1d",
+    "9b4d384d1f9290d3f26f56990c284c66b11afcedf4e5d0b09625de93a30da23e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "c2f4a03cf2e8",
+    "48fd23c2581dfbe9f8e6dad680062094cf6e600edc653966ae081bff10c4fa7b",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "530de9c5ff24",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "b2fb3da8172d",
+    "0f3d44b7e067031f9f317f5bcd87a1c6507ba5faeae87c6bf1663a5ea8ed2f22",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "956eddf67597",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "e684c58895c7",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "fc6f8c7c80a9",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "8e5a814bf32a",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "9fbf48f25695",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "b238af9103fd",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"],[\"save\",\"5aa3cd4f1f\",831]]",
+    "c621edddb2ef",
+    "f0db218855c8550f80bca6c96f5961abd012ae1609130250a8898f500f4899bc",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "b065c37929d9",
+    "3a84e15af3e598b233f42a64d449a0b1a5d09ab3f94892f66f0ff7c3b816e492",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "1ec8c1809a9c",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "aff55de3728d",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "d1b459731510",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "14db044a6e85",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "1ec8c1809a9c",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "f4c196034f47",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "e017ff5eff56",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "155deaec8187",
+    "578ee6ebd4fa5f901e5927bc29d5dc02682f56d0bbd2e18216396685f106a058",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "9cba6fabe17d",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "5878cea79e24",
+    "312fdeb3205928d56953a62e03039b3123f4ff2b17517ffcd57806a8aae1514b",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "128d1edc9b94",
+    "b53b352c418c43c755494fc86ec8727cf9fba1e35b5f851d322cb4ae5e9898e5",
+    0,
+    null
+   ]
+  ]
+ },
+ "add-world-ok": {
+  "calls": "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+  "count": 664,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-new",
+   "pb-w-new-add",
+   "pb-w-new-cancel",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-add"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add",
+   "Cancel",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Add project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "660a71591756",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-new-add",
+    "[[\"notify\"],[\"save\",\"5aa3cd4f1f\",831]]",
+    "c621edddb2ef",
+    "f0db218855c8550f80bca6c96f5961abd012ae1609130250a8898f500f4899bc",
+    1,
+    null
+   ],
+   [
+    "click pb-w-new-cancel",
+    "[[\"notify\"]]",
+    "fcaac76e873f",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "0fc0d2bcfd3d",
+    "f7b00c3ffca8e27b33c7495ac7c0a1c02fbff89fa3622f504d38cd7ea641b0f6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "0fc0d2bcfd3d",
+    "fc24fe58f7001a29f43e31b361d849a4008704e466c0d45a9c715387b5272214",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "0fc0d2bcfd3d",
+    "93ac0f0ba6581a569496f671b0a6491a0e96aca6ec22994a35b00f7e18437e00",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "0fc0d2bcfd3d",
+    "f06900aba6bc09757c7a4b9428e5baf5a55fda53ce8add0839dc7efa949acd00",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "0fc0d2bcfd3d",
+    "d85acde47dceb78e6d3342bfec0d4a1296ab0589cbedf87b2d633907a5132828",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "0fc0d2bcfd3d",
+    "5947b7dc6769402ed80a5548157598582950f9efdc92e872b5b14454ee221c07",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "0fc0d2bcfd3d",
+    "a77570701a773943e5b35362244c4f8d047626b58571b5f426a92c5e0293c9a9",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "0fc0d2bcfd3d",
+    "92d82c559d4062b91de1a8f453ed8466a8bc0da7db1fca745fab6eeac4afa749",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "0fc0d2bcfd3d",
+    "ed3b6d120282a07111ea882743cb21085fe205b74568f8c5a55dee89ef635e6b",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "0fc0d2bcfd3d",
+    "313841cbbffa83e3b74bd1e6722cb34097e85e2c127dfcc4e8649c92630733b4",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "0fc0d2bcfd3d",
+    "448c1e0c516e11bfebf224dd37279d20946c63612bad6e86f6a8295c8826fa9e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "68b2ea333d15",
+    "bf418066d3cb9591c4333695e9c4d3e4cb25ee3409fbd81640484fa6015a641c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "0fc0d2bcfd3d",
+    "b3b70bb4590d672145ae667357680149caa6f8037f9a2adc72d680e8978d34cf",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "8882166ff714",
+    "5aad878a42879035e93b24bb330356e69eda9a26ba736a0428ac1be4228969f6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "cf7e8706a0ef",
+    "788655f167f6f22c79dd3e9f91a981aa003f3a6fcc93e91d0a51ec721542e330",
+    1,
+    null
+   ],
+   [
+    "click pb-p-add",
+    "[[\"notify\"]]",
+    "c2f4a03cf2e8",
+    "48fd23c2581dfbe9f8e6dad680062094cf6e600edc653966ae081bff10c4fa7b",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "1c63913cef41",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "caa0bd3fa7f6",
+    "58ac804a2e98143d99ed5b243137f114d5c331ffbd9c5db84191e042cfb1e914",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "66cc5ea40725",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "905d4796659d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "0d02705e882d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "f751f398c0a9",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "226fe424669a",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "357bb00f5dff",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"],[\"save\",\"5aa3cd4f1f\",831]]",
+    "c621edddb2ef",
+    "f0db218855c8550f80bca6c96f5961abd012ae1609130250a8898f500f4899bc",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "b1c23189b708",
+    "704b19b5c6e5386de299b0cbc1d2aaf13ee028ffd7581b5a233a66af5ae3fcaa",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"notify\"]]",
+    "e0b7be6018b7",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "8e2e9010ef6b",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "86c418fae6e9",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "4acad8b5aed7",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"notify\"]]",
+    "e0b7be6018b7",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "8c051adb511e",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "ac7301517222",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "68b2ea333d15",
+    "bf418066d3cb9591c4333695e9c4d3e4cb25ee3409fbd81640484fa6015a641c",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "bb65c70b14ad",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "16a94f7ae6be",
+    "9db9e935b8cf41c245701536e2f4fb32884f4a1fa7177cd59e217f691e7fc41f",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "0fc0d2bcfd3d",
+    "c39371ab4cba4e31049edd72539f08005065c1e25b1eb04d70b13064d5b7444e",
+    0,
+    null
+   ]
+  ]
+ },
+ "add-project": {
+  "calls": "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+  "count": 855,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-new-name",
+   "pb-p-new-id",
+   "pb-p-new-choose",
+   "pb-p-new-type",
+   "pb-p-new-type-code-work",
+   "pb-p-new-type-code-product",
+   "pb-p-new-type-no-git",
+   "pb-p-new-add",
+   "pb-p-new-cancel"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Name",
+   "ID",
+   "Made from the name. Can't be changed later",
+   "~/site",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Code · product",
+   "No git",
+   "Type",
+   "Add",
+   "Cancel"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "27bc6e5f99b4",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "0a633a2bd58d",
+    "704b19b5c6e5386de299b0cbc1d2aaf13ee028ffd7581b5a233a66af5ae3fcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "4ad178a8fe68",
+    "c03ec44528a3c158dbb3c69e67605b52c56939cbebfadca799399b2d46ebfa11",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "4ad178a8fe68",
+    "aa47d70c1d5ce14e3b6ccd4906dbc824e4edd2a6ecc918904dc6a090e623624a",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "4ad178a8fe68",
+    "cd9d9acba857ef372c9eff27c81ca51732ac906b0932e6a6fef223a6c6ffa2b6",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "4ad178a8fe68",
+    "c1f07fc8efd28ffe7d41861c9c0906862dc93dd51b33d223d06b0623349d9555",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "4ad178a8fe68",
+    "a6866860cb77e27eacd9cdb21579a96c05b810a6d8c736d332f112a7c4bd9466",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "4ad178a8fe68",
+    "f1906d922e5af53c0202cb51af2d84ca4644c3e44d9e88db0c230bc9c0c1174e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "4ad178a8fe68",
+    "532eb8a107a906de387bd21801a9822208f7d92235b445a2418119a3f4af28af",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "4ad178a8fe68",
+    "a32e2dc2f2a9f5262d63979d6d871d0f3d91af0dbfd71b70eedc3201e877a688",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "4ad178a8fe68",
+    "d9b10caad2746a75bc863e215ee8a6db94e530ec04ba7d5549f2a4fbc4234d0c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "4ad178a8fe68",
+    "20be41ca70185a5643b3676d9b8566637aef25e18675ba7b5800308894026949",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "4ad178a8fe68",
+    "4d7690ee63d02dd5b2f359ca44596836c3b6eaec8a421d4b4a5533041e3c13b7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "0fb8ef91b2c6",
+    "8899c7699423bf345837b908cf17c53158bfb4081117e62e724e0ed460ba8f7d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "4ad178a8fe68",
+    "a297dfee777f603d2ed958c5108ed11e11b592c0f815d60ee1f3be7f2446e787",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "f6c7ed52c6a1",
+    "36071a8701db12ef81b3c19c6ba68ca37e8a5bd7d46b96b31089127afb56e1c9",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "ae407c1070b2",
+    "efdf8212b01c69a019dde0e095264d4e9ea467a0e0e204a230414ae785a8f54f",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"notify\"]]",
+    "5251e77688f4",
+    "d3fd143b70230c1f3ba45052e10a34da557e86ce10f42d8f0ba29e27bb2312f6",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-type-code-work",
+    "[[\"notify\"]]",
+    "401385331a2a",
+    "1cd872aaddfd80101c702d7a22de8dc0c857a5c9a047ea149b34b764475571de",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-type-code-product",
+    "[[\"notify\"]]",
+    "59354ac51655",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-add",
+    "[[\"isFolder\",\"~/site\"],[\"notify\"]]",
+    "4b922bc9e440",
+    "4cfeaaed55f66d68de2171bffbec9ebed35f12e71005e7b26d16ca79dbf64240",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-cancel",
+    "[[\"notify\"]]",
+    "6e8981cefa64",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "a2f397076f51",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "4c41ffd59079",
+    "9c40791af7f6c062afde8523402c747784cf5a9aa6d63f1f3f549a5e1a015946",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "4595791fd0c7",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "405f21a0c383",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "a236f4b4657f",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "500c32dc9d91",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "f2fb734be5a1",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "69746b74dff3",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "e99248cd5157",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "641341bd136b",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "916b798ad969",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"isFolder\",\"~/site\"],[\"notify\"]]",
+    "4b922bc9e440",
+    "4cfeaaed55f66d68de2171bffbec9ebed35f12e71005e7b26d16ca79dbf64240",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "9c1a7ddf94e9",
+    "6343df74fa627a45052a5225ded307de4376954d63fc49752128aa66ba6dbea3",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"isFolder\",\"~/site\"],[\"notify\"]]",
+    "4b922bc9e440",
+    "4cfeaaed55f66d68de2171bffbec9ebed35f12e71005e7b26d16ca79dbf64240",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "8355fe0bf7b7",
+    "459a875c9ad6cf30d5b65adda32bf7ed2148ebc0ab5e66e83a773c7b373cfd38",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "0fb8ef91b2c6",
+    "8899c7699423bf345837b908cf17c53158bfb4081117e62e724e0ed460ba8f7d",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "ce8f3e83d961",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "dd2f4a0dada4",
+    "265d4f5606112f1dc840454540146e2496347c676b7bd7a2917bcabd6a9292b5",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "4ad178a8fe68",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    0,
+    null
+   ]
+  ]
+ },
+ "add-project-errors": {
+  "calls": "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+  "count": 870,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-new-name",
+   "pb-p-new-id",
+   "pb-p-new-choose",
+   "pb-p-new-type",
+   "pb-p-new-type-code-work",
+   "pb-p-new-type-code-product",
+   "pb-p-new-type-no-git",
+   "pb-p-new-add",
+   "pb-p-new-cancel"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Enter a name",
+   "Name",
+   "Another project has this ID",
+   "ID",
+   "Made from the name. Can't be changed later",
+   "~/gone",
+   "Choose…",
+   "Choose a folder",
+   "Folder",
+   "Code · work",
+   "Code · product",
+   "No git",
+   "Type",
+   "Add",
+   "Cancel"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "7608bc5030c3",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "3d5e81479963",
+    "704b19b5c6e5386de299b0cbc1d2aaf13ee028ffd7581b5a233a66af5ae3fcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "13ad00566d9a",
+    "5c705b6367c566375af58e9a79a312acb07f4c524f8591897153bde424c7ed83",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "13ad00566d9a",
+    "e065864f353ca1a2bd4a3fe2225955249f749d9e02573800efa06443b5f77016",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "13ad00566d9a",
+    "4b55ebaf9d0160c8824997913db2809336df3ebcabe7d5975e2e7c5c2550ed0d",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "13ad00566d9a",
+    "d85f1433f73a2d85fcf4a1464f25dc74c1ce222d674ec76e4896c947410e5d2a",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "13ad00566d9a",
+    "3d0b933d9b110ed2b060fc18891f868f1b6bef57fd84eada5e3a201b1ad27e16",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "13ad00566d9a",
+    "2f7eabf1f0d8a1cc567a652af51665f9baa675f770d04d3507387941c8e4e40e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "13ad00566d9a",
+    "4ada02f13e68517e787e77d5560ccc111a6d7c7872d9e5a74737d1174ec9a43f",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "13ad00566d9a",
+    "f545c0412fd8020f31f7477b7fd921f810ad04ad2f633fac6a4df5b385e48c58",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "13ad00566d9a",
+    "4077480016d6779e2f538e3e0a7bb16dccb4ae822f61054e51fef155a4c4e320",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "13ad00566d9a",
+    "3dcdea894f44703e00006ab715f3c03ef1945d047c52941c19ccf244ed766ed0",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "13ad00566d9a",
+    "31431982951481a756df5e473faec264920b134a949041120b0ba04aa397accd",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "28083a1c07f8",
+    "b0740fb71fccf0863fc32ef36b53d45302012ca74e59bc71cbfe384ad7b78381",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "13ad00566d9a",
+    "9d5fd39f5ef228a17788c937159145584487a65191d6f338211b84a4576cfcee",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "629e08289957",
+    "8232b40f074511ff15f7f9943ee3332821a352b7466beaa64abc2d770b74cfdd",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "f28c86718849",
+    "6512e2ad2a0ae88ba9b92575322dd0d140e0d82579cfbeb254505c3bcb1a71aa",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"notify\"]]",
+    "986661e00123",
+    "480e14cb4ebb026220a366c57d8c69922198a0c354666db36c0797b69aa6b69f",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-type-code-work",
+    "[[\"notify\"]]",
+    "43674b1b453e",
+    "b9b3a2cf647c25e8f286679cfcb01780ee8b21bf0afa42332933702368762b1c",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-type-no-git",
+    "[[\"notify\"]]",
+    "6fcf6e119d0c",
+    "240ac618e942c70a083478c15e627fed3cbaddf3ad01668ffc3d229b8caab376",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-add",
+    "[[\"isFolder\",\"~/gone\"],[\"notify\"]]",
+    "30b26fddfc8e",
+    "a3fe63b3f7d619d8b26b856e9ba47595b4aff678e8038dd9314fb88771ecaabe",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-cancel",
+    "[[\"notify\"]]",
+    "b157c5350caa",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "2a89f2c014ee",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "3546a14a0584",
+    "86fee1eae8b577c3e1a32fe1125480ec52b1c65862a7efa55f33af70eed8d095",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "0bd2211d86f7",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "2d917094e3ba",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "f2a285ea8a5e",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "395cb03037fc",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "c33290831f0e",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "8aab200ea97b",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "01d63877bd8c",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "6d2f7612e2de",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "daab61411def",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"isFolder\",\"~/gone\"],[\"notify\"]]",
+    "30b26fddfc8e",
+    "a3fe63b3f7d619d8b26b856e9ba47595b4aff678e8038dd9314fb88771ecaabe",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "ac892e79f00e",
+    "c2ceb79e97b02651f6f4b51c6474f7e87d6ef865516926317fdea4f893133f4f",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"isFolder\",\"~/gone\"],[\"notify\"]]",
+    "30b26fddfc8e",
+    "a3fe63b3f7d619d8b26b856e9ba47595b4aff678e8038dd9314fb88771ecaabe",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "6ad87ca7d675",
+    "0e7b97c395301179e336877e597a8ea86b699b27a5bd7bad4e5abe52d481ec1f",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "28083a1c07f8",
+    "b0740fb71fccf0863fc32ef36b53d45302012ca74e59bc71cbfe384ad7b78381",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "5dcb16f79c91",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "540e8c5712c6",
+    "c035ed80a1440ded51b677a908693863066a93c346da941c0ae2d3140e52d6ca",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "13ad00566d9a",
+    "c9781233331af44d5d806a64d9237ad7613ac439bf59f20a73a6f4f66f3112db",
+    0,
+    null
+   ]
+  ]
+ },
+ "add-project-ok": {
+  "calls": "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+  "count": 855,
+  "ids": [
+   "pb-w-sh",
+   "pb-w-own",
+   "pb-w-add",
+   "pb-w-delete",
+   "pb-w-name",
+   "pb-w-hue",
+   "pb-w-hue-5",
+   "pb-w-hue-35",
+   "pb-w-hue-65",
+   "pb-w-hue-95",
+   "pb-w-hue-125",
+   "pb-w-hue-155",
+   "pb-w-hue-185",
+   "pb-w-hue-210",
+   "pb-w-hue-250",
+   "pb-w-hue-275",
+   "pb-w-hue-305",
+   "pb-w-hue-335",
+   "pb-w-pic-file",
+   "pb-w-site",
+   "pb-w-site-find",
+   "pb-w-collapsed",
+   "pb-p-patrons",
+   "pb-p-site",
+   "pb-p-new-name",
+   "pb-p-new-id",
+   "pb-p-new-choose",
+   "pb-p-new-type",
+   "pb-p-new-type-code-work",
+   "pb-p-new-type-code-product",
+   "pb-p-new-type-no-git",
+   "pb-p-new-add",
+   "pb-p-new-cancel"
+  ],
+  "texts": [
+   "Worlds",
+   "Ashdown",
+   "2",
+   "Own",
+   "0",
+   "Add world",
+   "Delete",
+   "World",
+   "Name",
+   "Channel color",
+   "Choose a file…",
+   "Picture",
+   "PNG, JPG, WebP, GIF, ICO or SVG",
+   "Find",
+   "Picture from a site",
+   "Takes its sharpest icon",
+   "Collapsed by default",
+   "Delete world",
+   "Only a world without projects",
+   "Projects",
+   "patrons",
+   "~/IdeaProjects/patrons",
+   "site",
+   "~/site",
+   "Name",
+   "ID",
+   "Made from the name. Can't be changed later",
+   "~/site",
+   "Choose…",
+   "Folder",
+   "Code · work",
+   "Code · product",
+   "No git",
+   "Type",
+   "Add",
+   "Cancel"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg"
+  ],
+  "handlers": [
+   [
+    "click pb-w-own",
+    "[[\"notify\"]]",
+    "8b4613e731c0",
+    "e4a92239a0cbe1001d65b4331781028995c119adea994885fb487289bdd4ba3c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-add",
+    "[[\"notify\"]]",
+    "306e7c4a96b2",
+    "704b19b5c6e5386de299b0cbc1d2aaf13ee028ffd7581b5a233a66af5ae3fcaa",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-5",
+    "[[\"save\",\"53d6a6a791\",721]]",
+    "7fa27e6e0362",
+    "13bf488ec6cbefb0131f4d5ea1c7aa019011755b78d961fc8f46a1dd3137f7c2",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-35",
+    "[[\"save\",\"6a9b2d383d\",722]]",
+    "7fa27e6e0362",
+    "78ae21abeabed3d0fca8ecd4d66030682289773cdaf3182bcf1365912268ecf7",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-65",
+    "[[\"save\",\"a8ebad2b9f\",722]]",
+    "7fa27e6e0362",
+    "3ab667dbd981d63acef8563b30a8f98a28185662e0f54fc7c7975b4a591b69e3",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-95",
+    "[[\"save\",\"c761008148\",722]]",
+    "7fa27e6e0362",
+    "8a8f5de6f27964f70b372c6786c0fb25ade3cfd6511d1f0909c155df3e290d9c",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-125",
+    "[[\"save\",\"c48e9d9cfe\",723]]",
+    "7fa27e6e0362",
+    "58bbc479a825e05c85668fba37ba955f9c7aadabb495865a929f6d18d7f752c8",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-155",
+    "[[\"save\",\"6368c40665\",723]]",
+    "7fa27e6e0362",
+    "f2ef53df16b250cab4ae1d6a7889e1c403374f683f9d7ebc51667b8eaeb4148e",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-185",
+    "[[\"save\",\"ea0ca66e58\",723]]",
+    "7fa27e6e0362",
+    "52aae3621e68dc4a47909034f8e84abb0899f0f01031d421e8a6a2363cc14a11",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-210",
+    "[[\"save\",\"b86ae8a61e\",723]]",
+    "7fa27e6e0362",
+    "3635c4e1781edc405133756a74577c434cb0057b84c089533b75d394ddfd9284",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-250",
+    "[[\"save\",\"716f2ea557\",723]]",
+    "7fa27e6e0362",
+    "bc95daca91228898ad558101a88a8de81ab20aaee79dc8c791644bcbc41b8527",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-275",
+    "[[\"save\",\"e2579bc0a5\",723]]",
+    "7fa27e6e0362",
+    "5edcd8d3a96771ddc7cefeb327796ffc584c659f0b159f45d5c9ff9a2153dc7a",
+    1,
+    null
+   ],
+   [
+    "click pb-w-hue-335",
+    "[[\"save\",\"a7c54d3f15\",723]]",
+    "7fa27e6e0362",
+    "1ed57ae9c49d52ea2708b7be6a3ee30d390b645247843c88d38cb43038e7a0d4",
+    1,
+    null
+   ],
+   [
+    "click pb-w-pic-file",
+    "[[\"pick\",\"Choose\"]]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    1,
+    null
+   ],
+   [
+    "click pb-w-site-find",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "561cbcacd663",
+    "4bbb96e578817df97fa2beca83cf4f17a25aea6c4cd751b0b43f1cb9cb8e5c75",
+    1,
+    null
+   ],
+   [
+    "click pb-w-collapsed",
+    "[[\"save\",\"7d1894ab1f\",748]]",
+    "7fa27e6e0362",
+    "0b5abad703c9c8e212f43947be2bd1cb6cb25e1d61b94bee6cd94af9dfa73f96",
+    1,
+    null
+   ],
+   [
+    "click pb-p-patrons",
+    "[[\"notify\"]]",
+    "ef105ff1ff82",
+    "5c2b5e18f723d4e8f10ceb94e402e2df71ae6acfe7171ec3477c57647f757873",
+    1,
+    null
+   ],
+   [
+    "click pb-p-site",
+    "[[\"notify\"]]",
+    "9b4b20641902",
+    "e6bde4b045224ecec4b5468859118eeb749d717506bc97cdc9a1df0675b43bba",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-choose",
+    "[[\"pickFolder\",\"Choose a folder\"],[\"notify\"]]",
+    "fdcae1177f89",
+    "629b360cb8eda89a8e7967581d04b83e297957d9df540b8021567804f9c15047",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-type-code-work",
+    "[[\"notify\"]]",
+    "bfaf6ee3eaac",
+    "1cd872aaddfd80101c702d7a22de8dc0c857a5c9a047ea149b34b764475571de",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-type-no-git",
+    "[[\"notify\"]]",
+    "dc07e98e03a4",
+    "9c85ad1c5118b4b5d6aa1558b2ffb0e8f8cd5adf08496260aa6cda34c186a264",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-add",
+    "[[\"isFolder\",\"~/site\"],[\"save\",\"fe2e18efc4\",867],[\"notify\"]]",
+    "4873c16a70ea",
+    "c75311d67526fc9d8e30111907a5fbfe8ecf2eb353f30b55ffcfa1e3058bab1e",
+    1,
+    null
+   ],
+   [
+    "click pb-p-new-cancel",
+    "[[\"notify\"]]",
+    "b445f4edd204",
+    "471c50325a3ee47c7f28b0ea815ae6f5ba7fa32d8418e94e28141a62ab6e7ca6",
+    1,
+    null
+   ],
+   [
+    "worldName submit",
+    "[[\"notify\"]]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "worldName blur",
+    "[[\"notify\"],[\"notify\"]]",
+    "88a808b338ed",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "worldName focus",
+    "[[\"notify\"]]",
+    "da4104eba62f",
+    "1fbee058df4afb982aade63327a601fe06ea308fdc6cd6097e735b5c6bbdb544",
+    0,
+    null
+   ],
+   [
+    "worldName change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "projectName submit",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "projectName blur",
+    "[[\"notify\"]]",
+    "d52a50ebdefc",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "projectName focus",
+    "[[\"notify\"]]",
+    "d6bf41feabf1",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "projectName change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "folder submit",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "folder blur",
+    "[[\"notify\"]]",
+    "1aebbd3ddc20",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "folder focus",
+    "[[\"notify\"]]",
+    "0fbe7088aa44",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "folder change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "baseBranch submit",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "baseBranch blur",
+    "[[\"notify\"]]",
+    "66af6dea4fda",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "baseBranch focus",
+    "[[\"notify\"]]",
+    "c078f3bf19b4",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "baseBranch change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newWorld submit",
+    "[[\"notify\"]]",
+    "847d78566036",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newWorld blur",
+    "[[\"notify\"]]",
+    "fd7479c80fd8",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newWorld focus",
+    "[[\"notify\"]]",
+    "1eed28548c57",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newWorld change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newName submit",
+    "[[\"isFolder\",\"~/site\"],[\"save\",\"fe2e18efc4\",867],[\"notify\"]]",
+    "4873c16a70ea",
+    "c75311d67526fc9d8e30111907a5fbfe8ecf2eb353f30b55ffcfa1e3058bab1e",
+    0,
+    null
+   ],
+   [
+    "newName blur",
+    "[[\"notify\"]]",
+    "b5d7ea6ce352",
+    "b2a41b519324ba82aa1c3bec24f9fa32205b22eee25ded128bd4b1533c596433",
+    0,
+    null
+   ],
+   [
+    "newName focus",
+    "[[\"notify\"]]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newName change",
+    "[[\"notify\"]]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newId submit",
+    "[[\"isFolder\",\"~/site\"],[\"save\",\"fe2e18efc4\",867],[\"notify\"]]",
+    "4873c16a70ea",
+    "c75311d67526fc9d8e30111907a5fbfe8ecf2eb353f30b55ffcfa1e3058bab1e",
+    0,
+    null
+   ],
+   [
+    "newId blur",
+    "[[\"notify\"]]",
+    "69b036a6d7c3",
+    "fef5ed6e879b201b191f5fdab41d7da3cb8d885b024d101845ee8953165694a6",
+    0,
+    null
+   ],
+   [
+    "newId focus",
+    "[[\"notify\"]]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "newId change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "site submit",
+    "[[\"notify\"],[\"fromSite\",\"\"],[\"notify\"]]",
+    "561cbcacd663",
+    "4bbb96e578817df97fa2beca83cf4f17a25aea6c4cd751b0b43f1cb9cb8e5c75",
+    0,
+    null
+   ],
+   [
+    "site blur",
+    "[[\"notify\"]]",
+    "bd0e7c128712",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ],
+   [
+    "site focus",
+    "[[\"notify\"]]",
+    "47daac367dc6",
+    "f137664c1730bea437d18c057da5be76b4773b30223fb395bb8abf1313d5c4b7",
+    0,
+    null
+   ],
+   [
+    "site change",
+    "[]",
+    "7fa27e6e0362",
+    "f83b7664f1f4c78c33f7c81b7c8c30f461b98dd455088e5c87199bed23e577f4",
+    0,
+    null
+   ]
+  ]
+ }
+}

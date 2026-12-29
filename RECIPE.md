@@ -1,674 +1,113 @@
-# Usage limits
+# Patchbay
 
-Your Claude Code and Codex subscription limits in the Herdr status bar, always
-in view: every limit window each one reports (5-hour, weekly, per-model weekly
-such as Fable), with a bar, a pace tick, the percent used and, when it gets
-tight, the time to reset. OpenCode and Pi, which have no limits, show the tokens
-they spent today and over 7 days. Click it for the details and to choose what shows
-on the bar and in the window. The only credentials it reads are the OpenCode Go
-key and, when there is none, OpenCode's own sign-in.
+A whole Herdr window for running many coding agents at once. On the left a sidebar lists your worlds (areas of work), their projects and the agent sessions in them. In the middle is the current session, as a terminal or as a chat. Files and Changes open in a panel on the right, a narrow stripe of tool buttons runs down the right edge, and a status line runs along the bottom.
 
-![Usage limits](preview.png)
+![Patchbay](preview.png)
 
 ## What you see
 
-- A block at the right end of the status bar (28px high, `chrome` background,
-  1px `border` top line, text 12px `muted`), sized by weight next to
-  `workspace-status`.
-- One group per provider, Claude first, then Codex, 16px apart, no dividers.
-  A group: the program icon (`icons/claude.svg`,
-  `icons/codex.svg`, 13px), then one segment per window:
-  - a dim label (11px): `5h`, `wk`, `Fable`, …;
-  - a 30×4px bar, track `border`, fill = percent used;
-  - a 1×8px `foreground` tick at 75% opacity = how much of the window's time
-    has passed (pace);
-  - the percent in its color.
-- With several Claude accounts (`claudeAccounts`), each is a group of its own,
-  in that order, in place of the one Claude group. The first looks as above;
-  the others add their short name right after the icon: the name without a
-  leading "Claude", trimmed and lowercased (`Claude Work` → `work`), 11px
-  `foreground` semibold, 4px from the icon. The account the focused terminal's
-  Claude Code runs on gets a 6px round `accent` dot before its icon. No
-  background around the group. One account or none: no name, no dot.
-- Antigravity (agy) comes right after Codex, when installed: Herdr's
-  `icons/antigravity.svg`, multicoloured, so drawn as an image like Claude's,
-  then `5h` and `wk` for Gemini. Its `others` windows (`others 5h`,
-  `others wk`: Claude and GPT run inside Antigravity, on its quota) are off
-  the bar by default, always in the window (`5-hour · others`,
-  `Weekly · others`), and a settings box puts them on the bar.
-- OpenCode and Pi come after Codex, when they are on the bar: the icon
-  (`icons/opencode.svg`, `icons/pi.svg`), a dim `today` and the number
-  (`today 240k`). No bar, tick or percent.
-- Colors by percent: under 70 gray, 70–89 `ansi3` (amber), 90+ `ansi1` (red), the
-  same on the bar and in the window. Amber and red also color the text and add
-  the time to reset: `92% · 38m`, `74% · 2d 10h`. With "Always show time to reset"
-  ticked, calm windows add it too.
-- "Show run-out time" ticked: a window that, at its average pace since it began,
-  runs out before its reset shows an 11px hourglass and the time until then in
-  place of the time to reset, on the bar and in the window, calm windows too:
-  amber, red under an hour. Never both times. Worked out from the reading's
-  `observedAt`, counted down to now. Not shown before a fifth of the window has
-  passed, at 0% or 100%, with no reset or duration, once that time has passed,
-  or from a stale or failed reading. The time column in the window is 16px
-  wider while the option is on, so the columns stay aligned. Resting on such a row says
-  "you're using it up too fast: at this pace it runs out before it resets",
-  never "on pace".
-- "Show percent left" ticked: percent, fill and tick are turned round (8% for
-  92%) on the bar and in the window, and the tick's tooltip speaks of what is
-  left. Colors and the tightest window still go by the percent used. Session
-  numbers don't change.
-- The pointer over the limits does nothing: no window, highlight or tooltip. A
-  click opens the window above the bar, its right edge on the limits' right
-  edge; a second click, a click outside and Esc close it, and the click that
-  closes it doesn't open it again.
-- The window: 420px wide, at most 522px high, lower and narrower when Herdr's
-  window is small, below the bar when the bar is at the top. Its head stays put:
-  the gauge icon and `Limits`, "updated N min ago" (the oldest of the fresh
-  readings shown), ↻ and ⚙. The list under it scrolls.
-- Under the head, per provider, a header (icon, name, plan as a small badge) and a
-  rounded block of rows, 30px each with a 1px line between: a window's long
-  name, a 110px bar with the tick, the percent and the time to reset. Resting on
-  a row shows what its tick means, in its own numbers (`Tick: 66% of the time
-  has passed. You've used 74%, so you're on pace.`). By default it shows
-  everything, whatever is hidden from the bar.
-- The block stays whatever happens; what there is to say is a row in it. Failing:
-  the reason in red, then, if there was a good reading, its age and the same
-  rows dimmed. Loading: `loading…`. A reading older than 15 minutes is dimmed and
-  "updated N min ago" is at the right of its header.
-- A click on a provider's header folds it to one line: icon, name, plan, then
-  on the rows' columns the dim long name of its tightest window (highest
-  percent, ties to the sooner reset, a passed reset only if it's the only one),
-  a short bar with the tick, the percent and the time left. Folded and failing:
-  the reason in red where the window's name goes, the reading dimmed. A chevron
-  sits right after the name and plan: always on a folded line, else only under
-  the pointer. Everything starts open.
-- OpenCode and Pi have the same header and one row, `Tokens`, with `240k today ·
-  1.9M in 7 days` at the right. They never fold. Installed but unused for 7 days:
-  not shown, on the bar or in the window.
-- The first block is "This session", for the agent in the focused terminal: the
-  folder or title beside it, then calls (the person's messages), compactions and
-  the last one's size, and the context at the right (a bar and percent if the
-  window is known, else tokens). For OpenCode, Pi and Antigravity the second
-  line starts with the agent and its model (`OpenCode · demo-model · 4 calls ·
-  1 compaction`, `Pi · demo-model · 2 calls`). Nothing else focused, no block.
-- Several Claude accounts: each has its own section and plan badge; the one the
-  focused session runs on adds, after the badge, a 6px `accent` dot and
-  `this session` (11px `accent`), 4px apart. Each is its own row in the
-  settings.
-- Bar boxes are about the bar, Window boxes about the window; a provider on
-  neither isn't fetched, and ticking it again fetches it at once. The session
-  isn't read while its block is out of the window and none of its numbers is on
-  the bar; ticking one of those again reads it at once. Session
-  numbers join the bar when ticked (`ctx` with a bar and `24%` when the
-  window is known, a calls icon and `32`, a compactions icon and `2`), off by
-  default.
-  OpenCode and Pi are off the bar by default, unless no provider with limits
-  has a reading with a window (its current one or its last good one); that
-  default is worked out live, waits until every fetched limits provider has
-  answered once, and an explicit click always wins.
-- ⚙ swaps the window, in place, to settings: a head with ←, `Settings` and the
-  column names `Bar` and `Window`; a row per provider with the two boxes. A
-  provider with windows opens on a click to a row per window with the same two
-  boxes (one open at a time; the Bar box is dead while the provider is off the
-  bar). A window's Window box takes it out of the window only. The provider's
-  Window box is ticked while any of its windows shows; unticking the last one
-  takes the provider out, ticking the provider brings back the windows it had, or all
-  of them if none was left, and ticking one window of a provider that is out brings back
-  that one alone. For
-  OpenCode and Pi the Bar box is "today's tokens on the bar". "This session" is
-  the last row: its Bar box takes all its numbers off the bar, or puts them all
-  on, and it opens to one row per number. A second block: "Always show time to
-  reset", "Show run-out time" and "Show percent left" (off by default),
-  "Show bars" (on by default, off leaves numbers only)
-  and "Read agents on other machines" (off by default). ← swaps back, and the
-  window opens on limits again next time. ↻ has a 30 s cooldown.
+Sizes are at zoom 1. Fonts: Inter for the interface, JetBrains Mono for terminals and code. Three columns, left to right.
+
+**Sidebar**, 288px (44 to 480, set in Settings, not by dragging), background `chrome`.
+- Top, 46px: the Herdr logo and the word "Herdr" (a click on the logo folds the sidebar to a rail), and a search button. The window can be dragged here.
+- A 36px head with two tabs, **Worlds** and **Status**, and a **+** button (new session). Status shows a red count of sessions that wait for you.
+- The list. Rows are 30px (26px in compact density). **Worlds**: world (colour square or picture), its projects (folder icon), their sessions; sessions of one task are grouped; agents in folders of no project are under **Other**. **Status**: the groups **Decide**, **Done**, **Working**, **Free** (Free by day), with 46px rows: a state tile, the name and age, then a project chip and what the agent said, asks or does. With no sessions the list says "No sessions".
+- Folded, the sidebar is a 44px rail of session tiles (76px on macOS, to clear the window buttons).
+
+**Work area**, the rest of the width.
+- A 36px row of session tabs, drawn as sheets over the content, with the current folder label, **+**, and a list arrow when the tabs overflow.
+- A sheet with 10px rounded corners: the terminals of the current tab, each with a 36px pane header (agent mark, name, folder, a "Needs you" badge, split/zoom/close on hover, and a **Terminal / Chat** switch for agent panes). Chat takes the same place as the terminal.
+- A right panel, 368px (280 to 900), hidden at first: Files, Changes, or a side branch of the chat.
+- An 8px gap, then a 28px status line: machine, git branch, usage limits of your agents, a ports button (50px) and a disk button (28px).
+
+**Tool stripe**, 40px, right edge. Top: Files, Changes. Bottom: Tasks (⌘⇧K), Ideas (⌘I), Git (⌘G), History (⌘⇧H), Settings. Tasks and Ideas carry a count.
+
+Colours come from the themes `patchbay-dark`, `patchbay-light` (warm) and `patchbay-light-neutral`, and from the mods' own tokens in `mods/patchbay/lib/tokens.js`.
+
+| | dark | light warm | light neutral |
+|---|---|---|---|
+| sidebar | `#2b2d30` | `#f2f0e7` | `#f6f6f6` |
+| panel | `#1e1f22` | `#fcfbf7` | `#ffffff` |
+| accent | `#548af7` | `#c96442` | `#2266a4` |
+| waiting | `#f75464` | `#b53333` | `#a30014` |
+| working | `#f2c55c` | `#a8650a` | `#a04600` |
+| done | `#5fad65` | `#3d7a3a` | `#00703e` |
 
 ## How it behaves
 
-- Not tied to agent status (working, blocked, done, idle): limits are
-  per account, not per agent.
-- Fetches each provider on the bar or in the window at start and every 5 minutes; redraws every
-  minute so countdowns and pace move. A provider with `slowPlan: { args,
-  everyS }` (Antigravity) gets `args` added only on start, on Refresh and when
-  its last plan ask is `everyS` old (`asksSlowPlan` in `fetch-state.js`); the
-  ask is stamped when the report is ok (so all-held or failed asks wait the
-  hour too, not every 5 minutes). Only a fetch that didn't ask carries the
-  previous ok report's plan forward, so the badge doesn't flicker; an ok ask
-  with no plan clears it. Any other outcome (error, unavailable such as signed
-  out, a crashed helper, the CLI gone) clears the stamp, so the next fetch asks
-  again and never reuses a plan from before it, which may be another account's.
-  Refresh pressed while that provider's fetch is running is kept
-  (`forcedNext`) and runs, with the ask, as soon as it finishes.
-- A provider whose CLI isn't installed is left out of the bar, greyed in the
-  settings, and re-checked hourly. OpenCode counts as installed when the
-  `opencode` CLI is on PATH; Pi when `~/.pi/agent/sessions` exists. One that is
-  installed but fails (offline, not signed in, CLI changed) stays with a dim `!`
-  and keeps its last good reading, dimmed, with its age in the window. Before the
-  first reading: `…`. OpenCode or Pi installed but unused for 7 days is greyed in
-  the settings with "no use in 7 days".
-- Readings older than 15 minutes are dimmed (55% opacity).
-- A window whose reset time has passed shows `—` until the next reading: never
-  a guessed 0%.
-- Narrow window: bars go first, then labels, then the time on calm windows, and
-  a run-out time keeps its largest unit only (`1d 14h` → `1d`); percents and
-  providers stay.
-- Everything hidden: a small gauge icon remains, and a click on it opens the
-  window as usual. With nothing for the window (no CLI installed, or the session
-  and every provider taken out of it), it opens on settings.
-- Only the bar asks and reads. The window is a second instance of the same View
-  and shows what the bar left in shared state; ↻, a tick or a Codex choice is
-  written there too, and the bar acts on it.
-- Choices are opt-out lists, so a new window (another model limit) or a CLI
-  installed later shows up by itself. The one exception: a window its provider
-  marks `offBarByDefault` (agy's `3p-*`, third-party models) is opt-in for the
-  bar, in `shownWindows`; the window shows it like any other. Folds and bar/window choices are stored
-  and survive a restart; only explicit clicks are stored.
+**Agent states.** A session shows its agent's own mark in the state's colour (a light or a dot when the program has no mark).
+
+| State | Look | Where it goes |
+|---|---|---|
+| working | yellow mark on a soft pad, hopping in small steps | Status → Working |
+| blocked (waiting for you) | red mark, pulsing for 10 s and then still; the row is tinted red; a "Needs you" badge in the pane header; a notification card that stays until closed | Status → Decide; ⌘E jumps to it |
+| done | green mark (a green ring without a mark); a blue dot until you open the session | Status → Done |
+| idle | grey mark, or nothing | Status → Free |
+
+Other marks: a moon (asleep: the program was closed to free memory; a click continues the conversation), "Stopped" (the agent ended by itself), a padlock (blocked by you, with a reason), a star (you lead it; nothing from it goes to the coordinator). A folded world or project shows a red dot (something waits) or a blue one (something unread).
+
+**Clicks and hovers.** A click on a session row opens it. A right click, or the ⋯ that appears on hover, opens its menu (pin, block, sleep, session settings, rename, move, copy ID, delete). Hovering a row in the sidebar shows a small card about it. World and project heads fold on click; hovering shows ⋯ and **+** (new session in that project), and on a world without a coordinator a **Coordinator** button. World and project heads can be dragged to reorder. The logo folds and unfolds the sidebar.
+
+**Keys** (macOS): ⌘N new session, ⌘T new session at once, ⌘W settle the tab, ⌘J terminal or chat, ⌘E next waiting session, ⌘[ and ⌘] back and forward, ⌘K jump to a session, ⌘⇧F search everywhere, ⌘⇧K tasks, ⌘⇧J sessions board, ⌘I ideas, ⌘G git, ⌘⇧H history, ⌘. side branch, ⌘⇧. new side branch, ⌘⇧A light or dark, ⌘⇧U ports, ⌘, settings.
+
+**What moves:** the state marks above, and nothing else in the sidebar.
+
+**By itself:** sessions not opened for 4 hours are put to sleep (Settings → General), and a world's coordinator may start a fresh conversation from its notebook when it has grown long (Settings → Coordinator).
 
 ## Built from
 
-- Layout: clone `main` (`herdr-app do layout.clone '{"name":"main","as":"my-main"}'`)
-  and replace the `status` block with a row:
+**Copy all of this.** A part left out leaves a hole in the window.
 
-  ```json
-  { "id": "status-row", "type": "row", "size": { "px": 28 }, "resizable": false, "children": [
-    { "id": "status", "type": "block", "size": { "weight": 1 }, "content": { "mod": "workspace-status" } },
-    { "id": "usage-limits", "type": "block", "size": { "weight": 2.2 }, "min": 130,
-      "content": { "mod": "usage-limits" } } ] }
-  ```
+1. `layouts/patchbay.json` and `layouts/patchbay.svg` to `layouts/`.
+2. **Every folder in `mods/`** to `mods/`: `patchbay`, `patchbay-chat`, `patchbay-code`, `patchbay-disk`, `patchbay-files`, `patchbay-models`, `patchbay-notices`, `patchbay-pane`, `patchbay-picture`, `patchbay-ports`, `patchbay-tabs`.
+3. **`usage-limits/mods/usage-limits`** to `mods/usage-limits`. It lives in its own folder of the repository, outside `mods/`, and the status line needs it. If the person already has a `usage-limits` mod of their own, ask which to keep (`scripts/install.sh` installs this one and keeps theirs in `.patchbay-backup/`).
+4. `themes/patchbay-dark.json`, `themes/patchbay-light.json`, `themes/patchbay-light-neutral.json` to `themes/`.
+5. The keys. Merge this section into `keys.json` (the source is `scripts/keys.mjs`). It applies only while this layout is shown:
 
-  Optional presets in `content.props`: `{ "hidden": ["codex"],
-  "hiddenWindows": ["claude:session"], "shownWindows": ["agy:3p-5h"], "showResetTime": true,
-  "showRunOut": true, "showLeft": true, "panelHiddenWindows": ["claude:weekly_all"],
-  "sessionOnBar": ["context", "calls", "compactions"], "panelHidden": ["session"],
-  "folded": ["claude"], "spendOnBar": { "opencode": true } }` (used until the person
-  changes anything in the settings). `hidden` and `hiddenWindows` mean "hidden from
-  the bar"; `shownWindows` lists the windows marked off the bar by default that
-  were ticked onto it (`hiddenWindows` doesn't apply to those, and a hidden
-  provider hides them too); `panelHidden` lists providers, and `"session"`, left out of the window;
-  `panelHiddenWindows` lists single windows left out of it;
-  `folded` lists folded providers; `spendOnBar` holds an explicit bar choice per
-  spend provider. Every key is optional, so older prefs and presets read as before.
-  `claudeAccounts: [{ configDir, name?, id? }]` is read once at start and is not a
-  pref: each entry with a `configDir` becomes a Claude provider
-  (`lib/accounts.js`, `providersFor` in `providers/index.js`). The first usable
-  one keeps `claude` / `Claude`, the others `claude-<folder suffix>` /
-  `Claude <Suffix>` (no suffix: their place), unless given; an id that isn't
-  `[a-z0-9-]+`, is taken, or a `configDir` starting with `-` drops or replaces
-  it. Nothing usable: today's list, unchanged. The View keeps that list and
-  passes it to every model, the settings and the helpers; `PROVIDERS` stays the
-  default list.
-- `mods/usage-limits/`:
-  - `main.js`: the View, the one class, drawn as the bar or, with `props.view:
-    "window"`, as the window. The bar's instance keeps the state (focused
-    terminal, session read, fetches in flight), the window's only what is open in
-    it. It calls the host: `shared`/`setShared` (`usage-limits.state`,
-    `usage-limits.prefs`, `usage-limits.refresh`, `usage-limits.session`: the
-    session block for the window, `usage-limits.closed`: when the window closed),
-    `cx.timer.every(60 s)` (10 s in the window), `focused()`, `theme()`,
-    `settings()`. At most 12 methods, enforced by eslint.
-  - `actions.js`: what clicks do: `barActions` (open or close the window),
-    `windowActions` (fold, toggles, refresh, choose or drop a Codex session).
-    Toggles read the prefs at click time, not the ones the window was drawn
-    with, so two clicks before a redraw both count.
-  - `ui/`: drawing only, from data, actions and the look: `bar.js` (the status
-    bar), `card.js` (a provider's header, block and folded line), `panel.js` (the
-    limits side of the window, the session block and picker), `settings.js`,
-    `kit.js` (the window's frame, blocks, rows, bars, icons). No `herdr` import.
-  - `io/`: `sh.js` runs a helper with `sh`, and on Windows, where Git puts
-    `git` on PATH but not its `sh`, with the `sh.exe` next to `git
-    --exec-path`, kept for later calls; a timeout is not retried.
-    `helpers.js` runs a provider's helper (spend helpers with a 15 s deadline,
-    as `pi-spend.sh` has none of its own) and `session.sh` (15 s; a timeout is
-    "no session").
-  - `providers/claude.js`, `providers/codex.js`, `providers/opencode.js`,
-    `providers/pi.js`: `{ id, name, icon, helper, parse(text, now) → Report }`;
-    OpenCode and Pi add `kind: "spend"`, and their report has no windows and
-    carries `spend: { today, week }`; it goes through the same state path, so
-    "not installed", "failing with a last good reading" and "stale" work as for
-    limits. `providers/index.js` lists them
-    in order. A new provider is one more file there plus its helper.
-    `providers/agy.js`: Antigravity, from `agy -p /usage`'s JSON;
-    each `command.data.groups[].buckets[]` is a window, used = 1 −
-    `remaining_fraction`, reset from `reset_time` (ISO 8601).
-    `gemini-5h` / `gemini-weekly` → `5h` `5-hour` / `wk` `Weekly`; `3p-5h` /
-    `3p-weekly` → `others 5h` `5-hour · others` / `others wk` `Weekly ·
-    others`, marked `offBarByDefault`, as any `3p-*` is. In that order; an
-    unknown bucket comes after, by id, named from it (`beta-5h` → `beta 5h`,
-    `5-hour · beta`), and one without a number is left out. Plan from the first
-    line whose `result._meta.antigravity.tier` is an object (the helper's
-    `session/resume` or `session/load` reply; `"Google AI Pro"` → `"Pro"`), or
-    `null` when missing; tier id `free-tier` → `"Free"` whatever the name, and
-    a name ending "for Individuals" → `"Free"` only when there is no id;
-    `slowPlan: { args: ["tier"], everyS: 3600 }`. `{"problem"}` from the helper: `old-version` →
-    unavailable, "Needs agy 1.1.11 or newer"; `signed-out` → unavailable, "Sign
-    in to agy to see its limits"; `unreachable` → error, "agy couldn't reach
-    Antigravity". A `status` other than `SUCCESS` is an error.
-  - `icons/`: the mod's own (`gauge`, `refresh`, `gear`, `back`,
-    `chevron-down`, `chevron-right`, `session`, `run-out`); the agents' icons come from Herdr's.
-  - `lib/`: pure, tested with `node --test`: `report.js` (shapes below),
-    `format.js` (time, colors, pace, run-out), `prefs.js` (opt-out lists, flags, panel,
-    folds, spend on the bar), `session.js` (session line and block),
-    `session-agents.js` (the agents "This session" reads, by Herdr's
-    `status.app`: the helper's mode, a name for the ones whose line shows the
-    model, `offersPicker` for Codex, `tracksAccount` for Claude Code, which is
-    read without numbers and gets the config dirs; a new agent is one row there
-    and one mode in `session.sh`), `session-binding.js` (an explicit Codex choice), `state.js` (next provider
-    state), `fetch-state.js` (what a helper's exit means, whether a fetch
-    asks the slow plan, the plan kept between asks), `settings.js` (the
-    settings rows), `view.js` (segments, window and bar models, tightest
-    window, the spend default, what is fetched, density), `look.js` (colors,
-    sizes and fonts), `place.js` (where the window goes, and whether a press is
-    the one that closed it), `mod.js`.
-  - The look is one object from `lib/look.js`: Herdr's `theme()` and fonts, and,
-    over them, key by key, whatever another mod publishes in
-    `shared("patchbay.ui")` (`color`, `size`, `font`), skipped when its `dark`
-    isn't the current one. Nothing of Patchbay's is imported or required.
-  - Layers, enforced by eslint: `lib/` and `providers/` import neither the
-    host nor `ui/`; `ui/` doesn't import `herdr`, `io/` or `actions.js`; `io/`
-    and `actions.js` don't draw.
-  - `helpers/claude-usage.sh`: runs `claude -p --safe-mode
-    --no-session-persistence --input-format stream-json --output-format
-    stream-json --verbose`, sends `{"type":"control_request",…,"request":
-    {"subtype":"get_usage","skip_behaviors":true}}`, prints the
-    `control_response` line (`rate_limits.limits[]`: `kind` `session` /
-    `weekly_all` / `weekly_scoped` + `scope.model.display_name`, `percent`
-    0–100, `resets_at` ISO 8601), kills the CLI. `--safe-mode` keeps hooks,
-    MCP servers and customizations out of that run; it sends no prompt and
-    starts no turn. With a config dir as its argument (one account of
-    several; `~` and `~/` are your home, a trailing `/` dropped, one starting
-    with `-` refused) it runs the CLI with `CLAUDE_CONFIG_DIR` set to it, or
-    unset for `~/.claude`.
-  - `helpers/codex-limits.sh`: runs `codex app-server`, JSON-RPC
-    `initialize` / `initialized` / `account/rateLimits/read`, prints the
-    `"id":2` line (`primary`/`secondary`: `usedPercent`, `windowDurationMins`,
-    `resetsAt` epoch s), kills it. Falls back to the newest `rate_limits`
-    event in `~/.codex/sessions` (14 days).
-  - Both helpers: exit 0 with one JSON line, 127 when the CLI isn't found,
-    1 on any other failure; ~15 s timeout. `HERDR_USAGE_CLAUDE_BIN` /
-    `HERDR_USAGE_CODEX_BIN` override the binaries.
-  - `helpers/opencode-spend.sh`: runs `opencode stats --days 0 --json` and
-    `--days 7 --json` at once, stdin closed, and prints
-    `{"today":…,"week":…}` with both replies whole, each cut from its first line
-    starting with `{` (a notice printed before the JSON goes). Tokens = `input +
-    output + reasoning + cache.read + cache.write`; `input` and `output` must be
-    numbers, `reasoning` and `cache` may be missing (0), and a field of another
-    type makes it a failure ("No stats from OpenCode"), never 0. `--days 7` is
-    today and the six days before (opencode 2.2.5). Exit 127 when `opencode`
-    isn't on PATH, 1 when a call fails, prints no JSON object or isn't done in
-    10 s (TERM, then KILL). `HERDR_USAGE_OPENCODE_BIN` overrides the binary.
-  - `helpers/pi-spend.sh`: prints `<ISO timestamp> <totalTokens>` per assistant
-    reply in Pi's session files written in the last 8 days; `providers/pi.js`
-    adds them up by local day (today, and today with the six days before).
-    The reply's `usage` counts only when it is one of the message's own fields,
-    never one inside a tool call's arguments. Never runs `pi`. Exit 127 when
-    `~/.pi/agent/sessions` doesn't exist, 1 when that folder can't be read; a
-    folder or file inside it that can't be read is left out and the rest
-    counted. It has no deadline of its own: `io/helpers.js` runs every spend
-    helper with a 15 s `exec` timeout.
-  - `helpers/agy-limits.sh`: in a temporary folder, stdin closed, one 25 s
-    deadline for all of it (under `exec`'s 30 s): `agy --version`, below 1.1.11
-    or unreadable → `{"problem":"old-version"}`; `agy models`, the sign-in
-    check, failing with "sign in" → `signed-out`, otherwise → `unreachable`;
-    then `agy -p /usage --output-format json`, its JSON line printed as is. A
-    hung agy is killed. 127 when agy isn't installed: `agy` (or
-    `HERDR_USAGE_AGY_BIN`) not on PATH and no `~/.local/bin/agy`. With `tier`
-    as its argument, after a `SUCCESS` on 1.5.0+, `agy acp`: `initialize`,
-    `session/list`, then the least recently updated conversation no process
-    holds open (`helpers/agy-held-open.sh`, the same `lsof` lookup as
-    `session.sh`, for any process; no `brain` or no `lsof` → none), opened with
-    `session/resume` (`session/load` if that errors) in its own `cwd` from
-    `session/list` (taken as JSON text, only with no escapes but `\\`; else
-    `$HOME`), and `session/close`d; only that reply line is printed. No such
-    conversation → no tier line. Oldest by `updatedAt` in UTC
-    (`YYYY-MM-DDTHH:MM:SS[.f]Z`, to the second, `LC_ALL=C sort`), then by id;
-    any other form or none goes last (`awk/agy-sessions.awk`). The oldest one
-    is taken because it is the one least likely to be reopened while the
-    helper holds it, and the same one each time while the list is unchanged.
-  - `helpers/agy-held-open.sh <brain> [pid]`: the conversation ids that
-    `pid` (or any process) holds open, as `brain/<id>` or as
-    `presence/<id>.lock` in the folder next to `brain` (`lsof +d` on both; no
-    `presence` → `brain` alone), each id once; exit 1 without `lsof`.
-  - `helpers/awk/`: the awk programs the helpers run (`agy-sessions.awk`:
-    `updatedAt id` per `session/list` entry; `acp-reply.awk`: the line whose
-    top-level `id` is the one asked, with `ok` only a `result`); `json-field.awk` (a
-    number after a key, whether a key is one of a Pi message's own fields, and
-    a line's own top-level string or number, the first occurrence at depth 0)
-    is shared by `pi-spend.sh` and `session.sh`.
-  - `helpers/opencode-db.sh session|spend|go-key|sign-in`: reads `opencode.db` read-only
-    through whichever storage adapters its tables call for. `go-key` prints the
-    `opencode-go` credential OpenCode 2 has selected (the active one, else the
-    newest, as OpenCode picks it) when it is a key, and nothing otherwise;
-    `helpers/opencode-go.sh` reads it after the env key and
-    `HERDR_USAGE_OPENCODE_GO_AUTH`, and before `auth.json`. `sign-in` prints
-    `<key or OAuth access token>|<orgID>` for the `opencode` credential OpenCode
-    has selected, only when its server is OpenCode's Console (the retired
-    `console.opencode.ai` included) and an OAuth token has more than 5 minutes
-    left (`expires` 0 means none, as in OpenCode's `Credential.expiring`); the
-    helper uses it only when no Go key was found. The mod never refreshes it:
-    OpenCode's `opencode api experimental.usage.limits` would, but every call
-    marks the folder it runs in as an active project in OpenCode's list.
-  - `helpers/session.sh claude|codex|opencode|pi|agy <pid>`: one line of numbers,
-    `tokens=N calls=N`, plus `compactions=N` (Claude, OpenCode), `window=N`
-    (Codex), `model=<id>` (OpenCode, Pi, Antigravity; only if it matches
-    `[A-Za-z0-9._:/-]+`). Exit 0 with it, 1 when no session is certain; Codex:
-    2 with JSON choices (session IDs and titles) when one must be picked, and
-    after a pick the mod passes the thread ID and the process identity as
-    third and fourth arguments. Claude's files: `CLAUDE_CONFIG_DIR`, else
-    `%USERPROFILE%\.claude` when it exists, else `~/.claude`; with config dirs
-    after the pid (`claudeAccounts`), the first that holds
-    `sessions/<pid>.json`, and the first line is `account=<its place, from 1>`,
-    printed also when the session has no numbers yet (exit 1).
-    OpenCode: top-level `session_v2` rows and `session_message` rows of
-    `opencode.db`, through `sqlite3 -readonly`; context = the newest reply's
-    `input + output + reasoning + cache.read + cache.write`. Pi:
-    `~/.pi/agent/sessions/--<cwd with each /, \ and : as ->--/<start>_<id>.jsonl`
-    (`/home/demo/a:b` is `--home-demo-a-b--`); context = the last reply's
-    `input + cacheRead + cacheWrite`, its `usage` and `model` taken only from
-    the message's own fields, never from a tool call's arguments.
-    Antigravity: the one conversation the agy process holds open
-    (`helpers/agy-held-open.sh`), its
-    `brain/<uuid>/.system_generated/logs/transcript.jsonl`; context = the
-    last `PLANNER_RESPONSE`'s `input_tokens + cache_read_tokens`, calls =
-    `USER_INPUT` steps from `USER_EXPLICIT`, the model from that reply, each
-    only a step's own top-level field.
-  - Env overrides: `HERDR_USAGE_PI_HOME` (instead of `~/.pi`),
-    `HERDR_USAGE_AGY_HOME` (instead of `~/.gemini/antigravity-cli`),
-    `HERDR_USAGE_OPENCODE_DB` (instead of
-    `${XDG_DATA_HOME:-~/.local/share}/opencode/opencode.db`),
-    `HERDR_USAGE_SQLITE_BIN` (instead of `sqlite3`). Tests replace what is
-    looked up about the process: `HERDR_USAGE_PROC_CWD`,
-    `HERDR_USAGE_PROC_START` (epoch s) and `HERDR_USAGE_PROC_PEERS` (agents of
-    that name in that folder, itself included), `HERDR_USAGE_PROC_OPEN_DIRS`
-    (what `lsof` lists open in agy's `brain` and `presence`, one path a line).
-- Approach for Claude's `get_usage`: credit to
-  [jmalicki/herdr-mod-ai-usage](https://github.com/jmalicki/herdr-mod-ai-usage) (MIT).
+```json
+"layout:patchbay": {
+  "cmd-shift-f": "patchbay.find", "cmd-k": "patchbay.jump", "cmd-e": "patchbay.next",
+  "cmd-[": "patchbay.back", "cmd-]": "patchbay.forward", "cmd-t": "patchbay.new-now",
+  "cmd-n": "patchbay.new", "cmd-w": "tab.settle", "cmd-j": "patchbay.view",
+  "cmd-,": "patchbay.settings", "cmd-shift-k": "patchbay.tasks", "cmd-shift-j": "patchbay.sessions",
+  "cmd-.": "patchbay.side", "cmd-shift-.": "patchbay.side-new", "cmd-i": "patchbay.ideas",
+  "cmd-g": "patchbay.git", "cmd-shift-h": "patchbay.history", "cmd-shift-a": "patchbay.theme",
+  "cmd-shift-u": "patchbay-ports.open"
+}
+```
 
-## Shapes
+6. The agent commands and the skill, needed by coordinators and by any agent that starts, reports to or closes sessions. The simplest way is to run `scripts/install.sh` from a clone of the repository: it does steps 1 to 6, backs up what it replaces, and needs Node.js 22.15 or newer and git. By hand, do exactly this:
+   - `chmod +x ~/.config/herdr-app/mods/patchbay/bin/*`;
+   - link `patchbay-idea`, `patchbay-beside`, `patchbay-state`, `patchbay-start`, `patchbay-report`, `patchbay-close`, `patchbay-unblock` and `patchbay-ask` from that folder into `~/.local/bin/`, which must be on the `PATH` of the agents' terminals;
+   - link `mods/patchbay/skills/patchbay-sessions` into `~/.claude/skills/` and `~/.agents/skills/`;
+   - never replace a file or link that is already there without asking.
 
-- Window: `{ id, short, long, percent (0–100), resetsAt (epoch s | null),
-  durationSec (s | null) }`, plus `offBarByDefault: true` on a window that is
-  opt-in for the bar (only when set, so other windows keep their shape).
-- Report: `{ status: "ok" | "unavailable" | "error", message, plan,
-  observedAt (epoch s), source, windows }`. A spend provider's ok report has
-  no windows and carries `spend: { today, week }` (token counts; week is the
-  last 7 days, today included). An error report may carry `fallback`, an
-  older dated reading (Codex's session log); it becomes `lastGood` only when
-  nothing fresher is known.
-- ProviderState: `{ report: Report | null, lastGood: Report | null,
-  installed: true | false | null }`, plus `planAskedAt` (epoch s | null) for a
-  provider with `slowPlan`; `report` is null when the CLI isn't
-  installed (`installed: false`) or before the first answer.
-- Session: `{ app, tokens, window | null, calls, compactions | null,
-  last: { trigger, pre, post } | null }`, `app` the helper's mode, plus
-  `model: string | null` for OpenCode, Pi and Antigravity, whose block names
-  the agent and its model. `compactions`
-  is null where the agent's log isn't known to record them, which is not 0.
-- Claude account provider: Claude's provider plus `configDir`, `args:
-  [configDir]` (passed to its helper) and, from the second account, `tag` (the
-  short name on the bar). Bar and window groups carry `tag` and `active: true`
-  only when they have them, so a list without accounts gives the same models.
-- Prefs: as in the presets above, plus `showBars` (each limit has its bar
-  when there's room; off, numbers only) and `shownWindows`. Limits are opt-out
-  lists, so anything new shows by itself, except windows marked
-  `offBarByDefault`, opt-in like session numbers on the bar. `showResetTime`:
-  every window shows its time to reset, not only amber and red ones.
-  `showRunOut` and `showLeft` are off unless saved as `true`. A bar segment
-  carries `runOut: { text, brief, level }`, a window row `leftLevel`, only when
-  there is a run-out to show, so with the options off the models are as before.
+Then `herdr-app check` each mod and `layout.switch {"name": "patchbay"}`.
 
-## Code
+**Fonts.** Inter comes with the layout (`mods/patchbay/fonts/`, Herdr loads it from there). JetBrains Mono ships with Herdr. Nothing to install. Without the `patchbay` mod folder the interface would fall back to another font.
 
-- No comments in code: a name, a constant, a small function, an assert
-  message or a test says it; reasons that are about the platform live here.
-- JavaScript is functions; the one class is the View Herdr requires.
-- `npm test` runs the mod's tests, then the quality gate in `test/quality/`:
-  eslint (size and complexity limits, no classes or `this` outside the View,
-  the layers), jscpd (no copied code), shellcheck (POSIX `sh`), no comments
-  in JS, shell, Python, SQL or awk, file sizes. `npm install` first.
-- `npm run install-mod` (`tools/install-mod.mjs`) mirrors the mod without
-  `test/` into Herdr's home (`HERDR_APP_HOME`, else `~/.config/herdr-app`),
-  runs `herdr-app check` on it, and switches the window's layout away and
-  back to reload it.
-- CI runs the same `npm test` (`.github/workflows/tests.yml`) on Linux and
-  macOS, one workflow each (`linux.yml`, `macos.yml`, so each has its README
-  badge), for every pull request and every push to `main`; a pull request
-  merges only when both pass.
-- `mods/usage-limits/test/main.test.js` runs the real `main.js` over host
-  stand-ins and compares what it draws and does, click by click, with
-  `test/fixtures/main-snapshot.json`; `UPDATE_SNAPSHOT=1` rewrites it after a
-  change meant to show. `view-before.json` is `cardModel`/`barModel` of the
-  scenarios in `_view-scenarios.js` from the code before spend providers, and
-  `view-before-extra.json` from the code at `19fda91`: the guard that a Claude
-  + Codex user sees no change.
+**Shipped Herdr mods it uses:** `changes` (the Changes panel), `files` and `workspace-chrome` (icons), `menu` and `new-menu` (tab menu and **+**).
 
-## What it runs and reads
+**The layout tree:** a row of `sidebar` (column: `patchbay` `role: brand`, `patchbay` `role: sidebar`), `work` (column) and `stripe` (`patchbay-tabs` `stripe: true`). `work` holds `tabs-row` (`patchbay-tabs`, and a 0px `patchbay` `role: keys` block that listens to the keys), `work-body` (a `sheet` row: a stack of the active tab, with `patchbay-pane` headers, a `patchbay` `role: start` block shown only while there is no space at all (title, one line, a "New session" button), and `patchbay-chat`; then the hidden `panel`, a stack of `patchbay-files`, `changes` with `bare`, and `patchbay-chat` with `side: true`), an 8px spacer and `status-row` (`patchbay-tabs` `status: true`, `usage-limits` with `border: false`, `patchbay-ports`, `patchbay-disk`). `patchbay-code` handles terminal file links, `patchbay-notices` is the layout's toast.
 
-- Runs `sh`, your `claude` CLI and your `codex` CLI, each briefly, every
-  5 minutes. They use their own sign-ins and talk to Anthropic / OpenAI; this
-  mod makes no network requests itself.
-- Runs `opencode stats --days 0 --json` and `--days 7 --json` every 5 minutes.
-  Their reply holds counts, costs, model and tool names, no message text; it
-  reaches the mod whole, and the mod uses the token numbers only.
-- Runs `hc`, `ps` and `lsof` to find the agent in the focused terminal, its
-  folder and start time, Codex's open session file and the conversation
-  folder or lock file agy holds open. `ps` also lists the
-  processes, names and arguments, to count the copies of an agent in a folder;
-  that stays on the machine.
-- Reads no token or credential file other than the OpenCode Go key and, without
-  one, OpenCode's sign-in. Reads `~/.codex/sessions/**/*.jsonl`
-  only as a fallback.
-- Reads the focused session: Claude's and Codex's logs, OpenCode's database
-  through `sqlite3`, read-only, Pi's session files and Antigravity's
-  `transcript.jsonl`; Pi's files of the last
-  8 days for its tokens. All of them hold the conversation. Only numbers
-  (counts and times) and a model id leave `session.sh` and `pi-spend.sh`,
-  except Codex's session picker, which passes session IDs and titles (never
-  message text);
-  `opencode stats`' reply reaches the mod whole (counts, costs, model and tool
-  names, dates; no message text), and the mod uses its token numbers. Never
-  runs `pi`.
-- Antigravity: `agy-limits.sh` runs `agy models`, `agy -p /usage` (a read-only
-  slash command agy answers itself: 0 tokens, no conversation) and, on agy 1.5+,
-  on start, on Refresh and hourly, `agy acp` (`initialize` / `session/list` /
-  `session/resume` of an idle saved conversation / `session/close`: 0 turns,
-  no conversation created, its `.db` and `brain/<id>` unchanged) for the plan
-  tier. `session/list`'s titles and the `session/load` fallback's replayed
-  history stay in the helper's temporary folder. Only percentages, reset times
-  and the plan name are used. `--log-file` keeps agy from adding a log of its own each time.
-- Sends no prompt and starts no turn: no model usage.
-- Changes no Claude Code, Codex, OpenCode or Pi settings.
+**Programs it runs and files it reads:** see [mods/patchbay/README.md](mods/patchbay/README.md) and [usage-limits/README.md](usage-limits/README.md). Tell the person before adding: these mods run programs, reach the network (the trackers they set up; `usage-limits` asks the `claude`, `codex` and `agy` CLIs and, for OpenCode Go, opencode.ai with the stored key) and read agent logs, settings and some sign-in keys outside their folders.
 
 ## Watch out
 
-- `get_usage` is an internal Claude Code interface (verified on 2.1.317). If an
-  update changes it, Claude shows `!` with the error instead of numbers.
-- When Claude Code's own request for the numbers is refused (HTTP 429 from
-  `/api/oauth/usage`, seen on 2.1.351), it still answers `get_usage` with
-  `subtype: "success"`, from the copy it kept after its last request that
-  worked, and nothing in the reply's status says so.
-  `rate_limits.seven_day_breakdown.as_of` is when those numbers were read, so
-  the report's `observedAt` is that time (never later than now; now when the
-  field is missing): an old reading says "updated N min ago" and dims as
-  stale, instead of "updated just now".
-- `svg()` and `image()` don't follow a symlink out of Herdr's home: icons of a
-  symlinked mod draw blank, with no error in `herdr-app status`. Install by
-  copying (`npm run install-mod`).
-- The window is `openOverlay({ kind: "popup", frame: "none" })`. Its size is fixed
-  when it opens and its shadow is cut at its edge, so it is made as high as the
-  window can get, with 20px at the sides, and the card inside grows from the
-  bottom. The empty room counts as outside: `ul-outside-*` closes on a click.
-- A click outside a popup closes it on mouse down and still reaches what is under
-  it, so a click on the limits would close the window and open it again: the
-  window writes the time in its `close()`, and a press within 300 ms of it
-  opens nothing (`closedByThisPress`). When two clicks come before a frame, the
-  shell hasn't closed the first window yet: the bar closes it itself.
-- The session must be the focused terminal's, never a guess by folder (two
-  agents can share one). `hc get <terminal>` gives `foreground.pid`. Claude:
-  `~/.claude/sessions/<pid>.json` has the `sessionId`. Codex: a child
-  `app-server` of that pid holds the `rollout-*.jsonl` open (`lsof`).
-- Antigravity: Herdr names it `antigravity`, `foreground.pid` is `agy`
-  itself, and it holds its conversation open (switching on `/new` and
-  `/resume`): on macOS both `brain/<uuid>` and `presence/<uuid>.lock`, on Linux
-  only the lock file (both seen on 1.5.30). Exactly one such id is read; none,
-  or two (a subagent's conversation can't be told apart), gives no session,
-  never the newest folder. One with no transcript yet is none, not another's.
-  `lsof` exits 1 here with the right listing: its output is used, not its
-  status. No checkpoint or compaction step was seen in real transcripts, so
-  compactions are left out rather than shown as 0; its log has no window.
-- OpenCode and Pi hold no session file open, and Herdr doesn't say which
-  session a terminal shows, so the tie is the process's folder
-  (`/proc/<pid>/cwd`, else `lsof`) and start time (`ps -o etime=`), never the
-  folder alone: two agents can share one. Pi: the session that started with
-  the process (the file name's timestamp within 2 s of the process start) is
-  shown only if no other session in that folder was written after it; a
-  resumed session only when it is the single candidate and started before the
-  process; several Pi processes in one folder are told apart by start time or
-  not at all. OpenCode: exactly one top-level session of that folder updated
-  since the process started, and one terminal client in that folder (no
-  `opencode serve` is one, the background `opencode serve --service`
-  included); else nothing.
-- What that does, with one copy of the agent in the folder: `/new` takes the
-  block away. OpenCode's stays away until the agent is restarted (two sessions
-  updated since it started), as after any other writer in that folder. Pi's is
-  away while another session in the folder was written after the one this Pi
-  started with, and comes back once that one is the last written again: after
-  another Pi wrote there, at this Pi's next reply; after `/new`, whose session
-  is that other one, not before Pi restarts. The limit: with several Pi in
-  one folder, a terminal whose Pi did `/new` keeps showing that terminal's
-  previous session, because nothing on disk tells "this Pi did `/new`" from
-  "another Pi wrote". Known risk left: an OpenCode client that has sent
-  nothing yet can be shown a session another short-lived writer made in that
-  folder (a client that came and went, `opencode run`, the desktop or web
-  app), until its own first message makes two candidates.
-- `lsof -Fn` writes a byte it won't print as `\xNN` (every non-ASCII byte
-  under the C locale) and a backslash as `\\`: `session.sh` runs it under
-  `LC_ALL=C` and undoes those two, so a Cyrillic folder is found; any other
-  escape (a control character in the name) gives no session.
-- Pi sessions are trees: after `/tree` the last reply in the file can be on
-  another branch than the one on screen. Not handled.
-- Pi is "installed" when `~/.pi/agent/sessions` exists, not when `pi` is on
-  PATH: `pi` can be a shell function (a lazy nvm one) that `sh` can't see.
-  OpenCode is installed when the `opencode` CLI is on PATH.
-- OpenCode records a finished compaction as a `compaction` row in
-  `session_message`; it is counted. Right after one, OpenCode has no token
-  count until the next reply, and the block isn't shown in that gap. Pi's
-  compactions aren't counted: none could be made to happen (the session was too
-  small). Pi's source writes a `{"type":"compaction"}` line, and the helper
-  drops the context after one until the next reply; that is unobserved.
-- Pi's context is the last reply's input and cached tokens; Pi's own footer
-  also counts the reply's output, so it reads slightly higher.
-- `opencode stats` and `sqlite3` can hang: run them with stdin closed and a
-  deadline.
-- Folding: the card is anchored at the bottom and grows upward, so a fold moves
-  the clicked header down by the height of its rows. A folded group takes no
-  more room than its line.
-- A Claude turn with a server tool sums `usage` over all its requests, which
-  doubles the context: read the last entry of `usage.iterations`.
-- Claude's `last-prompt` marker repeats within a turn (65 for 19 messages): count
-  `user` lines instead, leaving out tool results, meta, compact summaries and
-  subagents. Its log has no context window; Codex's `token_count` does.
-- Claude's resets land a fraction of a second before the minute
-  (`13:59:59.6`): round to the minute, or the window says 13:59.
-- `sh missing.sh` exits 127 too; a test for "CLI not found" must also check
-  the helper itself ran.
-- Keep the CLI's input there until the reply and kill the CLI after it; a
-  `sleep` holding a pipe makes every call last the sleep. Not through a FIFO:
-  on Windows (Git sh) a native `claude.exe` never answers through `mkfifo`, and
-  a FIFO reaches `codex` empty. Claude reads the request from a regular file
-  (it answers a control request read before end of input, and `$!` stays the
-  CLI's own pid in every `sh`, so the kill reaches it). Codex reads from a
-  pipe held open until the answer is out (at most 15 s): `app-server` quits at
-  end of input without answering, and once it has answered, end of input lets
-  it exit by itself (2 s grace). The writer holds none of the helper's output,
-  so it can't keep a caller waiting.
-- Deadlines are a clock, not a count of rounds: Git Bash forks slowly, and 75
-  rounds of 0.2 s ran to 20 s there.
-- On Windows, Git sh's `$HOME` can be a network drive while Claude Code keeps
-  its files under `%USERPROFILE%`: that wins when it has a `.claude` folder.
-- Codex not installed is 127 even if old session logs exist, which would look
-  like a reading. A logged snapshot is never a live reading: the provider is
-  failing, and the snapshot is a dated candidate for "last good" only.
-- Codex's session (`codex-session.py`): embedded servers live in the TUI
-  itself, older versions used a child server, so both are looked up; the
-  SQLite row of a thread can lag behind its rollout file; a last line still
-  being written is skipped; some legacy logs emit `context_compacted` for the
-  same record as `compacted`; top-level sources such as `cli` and `vscode`
-  are plain strings, not JSON.
-- `pi-spend.sh`: `find "$dir/"` with the trailing `/` enters the folder when
-  it is a symlink; `find`'s own status is not used (one folder it can't enter
-  would lose them all); only readable files reach `awk`, which stops at the
-  first it can't open. ISO timestamps in UTC sort as text.
-- Session files hold the conversation, JSON-escaped, so `\"role\"` in a text
-  can't match the `"role"` a helper looks for.
-- OpenCode's spend prefers the database to the CLI: a desktop app's PATH may
-  not find an NVM-installed `opencode`. The temp views exist only in that
-  read-only connection, and one transaction reads both stores from one
-  snapshot. Spending counts paid compaction requests and subagents, unlike the
-  session's context. `--days 7` is today and the six days before (its
-  `range.from` on 2.2.5 is local midnight six days back).
-- Herdr starts programs with your login environment; the CLIs must be on
-  that PATH (or use the env overrides).
-- Herdr doesn't hot-reload a mod folder that is a symlink; switch layouts
-  away and back after editing (`npm run install-mod` does).
-- macOS and Linux only (`sh`). Local machine only. One Codex account; Claude
-  can have several through `claudeAccounts`.
-- On macOS Claude Code names its keychain entry after `CLAUDE_CONFIG_DIR` when
-  it is set, so setting it to the default `~/.claude` looks for a sign-in that
-  isn't there: that account is asked with the variable unset.
-- A running Claude Code keeps `sessions/<pid>.json` in its own config dir only,
-  so the dir that has it is the account the session runs on. To mark it with
-  two accounts or more, the session is read even when its block is out of the
-  window and none of its numbers is on the bar (each minute, on a focus change,
-  on opening the window after 10 s); then only for Claude Code, never running the helper
-  for another agent.
-- Signed out, `agy -p` opens Google's sign-in page in the browser (seen on
-  1.5.17, also with no terminal, `CI` or `NO_BROWSER`): never send `/usage`
-  before `agy models`, which fails at once without opening anything.
-- Before 1.1.11 `agy -p /usage` is an ordinary prompt and spends quota: never
-  send it to an agy whose version wasn't checked.
-- The tier is only in the reply to opening a session (`_meta.antigravity.tier`);
-  `initialize` has `tier: true`, a capability flag, and `agy usage --json`,
-  `agy models` and `session/list` have none. `session/new` saves an empty
-  "(untitled)" conversation (~420 KB, `conversations/<id>.db` and `brain/<id>/`)
-  every time, `session/close` or not: never send it. `session/resume` of an
-  existing one changes neither (checked on 1.5.26); of an unknown id it errors
-  with no tier. An agy holds its conversation's `brain/<id>` or
-  `presence/<id>.lock` open: never resume that one. Each View fetches on its
-  own start and Refresh, so with several bars at once their helpers can resume the same oldest conversation together
-  (each only reads it; two at once not checked).
-- `--print-timeout` doesn't bound agy's wait for a sign-in: the helper's own
-  deadline does.
-- Checked on agy 1.5.17 with the Starter plan, which has weekly buckets only;
-  `gemini-5h` and `3p-5h` are from the bilipp fork.
-- agy installs to `~/.local/bin`, which a login PATH Herdr starts with may
-  not hold: that path counts as installed too.
-- Labels are English.
+- macOS only: the mods use `security`, `osascript`, `sips` and the BSD `stat`.
+- Mod names are written into the code (icon paths, overlay names, shared keys). Do not rename a mod. If a name is taken by another mod, stop and ask.
+- The block named `patchbay-keys` is 0px wide and must stay: without it no Patchbay key works.
+- Take a mod out of the layout and its buttons do nothing.
+- New agents ask before running commands or changing files where the agent can: Claude Code and Codex get the flag, Antigravity asks by its own rules, OpenCode and Pi do not ask (OpenCode only by its own config, which is the person's: do not write it for them). Full access is turned on under Advanced in New session, or for all of them in Settings → General → New agents. With Ask, a Claude Code coordinator gets `.claude/settings.json` in its folder: without asking, Patchbay's commands, `hc read/get/send`, reading its world's projects and git history, writing in its folder; always asking, secrets, unblock, `hc keys`, `--force`, push, delete.
+- History search and code search need ripgrep (`brew install ripgrep`). GitHub tasks need `gh`, signed in. Codex, OpenCode and picture handling need `python3`.
+- A world appears in the sidebar only once a project in it has a session. Create the first one with ⌘N (see [docs/first-steps.md](docs/first-steps.md)).
+- The secrets program is separate and optional; neither the layout nor the steps above install it.
 
 ## Done when
 
-- `npm test` in the repo passes (parsers on recorded replies, helpers with a
-  fake CLI, formatting, prefs, bar model).
-- `herdr-app check ~/.config/herdr-app/mods/usage-limits` passes.
-- `sh helpers/claude-usage.sh` prints a `control_response` line in ~1–2 s and
-  leaves no `claude` process behind; `sh helpers/codex-limits.sh` prints an
-  `"id":2` line in ~1–2 s.
-- `sh helpers/opencode-spend.sh` and `sh helpers/pi-spend.sh` print within a
-  few seconds; `sh helpers/session.sh opencode|pi|agy <pid>` gives the same context
-  as the agent's own screen (Pi's footer a little higher, see above), and as
-  many calls as the messages you sent in that session: count them yourself,
-  none of them shows the number.
-- The bar shows the same numbers as Claude Code's `/usage` and Codex's
-  `/status`.
-- A click on the limits opens the window above the bar; a second click, a click
-  outside and Esc close it. The pointer alone does nothing.
-- Its session block matches the focused terminal, and changes with focus.
-- ⚙ swaps it to settings; unticking Codex removes it from the bar and it
-  stays removed after restarting Herdr. The same for its Window box and the
-  window, and for a fold.
-- Each new box there and back: a window's Window box, "Show run-out time" and
-  "Show percent left" change the window and the bar at once, and with them off
-  both look as before.
-- A click on a header folds and unfolds it, and the window stays open.
-- In light and dark, and with nothing in `shared("patchbay.ui")`, the window is
-  readable and follows the theme.
-- The window open, nothing is fetched twice.
+- The window shows the sidebar with Worlds and Status, session tabs, the tool stripe and the status line with usage limits, ports and disk.
+- `herdr-app check` passes for every copied mod.
+- ⌘N opens **New session**; creating one in a new project makes a world, a project and a session in the sidebar.
+- ⌘J turns an agent's terminal into its chat and back.
+- ⌘, opens Settings, and the Settings button on the stripe does too.
+- In an agent's terminal, `patchbay-state` answers with the world.

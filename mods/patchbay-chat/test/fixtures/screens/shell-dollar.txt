@@ -1,0 +1,2 @@
+Last login: Tue
+user@host ~ % 

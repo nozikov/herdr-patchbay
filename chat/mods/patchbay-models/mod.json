@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Patchbay model menu",
+  "cloned_from": {
+    "name": "chat-models",
+    "sha256": "6d48d6d90bd2314432a218942a758a94811b6da6327470bc49730ff2ff514450",
+    "date": "2026-11-10"
+  }
+}

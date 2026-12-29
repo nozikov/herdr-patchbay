@@ -1,0 +1,48 @@
+{
+  "config": {
+    "version": 1, "language": "ru", "theme": "dark", "defaultAgent": "claude",
+    "sidebar": { "expandOnlyCurrent": false, "grouping": "auto" },
+    "chat": { "defaultView": "chat", "defaultModel": "opus", "defaultEffort": "high" },
+    "worlds": [
+      { "id": "sh", "name": "Ashdown", "hue": 305, "projects": [
+        { "id": "patrons", "name": "patrons", "type": "code-work", "folder": "~/IdeaProjects/Ashdown/patrons-OPC",
+          "repos": ["~/IdeaProjects/Ashdown/patrons-SVC"], "worktreeRoots": ["~/orca/workspaces/patrons-OPC", "~/.herdr/worktrees/patrons-OPC", "~/.herdr/worktrees/patrons-SVC"],
+          "baseBranch": "develop" },
+        { "id": "prints", "name": "prints-gateway", "type": "code-work", "folder": "~/IdeaProjects/Ashdown/prints-gateway" }] },
+      { "id": "fw", "name": "Eastley", "hue": 250, "collapsed": true, "projects": [
+        { "id": "backend", "name": "backend", "type": "code-product", "folder": "~/IdeaProjects/Eastley/backend" },
+        { "id": "front", "name": "frontend", "type": "code-product", "folder": "~/IdeaProjects/Eastley/frontend" }] },
+      { "id": "os", "name": "Open source", "hue": 210, "projects": [
+        { "id": "herdr-patchbay", "name": "herdr-patchbay", "type": "code-product", "folder": "~/IdeaProjects/herdr-patchbay",
+          "worktreeRoots": ["~/.herdr/worktrees/herdr-patchbay"] },
+        { "id": "herdr-issues", "name": "herdr-issues", "type": "no-git", "folder": "~/IdeaProjects/herdr-issues" },
+        { "id": "long", "name": "очень-длинное-имя-проекта-для-проверки-обрезки", "type": "no-git", "folder": "~/IdeaProjects/long" }] }
+    ]
+  },
+  "sessions": [
+    ["sh", "patrons", "Ревью PR #482", "waiting", 3, { "question": "Закоммитить изменения в ветку feature/AB-2040-dalford?",
+      "cwd": "{home}/.herdr/worktrees/patrons-OPC/feature/AB-2040", "branch": "feature/AB-2040" }],
+    ["sh", "patrons", "Бронь книг: API", "working", 1, { "activity": { "key": "edit", "params": { "name": "LoanController.java" } },
+      "cwd": "{home}/.herdr/worktrees/patrons-OPC/feature/AB-2040", "branch": "feature/AB-2040" }],
+    ["sh", "patrons", "Миграция БД", "done", 12, { "outcome": "Миграция **V42** прошла, все тесты зелёные." }],
+    ["sh", "patrons", "Новинки месяца", "idle", 95, { "outcome": "Готово: список на полке." }],
+    ["sh", "patrons", "Старая ветка", "sleeping", 3000],
+    ["sh", "patrons", "Черновик", "sleeping", 4000],
+    ["sh", "prints", "Лимиты книг на руках", "waiting", 7, { "waitingFor": "permission" }],
+    ["sh", "prints", "Отчёт о просроченных книгах", "done", 40, { "outcome": "Отчёт выложен в docs/overdue-fines.md" }],
+    ["fw", "backend", "Импорт каталога", "working", 2],
+    ["fw", "backend", "Индексы Postgres", "done", 25, { "outcome": "Добавил три индекса" }],
+    ["os", "herdr-patchbay", "Сетка сайдбара", "working", 0.5, { "task": "HRD-12",
+      "activity": { "key": "run", "params": { "cmd": "npm test" } } }],
+    ["os", "herdr-patchbay", "Тесты сетки", "waiting", 5, { "task": "HRD-12", "waitingFor": "permission",
+      "command": "npm test -- --test-name-pattern=grid" }],
+    ["os", "herdr-patchbay", "Herdr: определение scope и план на следующую неделю по Patchbay", "idle", 360, { "shown": true,
+      "outcome": "План записан в docs/plan-5.md" }],
+    ["os", "herdr-patchbay", "Codex", "done", 660, { "agent": "codex", "outcome": "" }],
+    ["os", "herdr-issues", "Разбор issue #31", "idle", 1500],
+    ["os", "herdr-issues", "Спящая", "sleeping", 5000],
+    ["os", "long", "Длинный проект", "working", 15],
+    [null, null, "Скрипт бэкапа", "idle", 200, { "cwd": "{home}/bin" }],
+    [null, null, "Старый скрипт", "sleeping", 9000, { "cwd": "{home}/bin" }]
+  ]
+}

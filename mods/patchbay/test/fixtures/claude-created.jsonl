@@ -1,0 +1,14 @@
+{"type":"user","cwd":"/Users/a/p","gitBranch":"main","timestamp":"2026-11-10T10:00:00Z","message":{"role":"user","content":"Напиши заметку"}}
+{"type":"assistant","timestamp":"2026-11-10T10:00:02Z","message":{"id":"m1","content":[{"type":"tool_use","id":"tu1","name":"Write","input":{"file_path":"/tmp/x/new.md","content":"# a"}}]}}
+{"type":"user","timestamp":"2026-11-10T10:00:05Z","message":{"role":"user","content":[{"tool_use_id":"tu1","type":"tool_result","content":"File created successfully at: /tmp/x/new.md"}]},"toolUseResult":{"type":"create","filePath":"/tmp/x/new.md"}}
+{"type":"assistant","timestamp":"2026-11-10T10:00:07Z","message":{"id":"m2","content":[{"type":"tool_use","id":"tu2","name":"Write","input":{"file_path":"/tmp/x/new.md","content":"# b"}}]}}
+{"type":"user","timestamp":"2026-11-10T10:00:08Z","message":{"role":"user","content":[{"tool_use_id":"tu2","type":"tool_result","content":"The file /tmp/x/new.md has been updated successfully."}]}}
+{"type":"assistant","timestamp":"2026-11-10T10:00:09Z","message":{"id":"m3","content":[{"type":"tool_use","id":"tu3","name":"Write","input":{"file_path":"/tmp/x/code.js","content":"x"}}]}}
+{"type":"user","timestamp":"2026-11-10T10:00:10Z","message":{"role":"user","content":[{"tool_use_id":"tu3","type":"tool_result","content":[{"type":"text","text":"File created successfully at: /tmp/x/code.js"}]}]}}
+{"type":"user","isSidechain":true,"timestamp":"2026-11-10T10:00:11Z","message":{"role":"user","content":[{"tool_use_id":"tu9","type":"tool_result","content":"File created successfully at: /tmp/x/side.md"}]}}
+{"type":"assistant","timestamp":"2026-11-10T10:00:12Z","message":{"id":"m4","stop_reason":"end_turn","content":[{"type":"text","text":"Готово."}]}}
+{"type":"user","cwd":"/Users/a/p","timestamp":"2026-11-10T10:01:00Z","message":{"role":"user","content":"Ещё одну"}}
+{"type":"assistant","timestamp":"2026-11-10T10:01:02Z","message":{"id":"m5","content":[{"type":"tool_use","id":"tu5","name":"Write","input":{"file_path":"/tmp/x/real (1).md","content":"# c"}}]}}
+{"type":"user","timestamp":"2026-11-10T10:01:05Z","message":{"role":"user","content":[{"tool_use_id":"tu5","type":"tool_result","content":"File created successfully at: /tmp/x/real (1).md (file state is current in your context — no need to Read it back)"}]},"toolUseResult":{"type":"create","filePath":"/tmp/x/real (1).md","content":"# c"}}
+{"type":"assistant","timestamp":"2026-11-10T10:01:07Z","message":{"id":"m6","content":[{"type":"tool_use","id":"tu6","name":"Write","input":{"file_path":"/tmp/x/notes.txt","content":"n"}}]}}
+{"type":"user","timestamp":"2026-11-10T10:01:08Z","message":{"role":"user","content":[{"tool_use_id":"tu6","type":"tool_result","content":"File created successfully at: /tmp/x/notes.txt (file state is current in your context — no need to Read it back)"}]}}

@@ -1,0 +1,17 @@
+export const ASKS_WORDS = Object.freeze({
+  "asks.title": "Waits for you · {n}",
+  "asks.oldest": "the oldest {age}",
+  "asks.new": "new: {name}",
+  "asks.min": "{n} min",
+  "asks.hour": "{n} h",
+  "asks.day": "{n} d",
+  "asks.open": "Open session",
+  "asks.own": "Your own answer, Enter",
+  "asks.waits": "After this turn: {text}",
+  "asks.failed": "Not sent: {why}",
+  "asks.yours": "Your answer: {text}",
+  "asks.back": "Take back",
+  "reports.one": "{n} report came in",
+  "reports.few": "{n} reports came in",
+  "reports.many": "{n} reports came in",
+});

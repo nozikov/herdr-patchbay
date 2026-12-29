@@ -1,0 +1,46 @@
+The chat began as a trimmed copy of Shepherdr's chat mod (MIT, Elias Stravik) and has been rewritten since.
+
+---
+
+Patchbay chat includes code adapted from harns (https://github.com/azaeldrm/harns):
+
+  agents/claude/questions.js  reading the agent's question dialog from its screen (frame, tabs, numbered
+                              rows, the review page), adapted from layouts/herdr-chat/mods/agent-chat/model/prompts.js
+  diagram.js                  writing Pele's colours into its SVG (bake), and drawing a mermaid block outside
+                              render into a file shown with image(), adapted from
+                              layouts/herdr-chat/mods/agent-chat/diagrams.js
+  tools/vendor-pele.mjs       copying Pele's core, diagrams and chunks from npm, adapted from
+  (in the repository root)    scripts/vendor-pele.mjs
+  agents/codex/daemon.py      speaking to Codex's app-server over its control socket (WebSocket over the unix
+                              socket, JSON-RPC, joining by initialize + thread/resume): the approach of
+                              readers/codex_daemon.py and harnesses/codex-daemon.js, as the spike recorded it
+                              with them; the code is written anew from that record (test/fixtures/codex-daemon)
+
+harns is licensed under the MIT License:
+
+MIT License
+
+Copyright (c) 2026 azaeldrm
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+vendor/pele/ is Pele 1.13.0 (https://github.com/obsidianmd/pele), the mermaid renderer, copied unchanged from npm
+by tools/vendor-pele.mjs. Pele is licensed under the MIT License, Copyright (c) 2026 kepano: see vendor/pele/LICENSE.

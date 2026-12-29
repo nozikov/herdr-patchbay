@@ -1,0 +1,404 @@
+{
+  "window": {
+    "about": "История git отдельным окном, как «Задачи» и «История» (тот же размер и каркас: рамка line, радиус rBox, фон panel). Открывается кнопкой «Git» внизу левой колонки и клавишей; окно перетаскивается и помнит место, терминал под ним можно трогать. Шапка как панель Git Log в IDEA: «Git» 16/600 и проект тихим 12 fg3, поле searchField «Текст или хеш» с переключателями «.*» (регулярное выражение) и «Cc» (регистр) внутри, фильтры menuButton «Ветка ⌄», «Автор ⌄», «Дата ⌄», «Пути ⌄» (прозрачные, плашка raise под указателем и у открытого; выбранный фильтр пишет значение жирным) и значок порядка sort; справа значки «Обновить», «Cherry-pick», «Что показывать» и крестик окна. Ниже три колонки: ветки и теги (поле «Ветка или тег», HEAD, «Локальные», «Удалённые», «Теги»), коммиты с графом веток (линии цветами каналов миров, точка коммита, у HEAD — кольцо; плашки веток: текущая — оттенком acc, удалённые — raise, теги — tint-add), справа файлы выбранного коммита деревом (изменён — unread, добавлен — done, удалён — wait) и его сообщение моноширинным. Одна высота строки во всём виде — dense. Под указателем у каждой кнопки шапки (значки и фильтры) плашка raise, как в IDEA; подсказка Herdr (tooltip) с названием под кнопкой — на картинке она нарисована плашкой tipView. Шевроны фильтров и дерева — 12 px. Щелчок по файлу справа открывает сравнение в верхней части того же окна.",
+    "note": {
+      "picked": "Указатель на «Cherry-pick»: плашка и подсказка.",
+      "filtered": "Фильтр «Ветка: main», меню «Автор» открыто, поиск «install» с включённым «Cc»."
+    }
+  },
+  "project": "herdr-patchbay",
+  "query": "install",
+  "authors": [
+    "Мария Коваль",
+    "Илья Гром"
+  ],
+  "commits": [
+    {
+      "id": "c1",
+      "hash": "53d82316",
+      "subject": "fix(sessions): a terminal on another machine names its tab without the machine",
+      "author": 0,
+      "hours": 1,
+      "parents": [
+        "c2"
+      ],
+      "refs": [
+        [
+          "head",
+          "main"
+        ],
+        [
+          "remote",
+          "origin/main"
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "hash": "7c2bc598",
+      "subject": "fix(install): a mods folder without mod.json is not a mod",
+      "author": 0,
+      "hours": 3,
+      "parents": [
+        "c3"
+      ],
+      "refs": [
+        [
+          "local",
+          "project-coordinator"
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "hash": "2febe3b2",
+      "subject": "chore: remove the agent factory: its mod, the sidebar rows and its docs",
+      "author": 1,
+      "hours": 3,
+      "parents": [
+        "c5"
+      ]
+    },
+    {
+      "id": "c4",
+      "hash": "9a41c0de",
+      "subject": "proposal(sidebar): remote spaces as a group per machine in «Миры»",
+      "author": 1,
+      "hours": 50,
+      "parents": [
+        "c5"
+      ],
+      "refs": [
+        [
+          "local",
+          "remote-spaces"
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "hash": "dcaf8b10",
+      "subject": "test(tabs): the shared text carries the machines popup's labels",
+      "author": 0,
+      "hours": 51,
+      "parents": [
+        "c6"
+      ]
+    },
+    {
+      "id": "c6",
+      "hash": "3f33df1e",
+      "subject": "feat(status-line): the machine opens an own machines popup",
+      "author": 0,
+      "hours": 51,
+      "parents": [
+        "c7"
+      ]
+    },
+    {
+      "id": "c7",
+      "hash": "e1b07a55",
+      "subject": "Merge branch 'statusline'",
+      "author": 0,
+      "hours": 66,
+      "parents": [
+        "c8",
+        "c10"
+      ],
+      "merge": true
+    },
+    {
+      "id": "c8",
+      "hash": "0d0069e6",
+      "subject": "feat(status-line): a raise plate under the pointer on every button",
+      "author": 0,
+      "hours": 67,
+      "parents": [
+        "c9"
+      ]
+    },
+    {
+      "id": "c9",
+      "hash": "2a7626cf",
+      "subject": "proposal(status-line): a raise plate under the pointer",
+      "author": 1,
+      "hours": 70,
+      "parents": [
+        "c11"
+      ]
+    },
+    {
+      "id": "c10",
+      "hash": "91cac363",
+      "subject": "feat(sidebar): «only the current project» follows the focus",
+      "author": 1,
+      "hours": 71,
+      "parents": [
+        "c12"
+      ]
+    },
+    {
+      "id": "c11",
+      "hash": "d328ab51",
+      "subject": "feat(layout): a calmer settings preview",
+      "author": 0,
+      "hours": 72,
+      "parents": [
+        "c12"
+      ]
+    },
+    {
+      "id": "c12",
+      "hash": "0ff533c4",
+      "subject": "feat(tabs): session tabs as sheet tabs",
+      "author": 0,
+      "hours": 74,
+      "parents": [
+        "c13"
+      ],
+      "refs": [
+        [
+          "tag",
+          "v0.9"
+        ]
+      ]
+    },
+    {
+      "id": "c13",
+      "hash": "381f235a",
+      "subject": "feat(rail): collapsed sidebar tiles by state",
+      "author": 1,
+      "hours": 80,
+      "parents": [
+        "c14"
+      ]
+    },
+    {
+      "id": "c14",
+      "hash": "77b8a551",
+      "subject": "chore: scrub work names from samples",
+      "author": 0,
+      "hours": 96,
+      "parents": []
+    }
+  ],
+  "branches": [
+    {
+      "name": "main",
+      "current": true
+    },
+    {
+      "name": "project-coordinator",
+      "ahead": "↑1"
+    },
+    {
+      "name": "remote-spaces",
+      "ahead": "↑1"
+    },
+    {
+      "name": "statusline"
+    }
+  ],
+  "detail": {
+    "body": "A removed mod's ignored leftovers are neither installed nor checked.",
+    "branches": [
+      "main",
+      "project-coordinator"
+    ],
+    "files": [
+      {
+        "path": "root",
+        "name": "herdr-patchbay",
+        "kind": "folder",
+        "depth": 0,
+        "count": 3
+      },
+      {
+        "path": "scripts",
+        "name": "scripts",
+        "kind": "folder",
+        "depth": 1,
+        "count": 2
+      },
+      {
+        "path": "scripts/install.sh",
+        "name": "install.sh",
+        "depth": 2,
+        "change": "mod"
+      },
+      {
+        "path": "scripts/uninstall.sh",
+        "name": "uninstall.sh",
+        "depth": 2,
+        "change": "mod"
+      },
+      {
+        "path": "test",
+        "name": "test",
+        "kind": "folder",
+        "depth": 1,
+        "count": 1
+      },
+      {
+        "path": "test/install.test.js",
+        "name": "install.test.js",
+        "depth": 2,
+        "change": "add"
+      }
+    ],
+    "picked": null
+  },
+  "inside": {
+    "about": "Всё в одном окне, как в IDEA: щелчок по файлу открывает сравнение в верхней части окна Git, история сжимается вниз, между ними перетаскиваемая граница (полоса 5 на side, курсор «вверх-вниз»). Шапка сравнения ниже (head), в ней те же кнопки, справа ✕ «Закрыть сравнение» — история снова во всю высоту. Список файлов коммита справа виден всегда: выбранный файл подсвечен, щелчок по другому меняет сравнение на месте; другой коммит — сравнение его файлов.",
+    "note": "Выбран install.sh коммита fix(install): сравнение сверху, история снизу. Изменённая строка синяя, добавленная зелёная, удалённая серая, отличающаяся часть ярче. Сообщение коммита длинное, но не выше 220 и листается, поэтому файлы коммита справа видны."
+  },
+  "inside_diff": {
+    "path": "scripts/install.sh",
+    "left": "2febe3b2",
+    "right": "7c2bc598",
+    "count": 3,
+    "hunks": [
+      {
+        "oldStart": 41,
+        "newStart": 41,
+        "lines": [
+          " for dir in \"$ROOT\"/mods/*/; do",
+          "   name=$(basename \"$dir\")",
+          "+  [ -f \"$dir/mod.json\" ] || continue",
+          "   echo \"installing $name\"",
+          "   rsync -a --delete \"$dir\" \"$TARGET/$name/\"",
+          " done"
+        ]
+      },
+      {
+        "gapBefore": 12,
+        "oldStart": 59,
+        "newStart": 60,
+        "lines": [
+          " check_mods() {",
+          "-  for dir in \"$TARGET\"/*/; do",
+          "+  for dir in \"$TARGET\"/*/; do [ -f \"$dir/mod.json\" ] || continue",
+          "     node \"$CHECK\" \"$dir\"",
+          "-  echo \"checked\"",
+          " }"
+        ]
+      }
+    ]
+  },
+  "error": "fatal: bad revision",
+  "paths": {
+    "about": "Фильтр «Пути» как в Git Log IDEA. Щелчок по «Пути ⌄» открывает маленькое меню из двух пунктов: «Выбрать…» и «Выбрать в дереве…»; внизу тихая подсказка, что ⌫ сбрасывает фильтр. «Выбрать…» открывает на том же месте поле, куда пути пишутся по одному на строку, ⌘↩ применяет. «Выбрать в дереве…» открывает поверх окна Git дерево папок и файлов репозитория с флажками: флажок папки отмечает всё внутри, папка, где отмечено не всё, — с чертой; шеврон раскрывает папку. «OK» включается, когда выбор изменился. Выбранные пути пишутся на кнопке: первый и «+N».",
+    "note": {
+      "menu": "Открыто меню «Пути».",
+      "text": "«Выбрать…»: в поле уже два пути, ⌘↩ применит.",
+      "tree": "«Выбрать в дереве…»: mods раскрыта, в ней отмечена patchbay целиком, поэтому mods с чертой; docs отмечена; «OK» включён, потому что выбор изменился."
+    },
+    "typed": "docs\nmods/patchbay/ui",
+    "files": [
+      "docs/design-system.md",
+      "docs/spec.md",
+      "layouts/patchbay.json",
+      "mods/patchbay/ui/git-log.js",
+      "mods/patchbay/lib/git-log.js",
+      "mods/patchbay-chat/ui/footer.js",
+      "mods/patchbay-tabs/lib.js",
+      "mods/patchbay-ports/ui/status-button.js",
+      "quality/copies.json",
+      "scripts/install.sh",
+      "secrets/Package.swift",
+      "test/keys.test.js",
+      "tools/preview/render.mjs",
+      "README.md",
+      "package.json"
+    ],
+    "checked": [
+      "docs",
+      "mods/patchbay"
+    ],
+    "open": [
+      "mods"
+    ]
+  },
+  "long_body": "A removed mod's ignored leftovers are neither installed nor checked.\n\nThe install script copied every folder under mods/ into the app's mods folder, including folders left behind by a removed mod: only ignored files, no mod.json. Herdr then listed them as broken mods and the check step failed on them.\n\nNow a folder without mod.json is skipped both when copying and when checking, and the uninstall script removes only folders that carry a mod.json, so a user's own files next to the mods are never touched.\n\nTests: install.test.js covers a leftover folder, a mod without a manifest and the uninstall path.",
+  "file_menu": {
+    "status": [
+      "M",
+      "scripts/install.sh",
+      "M",
+      "scripts/uninstall.sh",
+      "A",
+      "scripts/lib/mods.sh",
+      "M",
+      "test/install.test.js",
+      "D",
+      "test/old-install.test.js",
+      "M",
+      "docs/install.md",
+      "M",
+      "README.md"
+    ],
+    "about": "Выбор файла прямо в панели сравнения: щелчок по «1/7 файлов ⌄» раскрывает под ним все файлы коммита тем же деревом, что в правой колонке (те же цвета изменений, открытый файл выделен); щелчок по файлу открывает его сравнение, повторный щелчок или Esc закрывает список. Стрелки ‹ › по бокам листают файлы по одному. Список не шире 320 и не выше 360, дальше листается.",
+    "note": "Список файлов под «1/7 файлов» раскрыт, открыт install.sh."
+  },
+  "local": {
+    "subject": "Локальные изменения",
+    "note": "«Показать diff» из окошка изменения открывает окно Git на строке «Локальные изменения» (ещё не в коммите, сверху истории) и на этом файле: слева последний коммит, справа рабочая копия, ↑↓ в шапке сравнения ходят по тем же изменениям. Всё остальное окна Git — как есть.",
+    "path": "src/main/java/com/acme/library/user/UserService.java",
+    "left": "HEAD",
+    "right": "рабочая копия",
+    "count": 4,
+    "files": [
+      {
+        "path": "root",
+        "name": "library-backend",
+        "kind": "folder",
+        "depth": 0,
+        "count": 1
+      },
+      {
+        "path": "src/main/java/com/acme/library/user/UserService.java",
+        "name": "UserService.java",
+        "depth": 1,
+        "change": "mod"
+      }
+    ],
+    "hunks": [
+      {
+        "oldStart": 20,
+        "newStart": 20,
+        "lines": [
+          "     }",
+          " ",
+          "-    // Returns the user",
+          "+    // Returns the user or fails with 404",
+          "     public User findUser(long id) {"
+        ]
+      },
+      {
+        "oldStart": 28,
+        "newStart": 28,
+        "lines": [
+          "     @Transactional",
+          "     public User block(long id, String reason) {",
+          "         User user = findUser(id);",
+          "-        user.setStatus(UserStatus.LOCKED);",
+          "+        user.setStatus(UserStatus.BLOCKED);",
+          "+        user.setNote(reason);",
+          "         return users.save(user);",
+          "     }",
+          " "
+        ]
+      },
+      {
+        "oldStart": 36,
+        "newStart": 37,
+        "lines": [
+          "-    // TODO: cache the latest users",
+          "-    @Cacheable(\"latest\")",
+          "     public List<User> latest() {"
+        ]
+      }
+    ],
+    "project": "library-backend"
+  }
+}

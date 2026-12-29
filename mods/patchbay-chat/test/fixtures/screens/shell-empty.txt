@@ -1,0 +1,10 @@
+{"started":null}
+
+~/IdeaProjects/herdr-patchbay  patchbay-chat  v26.5.0
+❯ echo hi
+hi
+
+~/IdeaProjects/herdr-patchbay  patchbay-chat  v26.5.0
+❯ 
+
+

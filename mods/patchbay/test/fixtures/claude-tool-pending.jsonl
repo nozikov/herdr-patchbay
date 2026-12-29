@@ -1,0 +1,5 @@
+{"type":"user","timestamp":"2026-11-10T09:00:00.000Z","cwd":"/Users/a/p","sessionId":"s1","message":{"role":"user","content":"Push it"}}
+{"type":"assistant","timestamp":"2026-11-10T09:00:05.000Z","cwd":"/Users/a/p","sessionId":"s1","message":{"id":"m1","role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"git status"}}],"stop_reason":"tool_use"}}
+{"type":"user","timestamp":"2026-11-10T09:00:06.000Z","cwd":"/Users/a/p","sessionId":"s1","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"clean"}]}}
+{"type":"assistant","timestamp":"2026-11-10T09:00:08.000Z","cwd":"/Users/a/p","sessionId":"s1","message":{"id":"m2","role":"assistant","content":[{"type":"text","text":"Pushing."}],"stop_reason":null}}
+{"type":"assistant","timestamp":"2026-11-10T09:00:09.000Z","cwd":"/Users/a/p","sessionId":"s1","message":{"id":"m2","role":"assistant","content":[{"type":"tool_use","id":"t2","name":"Bash","input":{"command":"git push\n   origin 461-csv-export"}}],"stop_reason":"tool_use"}}

@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+const { spawnSync } = process.getBuiltinModule("node:child_process");
+
+function launchArgv(shell, run) {
+  return [shell, "-lic", "\"$@\"; exec \"$0\" -li", shell, ...run];
+}
+function besideArgs(argv, parent, cwd) {
+  return ["run", "--json", "--bg", "--parent", parent, "--outlive-parent", "--no-notify", ...(cwd ? ["--cwd", cwd] : []), "--", ...argv];
+}
+function besideSteps(parent, terminal, tab) {
+  return [...(typeof tab === "string" && tab ? [["tab.select", { id: tab }]] : []),
+    ["pane.focus", { terminal: parent }], ["terminal.keep", { terminal, place: "right" }]];
+}
+const KEEP_RETRY_MS = 250;
+const KEEP_RETRY_LIMIT_MS = 3000;
+const str = (v) => (typeof v === "string" && v ? v : null);
+function sideAddress(stdout) {
+  for (const line of String(stdout ?? "").split("\n").reverse()) {
+    try { const a = str(JSON.parse(line)?.address); if (a) return a; } catch {}
+  }
+  return null;
+}
+
+const agent = process.argv[2];
+const parent = process.env.HC_TERMINAL_ID;
+if (!["codex", "opencode"].includes(agent) || process.argv.length > 3 || !parent) {
+  process.stderr.write("usage: patchbay-beside codex|opencode   (run from a Herdr terminal: HC_TERMINAL_ID must be set)\n");
+  process.exit(2);
+}
+
+const shell = /^\//.test(process.env.SHELL ?? "") ? process.env.SHELL : "/bin/zsh";
+const run = agent === "codex" ? ["codex", "--no-daemon"] : ["opencode"];
+const hc = spawnSync("hc", besideArgs(launchArgv(shell, run), parent, process.cwd()), { encoding: "utf8" });
+if (hc.stderr) process.stderr.write(hc.stderr);
+const address = sideAddress(hc.stdout);
+if (hc.error || hc.status !== 0 || !address) {
+  if (!hc.stderr) process.stderr.write(`patchbay-beside: hc failed${hc.error ? `: ${hc.error.message}` : ""}\n`);
+  process.exit(1);
+}
+
+function tabLabelOf(terminal) {
+  const got = spawnSync("hc", ["get", terminal, "--json"], { encoding: "utf8" });
+  if (got.error || got.status !== 0) return null;
+  try { return str(JSON.parse(got.stdout)?.labels?.["herdr.tab"]); } catch { return null; }
+}
+
+const steps = besideSteps(parent, address, tabLabelOf(parent));
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const herdr = (command, args) => spawnSync("herdr-app", ["do", command, JSON.stringify(args)], { encoding: "utf8" });
+const appHasNotLearntOfIt = (r) => /no running terminal/.test(`${r.stdout ?? ""}${r.stderr ?? ""}`);
+for (const [command, args] of steps) {
+  let r = herdr(command, args);
+  if (command === "terminal.keep") {
+    for (let waited = 0; (r.error || r.status !== 0) && appHasNotLearntOfIt(r) && waited < KEEP_RETRY_LIMIT_MS; waited += KEEP_RETRY_MS) {
+      pause(KEEP_RETRY_MS);
+      r = herdr(command, args);
+    }
+  }
+  if (r.error || r.status !== 0) {
+    process.stderr.write(`patchbay-beside: no pane: ${command} ${r.error ? r.error.message : (r.stderr || r.stdout || `exit ${r.status}`).trim()}\n`);
+    break;
+  }
+}
+process.stdout.write(`${address}\n`);

@@ -1,0 +1,7 @@
+{"type":"session","version":3,"id":"01a1d38e-d0da-7752-812b-d7823cd6c2ff","timestamp":"2026-11-13T06:18:34.587Z","cwd":"/Users/a/p"}
+{"type":"model_change","id":"fe7cfc89","parentId":null,"timestamp":"2026-11-13T06:18:34.691Z","provider":"workspace","modelId":"Some-Model"}
+{"type":"message","id":"fa74cd6c","parentId":"fe7cfc89","timestamp":"2026-11-13T06:18:34.719Z","message":{"role":"system","content":"","sections":{"preamble":"You are a coding assistant. The ISBN table matters."}}}
+{"type":"message","id":"a6d37609","parentId":"fa74cd6c","timestamp":"2026-11-13T06:18:41.231Z","message":{"role":"user","content":[{"type":"text","text":"Where is the ISBN table?"}],"timestamp":1794550721221}}
+{"type":"message","id":"7d1a1e1d","parentId":"a6d37609","timestamp":"2026-11-13T06:18:43.990Z","message":{"role":"assistant","content":[{"type":"thinking","thinking":"Look for the ISBN table."},{"type":"toolCall","id":"call_1","name":"bash","arguments":{"command":"rg ISBN"}}],"model":"Some-Model"}}
+{"type":"message","id":"e2ec5c28","parentId":"7d1a1e1d","timestamp":"2026-11-13T06:18:44.122Z","message":{"role":"toolResult","toolCallId":"call_1","toolName":"bash","content":[{"type":"text","text":"schema.sql: BOOK_EDITIONS ISBN"}],"isError":false}}
+{"type":"message","id":"04e04d90","parentId":"e2ec5c28","timestamp":"2026-11-13T06:18:46.701Z","message":{"role":"assistant","content":[{"type":"text","text":"The ISBN table is BOOK_EDITIONS."}],"model":"Some-Model"}}

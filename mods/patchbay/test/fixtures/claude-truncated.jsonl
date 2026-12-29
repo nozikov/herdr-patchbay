@@ -1,0 +1,4 @@
+{"type":"user","timestamp":"2026-11-01T10:00:00.000Z","cwd":"/Users/a/p","gitBranch":"main","sessionId":"s3","message":{"role":"user","content":"Разбери колонку SHELF_CODE"}}
+{"type":"user","isSidechain":true,"timestamp":"2026-11-01T10:00:05.000Z","cwd":"/Users/a/side","gitBranch":"side","sessionId":"s3","message":{"role":"user","content":"sidechain prompt"}}
+{"type":"assistant","timestamp":"2026-11-01T10:00:10.000Z","cwd":"/Users/a/p","gitBranch":"feature/AB-2040-x","sessionId":"s3","message":{"role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Read","input":{}}],"stop_reason":"tool_use"}}
+{"type":"assistant","timestamp":"2026-11-01T10:00:20.000Z","sessionId":"s3","message":{"role":"assistant","content":[{"type":"te

@@ -1,0 +1,10 @@
+{"type":"user","timestamp":"2026-11-01T10:00:00.000Z","cwd":"/Users/a/p","gitBranch":"main","sessionId":"s1","message":{"role":"user","content":"Разбери колонку SHELF_CODE"}}
+{"type":"user","isSidechain":true,"timestamp":"2026-11-01T10:00:05.000Z","cwd":"/Users/a/side","gitBranch":"side","sessionId":"s1","message":{"role":"user","content":"sidechain prompt"}}
+{"type":"assistant","timestamp":"2026-11-01T10:00:10.000Z","cwd":"/Users/a/p","gitBranch":"feature/AB-2040-x","sessionId":"s1","message":{"role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Read","input":{}}],"stop_reason":"tool_use"}}
+{"type":"user","timestamp":"2026-11-01T10:00:12.000Z","cwd":"/Users/a/p","gitBranch":"feature/AB-2040-x","sessionId":"s1","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"ok"}]}}
+{"type":"assistant","timestamp":"2026-11-01T10:00:20.000Z","cwd":"/Users/a/p","gitBranch":"feature/AB-2040-x","sessionId":"s1","message":{"role":"assistant","content":[{"type":"text","text":"Колонка хранит код стеллажа."}],"stop_reason":"end_turn"}}
+{"type":"ai-title","aiTitle":"Анализ SHELF_CODE","sessionId":"s1"}
+{"type":"user","isMeta":true,"timestamp":"2026-11-01T10:01:00.000Z","sessionId":"s1","message":{"role":"user","content":"meta caveat text"}}
+{"type":"user","promptSource":"sdk","timestamp":"2026-11-01T10:02:00.000Z","sessionId":"s1","message":{"role":"user","content":"sdk prompt"}}
+{"type":"user","timestamp":"2026-11-01T10:05:00.000Z","cwd":"/Users/a/p","gitBranch":"feature/AB-2040-x","sessionId":"s1","message":{"role":"user","content":[{"type":"text","text":"Спасибо, закрой тему"}]}}
+{"type":"assistant","timestamp":"2026-11-01T10:05:10.000Z","cwd":"/Users/a/p","gitBranch":"feature/AB-2040-x","sessionId":"s1","message":{"role":"assistant","content":[{"type":"text","text":"Готово. Что-нибудь ещё?"}],"stop_reason":"end_turn"}}

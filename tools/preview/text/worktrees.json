@@ -1,0 +1,12 @@
+{
+  "pinned": ["Бронь книг: API", "Разбор issue #31", "Старая ветка"],
+  "limits": "Лимиты книг на руках",
+  "review": "Ревью лимитов",
+  "imports": "Импорт каталога",
+  "groups": [
+    { "id": "clean", "rows": [{ "id": "a", "name": "feature/AB-2040", "meta": "влита в develop", "age": "12 д" }, { "id": "b", "name": "ab-2012", "meta": "влита в develop", "age": "21 д" }] },
+    { "id": "risky", "rows": [{ "id": "c", "name": "AB-2017", "meta": "незакоммиченные файлы: 2", "age": "8 д" },
+      { "id": "d", "name": "ab-2047-limits", "meta": "не влита, неотправленные коммиты: 4", "age": "1 д" }] },
+    { "id": "busy", "rows": [{ "id": "e", "name": "feature/AB-2050", "meta": "Review !1255", "age": "сейчас", "state": "working", "program": { "key": "claude", "icon": "icons/claude.svg" } }] }
+  ]
+}

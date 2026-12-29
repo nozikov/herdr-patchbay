@@ -1,0 +1,27 @@
+ ▐▛███▛█   Claude Code v2.1.358
+▝▜██████▀  Haiku 5.5 with medium effort · Claude Max
+ ▝▝   ▝▝   /Users/me/play
+
+
+❯ /model
+  ⎿  Kept model as Haiku 5.5
+
+❯ Reply with the word one
+
+⏺ one
+
+✻ Baked for 2s · done 10:46 AM
+
+❯ /model
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Model try classic ─
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Switch model?
+  Your next response will be slower and use more tokens
+
+  This conversation is cached for the current model. Switching to Sonnet 5.6 means the full history gets re-read.
+
+  ❯ 1. Yes, switch to Sonnet 5.6
+    2. No, go back
+
+  enter to confirm · esc to cancel

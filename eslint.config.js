@@ -1,39 +1,43 @@
 import js from '@eslint/js';
 import sonarjs from 'eslint-plugin-sonarjs';
 import globals from 'globals';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import quality from './tools/quality/eslint-rules/index.mjs';
+import { binOthers, EXCLUDED, VENDORED } from './tools/quality/lib/files.mjs';
 
-const MOD = 'mods/usage-limits';
-const ENTRY = `${MOD}/main.js`;
-const SOURCES = ['**/*.js', '**/*.mjs'];
+const HERDR_HOST_GLOBALS = {
+  console: 'readonly', fetch: 'readonly', process: 'readonly', window: 'readonly',
+  localStorage: 'readonly', sessionStorage: 'readonly', URL: 'readonly', URLSearchParams: 'readonly',
+  queueMicrotask: 'readonly', atob: 'readonly', btoa: 'readonly', performance: 'readonly',
+  Buffer: 'readonly', crypto: 'readonly',
+};
+
+const BIN = ['mods/*/bin/?*'];
+const NOT_NODE = binOthers(dirname(fileURLToPath(import.meta.url)));
+const SOURCES = ['**/*.js', '**/*.mjs', ...BIN];
+const CODE = ['mods/**/*.js', 'tools/**/*.mjs', 'scripts/*.mjs', ...BIN, 'eslint.config.js'];
 const TESTS = ['test/**', '**/test/**'];
-const NODE = ['tools/**', 'eslint.config.js', ...TESTS];
-const HOST = ['herdr', 'gpui-kit', 'gpui-base'];
-const MAX_VIEW_METHODS = 12;
-const MAIN_FROM_A_FOLDER = '../main.js';
+const NODE = ['tools/**', 'scripts/**', 'eslint.config.js', ...TESTS];
 
-const HOST_GLOBALS = { console: 'readonly', process: 'readonly', URL: 'readonly' };
+const LIB_BANNED = ['../ui/*', '../io.js', '../main.js', 'herdr', 'gpui-kit', 'gpui-base'];
+const UI_BANNED = ['../io.js', '../main.js'];
 
-const banned = (selector, message) => ({ selector, message });
-const NO_CLASSES = [
-  banned('ClassDeclaration', 'functions, not classes: the one class is the View in main.js'),
-  banned('ClassExpression', 'functions, not classes: the one class is the View in main.js'),
-  banned('ThisExpression', 'no this outside the View: pass what a function needs'),
-];
-const THIN_VIEW = banned(`ClassBody > MethodDefinition:nth-child(${MAX_VIEW_METHODS + 1})`,
-  `the View keeps at most ${MAX_VIEW_METHODS} methods: drawing goes to ui/, logic to lib/`);
-
-const layer = (patterns, message) => ({
-  'no-restricted-imports': ['error', { patterns: [{ group: patterns, message }] }],
+const layer = (group, message) => ({
+  'no-restricted-imports': ['error', { patterns: [{ group, message }] }],
 });
 
 export default [
-  { ignores: ['node_modules/**', '**/fixtures/**', '**/*.d.ts', 'docs/**'] },
-  { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
+  { ignores: [...EXCLUDED.map((dir) => `${dir}/**`), '**/fixtures/**', 'docs/**', '**/*.d.ts', ...NOT_NODE] },
+  { ignores: VENDORED.map((dir) => `${dir}/**`) },
+  {
+    linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' },
+  },
   { files: SOURCES, ...js.configs.recommended },
   {
     files: SOURCES,
     plugins: { sonarjs },
-    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: HOST_GLOBALS },
+    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: HERDR_HOST_GLOBALS },
     rules: {
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'no-empty': ['error', { allowEmptyCatch: true }],
@@ -54,7 +58,6 @@ export default [
       curly: ['error', 'multi-line'],
       'default-param-last': 'error',
       'no-implicit-coercion': 'error',
-      'no-restricted-syntax': ['error', ...NO_CLASSES],
       'sonarjs/no-identical-functions': 'error',
       'sonarjs/no-duplicate-string': ['error', { threshold: 3 }],
       'sonarjs/no-collapsible-if': 'error',
@@ -68,11 +71,14 @@ export default [
   },
   { files: NODE, languageOptions: { ecmaVersion: 'latest', globals: { ...globals.node } } },
   {
-    files: SOURCES,
-    ignores: TESTS,
+    files: BIN,
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'commonjs', globals: { ...globals.node } },
+  },
+  {
+    files: CODE,
     rules: {
       'max-lines': ['error', { max: 300 }],
-      'max-lines-per-function': ['error', { max: 60, skipBlankLines: true }],
+      'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
       complexity: ['error', 15],
       'max-depth': ['error', 4],
       'max-params': ['error', 5],
@@ -85,18 +91,19 @@ export default [
     files: TESTS,
     rules: {
       'max-lines': ['error', { max: 600 }],
+      'max-lines-per-function': 'off',
+      complexity: 'off',
+      'max-depth': 'off',
+      'max-params': 'off',
+      'max-statements': 'off',
+      'max-nested-callbacks': 'off',
+      'sonarjs/cognitive-complexity': 'off',
       'sonarjs/no-duplicate-string': 'off',
     },
   },
-  {
-    files: [ENTRY],
-    rules: {
-      'max-classes-per-file': ['error', 1],
-      'no-restricted-syntax': ['error', THIN_VIEW],
-    },
-  },
-  { files: [`${MOD}/lib/**`, `${MOD}/providers/**`], rules: layer([...HOST, MAIN_FROM_A_FOLDER, '../ui/*'], 'lib and providers stay pure: no host, no ui, no main') },
-  { files: [`${MOD}/ui/**`], rules: layer(['herdr', MAIN_FROM_A_FOLDER, '../io/*', '../actions.js'], 'ui only draws: it gets data and actions, it does not call the host') },
-  { files: [`${MOD}/io/**`], rules: layer(['gpui-kit', 'gpui-base', '../ui/*', MAIN_FROM_A_FOLDER, '../actions.js'], 'io runs helpers: no drawing, no view') },
-  { files: [`${MOD}/actions.js`], rules: layer(['gpui-kit', 'gpui-base', './ui/*', './main.js'], 'actions change state: no drawing') },
+  { files: ['mods/patchbay/lib/locales/*.js'], rules: { 'max-lines': 'off' } },
+  { files: ['mods/patchbay-chat/agent.js', 'mods/patchbay-chat/log.js'], rules: { 'no-control-regex': 'off' } },
+  { files: ['mods/**/*.js', ...BIN], ignores: TESTS, plugins: { quality }, rules: { 'quality/no-raw-color': 'error' } },
+  { files: ['mods/patchbay/lib/**'], rules: layer(LIB_BANNED, 'lib stays pure: no ui, io, main or host modules') },
+  { files: ['mods/patchbay/ui/**'], rules: layer(UI_BANNED, 'ui draws only: no io or main') },
 ];

@@ -1,0 +1,19 @@
+{
+  "about": "Файлы в ответе агента. Полный путь к файлу, который есть, показан плашкой: 28 на raise, радиус r, без рамки, значок вида, имя 12,5 и справа значок папки «показать в Finder». Щелчок открывает файл: код и текст во вкладке Patchbay, картинку крупно, страницу в браузере, документ в его программе. Всё, что может запуститься, щелчок только показывает в Finder. Под указателем виден весь путь, правый щелчок копирует его.",
+  "notes": {
+    "alone": "Путь стоял отдельной строкой: на его месте плашка.",
+    "phrase": "Путь внутри фразы: в тексте короткое имя, под абзацем плашка.",
+    "many": "Много файлов: видны первые шесть, остальные раскрывает «ещё N».",
+    "kinds": "Папка, программа и скрипт. Программу и скрипт щелчок показывает в Finder и никогда не запускает.",
+    "far": "Файл на другой машине: имя видно, отсюда он не открывается.",
+    "hover": "Указатель на плашке: под ней весь путь."
+  },
+  "ask": "Сведи выдачи в одну таблицу.",
+  "alone": "Свёл выдачи за осень, возвраты стоят отдельной колонкой.\n\nТаблица:\n`/Users/me/notes/library/loans/autumn/loans-2026-12-25.xlsx`",
+  "phrase": "Свёл всё в `/Users/me/notes/loans-2026-12-25.xlsx`, а расчёт пеней вынес в /Users/me/work/fines.py, чтобы его можно было проверить отдельно.",
+  "many": "Готово, вот что изменилось:\n- `/Users/me/work/rows.js`\n- `/Users/me/work/press.js`\n- `/Users/me/work/pictures.js`\n- `/Users/me/work/docs/architecture.md`\n- `/Users/me/work/mod.json`\n- `/Users/me/work/report.pdf`\n- `/Users/me/work/a.js`\n- `/Users/me/work/b.js`\n- `/Users/me/work/c.js`\n- `/Users/me/work/d.js`\n- `/Users/me/work/e.js`\n- `/Users/me/work/f.js`\n- `/Users/me/work/g.js`\n- `/Users/me/work/h.js`\n- `/Users/me/work/i.js`",
+  "kinds": "Собрал программу и положил рядом исходные данные:\n/Users/me/notes/loans/ /Users/me/work/Loans.app /Users/me/work/install.sh",
+  "far": "Отчёт лежит на сервере:\n/srv/reports/report.xlsx",
+  "hover": "Свёл выдачи за осень, возвраты стоят отдельной колонкой.\n\nТаблица:\n`/Users/me/notes/library/loans/autumn/loans-2026-12-25.xlsx`",
+  "machine": "build-server"
+}

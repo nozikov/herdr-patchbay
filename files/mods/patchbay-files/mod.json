@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Patchbay files",
+  "focusable": true,
+  "cloned_from": {
+    "name": "files",
+    "version": "0.1.14"
+  }
+}

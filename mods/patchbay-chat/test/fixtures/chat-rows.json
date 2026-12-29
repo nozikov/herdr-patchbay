@@ -1,0 +1,2196 @@
+{
+ "folded": [
+  {
+   "id": "top",
+   "kind": "top",
+   "key": "top|top||0|00|||TB",
+   "guess": 36,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:top",
+   "kind": "gap",
+   "key": "g:top|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "day:1794268800000",
+   "kind": "day",
+   "key": "day:1794268800000|day||7|00||Tuesday|TB",
+   "guess": 18,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:day:1794268800000",
+   "kind": "gap",
+   "key": "g:day:1794268800000|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u0",
+   "kind": "user",
+   "key": "u0|user||20|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u0",
+   "kind": "band",
+   "key": "ab:u0|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u0",
+   "kind": "gap",
+   "key": "g:ab:u0|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "w:a1123",
+   "kind": "worked",
+   "key": "w:a1123|worked||29|00|||TB",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:w:a1123",
+   "kind": "gap",
+   "key": "g:w:a1123|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a1123",
+   "kind": "agent",
+   "key": "a1123|agent||5688|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a1123",
+   "kind": "fold",
+   "key": "fold:a1123|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a1123",
+   "kind": "band",
+   "key": "ab:a1123|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:a1123",
+   "kind": "gap",
+   "key": "g:ab:a1123|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u7370",
+   "kind": "user",
+   "key": "u7370|user||25|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u7370",
+   "kind": "band",
+   "key": "ab:u7370|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u7370",
+   "kind": "gap",
+   "key": "g:ab:u7370|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:0",
+   "kind": "agent",
+   "key": "a7660:0|agent||768|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a7660",
+   "kind": "fold",
+   "key": "fold:a7660|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a7660",
+   "kind": "band",
+   "key": "ab:a7660|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "turn:a7660",
+   "kind": "turn",
+   "key": "turn:a7660|turn||19|00|||B1m 0s · 1.2k tokens",
+   "guess": 20,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:turn:a7660",
+   "kind": "gap",
+   "key": "g:turn:a7660|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ],
+ "opened": [
+  {
+   "id": "top",
+   "kind": "top",
+   "key": "top|top||0|00|||TB",
+   "guess": 36,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:top",
+   "kind": "gap",
+   "key": "g:top|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "day:1794268800000",
+   "kind": "day",
+   "key": "day:1794268800000|day||7|00||Tuesday|TB",
+   "guess": 18,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:day:1794268800000",
+   "kind": "gap",
+   "key": "g:day:1794268800000|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u0",
+   "kind": "user",
+   "key": "u0|user||20|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u0",
+   "kind": "band",
+   "key": "ab:u0|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u0",
+   "kind": "gap",
+   "key": "g:ab:u0|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "w:a1123",
+   "kind": "worked",
+   "key": "w:a1123|worked||29|00|||TB",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:w:a1123",
+   "kind": "gap",
+   "key": "g:w:a1123|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a1123",
+   "kind": "agent",
+   "key": "a1123|agent||5688|00|||T",
+   "guess": 3773,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a1123",
+   "kind": "fold",
+   "key": "fold:a1123|fold||0|00|b|o|B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a1123",
+   "kind": "band",
+   "key": "ab:a1123|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:a1123",
+   "kind": "gap",
+   "key": "g:ab:a1123|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u7370",
+   "kind": "user",
+   "key": "u7370|user||25|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u7370",
+   "kind": "band",
+   "key": "ab:u7370|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u7370",
+   "kind": "gap",
+   "key": "g:ab:u7370|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:0",
+   "kind": "agent",
+   "key": "a7660:0|agent||768|00|||T",
+   "guess": 1253,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:h1",
+   "kind": "codehead",
+   "key": "a7660:h1|codehead||619|00|||",
+   "guess": 34,
+   "h": null,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:c1",
+   "kind": "code",
+   "key": "a7660:c1|code||619|00|||",
+   "guess": 776,
+   "h": null,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:2",
+   "kind": "agent",
+   "key": "a7660:2|agent||171|00|||",
+   "guess": 350,
+   "h": null,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a7660",
+   "kind": "fold",
+   "key": "fold:a7660|fold||0|00|b|o|B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a7660",
+   "kind": "band",
+   "key": "ab:a7660|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "turn:a7660",
+   "kind": "turn",
+   "key": "turn:a7660|turn||19|00|||B1m 0s · 1.2k tokens",
+   "guess": 20,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:turn:a7660",
+   "kind": "gap",
+   "key": "g:turn:a7660|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ],
+ "working": [
+  {
+   "id": "top",
+   "kind": "top",
+   "key": "top|top||0|00|||TB",
+   "guess": 36,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:top",
+   "kind": "gap",
+   "key": "g:top|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "day:1794268800000",
+   "kind": "day",
+   "key": "day:1794268800000|day||7|00||Tuesday|TB",
+   "guess": 18,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:day:1794268800000",
+   "kind": "gap",
+   "key": "g:day:1794268800000|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u0",
+   "kind": "user",
+   "key": "u0|user||20|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u0",
+   "kind": "band",
+   "key": "ab:u0|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u0",
+   "kind": "gap",
+   "key": "g:ab:u0|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "w:a1123",
+   "kind": "worked",
+   "key": "w:a1123|worked||29|00|||TB",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:w:a1123",
+   "kind": "gap",
+   "key": "g:w:a1123|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a1123",
+   "kind": "agent",
+   "key": "a1123|agent||5688|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a1123",
+   "kind": "fold",
+   "key": "fold:a1123|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a1123",
+   "kind": "band",
+   "key": "ab:a1123|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:a1123",
+   "kind": "gap",
+   "key": "g:ab:a1123|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u7370",
+   "kind": "user",
+   "key": "u7370|user||25|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u7370",
+   "kind": "band",
+   "key": "ab:u7370|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 680,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u7370",
+   "kind": "gap",
+   "key": "g:ab:u7370|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:0",
+   "kind": "agent",
+   "key": "a7660:0|agent||768|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a7660",
+   "kind": "fold",
+   "key": "fold:a7660|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a7660",
+   "kind": "band",
+   "key": "ab:a7660|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 198,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 222,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "turn:a7660",
+   "kind": "turn",
+   "key": "turn:a7660|turn||19|00|||B1m 0s · 1.2k tokens",
+   "guess": 20,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:turn:a7660",
+   "kind": "gap",
+   "key": "g:turn:a7660|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ],
+ "narrow": [
+  {
+   "id": "top",
+   "kind": "top",
+   "key": "top|top||0|00|||TB",
+   "guess": 36,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:top",
+   "kind": "gap",
+   "key": "g:top|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "day:1794268800000",
+   "kind": "day",
+   "key": "day:1794268800000|day||7|00||Tuesday|TB",
+   "guess": 18,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:day:1794268800000",
+   "kind": "gap",
+   "key": "g:day:1794268800000|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u0",
+   "kind": "user",
+   "key": "u0|user||20|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 256,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 340,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u0",
+   "kind": "band",
+   "key": "ab:u0|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 256,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 340,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u0",
+   "kind": "gap",
+   "key": "g:ab:u0|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "w:a1123",
+   "kind": "worked",
+   "key": "w:a1123|worked||29|00|||TB",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:w:a1123",
+   "kind": "gap",
+   "key": "g:w:a1123|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a1123",
+   "kind": "agent",
+   "key": "a1123|agent||5688|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a1123",
+   "kind": "fold",
+   "key": "fold:a1123|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 18,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 102,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 126,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a1123",
+   "kind": "band",
+   "key": "ab:a1123|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 18,
+     "w": 82,
+     "text": "10 Nov 09:01"
+    },
+    {
+     "what": "copy",
+     "x": 102,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 126,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:a1123",
+   "kind": "gap",
+   "key": "g:ab:a1123|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u7370",
+   "kind": "user",
+   "key": "u7370|user||25|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 256,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 340,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u7370",
+   "kind": "band",
+   "key": "ab:u7370|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 256,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 340,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u7370",
+   "kind": "gap",
+   "key": "g:ab:u7370|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:0",
+   "kind": "agent",
+   "key": "a7660:0|agent||768|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a7660",
+   "kind": "fold",
+   "key": "fold:a7660|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 18,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 102,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 126,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:a7660",
+   "kind": "band",
+   "key": "ab:a7660|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 18,
+     "w": 82,
+     "text": "10 Nov 09:03"
+    },
+    {
+     "what": "copy",
+     "x": 102,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 126,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "turn:a7660",
+   "kind": "turn",
+   "key": "turn:a7660|turn||19|00|||B1m 0s · 1.2k tokens",
+   "guess": 20,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:turn:a7660",
+   "kind": "gap",
+   "key": "g:turn:a7660|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ],
+ "side": [
+  {
+   "id": "u0",
+   "kind": "user",
+   "key": "u0|user||20|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 262,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 346,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u0",
+   "kind": "band",
+   "key": "ab:u0|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 262,
+     "w": 82,
+     "text": "10 Nov 09:00"
+    },
+    {
+     "what": "copy",
+     "x": 346,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u0",
+   "kind": "gap",
+   "key": "g:ab:u0|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "t285",
+   "kind": "tools",
+   "key": "t285|tools||0|00|||TB",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:t285",
+   "kind": "gap",
+   "key": "g:t285|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a1123",
+   "kind": "agent",
+   "key": "a1123|agent||5688|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a1123",
+   "kind": "fold",
+   "key": "fold:a1123|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "copy",
+     "x": 12,
+     "w": 22
+    },
+    {
+     "what": "idea",
+     "x": 42,
+     "w": 110,
+     "label": "Save as an idea"
+    },
+    {
+     "what": "main",
+     "x": 160,
+     "w": 90,
+     "label": "Send to main"
+    }
+   ]
+  },
+  {
+   "id": "ab:a1123",
+   "kind": "band",
+   "key": "ab:a1123|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "copy",
+     "x": 12,
+     "w": 22
+    },
+    {
+     "what": "idea",
+     "x": 42,
+     "w": 110,
+     "label": "Save as an idea"
+    },
+    {
+     "what": "main",
+     "x": 160,
+     "w": 90,
+     "label": "Send to main"
+    }
+   ]
+  },
+  {
+   "id": "g:ab:a1123",
+   "kind": "gap",
+   "key": "g:ab:a1123|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "u7370",
+   "kind": "user",
+   "key": "u7370|user||25|00|b||TB",
+   "guess": 50,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 262,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 346,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:u7370",
+   "kind": "band",
+   "key": "ab:u7370|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 262,
+     "w": 82,
+     "text": "10 Nov 09:02"
+    },
+    {
+     "what": "copy",
+     "x": 346,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:u7370",
+   "kind": "gap",
+   "key": "g:ab:u7370|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "a7660:0",
+   "kind": "agent",
+   "key": "a7660:0|agent||768|00||c420|T",
+   "guess": 434,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "fold:a7660",
+   "kind": "fold",
+   "key": "fold:a7660|fold||0|00|b||B",
+   "guess": 26,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "copy",
+     "x": 12,
+     "w": 22
+    },
+    {
+     "what": "idea",
+     "x": 42,
+     "w": 110,
+     "label": "Save as an idea"
+    },
+    {
+     "what": "main",
+     "x": 160,
+     "w": 90,
+     "label": "Send to main"
+    }
+   ]
+  },
+  {
+   "id": "ab:a7660",
+   "kind": "band",
+   "key": "ab:a7660|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "copy",
+     "x": 12,
+     "w": 22
+    },
+    {
+     "what": "idea",
+     "x": 42,
+     "w": 110,
+     "label": "Save as an idea"
+    },
+    {
+     "what": "main",
+     "x": 160,
+     "w": 90,
+     "label": "Send to main"
+    }
+   ]
+  },
+  {
+   "id": "g:ab:a7660",
+   "kind": "gap",
+   "key": "g:ab:a7660|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ],
+ "made": [
+  {
+   "id": "loading",
+   "kind": "loading",
+   "key": "loading|loading||0|00|||TB",
+   "guess": 36,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:loading",
+   "kind": "gap",
+   "key": "g:loading|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "day:1794441600000",
+   "kind": "day",
+   "key": "day:1794441600000|day||5|00||Today|TB",
+   "guess": 18,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:day:1794441600000",
+   "kind": "gap",
+   "key": "g:day:1794441600000|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m1",
+   "kind": "user",
+   "key": "m1|user||17|01|b||TB",
+   "guess": 70,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 724,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:m1",
+   "kind": "band",
+   "key": "ab:m1|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 724,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:m1",
+   "kind": "gap",
+   "key": "g:ab:m1|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m2",
+   "kind": "brief",
+   "key": "m2|brief||22|00|||T",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m3",
+   "kind": "tools",
+   "key": "m3|tools||0|00|||B",
+   "guess": 20,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m3",
+   "kind": "gap",
+   "key": "g:m3|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m4",
+   "kind": "ask",
+   "key": "m4|ask.answered||17|00|||TB",
+   "guess": 60,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m4",
+   "kind": "gap",
+   "key": "g:m4|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m5",
+   "kind": "ask",
+   "key": "m5|ask||19|00|||TB",
+   "guess": 60,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m5",
+   "kind": "gap",
+   "key": "g:m5|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m6",
+   "kind": "agent",
+   "key": "m6|agent||5|00|b||TB",
+   "guess": 35,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 154,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 178,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:m6",
+   "kind": "band",
+   "key": "ab:m6|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 154,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 178,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:m6",
+   "kind": "gap",
+   "key": "g:ab:m6|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m7",
+   "kind": "tools",
+   "key": "m7|tools|live4",
+   "guess": 102,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m7",
+   "kind": "gap",
+   "key": "g:m7|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ],
+ "madeOpened": [
+  {
+   "id": "loading",
+   "kind": "loading",
+   "key": "loading|loading||0|00|||TB",
+   "guess": 36,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:loading",
+   "kind": "gap",
+   "key": "g:loading|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "day:1794441600000",
+   "kind": "day",
+   "key": "day:1794441600000|day||5|00||Today|TB",
+   "guess": 18,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:day:1794441600000",
+   "kind": "gap",
+   "key": "g:day:1794441600000|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m1",
+   "kind": "user",
+   "key": "m1|user||17|01|b||TB",
+   "guess": 70,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 724,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:m1",
+   "kind": "band",
+   "key": "ab:m1|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 724,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 764,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:m1",
+   "kind": "gap",
+   "key": "g:ab:m1|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m2",
+   "kind": "brief",
+   "key": "m2|brief|o1.0|22|00|||T",
+   "guess": 51,
+   "h": null,
+   "top0": true,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "w:m6",
+   "kind": "worked",
+   "key": "w:m6|worked||8|00|||B",
+   "guess": 20,
+   "h": null,
+   "top0": false,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:w:m6",
+   "kind": "gap",
+   "key": "g:w:m6|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m4",
+   "kind": "ask",
+   "key": "m4|ask.answered||17|00|||TB",
+   "guess": 60,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m4",
+   "kind": "gap",
+   "key": "g:m4|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m5",
+   "kind": "ask",
+   "key": "m5|ask||19|00|||TB",
+   "guess": 60,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m5",
+   "kind": "gap",
+   "key": "g:m5|gap||0|00|||16",
+   "guess": 16,
+   "h": 16,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m6",
+   "kind": "agent",
+   "key": "m6|agent||5|00|b||TB",
+   "guess": 35,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 154,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 178,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "ab:m6",
+   "kind": "band",
+   "key": "ab:m6|band||0|00|b||26",
+   "guess": 26,
+   "h": 26,
+   "top0": false,
+   "bot0": false,
+   "bar": [
+    {
+     "what": "time",
+     "x": 114,
+     "w": 38,
+     "text": "17:00"
+    },
+    {
+     "what": "copy",
+     "x": 154,
+     "w": 22
+    },
+    {
+     "what": "quote",
+     "x": 178,
+     "w": 22
+    }
+   ]
+  },
+  {
+   "id": "g:ab:m6",
+   "kind": "gap",
+   "key": "g:ab:m6|gap||0|00|||11",
+   "guess": 11,
+   "h": 11,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "m7",
+   "kind": "tools",
+   "key": "m7|tools||0|00|||TB",
+   "guess": 20,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  },
+  {
+   "id": "g:m7",
+   "kind": "gap",
+   "key": "g:m7|gap||0|00|||10",
+   "guess": 10,
+   "h": 10,
+   "top0": false,
+   "bot0": false,
+   "bar": null
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "key": "end|end||0|00|||TB",
+   "guess": 10,
+   "h": null,
+   "top0": true,
+   "bot0": true,
+   "bar": null
+  }
+ ]
+}

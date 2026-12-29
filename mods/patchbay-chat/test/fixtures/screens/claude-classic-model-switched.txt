@@ -1,0 +1,40 @@
+❯ /model
+  ⎿  Kept model as Haiku 5.5
+
+❯ Reply with the word one
+
+ ▐▛███▛█   Claude Code v2.1.358
+▝▜██████▀  Sonnet 5.6 with high effort · Claude Max
+ ▝▝   ▝▝   /Users/me/play
+
+
+❯ /model
+  ⎿  Kept model as Haiku 5.5
+
+❯ Reply with the word one
+
+⏺ one
+
+✻ Baked for 2s · done 10:46 AM
+
+❯ /model
+  ⎿  Kept model as Haiku 5.5
+
+❯ /model
+  ⎿  Set model to Sonnet 5.6 for this session only
+
+❯ Reply with the word two
+
+⏺ two
+
+✻ Brewed for 1s · done 10:49 AM
+
+❯ /model
+  ⎿  Set model to Sonnet 5.6 for this session only with high effort
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Model try classic ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Sonnet 5.6  ·  ctx ▬▬▬▬▬▬▬▬ 12%                                                                                               58343 tokens
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← 2 agents                                                                         ● high · /effort
+                                                                                                                                         /rc

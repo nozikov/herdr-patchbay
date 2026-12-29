@@ -1,0 +1,93 @@
+{
+ "empty": {
+  "calls": 90,
+  "tree": "5c10e58ff677deb40d66d26e148a932afd9ce9c97c880552689affcf35c0f711",
+  "rendered": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5",
+  "handlers": 33,
+  "handled": "c33d107b24c32de5282bd56af86cfdd56bdeb418188e4b285b31df35b90cd249"
+ },
+ "folder-mac": {
+  "calls": 309,
+  "tree": "e6d4ceea7e2e9b3a9b02d2e8d36dc93d6afb361d8eec84a8daba80f4fe74c0a6",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "47d503c31a3931dd8254712c93c31a61c8455bd0e48886b3cd19f7a8e6da67a8"
+ },
+ "folder-mac-other": {
+  "calls": 309,
+  "tree": "69ade9835384f7e6036f3c8e1e285f5fea2bd0892a74b4d0d5763c582ab502d5",
+  "rendered": "0cebbb6ef74969560f0e47258a7ceaf1546578c96959aa5851687140e5a9f423",
+  "handlers": 96,
+  "handled": "be253692897287d3d51a3356eadc4ce796578c5437ab4d2192eff9c4333faa45"
+ },
+ "folder-plain": {
+  "calls": 199,
+  "tree": "4b7597a5582ae6e14a43c61296a3ff743819e27b364578bdd87ad40c641e427d",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 58,
+  "handled": "9d7823409d89629310cafa3a8c51a3f4615f62f8adec5ee182cb74379b60a53a"
+ },
+ "fullscreen": {
+  "calls": 309,
+  "tree": "6de66a2735bea062da8c26f68a6eea58ed172fd48efc3aba2e48f5dcf281c3ed",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "47d503c31a3931dd8254712c93c31a61c8455bd0e48886b3cd19f7a8e6da67a8"
+ },
+ "zoomed": {
+  "calls": 309,
+  "tree": "90b90a08761b709262f5ca49d276eddce33aa28975b18100304d11650b9f7f40",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "793aa864b05714dc419aadb683ad69138564b6e0ddf1955774b4aa27eeb24dd1"
+ },
+ "titlebar": {
+  "calls": 309,
+  "tree": "6de66a2735bea062da8c26f68a6eea58ed172fd48efc3aba2e48f5dcf281c3ed",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "47d503c31a3931dd8254712c93c31a61c8455bd0e48886b3cd19f7a8e6da67a8"
+ },
+ "sidebar-unsized": {
+  "calls": 309,
+  "tree": "2d538251bbf08b20744b5ecf8b1597b9ca55f753e017e301b8f3f4d383319821",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "b8e3ff5494fd8620c34893508428eb0187b40269f811567c25be9d1f80e34bf0"
+ },
+ "no-lights": {
+  "calls": 309,
+  "tree": "6de66a2735bea062da8c26f68a6eea58ed172fd48efc3aba2e48f5dcf281c3ed",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "47d503c31a3931dd8254712c93c31a61c8455bd0e48886b3cd19f7a8e6da67a8"
+ },
+ "no-place-windows": {
+  "calls": 320,
+  "tree": "f3dab9a1ce0bf5b19fed7b58545b393140a4663ae06e7067e6e7a1d177ddff77",
+  "rendered": "f041513166f2eeaab8c93dc47d7a6316aadb8b87c2074bc5cfcd6275e9b837d8",
+  "handlers": 110,
+  "handled": "c951c9da28bd086f365b56dfa8f95265ac40dd8e4bcff6312b5aba552c0923fb"
+ },
+ "windows-restored": {
+  "calls": 317,
+  "tree": "67c0355d43006c112d4bd1f450d22e5a0c1a581370e1885bbcdbad11e5f677ce",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 110,
+  "handled": "3ad603ae5446b644e363432e499361a63da34f4281e18478e377a70f9f51f2d1"
+ },
+ "linux-buttons": {
+  "calls": 299,
+  "tree": "f609acd148137d13843bbdf6dd4924c2baa81e0647c807d549b71554fe980e35",
+  "rendered": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5",
+  "handlers": 103,
+  "handled": "3d9928c4673dcccbbdc4afeaf5c62db0487282616dbf1d9e46186fb2028d321c"
+ },
+ "stale": {
+  "calls": 293,
+  "tree": "50d142f19279daccbfb1010a345b11d243dbc9f5fe9b1ef17be8c4fe4b73995e",
+  "rendered": "76414ccb160b00e4b67a004e902ddad14774f026db8fb0eda2701bad47357f53",
+  "handlers": 96,
+  "handled": "b948254ac26a036905e585c9e8c9190dca64c07e4bd52ea8bc69df23fb79b855"
+ }
+}

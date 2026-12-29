@@ -1,0 +1,4484 @@
+{
+ "finish-plain": {
+  "calls": "ddc58da98d2f537b0d6857c5dea3cef84cb235515a5601addb643e1151f7f998",
+  "count": 94,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt-finish",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "The agent “S” works in the project's own folder. The session leaves the sidebar and its tab closes; the folder stays as it is.",
+   "The conversation stays in the agent's log",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Delete",
+   "Delete the session?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-finish",
+    "click",
+    "[[\"only\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-plain-error": {
+  "calls": "69ecec13ff5ca90412e24bb284dad2d7e1cef0f00fd47dde24a30ba705d57c12",
+  "count": 100,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt-finish",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "fatal: plain",
+   "The agent “S” works in the project's own folder. The session leaves the sidebar and its tab closes; the folder stays as it is.",
+   "The conversation stays in the agent's log",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Delete",
+   "Delete the session?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-checking": {
+  "calls": "3802d8171f9a3c8c8bb9c6e7388001d4e5111987eeeacbb6b3fb0d01fa1165f2",
+  "count": 74,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "Checking the worktree…",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-checking-nosession": {
+  "calls": "12d840a6ffdaa447a294f1118f97231d7982d9b68d8274126499b5c848517081",
+  "count": 69,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "Checking the worktree…",
+   "Cancel",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-fine": {
+  "calls": "b9cd0b64b8061ea440be6a6e0f904a82d42019954ea22ce6ba22f656f61e27b7",
+  "count": 163,
+  "ids": [
+   "pb-wt-branch",
+   "pb-wt-cancel",
+   "pb-wt-finish",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "No uncommitted changes",
+   "Every commit is on the server",
+   "The branch is merged into develop",
+   "Delete the local branch too",
+   "feat/x",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Delete and remove",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-branch",
+    "click",
+    "[[\"branch\",false]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-finish",
+    "click",
+    "[[\"finish\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-fine-nosession": {
+  "calls": "c96205143642bc4be94631e713c58d29f2fbf318c634bf988f9d9713dee19228",
+  "count": 120,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt-finish",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "No uncommitted changes",
+   "Every commit is on the server",
+   "The branch is merged into develop",
+   "Cancel",
+   "Remove",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-finish",
+    "click",
+    "[[\"finish\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-fine-working": {
+  "calls": "15cc44bfddcd7695e6405f9a1d2c6f69e508e420ad97412576bdcbe866829d5c",
+  "count": 160,
+  "ids": [
+   "pb-wt-branch",
+   "pb-wt-cancel",
+   "pb-wt-finish",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "No uncommitted changes",
+   "Every commit is on the server",
+   "The branch is merged into develop",
+   "Delete the local branch too",
+   "feat/x",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Delete and remove",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-fine-locked": {
+  "calls": "b2726f805f921fe7db036c050730951246720fc3c046ce3beaa49ebbb6e8db95",
+  "count": 170,
+  "ids": [
+   "pb-wt-branch",
+   "pb-wt-cancel",
+   "pb-wt-finish",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "No uncommitted changes",
+   "Every commit is on the server",
+   "The branch is merged into develop",
+   "Delete the local branch too",
+   "feat/x",
+   "It holds work that is nowhere else: the branch stays",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Delete and remove",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-finish",
+    "click",
+    "[[\"finish\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-loss": {
+  "calls": "ab09b44a5018fbfccc50f5cbc7dde3439700813386a9b5fb8c9bcf5d985ba022",
+  "count": 210,
+  "ids": [
+   "pb-wt-branch",
+   "pb-wt-cancel",
+   "pb-wt-force",
+   "pb-wt-only",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "The branch is merged into d",
+   "Uncommitted files: 2. They go with the folder.",
+   "Commits that are not on the server: 1.",
+   "Could not tell whether every commit is on the server.",
+   "Delete the local branch too",
+   "feat/x",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Remove anyway",
+   "Delete the session only",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-branch",
+    "click",
+    "[[\"branch\",true]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-force",
+    "click",
+    "[[\"force\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-only",
+    "click",
+    "[[\"only\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-loss-busy": {
+  "calls": "bf02ef13af6945426d9fd5d54236ece94778389b91bfe78dff761d6621a49231",
+  "count": 163,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt-only",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "The branch is merged into d",
+   "Uncommitted files: 2. They go with the folder.",
+   "Commits that are not on the server: 1.",
+   "Could not tell whether every commit is on the server.",
+   "Another agent works in this folder: “B”. The folder stays while it is alive.",
+   "The conversation stays in the agent's log",
+   "Cancel",
+   "Delete the session only",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-only",
+    "click",
+    "[[\"only\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-loss-nosession": {
+  "calls": "dd80553482b93456c1460eed6fb540a9d3bf51044eb56503ed3903924048f035",
+  "count": 183,
+  "ids": [
+   "pb-wt-branch",
+   "pb-wt-cancel",
+   "pb-wt-force",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "The branch is merged into d",
+   "Uncommitted files: 2. They go with the folder.",
+   "Commits that are not on the server: 1.",
+   "Could not tell whether every commit is on the server.",
+   "Delete the local branch too",
+   "feat/x",
+   "Cancel",
+   "Remove anyway",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-branch",
+    "click",
+    "[[\"branch\",false]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-force",
+    "click",
+    "[[\"force\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-loss-nosession-busy": {
+  "calls": "f3af52837402eec78d8ecf2c3ba51587d925409997f371cb426d037df69116ed",
+  "count": 139,
+  "ids": [
+   "pb-wt-cancel",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "~/wt/feat-x",
+   "The branch is merged into d",
+   "Uncommitted files: 2. They go with the folder.",
+   "Commits that are not on the server: 1.",
+   "Could not tell whether every commit is on the server.",
+   "Another agent works in this folder: “B”. The folder stays while it is alive.",
+   "Cancel",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-failed": {
+  "calls": "3f6b70e7a5f89448ac9cdda1e6cfd07754cc9db244ee7edc5b243ec5636e49c3",
+  "count": 115,
+  "ids": [
+   "pb-wt-close",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "fatal: nope",
+   "~/wt/feat-x",
+   "No uncommitted changes",
+   "Every commit is on the server",
+   "The branch is merged into develop",
+   "The conversation stays in the agent's log",
+   "Close",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-failed-only": {
+  "calls": "b769773644d44702c18bd9f2f340317146f5b147537ff51f8a8056e9eb41e106",
+  "count": 99,
+  "ids": [
+   "pb-wt-close",
+   "pb-wt-only",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "x",
+   "~/wt/feat-x",
+   "The conversation stays in the agent's log",
+   "Close",
+   "Delete the session only",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-only",
+    "click",
+    "[[\"only\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "finish-failed-only-working": {
+  "calls": "9663c56408565f3232923bdfdb624a84029af8b38451e22a2ef53d8dc18c811b",
+  "count": 156,
+  "ids": [
+   "pb-wt-close",
+   "pb-wt-only",
+   "pb-wt",
+   "pb-wt-x"
+  ],
+  "texts": [
+   "x",
+   "~/wt/feat-x",
+   "The branch is merged into d",
+   "Uncommitted files: 2. They go with the folder.",
+   "Commits that are not on the server: 1.",
+   "Could not tell whether every commit is on the server.",
+   "The conversation stays in the agent's log",
+   "Close",
+   "Delete the session only",
+   "Remove the worktree feat/x?"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wt-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wt-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "list": {
+  "calls": "3eca24db99debaee51ad1f5785d2290ee9ae7c06709d6893aec5d8fd438d7b80",
+  "count": 433,
+  "ids": [
+   "pb-wts-a",
+   "pb-wts-rm-a",
+   "pb-wts-b",
+   "pb-wts-rm-b",
+   "pb-wts-c",
+   "pb-wts-rm-c",
+   "pb-wts-d",
+   "pb-wts-close",
+   "pb-wts-clean",
+   "pb-wts",
+   "pb-wts-x"
+  ],
+  "texts": [
+   "Can be removed",
+   "2",
+   "wt-a",
+   "m-a",
+   "1 d",
+   "Remove",
+   "wt-b",
+   "",
+   "",
+   "Remove",
+   "Something to lose",
+   "1",
+   "wt-c",
+   "m-c",
+   "1 d",
+   "Remove…",
+   "In use",
+   "1",
+   "wt-d",
+   "m-d",
+   "1 d",
+   "The project's own folder is not listed",
+   "Close",
+   "Remove the clean ones: 2",
+   "Worktrees of p"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wts-rm-a",
+    "click",
+    "[[\"remove\",\"a\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-rm-b",
+    "click",
+    "[[\"remove\",\"b\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-rm-c",
+    "click",
+    "[[\"remove\",\"c\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-clean",
+    "click",
+    "[[\"removeClean\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "list-working": {
+  "calls": "7e68a8c763bc69109d208571df294009b9d64531a75e4ae09914b13d00bd0945",
+  "count": 433,
+  "ids": [
+   "pb-wts-a",
+   "pb-wts-rm-a",
+   "pb-wts-b",
+   "pb-wts-rm-b",
+   "pb-wts-c",
+   "pb-wts-rm-c",
+   "pb-wts-d",
+   "pb-wts-close",
+   "pb-wts-clean",
+   "pb-wts",
+   "pb-wts-x"
+  ],
+  "texts": [
+   "Can be removed",
+   "2",
+   "wt-a",
+   "m-a",
+   "1 d",
+   "Remove",
+   "wt-b",
+   "",
+   "",
+   "Remove",
+   "Something to lose",
+   "1",
+   "wt-c",
+   "m-c",
+   "1 d",
+   "Remove…",
+   "In use",
+   "1",
+   "wt-d",
+   "m-d",
+   "1 d",
+   "fatal: y",
+   "The project's own folder is not listed",
+   "Close",
+   "Remove the clean ones: 2",
+   "Worktrees of p"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wts-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "list-loading": {
+  "calls": "7011c540d755944093a4f2adbf612606700f7bf2c72bff57dc711d6fd2e1a3e5",
+  "count": 442,
+  "ids": [
+   "pb-wts-a",
+   "pb-wts-rm-a",
+   "pb-wts-b",
+   "pb-wts-rm-b",
+   "pb-wts-c",
+   "pb-wts-rm-c",
+   "pb-wts-d",
+   "pb-wts-close",
+   "pb-wts-clean",
+   "pb-wts",
+   "pb-wts-x"
+  ],
+  "texts": [
+   "Can be removed",
+   "2",
+   "wt-a",
+   "m-a",
+   "1 d",
+   "Remove",
+   "wt-b",
+   "",
+   "",
+   "Remove",
+   "Something to lose",
+   "1",
+   "wt-c",
+   "m-c",
+   "1 d",
+   "Remove…",
+   "In use",
+   "1",
+   "wt-d",
+   "m-d",
+   "1 d",
+   "fatal: z",
+   "Checking the worktree…",
+   "The project's own folder is not listed",
+   "Close",
+   "Remove the clean ones: 2",
+   "Worktrees of p"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wts-rm-a",
+    "click",
+    "[[\"remove\",\"a\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-rm-b",
+    "click",
+    "[[\"remove\",\"b\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-rm-c",
+    "click",
+    "[[\"remove\",\"c\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "list-empty": {
+  "calls": "3a7814570d248bda7012d868b7d9f7065feeecfda5d498f6caa84d5862982fd5",
+  "count": 86,
+  "ids": [
+   "pb-wts-close",
+   "pb-wts-clean",
+   "pb-wts",
+   "pb-wts-x"
+  ],
+  "texts": [
+   "The project has no worktrees",
+   "The project's own folder is not listed",
+   "Close",
+   "Remove the clean ones: 0",
+   "Worktrees of p"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wts-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "list-none": {
+  "calls": "3a7814570d248bda7012d868b7d9f7065feeecfda5d498f6caa84d5862982fd5",
+  "count": 86,
+  "ids": [
+   "pb-wts-close",
+   "pb-wts-clean",
+   "pb-wts",
+   "pb-wts-x"
+  ],
+  "texts": [
+   "The project has no worktrees",
+   "The project's own folder is not listed",
+   "Close",
+   "Remove the clean ones: 0",
+   "Worktrees of p"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-wts-close",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-wts-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-empty": {
+  "calls": "8a9a8121d507d2f00ba8f60df86f65ca3272c2f9507c97d33ff2c1dca7457df2",
+  "count": 36,
+  "ids": [
+   "pb-ideas"
+  ],
+  "texts": [
+   "No ideas yet"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",null]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-none": {
+  "calls": "74f8b8b383dd45c17d48676b239ca2e89ca29937c79480dde1c2baaafc163e8a",
+  "count": 344,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",null]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-body": {
+  "calls": "f23e7a7477001b3b0a09d02705a77ff9a6af33a7f69324e0d1e9d653f7231c22",
+  "count": 454,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-project",
+   "pb-idea-body",
+   "pb-idea-del",
+   "pb-idea-issue",
+   "pb-idea-start",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "patrons",
+   " · 1m",
+   "a body",
+   "Delete",
+   "Issue",
+   "Start",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-body",
+    "click",
+    "[[\"edit\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-issue",
+    "click",
+    "[[\"issue\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-start",
+    "click",
+    "[[\"start\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[[\"issue\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-plain": {
+  "calls": "b69cbd8cc5f80bd305d1509bcb22fa1d52f5d61f49e92d56eae766f8fcdfe945",
+  "count": 452,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-project",
+   "pb-idea-body",
+   "pb-idea-del",
+   "pb-idea-issue",
+   "pb-idea-start",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "No project",
+   " · 1m",
+   "Add a description",
+   "Delete",
+   "Issue",
+   "Start",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-body",
+    "click",
+    "[[\"edit\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-start",
+    "click",
+    "[[\"start\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[[\"issue\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-typed": {
+  "calls": "b69cbd8cc5f80bd305d1509bcb22fa1d52f5d61f49e92d56eae766f8fcdfe945",
+  "count": 452,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-project",
+   "pb-idea-body",
+   "pb-idea-del",
+   "pb-idea-issue",
+   "pb-idea-start",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "No project",
+   " · 1m",
+   "Add a description",
+   "Delete",
+   "Issue",
+   "Start",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-body",
+    "click",
+    "[[\"edit\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-start",
+    "click",
+    "[[\"start\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-edit": {
+  "calls": "4761f918910ca6fd01d72bd9955a28bce673a43fe2127c1340dc802230370917",
+  "count": 435,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-project",
+   "pb-idea-cancel",
+   "pb-idea-save",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "patrons",
+   " · 1m",
+   "Cancel",
+   "Save",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — save · Shift+Enter — new line · Esc — cancel"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-cancel",
+    "click",
+    "[[\"cancel\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-save",
+    "click",
+    "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"cancel\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-edit-work": {
+  "calls": "fd9e9c86e185f8a2a9500f76d22c8e8c428c11474b5955b34d46ea4c0ec79bbe",
+  "count": 435,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-project",
+   "pb-idea-cancel",
+   "pb-idea-save",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "No project",
+   " · 1m",
+   "Cancel",
+   "Save",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — save · Shift+Enter — new line · Esc — cancel"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-cancel",
+    "click",
+    "[[\"cancel\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-save",
+    "click",
+    "[[\"save\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"cancel\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-waiting": {
+  "calls": "b8584ce4a1f7501a4028e0b53d2bc647e8ee0627a7e63ad5294ef95fb0daec2e",
+  "count": 459,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-project",
+   "pb-idea-del",
+   "pb-idea-again",
+   "pb-idea-go",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "No project",
+   " · 1m",
+   "Waiting for you",
+   "Commit?",
+   "Delete",
+   "Start again",
+   "Go to session",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-again",
+    "click",
+    "[[\"start\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-go",
+    "click",
+    "[[\"go\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-working": {
+  "calls": "9f6fcfab7b410654f581d43ff81f580695933a0545587949df02c786412aa062",
+  "count": 469,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-project",
+   "pb-idea-body",
+   "pb-idea-del",
+   "pb-idea-again",
+   "pb-idea-go",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "No project",
+   " · 1m",
+   "b",
+   "Agent is working",
+   "runs tests",
+   "Delete",
+   "Start again",
+   "Go to session",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "Agent is free",
+   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-body",
+    "click",
+    "[[\"edit\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-again",
+    "click",
+    "[[\"start\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-go",
+    "click",
+    "[[\"go\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-done": {
+  "calls": "019735436be76f852d4ea5f943ce04c09969d96fb04468e1120733537d4c02ea",
+  "count": 453,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-project",
+   "pb-idea-del",
+   "pb-idea-again",
+   "pb-idea-go",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "No project",
+   " · 1m",
+   "Agent has finished",
+   "Delete",
+   "Start again",
+   "Go to session",
+   "idea w4",
+   "Agent is free",
+   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-again",
+    "click",
+    "[[\"start\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-go",
+    "click",
+    "[[\"go\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-lost": {
+  "calls": "5c3267f70ba0261b858af360a5bfb48c81c101de88239dd2da6b3591988fa4c9",
+  "count": 453,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-w4",
+   "pb-idea-project",
+   "pb-idea-del",
+   "pb-idea-again",
+   "pb-idea-go",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "Agent has finished",
+   "idea w4",
+   "No project",
+   " · 1m",
+   "Agent is free",
+   "Delete",
+   "Start again",
+   "Go to session",
+   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"select\",\"w3\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-again",
+    "click",
+    "[[\"start\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-go",
+    "click",
+    "[[\"go\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-rest": {
+  "calls": "92bdbafb1ce0f8c1aef6012888414a326cff7eaa3489b344aa7a9fda24e09d49",
+  "count": 135,
+  "ids": [
+   "pb-idea-p1",
+   "pb-idea-p2",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "idea p2",
+   "1m"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"select\",\"p1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"select\",\"p2\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",null]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-work": {
+  "calls": "efefb398771eeddf91dba8de6077284081f98fd677053f805e75bf3418655422",
+  "count": 354,
+  "ids": [
+   "pb-idea-w1",
+   "pb-idea-w2",
+   "pb-idea-w3",
+   "pb-idea-project",
+   "pb-idea-del",
+   "pb-idea-again",
+   "pb-idea-go",
+   "pb-idea-w4",
+   "pb-ideas-list",
+   "pb-ideas"
+  ],
+  "texts": [
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "idea w2",
+   "Agent is working",
+   "idea w3",
+   "No project",
+   " · 1m",
+   "Agent has finished",
+   "Delete",
+   "Start again",
+   "Go to session",
+   "idea w4",
+   "Agent is free",
+   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/plus.svg"
+  ],
+  "handlers": [
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"select\",\"w1\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"select\",\"w2\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-again",
+    "click",
+    "[[\"start\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-go",
+    "click",
+    "[[\"go\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"select\",\"w4\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-loading": {
+  "calls": "375402dafeb10dc4b0c6acdb9924dd7061bc10d08f26c2536743a4a8fee5267b",
+  "count": 331,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Reading projects…",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-plain": {
+  "calls": "8771ee1476c25a861aec7e7f8dd8d4856f961585c2afa9b224280d465c6eded7",
+  "count": 403,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Ashdown · patrons",
+   "Project",
+   "Where",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-project-list": {
+  "calls": "4513e26c4992bab5a9b2bd7bb685fdfd47076430fd78eb831f7059998905d14e",
+  "count": 550,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new-find",
+   "pb-new-p-create",
+   "pb-new-project-list",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Ashdown · patrons",
+   "New project",
+   "Ashdown",
+   "patrons",
+   "backend",
+   "Eastley",
+   "x",
+   "Project",
+   "Where",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-p-create",
+    "click",
+    "[[\"createProject\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project-list",
+    "click",
+    "[]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project-list",
+    "mouse-left",
+    "[]",
+    1,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-plist",
+    "item",
+    "[[\"pickProject\",\"item-key\"]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-no-project": {
+  "calls": "31ae9ab382838a533e6bb2a4f36902fed145a175282febe34b0081254131c843",
+  "count": 398,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Pick a project",
+   "Project",
+   "Where",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-no-project-text": {
+  "calls": "0b0acc69c27f39b5e731ed5c3b82d42b5643928ec99ef830ac2f84592d61d650",
+  "count": 400,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "No agent installed",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "No projects in the settings",
+   "Project",
+   "Where",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-advanced": {
+  "calls": "2d0e69359ec8db3a4f47588fe9580cbf1d09b6a158871615417ca02ecc2976a8",
+  "count": 399,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Ashdown · patrons",
+   "Project",
+   "Where",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-advanced-from": {
+  "calls": "b81449f357831ff7eaeb656d47b5a94205fcf86e283b34abdcb9d123a0b47cb7",
+  "count": 448,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-a-claude",
+   "pb-new-a-codex",
+   "pb-new-agent-list",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "Claude",
+   "Claude",
+   "Codex",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "empty: origin/main",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Ashdown · patrons",
+   "Project",
+   "Where",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-down.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-a-claude",
+    "click",
+    "[[\"pickAgent\",\"claude\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-a-codex",
+    "click",
+    "[[\"pickAgent\",\"codex\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent-list",
+    "click",
+    "[]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent-list",
+    "mouse-left",
+    "[]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-warn": {
+  "calls": "f24e3f80491634ce36100042e6dbe452f5b7a1f05c09e7fb3a43a059096bb22c",
+  "count": 421,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Ashdown · patrons",
+   "Project",
+   "Where",
+   "the branch is taken",
+   "New session",
+   "bad",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "new-git": {
+  "calls": "f15e2a45587d8a6a6652037abe9f842f4293d59402d2016ae09e243903c9a514",
+  "count": 411,
+  "ids": [
+   "pb-new-where-project",
+   "pb-new-where-worktree",
+   "pb-new-adv",
+   "pb-new-agent",
+   "pb-new-agent-pop",
+   "pb-new-task",
+   "pb-new-branch",
+   "pb-new-from",
+   "pb-new-first",
+   "pb-new-name",
+   "pb-new-project",
+   "pb-new-project-pop",
+   "pb-new",
+   "pb-new-x",
+   "pb-new-body",
+   "pb-new-cancel",
+   "pb-new-create"
+  ],
+  "texts": [
+   "Project folder",
+   "Work in the main checkout",
+   "New worktree",
+   "Separate folder and branch",
+   "Advanced",
+   "· task, branch, agent, permissions, model",
+   "Claude",
+   "Task",
+   "optional",
+   "Branch",
+   "optional",
+   "Create from",
+   "optional",
+   "Agent",
+   "First message",
+   "optional",
+   "Session name",
+   "Ashdown · patrons",
+   "Project",
+   "Where",
+   "fatal: git",
+   "New session",
+   "opens patrons",
+   "Cancel",
+   "Create session"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/folder.svg",
+   "mods/patchbay/icons/branch.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/x.svg"
+  ],
+  "handlers": [
+   [
+    "pb-new-where-project",
+    "click",
+    "[[\"where\",\"project\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-where-worktree",
+    "click",
+    "[[\"where\",\"worktree\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-adv",
+    "click",
+    "[[\"advanced\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "click",
+    "[[\"toggleList\",\"agent\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-agent",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-project",
+    "click",
+    "[[\"toggleList\",\"project\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-project",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-new-x",
+    "click",
+    "[[\"close\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-new-cancel",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-new-create",
+    "click",
+    "[[\"create\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"keys\",{\"key\":\"escape\"}]]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[[\"keys\",{\"key\":\"a\"}]]",
+    0,
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+import { div } from "gpui-kit";
+import { settings, setShared, shared } from "herdr";
+import { focused, spaces } from "./now.js";
+import { projectForCwd } from "../lib/config.js";
+import { buildSidebar, buildStatus, pinnedSessions, followCurrent, followedView } from "../lib/tree.js";
+import { withEpicGroups } from "../lib/epic-of.js";
+import { liveShells, liveSessions } from "../lib/live.js";
+import { isDark } from "../lib/tokens.js";
+import { unfoldBeside } from "../lib/children.js";
+import { withAsks } from "../lib/owner-asks-count.js";
+import { railModel } from "../lib/rail.js";
+import { worldFilter } from "../lib/world-filter.js";
+import { t } from "../lib/i18n.js";
+import { sidebarView } from "../ui/sidebar.js";
+import { railView } from "../ui/rail.js";
+import { railWorld } from "../ui/world-pick.js";
+import { sidebarRoot, loadingRoot, railList } from "../ui/sidebar-root.js";
+import { readTasks } from "../io.js";
+import { placedTerminals } from "./placed.js";
+import { tok, NEW_REQ, TASKS_STATE, OWNER_ASKS, isRail } from "./shared.js";
+import { ringMail } from "./pulse.js";
+
+const asksShown = () => shared(OWNER_ASKS)?.worlds ?? {};
+
+function sidebarHandlers(view) {
+  return {
+    open: (target, cx) => { view.peekMute(target?.id); view.open(target, cx); },
+    toggle: (kind, key, openNow, cx) => view.toggle(kind, key, openNow, cx),
+    star: (id, cx) => view.star(id, cx),
+    dismiss: (id, cx) => view.dismiss(id, cx),
+    hover: (id, on, cx) => view.hover(id, on, cx),
+    hoverProject: (key, on, cx) => view.hover(key, on, cx, "hoveredProject"),
+    over: (key, on, cx) => { if (!on && key.startsWith("s:")) view.peekLeave(key.slice(2), cx, true); view.hover(key, on, cx, "over"); },
+    peek: (row, e, cx) => view.peekMove(row, e, cx),
+    peekOut: (cx) => { if (view.peek) view.peekLeave(view.peek.id, cx); },
+    add: (projectId) => setShared(NEW_REQ, { projectId: projectId ?? null, at: Date.now() }),
+    menu: (s) => { view.peekMute(s?.id); view.menu(s); },
+    coordinator: (worldId, cx) => view.coordinator(worldId, cx),
+    asks: (worldId, cx) => view.openAsks(worldId, cx),
+    cancelRename: (cx) => view.endRename(cx),
+    dragPress: (item, e) => view.dragPress(item, e),
+    dragMove: (target, e, cx) => view.dragMove(target, e, cx),
+    dragEnd: (cx) => view.dragEnd(cx),
+    dragCancel: (cx) => view.dragCancel(cx),
+    tab: (id, cx) => view.setTab(id, cx),
+    statusView: (by, cx) => view.setStatusView(by, cx),
+    worldList: (cx) => view.toggleWorldList(cx),
+    pickWorld: (id, cx) => view.setStatusWorld(id, cx),
+    toggleFold: (key, cx) => view.toggleFold(key, cx),
+    toggleChildren: (id, cx) => view.toggleChildren(id, cx),
+    openChild: (s, k) => view.openChild(s.id, k.id),
+    railFree: (cx) => { view.railFreeOpen = !view.railFreeOpen; cx.notify(); },
+  };
+}
+
+export const sidebarRenderMethods = {
+  sessions(live = this.snapshot()) {
+    const facts = {};
+    for (const [id, log] of this.logs) if (log.facts) facts[id] = log.facts;
+    const sessions = liveSessions(live, facts, this.store, { config: this.config, exists: () => true, now: Date.now() });
+    unfoldBeside(sessions, this.besideSeen ??= new Set(), this.openChildren ??= new Set());
+    return sessions;
+  },
+
+  status(sessions, lang = this.config?.language ?? "en", by = "state", asks = asksShown()) {
+    return buildStatus(withAsks(sessions, asks), this.config, { order: this.config.sidebar.queueOrder, hold: this.hold, by, unfolded: [...(this.unfolded ?? []), ...(this.store?.ui?.toggledDays ?? [])],
+      t: (key, params) => t(lang, key, params) });
+  },
+
+  model() {
+    const config = this.config;
+    const sessions = this.listed();
+    const focusedProject = projectForCwd(config, focused()?.cwd)?.projectId ?? null;
+    const only = config.sidebar.expandOnlyCurrent;
+    if (only) this.follow = followCurrent(this.follow, focusedProject);
+    const project = only ? this.follow.project : focusedProject;
+    const asks = asksShown();
+    const stored = { ...(this.store?.ui ?? {}), ...this.opened };
+    const view = only ? followedView(stored, this.follow) : stored;
+    const by = this.store?.ui?.statusView ?? "state";
+    const { sessions: chosen, world } = worldFilter(withAsks(sessions, asks), config, this.store?.ui?.statusWorld);
+    const all = this.status(chosen, undefined, by, asks);
+    const tab = this.tab;
+    return {
+      project,
+      status: all,
+      railStatus: () => (by === "state" ? all : this.status(chosen, undefined, "state", asks)),
+      sidebar: {
+        tab,
+        by,
+        waiting: world.waiting,
+        world,
+        pinned: pinnedSessions(sessions, config),
+        worlds: buildSidebar(withAsks(withEpicGroups(sessions, this.epicSnap, config), asks), config, project, liveShells(placedTerminals(), spaces(), this.knownKeys), { ...view, asks }),
+        status: tab === "status" ? all : undefined,
+      },
+    };
+  },
+
+  followEpics(cx) {
+    const at = shared(TASKS_STATE)?.at ?? null;
+    if (at === this.epicsAt) return;
+    this.epicsAt = at;
+    cx.spawn(async (cx) => {
+      try { const snap = await readTasks(); this.epicSnap = { epics: snap.epics, remotes: snap.remotes, mrs: snap.mrs }; } catch {}
+      cx.notify();
+    });
+  },
+
+  renderKeys() {
+    this.viewOnRedraw();
+    ringMail(this);
+    return div().id("pb-keys").size_full();
+  },
+
+  renderSidebar() {
+    ringMail(this);
+    const lang = this.config?.language ?? "en";
+    const tk = tok(isDark(this.config?.theme, settings()?.dark), this.config?.density);
+    const root = sidebarRoot(tk);
+    if (!this.loaded || !this.config) return loadingRoot(root, tk, t(lang, "sidebar.loading"));
+    const { project, sidebar, railStatus } = this.model();
+    const now = Date.now();
+    const handlers = sidebarHandlers(this);
+    const sized = root.on_size_change(({ width }, cx) => {
+      if (width !== this.width) { this.width = width; cx.notify(); }
+    });
+    if (isRail(this.width)) return sized.children(railWorld(sidebar.world, tk, (key, params) => t(lang, key, params), handlers)).child(railList(railView(railModel(railStatus()), tk, lang, handlers, this.railFreeOpen === true)));
+    return sized.children(sidebarView(sidebar, { now, project, hoveredProject: this.hoveredProject, over: this.over,
+      openChildren: [...(this.openChildren ?? [])],
+      hovered: this.hovered, editing: this.editing, worldsOpen: this.worldsOpen === true,
+      drag: this.drag?.on ? { kind: this.drag.kind, id: this.drag.id, over: this.drag.over } : null }, tk, lang, handlers));
+  },
+};

@@ -1,0 +1,106 @@
+{
+  "disk": {
+    "totalGb": 460,
+    "freeGb": 103,
+    "small": 12,
+    "copies": [
+      [
+        "mobile",
+        "sign-in-screen",
+        1.81,
+        {
+          "why": "ready",
+          "base": "main"
+        }
+      ],
+      [
+        "mobile",
+        "dark-theme",
+        1.41,
+        {
+          "why": "open"
+        }
+      ],
+      [
+        "mobile",
+        "offline-mode",
+        1.31,
+        {
+          "why": "unsaved",
+          "n": 4
+        }
+      ],
+      [
+        "payments-api",
+        "faster-search",
+        1.21,
+        {
+          "why": "ready",
+          "base": "main"
+        }
+      ]
+    ]
+  },
+  "ports": {
+    "groups": [
+      {
+        "session": "Dark theme",
+        "rows": [
+          [
+            3000,
+            "node · vite"
+          ],
+          [
+            9229,
+            "node · inspector"
+          ]
+        ]
+      },
+      {
+        "session": "Faster search",
+        "rows": [
+          [
+            8080,
+            "node · server.js"
+          ],
+          [
+            5432,
+            "postgres"
+          ]
+        ]
+      }
+    ],
+    "agents": [
+      [
+        49651,
+        "Claude Code"
+      ],
+      [
+        49738,
+        "Codex"
+      ]
+    ],
+    "apps": [
+      [
+        6379,
+        "redis"
+      ],
+      [
+        49000,
+        "Docker"
+      ],
+      [
+        49443,
+        "Docker"
+      ],
+      [
+        5000,
+        "macOS"
+      ],
+      [
+        7000,
+        "macOS"
+      ]
+    ]
+  }
+}

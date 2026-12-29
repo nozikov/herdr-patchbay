@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Patchbay chat",
+  "cloned_from": {
+    "name": "chat",
+    "sha256": "daf67b9b6444ab99aa2f23ee3c25309510732288d47fe9ee8fd768c7482f8fb7",
+    "date": "2026-11-10"
+  }
+}

@@ -1,0 +1,30 @@
+ ▝▝   ▝▝   /Users/me/play
+
+
+❯ Call the AskUserQuestion tool once with four questions:
+  1) "Which persistence technology should the new lending
+  service rely on for its primary data?" header
+  "Persistence", options "PostgreSQL with logical
+  replication enabled" (description "relational"), "Oracle"
+  (description "existing"); 2) "Pick a shape?" header
+  "Deployment", options "Circle" (description "round"),
+  "Square" (description "angular"); 3) "Pick toppings?"
+  header "Observability", multiSelect true, options
+  "Cheese" (description "melty"), "Olives" (description
+  "salty"); 4) "Pick a size?" header "Compatibility",
+  options "Small" (description "compact"), "Large"
+  (description "big"). Do nothing else.
+
+────────────────────────────────────────────────────────────
+  Ask  Persistence   Deployment   Observability
+   Compatibility   Submit
+
+  │ Which persistence technology should the new lending
+  │ service rely on for its primary data?
+  ❯ 1. PostgreSQL with logical replication enabled
+       relational
+    2. Oracle
+       existing
+    3. Type something else
+
+  ←/→ to switch · enter to select · esc to cancel

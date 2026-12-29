@@ -1,0 +1,11 @@
+{
+  "about": "OpenCode: выбранная модель и уровень рассуждения в чате и меню моделей.",
+  "catalog": {
+    "data": [
+      { "id": "qwen4-max", "providerID": "opencode-go", "name": "Qwen4 Max", "variants": [{ "id": "none" }, { "id": "low" }, { "id": "high" }, { "id": "xhigh" }] },
+      { "id": "flint-40b-free", "providerID": "opencode", "name": "Flint 40B Free", "variants": [] },
+      { "id": "gemini-4-argon", "providerID": "opencode-go", "name": "Gemini 4 Argon", "variants": [{ "id": "low" }, { "id": "high" }] },
+      { "id": "deepseek-free", "providerID": "opencode", "name": "DeepSeek V4.1 Flash Free", "variants": [] }
+    ]
+  }
+}

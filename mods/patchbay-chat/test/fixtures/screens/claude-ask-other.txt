@@ -1,0 +1,43 @@
+
+ ▐▛███▛█   Claude Code v2.1.325
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   /Users/me/play · /rc
+
+
+❯ <hc from="t7r">Please call the AskUserQuestion tool now with exactly one question: "Which colour do you prefer?" header "Colour", options "Red" (description "warm"), "Green" (description "calm"),
+  "Blue" (description "cool"), single-select. Do nothing else.</hc>
+
+⏺ User answered Claude's questions:
+  ⎿  · Which colour do you prefer? → Blue
+
+⏺ Вы выбрали Blue.
+
+✻ Cooked for 7s · done 12:18 PM
+
+❯ <hc from="t7r">Now call AskUserQuestion with one multi-select question (multiSelect true): "Which fruits do you like?" header "Fruits", options "Apple" (description "crisp"), "Banana" (description
+  "soft"), "Cherry" (description "small"). Do nothing else.</hc>
+
+⏺ User answered Claude's questions:
+  ⎿  · Which fruits do you like? → Cherry
+
+⏺ Вы выбрали Cherry.
+
+✻ Baked for 4s · done 12:19 PM
+
+❯ <hc from="t7r">Now call AskUserQuestion once with three questions: 1) "Pick a size?" header "Size", options "Small","Medium","Large"; 2) "Pick a shape?" header "Shape", options "Circle","Square";
+  3) "Pick toppings?" header "Toppings", multiSelect true, options "Cheese","Olives". Give each option a one-word description. Do nothing else.</hc>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+←  ☒ Size  ☐ Shape  ☐ Toppings  ✔ Submit  →
+
+Pick a shape?
+
+  1. Circle
+     round
+  2. Square
+     angular
+❯ 3. triangle
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to select · Tab/Arrow keys to navigate · ctrl+g to edit in Vim · Esc to cancel
+[hc] only its screen: it is blocked; history is not scrolled in this state

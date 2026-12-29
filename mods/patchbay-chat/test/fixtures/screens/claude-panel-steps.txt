@@ -1,0 +1,13 @@
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Size   Shape   Toppings   Submit
+
+  Pick a size?
+  ❯ 1. Small
+       compact
+    2. Medium
+       balanced
+    3. Large
+       generous
+    4. Type something else
+
+  ↑/↓ to navigate · ←/→ to switch · enter to select · esc to cancel

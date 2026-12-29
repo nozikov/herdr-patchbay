@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "signal-sizes",
+    "original": "mods/patchbay/ui/signal.js",
+    "names": [
+      "DOT",
+      "HALO",
+      "CORE"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-chat/ui/led.js",
+      "mods/patchbay-ports/ui/signal.js",
+      "mods/patchbay-notices/ui/signal.js"
+    ],
+    "note": "The status LED's sizes (the pane's glyphLight and led, the chat's led draw with them)."
+  },
+    {
+      "id": "signal-arc",
+      "original": "mods/patchbay/ui/signal.js",
+      "names": ["ARC"],
+      "copies": ["mods/patchbay-tabs/signal.js", "mods/patchbay-pane/main.js"],
+      "note": "The arc icon of the turning LED, in the parts of Patchbay; a mod shipped on its own names its own copy of the icon."
+    },
+  {
+    "id": "glyph-signal",
+    "original": "mods/patchbay/ui/signal.js",
+    "names": [
+      "glyphSignal"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-ports/ui/signal.js",
+      "mods/patchbay-notices/ui/signal.js"
+    ],
+    "note": "An agent's glyph as its status light (glyphSignal; the pane's glyphLight). The pair is the pane's: its status for a waiting agent is \"blocked\" (paneStatus).",
+    "normalize": [
+      [
+        "state === \"blocked\"",
+        "state === \"waiting\""
+      ]
+    ]
+  },
+  {
+    "id": "picture-signal",
+    "original": "mods/patchbay/ui/signal.js",
+    "names": [
+      "WORLD_PICTURES",
+      "PAD_EDGE",
+      "ASKING",
+      "pictureSignal"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-ports/ui/signal.js",
+      "mods/patchbay-notices/ui/signal.js"
+    ],
+    "note": "A coordinator's light when its world has a picture: the picture itself, hopping on a pad while it works, a red ring while it waits, a green one until what it finished is read (glyphOf gives the picture's path)."
+  },
+  {
+    "id": "signal",
+    "original": "mods/patchbay/ui/signal.js",
+    "names": [
+      "signal"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-ports/ui/signal.js",
+      "mods/patchbay-notices/ui/signal.js"
+    ],
+    "note": "The 16x16 status LED for a session state."
+  },
+  {
+    "id": "signal-motion",
+    "original": "mods/patchbay/ui/signal.js",
+    "names": [
+      "PULSE",
+      "MOTION_MS",
+      "STILL_SLACK_MS",
+      "MOTION_KEYS",
+      "MOVING_STATES",
+      "FORGET_MS",
+      "motion",
+      "remember",
+      "moves",
+      "pulse",
+      "drawnStill",
+      "stillView"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-chat/ui/led.js",
+      "mods/patchbay-ports/ui/signal.js",
+      "mods/patchbay-notices/ui/signal.js"
+    ],
+    "note": "A waiting light moves only its first MOTION_MS after a session (a key) enters the state: an endless loop or spin on screen keeps the whole window drawing ~30 frames a second (docs/performance.md). stillView redraws a view when its last moving light must stop. A working light steps instead (the hop entry)."
+  },
+  {
+    "id": "hop",
+    "original": "mods/patchbay/ui/signal.js",
+    "names": [
+      "RISE",
+      "DIP",
+      "BOUNCE_MS",
+      "STEP_MS",
+      "HOP_HALF",
+      "HOP_LINE",
+      "HOP_STEPS",
+      "HOPS",
+      "steps",
+      "hop"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-chat/ui/led.js",
+      "mods/patchbay-ports/ui/signal.js",
+      "mods/patchbay-notices/ui/signal.js"
+    ],
+    "note": "The light of a working session hops in steps for as long as it works: an unseen spacer of text lines above it, whose line count Herdr's native frames() changes every STEP_MS on one clock for the whole window, with no script run and only while drawn (docs/performance.md)."
+  },
+  {
+    "id": "agent-glyphs",
+    "original": "mods/patchbay/lib/glyph.js",
+    "names": [
+      "AGENT_GLYPHS"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js"
+    ],
+    "note": "The agents that get Patchbay's own one-colour glyph (glyphOf)."
+  },
+  {
+    "id": "glyph-of",
+    "original": "mods/patchbay/lib/glyph.js",
+    "names": [
+      "glyphOf"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js",
+      "mods/patchbay-pane/main.js"
+    ],
+    "note": "glyphOf: an agent's one-colour glyph."
+  },
+  {
+    "id": "icon",
+    "original": "mods/patchbay/ui/icons.js",
+    "names": [
+      "DIR",
+      "icon"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/signal.js"
+    ],
+    "note": "icon(): Patchbay's icon set, 16 px, tinted."
+  },
+  {
+    "id": "led",
+    "original": "mods/patchbay-pane/main.js",
+    "names": [
+      "led"
+    ],
+    "copies": [
+      "mods/patchbay-chat/ui/led.js"
+    ],
+    "note": "led(): the LED of mods/patchbay/ui/signal.js as a function, on the signal-sizes constants (HALO halo, DOT dot; turning: CORE dot in the ARC)."
+  },
+  {
+    "id": "no-line",
+    "original": "mods/patchbay/ui/kit.js",
+    "names": [
+      "NO_LINE"
+    ],
+    "copies": [
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-chat/ui/header.js",
+      "mods/patchbay-files/ui/look.js",
+      "mods/patchbay-code/ui/look.js"
+    ],
+    "note": "The inactive text tab's transparent line colour."
+  },
+  {
+    "id": "view-tabs-look",
+    "original": "mods/patchbay/ui/kit.js",
+    "names": [
+      "tabLook"
+    ],
+    "copies": [
+      "mods/patchbay-pane/main.js",
+      "mods/patchbay-code/ui/markdown.js",
+      "mods/patchbay-chat/ui/header.js"
+    ],
+    "note": "viewTabs' text tab: the open one fg / 600 over a 2 px acc line, the others fg3 / 500 (tabLook: the pane switcher, the Files switcher and the chat header's, whose viewOption calls it)."
+  },
+  {
+    "id": "switch-height",
+    "original": "mods/patchbay-pane/main.js",
+    "names": [
+      "SWITCH"
+    ],
+    "copies": [
+      "mods/patchbay-chat/ui/header.js"
+    ],
+    "note": "The Terminal | Chat switch's height in the 36 px header."
+  },
+  {
+    "id": "view-switch",
+    "original": "mods/patchbay-pane/main.js",
+    "names": [
+      "viewOption"
+    ],
+    "copies": [
+      "mods/patchbay-chat/ui/header.js"
+    ],
+    "note": "The Terminal | Chat text tab (the pane's switcher, the chat header's): the same tab, only its id and what the inactive one opens differ.",
+    "normalize": [
+      [
+        "`pb-chat-view-${v}`",
+        "`pph-view-${v}-${p.pane}`"
+      ],
+      [
+        "this.openTerminal()",
+        "this.toChat(p)"
+      ]
+    ]
+  },
+  {
+    "id": "level-chip",
+    "original": "mods/patchbay/ui/controls.js",
+    "names": [
+      "levelChip"
+    ],
+    "copies": [
+      "mods/patchbay-models/main.js"
+    ],
+    "note": "segmented's chip, as the model menu's reasoning level chips."
+  },
+  {
+    "id": "field-focus",
+    "original": "mods/patchbay/ui/controls.js",
+    "names": [
+      "focusRing"
+    ],
+    "copies": [
+      "mods/patchbay/ui/new-session.js"
+    ],
+    "note": "textInput's focus ring, in New session's field box (its height and padding are that window's row)."
+  },
+  {
+    "id": "button-look",
+    "original": "mods/patchbay/ui/controls.js",
+    "names": [
+      "buttonLook"
+    ],
+    "copies": [
+      "mods/patchbay/ui/new-session.js"
+    ],
+    "note": "button's text, fill, dimming, hover and click, in New session's footer buttons. The copy has no ghost variant and always a click (fill = c.btn ?? c.acc); its height and padding are the window's row.",
+    "normalize": [
+      [
+        ".bg(primary ? c.btn ?? c.acc : c.raise)",
+        ".when(!ghost || primary, (x) => x.bg(primary ? fill : c.raise))"
+      ],
+      [
+        ".when(enabled, (x)",
+        ".when(enabled && Boolean(onClick), (x)"
+      ]
+    ]
+  },
+  {
+    "id": "stop",
+    "original": "mods/patchbay/ui/controls.js",
+    "names": [
+      "stop"
+    ],
+    "copies": [
+      "mods/patchbay/ui/new-session.js"
+    ],
+    "note": "stop(): a click stops at the control."
+  },
+  {
+    "id": "beside-launch",
+    "original": "mods/patchbay/lib/beside.js",
+    "names": [
+      "launchArgv"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-beside"
+    ],
+    "note": "launchArgv: the agent in a login shell that stays (the bin runs as CommonJS and cannot import lib/)."
+  },
+  {
+    "id": "beside-args",
+    "original": "mods/patchbay/lib/beside.js",
+    "names": [
+      "besideArgs"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-beside"
+    ],
+    "note": "besideArgs: the hc run arguments."
+  },
+  {
+    "id": "beside-steps",
+    "original": "mods/patchbay/lib/beside.js",
+    "names": [
+      "besideSteps"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-beside"
+    ],
+    "note": "besideSteps: tab.select, pane.focus, terminal.keep."
+  },
+  {
+    "id": "keep-retry",
+    "original": "mods/patchbay/lib/beside.js",
+    "names": [
+      "KEEP_RETRY_MS",
+      "KEEP_RETRY_LIMIT_MS"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-beside"
+    ],
+    "note": "terminal.keep's retry period and limit. The bin's are not exported."
+  },
+  {
+    "id": "side-str",
+    "original": "mods/patchbay/lib/side.js",
+    "names": [
+      "str"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-beside"
+    ],
+    "note": "str(), which sideAddress uses."
+  },
+  {
+    "id": "side-address",
+    "original": "mods/patchbay/lib/side.js",
+    "names": [
+      "sideAddress"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-beside"
+    ],
+    "note": "sideAddress: the terminal address in hc's stdout."
+  },
+  {
+    "id": "md-parts",
+    "original": "mods/patchbay-chat/md-parts.js",
+    "names": [
+      "FENCE_OPENS",
+      "FENCE_CLOSES",
+      "fences"
+    ],
+    "copies": [
+      "mods/patchbay-code/lib/text.js"
+    ],
+    "note": "fences: code fences out of markdown, shared by the chat and code tab and pinned by patchbay-code/test/text.test.js."
+  },
+  {
+    "id": "stale-boot",
+    "original": "mods/patchbay/lib/jump.js",
+    "names": [
+      "staleBoot"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/lib.js"
+    ],
+    "note": "staleBoot: whether the sidebar's publication can be trusted (also pinned by patchbay-tabs/test/lib.test.js)."
+  },
+  {
+    "id": "binding",
+    "original": "mods/patchbay/lib/binding.js",
+    "names": [
+      "BINDINGS",
+      "bindingFor",
+      "PROCESS_START_ARGS",
+      "processStartMs",
+      "restoreBinding"
+    ],
+    "copies": [
+      "mods/patchbay-chat/binding.js"
+    ],
+    "note": "The chat binding contract (bindingFor, processStartMs, restoreBinding): the sidebar and the chat read the same shared bindings."
+  },
+  {
+    "id": "ui-of",
+    "original": "mods/patchbay-tabs/lib.js",
+    "names": [
+      "obj",
+      "uiHead"
+    ],
+    "copies": [
+      "mods/patchbay-pane/lib.js",
+      "mods/patchbay-files/lib.js",
+      "mods/patchbay-ports/lib.js",
+      "mods/patchbay-notices/lib.js",
+      "mods/patchbay-code/lib.js",
+      "mods/patchbay-disk/lib.js"
+    ],
+    "note": "obj and uiHead: uiOf's head, shared(\"patchbay.ui\") over FALLBACK, btn from the published palette. Each mod's uiOf lays its own text (and the pane's tint) after it; the chat's uiOf also derives tint, so it is not a copy."
+  },
+  {
+    "id": "mix-in",
+    "original": "mods/patchbay-chat/main.js",
+    "names": [
+      "mixIn"
+    ],
+    "copies": [
+      "mods/patchbay/main.js"
+    ],
+    "note": "mixIn: puts each part's methods on the class as non-enumerable methods; the sidebar mod's roles/ are mixed in the same way."
+  },
+  {
+    "id": "command-loop",
+    "original": "mods/patchbay-files/open.js",
+    "names": [
+      "COMMAND_NAP_MS",
+      "settledAcrossNaps",
+      "pollCommands"
+    ],
+    "copies": [
+      "mods/patchbay-chat/chat/composer.js",
+      "mods/patchbay-ports/main.js"
+    ],
+    "note": "pollCommands: the host's commands one at a time, one pending nextCommand across naps of 5 s and subscribed to once, so a quiet day holds no memory, a notify after each; each mod's own command chain (fileCommand, chatCommand) is not part of it."
+  },
+  {
+    "id": "image-ext",
+    "original": "mods/patchbay-chat/attach.js",
+    "names": [
+      "IMAGE"
+    ],
+    "copies": [
+      "mods/patchbay-chat/quote.js"
+    ],
+    "note": "The picture extensions a path is taken as an image by: quote.js reads the sent message's trailing paths with it and cannot import attach.js, which imports the host."
+  },
+  {
+    "id": "layout-node",
+    "original": "mods/patchbay-files/lib.js",
+    "names": [
+      "layoutNode"
+    ],
+    "copies": [
+      "mods/patchbay-chat/showing.js"
+    ],
+    "note": "The layout node with an id (the chat's sideShown and hasPanel look for the right panel with it)."
+  },
+  {
+    "id": "side-acts-queue",
+    "original": "mods/patchbay/lib/side.js",
+    "names": [
+      "ACT_KEEP",
+      "appendAct"
+    ],
+    "copies": [
+      "mods/patchbay-chat/chat/side-list.js"
+    ],
+    "note": "The side branches' acts queue (patchbay.side.acts): the chat's sideAct and the keys copy append to it the same way."
+  },
+  {
+    "id": "traffic-lights-pad",
+    "original": "mods/patchbay/lib/narrow.js",
+    "names": [
+      "TRAFFIC_LIGHTS_PAD"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/main.js"
+    ],
+    "note": "The room the tab bar leaves for the traffic lights; the rail's railPx adds the same pad."
+  },
+  {
+    "id": "is-positive",
+    "original": "mods/patchbay/lib/compare.js",
+    "names": [
+      "isPositive"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/lib.js"
+    ],
+    "note": "A comparison named for its bare operator; see Comparisons by name."
+  },
+  {
+    "id": "codex-find",
+    "original": "mods/patchbay-chat/agents/codex/sessions.js",
+    "names": [
+      "find"
+    ],
+    "copies": [
+      "mods/patchbay/io/session-id.js"
+    ],
+    "note": "The shell script that finds the rollout or writer lock a Codex process holds (the sidebar copies a Codex session's id with it)."
+  },
+  {
+    "id": "list-kit",
+    "original": "mods/patchbay/ui/kit.js",
+    "names": [
+      "groupHead",
+      "PIC_R",
+      "worldMark",
+      "BLOCK_MX",
+      "roundedAt",
+      "listBlock"
+    ],
+    "copies": [
+      "mods/patchbay-ports/ui/kit.js",
+      "mods/patchbay-notices/ui/kit.js",
+      "mods/patchbay-tabs/kit.js",
+      "mods/patchbay-disk/ui/kit.js"
+    ],
+    "note": "The list and group blocks (groupHead, worldMark, listBlock) the other mods draw their windows with."
+  },
+  {
+    "id": "i18n-t",
+    "original": "mods/patchbay/lib/i18n.js",
+    "names": [
+      "LOCALES",
+      "t",
+      "formatClock",
+      "formatWhen"
+    ],
+    "copies": [
+      "mods/patchbay-notices/lib/i18n.js"
+    ],
+    "note": "t() over the mod's own locales, and the clock and day words."
+  },
+  {
+    "id": "oklch",
+    "original": "mods/patchbay/lib/tokens.js",
+    "names": [
+      "CHANNEL_LIGHTNESS_CHROMA",
+      "oklchToLinearSrgb",
+      "inGamut",
+      "srgbByteHex",
+      "oklchToHex"
+    ],
+    "copies": [
+      "mods/patchbay-ports/lib.js",
+      "mods/patchbay-notices/lib.js",
+      "mods/patchbay-chat/oklch.js"
+    ],
+    "note": "A world's channel colour from its hue, in the published theme (tk.channel is a function, so it is not published)."
+  },
+  {
+    "id": "plural-form",
+    "original": "mods/patchbay-chat/phrases.js",
+    "names": [
+      "pluralForm"
+    ],
+    "copies": [
+      "mods/patchbay/lib/i18n.js",
+      "mods/patchbay-disk/lib/i18n.js"
+    ],
+    "note": "Which plural key a count takes (Russian one, few, many; English one, many): the chat's phrases and the settings' counts."
+  },
+  {
+    "id": "opencode-sync",
+    "original": "mods/patchbay-chat/agents/opencode/sync.js",
+    "names": [
+      "SYNC"
+    ],
+    "copies": [
+      "mods/patchbay/io/opencode-sync.js"
+    ],
+    "note": "The OpenCode session sync (SQLite to the JSONL cache the chat tails and the sidebar reads); the sidebar runs it in findLog, the chat in the adapter's resolve."
+  },
+  {
+    "id": "daemon-ask",
+    "original": "mods/patchbay-chat/agents/codex/questions.js",
+    "names": [
+      "fromRequest"
+    ],
+    "copies": [
+      "mods/patchbay-chat/agents/opencode/questions.js"
+    ],
+    "note": "fromRequest: a daemon approval request as the chat's ask card (Codex and OpenCode share the accept/cancel form)."
+  },
+  {
+    "id": "ui-of-worlds",
+    "original": "mods/patchbay-ports/lib.js",
+    "names": [
+      "uiOf"
+    ],
+    "copies": [
+      "mods/patchbay-notices/lib.js"
+    ],
+    "note": "The published look laid over the dark FALLBACK, with the worlds and a channel colour for a hue: the ports window and the notifications read it alike."
+  },
+  {
+    "id": "status-button",
+    "original": "mods/patchbay-ports/ui/status-button.js",
+    "names": [
+      "STATUS_BUTTON",
+      "statusButton"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/status-button.js",
+      "mods/patchbay-disk/ui/status-button.js"
+    ],
+    "note": "The status line's button: icon, text, optional trailing mark, and the raise plate under the pointer."
+  },
+  {
+    "id": "popup-place",
+    "original": "mods/patchbay-ports/lib/popup.js",
+    "names": [
+      "POPUP_EDGE",
+      "WINDOW_MARGIN",
+      "WORK_RIGHT",
+      "SAME_CLICK",
+      "zoomOf",
+      "anchorOf",
+      "atOver",
+      "popupAt",
+      "closedJustNow"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/popup.js",
+      "mods/patchbay-disk/lib/popup.js"
+    ],
+    "note": "Where a status line popup stands and that the press which closed it opens nothing (a second press closes)."
+  },
+  {
+    "id": "status-popup",
+    "original": "mods/patchbay-ports/ui/popup-frame.js",
+    "names": [
+      "POPUP_FRAME",
+      "popupCell",
+      "popupBlockHeight",
+      "popupHead",
+      "popupFrame",
+      "popupEnd"
+    ],
+    "copies": [
+      "mods/patchbay-tabs/popup-frame.js",
+      "mods/patchbay-disk/ui/popup-frame.js"
+    ],
+    "note": "The frame every status line popup is drawn in: the ports window and the machines window."
+  },
+  {
+    "id": "ask-cli",
+    "original": "mods/patchbay/bin/patchbay-state",
+    "names": [
+      "fs",
+      "os",
+      "path",
+      "crypto",
+      "POLL_MS",
+      "writeAsk",
+      "readAnswer",
+      "waitAnswer",
+      "removeQuietly",
+      "printAnswer",
+      "askWorld",
+      "cliMain"
+    ],
+    "copies": [
+      "mods/patchbay/bin/patchbay-start",
+      "mods/patchbay/bin/patchbay-report",
+      "mods/patchbay/bin/patchbay-close",
+      "mods/patchbay/bin/patchbay-unblock",
+      "mods/patchbay/bin/patchbay-ask"
+    ],
+    "note": "The shared ask-file core, cliMain and node built-in imports of patchbay-state, patchbay-start, patchbay-report, patchbay-close, patchbay-unblock and patchbay-ask."
+  },
+  {
+    "id": "file-kinds",
+    "original": "mods/patchbay-code/kinds.js",
+    "names": [
+      "BY_NAME",
+      "BY_EXT",
+      "TONE",
+      "JAVA_KIND",
+      "JAVA_HEAD_LINES",
+      "kindOf",
+      "javaKind",
+      "kindIcon",
+      "kindTone",
+      "FOLDER_ROLE",
+      "SOURCE_PARENTS",
+      "folderRole",
+      "ROLE_TONE",
+      "folderTone",
+      "shownName",
+      "GIT_TONE",
+      "gitTone",
+      "tabEntry"
+    ],
+    "copies": [
+      "mods/patchbay-files/kinds.js",
+      "mods/patchbay-chat/code-open/kinds.js"
+    ],
+    "note": "File and folder kinds shared by code tabs and the files tree; each mod resolves icons in its own folder."
+  },
+  {
+    "id": "i18n-basic",
+    "original": "mods/patchbay-ports/lib/i18n.js",
+    "names": [
+      "LOCALES",
+      "fill",
+      "t"
+    ],
+    "copies": [
+      "mods/patchbay-code/lib/i18n.js",
+      "mods/patchbay-disk/lib/i18n.js"
+    ],
+    "note": "Translations over a mod’s own locales with English fallback and placeholder substitution."
+  },
+  {
+    "id": "code-tabs",
+    "original": "mods/patchbay-code/lib/tabs.js",
+    "names": [
+      "REGISTRY",
+      "findTab",
+      "tabArgs",
+      "withTab",
+      "withoutTab",
+      "PENDING_MAX_AGE",
+      "pruneTabs"
+    ],
+    "copies": [
+      "mods/patchbay-files/code-tabs.js",
+      "mods/patchbay-chat/code-open/code-tabs.js"
+    ],
+    "note": "The code tab registry and tab arguments used by the code mod and the files tree opener."
+  },
+  {
+    "id": "code-open",
+    "original": "mods/patchbay-code/open.js",
+    "names": [
+      "openCode"
+    ],
+    "copies": [
+      "mods/patchbay-files/open-code.js",
+      "mods/patchbay-chat/code-open/open-code.js"
+    ],
+    "note": "Open or select a file tab, registering the props token before the first render."
+  },
+  {
+    "id": "term-place",
+    "original": "mods/patchbay/lib/term-place.js",
+    "names": [
+      "machineOf",
+      "placeLabel",
+      "tabOfTerm",
+      "spaceOfTerm",
+      "lacksTab",
+      "withPlaces"
+    ],
+    "copies": [
+      "mods/patchbay-ports/lib/term-place.js"
+    ],
+    "note": "Which tab a terminal is in: its label, or the pane that shows it when the label is missing."
+  },
+  {
+    "id": "claude-box",
+    "original": "mods/patchbay-chat/agents/claude/screen.js",
+    "names": [
+      "lines",
+      "BOX_RULE",
+      "RUNNING_AGENT_LINE",
+      "FOOTER_LINES_MAX",
+      "PLACEHOLDER",
+      "box"
+    ],
+    "copies": [
+      "mods/patchbay/lib/claude-box.js"
+    ],
+    "note": "The text left in Claude's input box, read off the screen: the sidebar never puts a session with unsent text to sleep."
+  },
+  {
+    "id": "antigravity-box",
+    "original": "mods/patchbay-chat/agents/antigravity/screen.js",
+    "names": [
+      "BOX_RULE",
+      "HERDR_NOTE",
+      "FOOTER_LINES_MAX",
+      "PLACEHOLDER",
+      "box"
+    ],
+    "copies": [
+      "mods/patchbay/lib/antigravity-box.js"
+    ],
+    "note": "The text left in Antigravity's input box, read off the screen: the sidebar never puts a session with unsent text to sleep."
+  },
+  {
+    "id": "antigravity-find",
+    "original": "mods/patchbay-chat/agents/antigravity/sessions.js",
+    "names": [
+      "find"
+    ],
+    "copies": [
+      "mods/patchbay/io/antigravity-id.js"
+    ],
+    "note": "The shell script that finds the conversation an Antigravity process holds by its presence lock."
+  },
+  {
+    "id": "antigravity-typed-words",
+    "original": "mods/patchbay-chat/agents/antigravity/log.js",
+    "names": [
+      "TYPED_WORDS"
+    ],
+    "copies": [
+      "mods/patchbay/lib/history-agents.js"
+    ],
+    "note": "The person's own words inside the envelope Antigravity writes around a prompt."
+  },
+  {
+    "id": "kept-flags",
+    "original": "mods/patchbay-chat/agents/flags.js",
+    "names": [
+      "valueAt",
+      "flag",
+      "nameOf",
+      "isWord",
+      "walk",
+      "keptFlagsWith"
+    ],
+    "copies": [
+      "mods/patchbay/lib/kept-flags.js"
+    ],
+    "note": "The launch flags kept when a conversation is started again: the sidebar wakes a sleeping session with them."
+  },
+  {
+    "id": "claude-models",
+    "original": "mods/patchbay/lib/models.js",
+    "names": [
+      "KNOWN_MODELS_SCRIPT",
+      "MODEL_ROWS",
+      "modelVersion",
+      "versionName",
+      "byVersion",
+      "newestOf",
+      "claudeModels"
+    ],
+    "copies": [
+      "mods/patchbay-chat/agents/claude/config.js"
+    ],
+    "note": "The Claude model menu: versions come from what Claude Code itself knows, the built-in ones stand in when it says nothing."
+  },
+  {
+    "id": "small-pic",
+    "original": "mods/patchbay/ui/kit.js",
+    "names": [
+      "SMALL_PIC",
+      "SMALL_PIC_R",
+      "smallPic"
+    ],
+    "copies": [
+      "mods/patchbay-ports/ui/kit.js"
+    ],
+    "note": "A world's picture inside a project chip."
+  },
+  {
+    "id": "mark-of",
+    "original": "mods/patchbay/lib/world-mark.js",
+    "names": [
+      "markOf"
+    ],
+    "copies": [
+      "mods/patchbay-ports/lib/model.js",
+      "mods/patchbay-notices/lib/notices.js"
+    ],
+    "note": "What tells a world: its hue, and the path of its picture when it has one."
+  },
+  {
+    "id": "clean-slate-at",
+    "original": "mods/patchbay/lib/clean-slate-auto.js",
+    "names": [
+      "CLEAN_SLATE_AT"
+    ],
+    "copies": [
+      "mods/patchbay-chat/agents/claude/index.js"
+    ],
+    "note": "The context size at which the chat offers a clean slate and the sidebar starts one by itself."
+  },
+  {
+    "id": "arrival",
+    "original": "mods/patchbay-chat/arrival.js",
+    "names": [
+      "LOG_CLOCK_SLACK_MS",
+      "LONG_ENOUGH_TO_FIND_INSIDE",
+      "END_UNKNOWN_KINDS",
+      "KILLED_CODES",
+      "NOT_THE_PERSONS",
+      "squash",
+      "cutShort",
+      "unsettled",
+      "sameWords",
+      "saidIn",
+      "recordOf",
+      "traceIn"
+    ],
+    "copies": [
+      "mods/patchbay/lib/arrival.js"
+    ],
+    "note": "What tells whether words sent with hc arrived when Herdr cut the call short: the chat's messages, the sessions' reports."
+  },
+  {
+    "id": "open-view",
+    "original": "mods/patchbay/lib/view.js",
+    "names": [
+      "STACK",
+      "TABS",
+      "CHILD",
+      "childFor",
+      "stackActive",
+      "openRuns",
+      "viewOfTab"
+    ],
+    "copies": [
+      "mods/patchbay-notices/lib/open-view.js",
+      "mods/patchbay-tabs/open-view.js",
+      "mods/patchbay-ports/lib/open-view.js",
+      "mods/patchbay-code/open-view.js",
+      "mods/patchbay-files/open-view.js",
+      "mods/patchbay-chat/code-open/open-view.js"
+    ],
+    "note": "A session's view is chosen in the turn its tab is, so no frame shows the tab in the last one's view."
+  },
+  {
+    "id": "open-behind",
+    "original": "mods/patchbay/lib/view.js",
+    "names": [
+      "OPENING",
+      "behind"
+    ],
+    "copies": [
+      "mods/patchbay-code/open-view.js",
+      "mods/patchbay-files/open-view.js",
+      "mods/patchbay-chat/code-open/open-view.js"
+    ],
+    "note": "A new tab that needs another view opens behind; the keys copy shows it with its view once it is there."
+  },
+  {
+    "id": "page-script",
+    "original": "mods/patchbay-picture/page-script.js",
+    "names": [
+      "PAGE_DIR",
+      "PAGE_BOX",
+      "PAGE_DRAW",
+      "PAGE_RUN"
+    ],
+    "copies": [
+      "mods/patchbay-code/page-script.js"
+    ],
+    "note": "The picture of a whole page with its scripts on: the box, the drawing, the limits and the cache."
+  },
+  {
+    "id": "page-view",
+    "original": "mods/patchbay-picture/page-view.js",
+    "names": [
+      "PAGE_LIMITS",
+      "PAGE_TIMEOUT_MS",
+      "PAGE_DEAD_MS",
+      "PAGE_TRIES",
+      "STRIP_H",
+      "PAGE_KEYS",
+      "drawPage",
+      "stripsOf",
+      "stripFor",
+      "PageView",
+      "OPEN_WHERE_LINKS_OPEN",
+      "openPage"
+    ],
+    "copies": [
+      "mods/patchbay-code/page-view.js"
+    ],
+    "note": "A page on show: taking its picture once more after a cut run, moving through it with the keys, opening it in the browser."
+  },
+  {
+    "id": "page-parts",
+    "original": "mods/patchbay-picture/ui/page-parts.js",
+    "names": [
+      "LIST",
+      "PAGE_PAD",
+      "PAGE_WIDEST",
+      "NOTE_LINE",
+      "pageButton",
+      "quietLine",
+      "NOTE_WORDS",
+      "STATE_WORDS",
+      "noteLine",
+      "stripRow",
+      "pageParts"
+    ],
+    "copies": [
+      "mods/patchbay-code/ui/page-parts.js"
+    ],
+    "note": "How a page's picture is drawn: strips of its parts, only those in view, and the quiet lines."
+  },
+  {
+    "id": "hold",
+    "original": "mods/patchbay/lib/hold.js",
+    "names": [
+      "hold",
+      "isHeld",
+      "HeldSet"
+    ],
+    "copies": [
+      "mods/patchbay-files/hold.js",
+      "mods/patchbay-ports/lib/hold.js",
+      "mods/patchbay-chat/busy-hold.js",
+      "mods/patchbay-disk/lib/hold.js"
+    ],
+    "note": "A busy mark that ends by the clock, since a script Herdr stopped never clears it."
+  },
+  {
+    "id": "claude-kept-flags",
+    "original": "mods/patchbay-chat/agents/claude/flags.js",
+    "names": [
+      "SET_AGAIN_BY_RESTART",
+      "REPLACED_BY_RESUME",
+      "KNOWN_BARE",
+      "KNOWN_WITH_VALUE",
+      "VARIADIC",
+      "valued",
+      "step",
+      "keptFlags"
+    ],
+    "copies": [
+      "mods/patchbay/lib/claude-flags.js"
+    ],
+    "note": "Claude's launch flags that outlive its process: the chat restarts with them, the sidebar wakes a sleeping session with them."
+  },
+  {
+    "id": "claude-settings-said",
+    "original": "mods/patchbay-chat/agents/claude/local-output.js",
+    "names": [
+      "OUTPUT",
+      "MODEL_SET",
+      "EFFORT_WITH_MODEL",
+      "EFFORT_SET",
+      "settingsSaid"
+    ],
+    "copies": [
+      "mods/patchbay/lib/claude-said.js"
+    ],
+    "note": "The model and the effort a person chose, as Claude's log tells it."
+  },
+  {
+    "id": "claude-model-id",
+    "original": "mods/patchbay-chat/agents/claude/config.js",
+    "names": [
+      "modelIdOf"
+    ],
+    "copies": [
+      "mods/patchbay/lib/claude-said.js"
+    ],
+    "note": "A model's id from the name Claude shows."
+  },
+  {
+    "id": "commands-left",
+    "original": "mods/patchbay/lib/commands-left.js",
+    "names": [
+      "ONLY_COMMANDS",
+      "commandsLeft"
+    ],
+    "copies": [
+      "mods/patchbay-chat/agents/claude/commands-left.js"
+    ],
+    "note": "How many background commands Claude Code says are left when its status names nothing else: the panel and the chat settle a finished turn by the same words."
+  },
+  {
+    "id": "letter-key",
+    "original": "mods/patchbay/lib/report-card.js",
+    "names": [
+      "HASH_SEEDS",
+      "HASH_STEPS",
+      "BASE",
+      "hashOf",
+      "letterKey"
+    ],
+    "copies": [
+      "mods/patchbay-chat/letter-key.js"
+    ],
+    "note": "The key a report's card is kept under, made from the very words of the message: Patchbay writes the card's file, the chat finds it."
+  },
+  {
+    "id": "link-browser-list",
+    "original": "mods/patchbay/lib/link-browsers.js",
+    "names": [
+      "BROWSERS",
+      "DEFAULT_LINK_BROWSERS"
+    ],
+    "copies": [
+      "mods/patchbay-chat/browser-list.js"
+    ],
+    "note": "The browsers a chat link can open in, and the ones shown until the owner chooses."
+  },
+  {
+    "id": "installed-browsers",
+    "original": "mods/patchbay/io/browsers.js",
+    "names": [
+      "ICONS_AT",
+      "FIND_MS",
+      "FIND_APPS",
+      "installedBrowsers"
+    ],
+    "copies": [
+      "mods/patchbay-chat/browsers.js"
+    ],
+    "note": "Which of them are installed, with their own icons: the settings and the chat ask the system the same way."
+  },
+  {
+    "id": "landed",
+    "original": "mods/patchbay/lib/worktree-landed.js",
+    "names": [
+      "HASH",
+      "SQUASH_MESSAGE",
+      "ok",
+      "firstLine",
+      "hash",
+      "none",
+      "landedArgs",
+      "mergingChangesNothing",
+      "everyCommitPicked",
+      "squashPicked",
+      "PROOFS",
+      "tipLandedIn",
+      "serverBranch",
+      "changesSomething",
+      "serverBranchLandedIn",
+      "landedIn",
+      "landing"
+    ],
+    "copies": [
+      "mods/patchbay-disk/lib/landed.js"
+    ],
+    "note": "What proves by content that a branch is in the main one after a squash or a rebase: closing a session and the disk window must judge alike."
+  },
+  {
+    "id": "git-worktree-list",
+    "original": "mods/patchbay/lib/worktrees.js",
+    "names": [
+      "trim",
+      "base",
+      "dirname",
+      "parsePorcelain",
+      "mainRepoOf"
+    ],
+    "copies": [
+      "mods/patchbay-disk/lib/git-facts.js"
+    ],
+    "note": "How git's list of worktrees and a worktree's main folder are read."
+  },
+  {
+    "id": "quiet-line",
+    "original": "mods/patchbay-chat/ui/quiet-line.js",
+    "names": [
+      "actOf",
+      "quietLine"
+    ],
+    "copies": [
+      "mods/patchbay-code/ui/quiet-line.js"
+    ],
+    "note": "A quiet line that says what was just undone or taken off, with its ways back: the chat's removed message, the code tab's rolled back change."
+  },
+  {
+    "id": "host-look",
+    "original": "mods/patchbay-chat/lib.js",
+    "names": [
+      "NEUTRAL_THEME",
+      "lightOf",
+      "hostUi"
+    ],
+    "copies": [
+      "mods/patchbay-disk/lib.js"
+    ],
+    "note": "A mod shipped on its own follows Herdr's theme while no \"patchbay.ui\" is published; the palettes sit in its FALLBACK."
+  }
+]

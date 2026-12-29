@@ -1,0 +1,36 @@
+
+ ▐▛███▛█   Claude Code v2.1.325
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   /Users/me/play · /rc
+
+
+❯ <hc from="t7r">Please call the AskUserQuestion tool now with exactly one question: "Which colour do you prefer?" header "Colour", options "Red" (description "warm"), "Green" (description "calm"),
+  "Blue" (description "cool"), single-select. Do nothing else.</hc>
+
+⏺ User answered Claude's questions:
+  ⎿  · Which colour do you prefer? → Blue
+
+⏺ Вы выбрали Blue.
+
+✻ Cooked for 7s · done 12:18 PM
+
+❯ <hc from="t7r">Now call AskUserQuestion with one multi-select question (multiSelect true): "Which fruits do you like?" header "Fruits", options "Apple" (description "crisp"), "Banana" (description
+  "soft"), "Cherry" (description "small"). Do nothing else.</hc>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+←  ☐ Fruits  ✔ Submit  →
+
+Which fruits do you like?
+
+❯ 1. [ ] Apple
+         crisp
+  2. [ ] Banana
+         soft
+  3. [ ] Cherry
+         small
+  4. [ ] Type something
+     Submit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  5. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
+[hc] only its screen: it is blocked; history is not scrolled in this state

@@ -1,0 +1,14 @@
+────────────────────────────────────────────────────────────
+  Ask  Persistence layer ✔   Toppings ✔   Submit
+
+  Persistence layer:  Something entirely different, namely
+                      a very long answer of my own that
+                      cannot possibly fit on one line of
+                      this narrow terminal window at all
+  Toppings:           Cheese from a small farm in the
+                      mountains
+
+  ❯ 1. Submit answers
+    2. Cancel
+
+  ←/→ to switch · enter to select · esc to cancel

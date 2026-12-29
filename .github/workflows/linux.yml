@@ -8,12 +8,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: linux-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  linux:
+  usage-limits:
     uses: ./.github/workflows/tests.yml
     with:
       os: ubuntu-latest
+      folder: usage-limits

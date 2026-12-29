@@ -1,0 +1,6 @@
+{"type":"session","id":"ses_abc123","cwd":"/Users/a/p","timestamp":"2026-12-03T13:58:35.379Z"}
+{"type":"message","timestamp":"2026-12-03T13:58:35.412Z","message":{"role":"user","content":[{"type":"text","text":"Where is the ISBN table?"}]}}
+{"type":"message","timestamp":"2026-12-03T13:58:40.644Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"toolu_1","name":"shell","arguments":{"command":"rg ISBN"}}]}}
+{"type":"message","timestamp":"2026-12-03T13:58:41.000Z","message":{"role":"toolResult","toolCallId":"toolu_1","content":[{"type":"text","text":"schema.sql: BOOK_EDITIONS ISBN"}]},"payload":{"output":"schema.sql: BOOK_EDITIONS ISBN"}}
+{"type":"message","timestamp":"2026-12-03T13:58:46.701Z","message":{"role":"assistant","content":[{"type":"text","text":"The ISBN table is BOOK_EDITIONS."}],"model":"opencode-go/qwen4-max","usage":{"totalTokens":1234},"stopReason":"stop"}}
+{"type":"session_info","name":"ISBN lookup"}

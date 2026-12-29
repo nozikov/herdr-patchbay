@@ -8,12 +8,18 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: macos-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  macos:
+  patchbay:
     uses: ./.github/workflows/tests.yml
     with:
       os: macos-latest
+      folder: .
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [usage-limits, issues]
+    uses: ./.github/workflows/tests.yml
+    with:
+      os: macos-latest
+      folder: ${{ matrix.folder }}

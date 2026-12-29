@@ -1,0 +1,70 @@
+{
+  "chat": {
+    "title": "Refund by email",
+    "ask": "Send the customer an email when a refund goes through.",
+    "done": "Done. The refund handler now queues an email with the amount and the order number.\n\n- `refunds/notify.js` builds the message\n- a failed send never blocks the refund\n\n`npm test`: **48 of 48** pass.",
+    "question": "Should partial refunds send the same email?",
+    "options": [
+      "Same email",
+      "Separate wording"
+    ],
+    "wording": "The wording is in `refunds/templates.json`, one line and a link to the order."
+  },
+  "files": {
+    "project": "payments-api",
+    "tree": {
+      "": [
+        "src/",
+        "test/",
+        ".env.example",
+        "Dockerfile",
+        "package.json",
+        "README.md"
+      ],
+      "src": [
+        "orders/",
+        "refunds/",
+        "server.js"
+      ],
+      "src/refunds": [
+        "notify.js",
+        "refund.js",
+        "templates.json"
+      ],
+      "test": [
+        "notify.test.js"
+      ]
+    },
+    "marks": {
+      "src/refunds/notify.js": "A",
+      "src/refunds/refund.js": "M",
+      "src/refunds/templates.json": "M",
+      "test": "A",
+      "test/notify.test.js": "A"
+    }
+  },
+  "page": {
+    "name": "week-in-numbers.html",
+    "title": "The week in numbers",
+    "sub": "Orders, payments and refunds, 9–15 November",
+    "cards": [
+      "Orders",
+      "Paid",
+      "Refunds"
+    ],
+    "values": [
+      "1,284",
+      "1,197",
+      "87"
+    ],
+    "chart": "Orders by day",
+    "table": "Why refunds happen",
+    "rows": [
+      "Wrong size",
+      "Ordered twice",
+      "Changed their mind",
+      "Damaged",
+      "Other"
+    ]
+  }
+}

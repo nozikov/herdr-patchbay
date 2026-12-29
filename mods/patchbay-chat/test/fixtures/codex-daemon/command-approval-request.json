@@ -1,0 +1,39 @@
+{
+  "method": "item/commandExecution/requestApproval",
+  "id": 0,
+  "params": {
+    "kind": "command",
+    "threadId": "01a1de87-ff4a-7700-93e1-07827b579d34",
+    "turnId": "01a1de89-349c-7123-9b52-4bbdbc24d5f5",
+    "itemId": "exec-41b07572-e870-4dcc-a541-077c1cf247d6",
+    "startedAtMs": 1794734901745,
+    "environmentId": "local",
+    "reason": "May I run this command with network access to retrieve the response header from example.com?",
+    "command": "/bin/zsh -lc 'curl -sI https://example.com | head -1'",
+    "cwd": "/Users/me/play",
+    "commandActions": [
+      {
+        "type": "unknown",
+        "command": "curl -sI https://example.com | head -1"
+      }
+    ],
+    "proposedExecpolicyAmendment": [
+      "curl",
+      "-sI",
+      "https://example.com"
+    ],
+    "availableDecisions": [
+      "accept",
+      {
+        "acceptWithExecpolicyAmendment": {
+          "execpolicy_amendment": [
+            "curl",
+            "-sI",
+            "https://example.com"
+          ]
+        }
+      },
+      "cancel"
+    ]
+  }
+}

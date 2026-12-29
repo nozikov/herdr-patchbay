@@ -1,0 +1,340 @@
+{
+  "id": "root",
+  "title": "Patchbay",
+  "preview": "layouts/patchbay.svg",
+  "cloned_from": {
+    "name": "main",
+    "version": "0.1.12"
+  },
+  "type": "row",
+  "theme": {
+    "light": "patchbay-light",
+    "dark": "patchbay-dark"
+  },
+  "ui_font": "Inter",
+  "font": "JetBrains Mono",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "patchbay",
+            "props": {
+              "role": "brand"
+            }
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "patchbay",
+              "type": "block",
+              "content": {
+                "mod": "patchbay",
+                "props": {
+                  "role": "sidebar"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ]
+        }
+      ],
+      "size": {
+        "px": 288
+      },
+      "min": 44,
+      "max": 480,
+      "background": "chrome",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs-row",
+          "type": "row",
+          "children": [
+            {
+              "id": "tabs",
+              "type": "block",
+              "content": {
+                "mod": "patchbay-tabs"
+              },
+              "size": {
+                "weight": 1
+              },
+              "window_drag": true
+            },
+            {
+              "id": "patchbay-keys",
+              "type": "block",
+              "content": {
+                "mod": "patchbay",
+                "props": {
+                  "role": "keys"
+                }
+              },
+              "size": {
+                "px": 0
+              }
+            }
+          ],
+          "size": {
+            "px": 36
+          },
+          "resizable": false
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "sheet",
+              "type": "row",
+              "background": "background",
+              "corners": {
+                "radii": [
+                  10,
+                  10,
+                  10,
+                  10
+                ],
+                "outside": "chrome"
+              },
+              "divider": {
+                "width": 1,
+                "color": "border"
+              },
+              "children": [
+                {
+                  "id": "work-view",
+                  "type": "stack",
+                  "children": [
+                    {
+                      "id": "main",
+                      "type": "block",
+                      "content": {
+                        "tab": "active",
+                        "pane": {
+                          "header": {
+                            "content": {
+                              "mod": "patchbay-pane"
+                            },
+                            "reveal": "always",
+                            "height": 36,
+                            "position": "top"
+                          },
+                          "background": "background",
+                          "border": {
+                            "width": 1,
+                            "color": "background"
+                          },
+                          "focus": {
+                            "width": 1,
+                            "color": "accent"
+                          },
+                          "gap": 1,
+                          "lone": true,
+                          "focus_lone": false
+                        }
+                      },
+                      "background": "border"
+                    },
+                    {
+                      "id": "start",
+                      "type": "block",
+                      "content": {
+                        "mod": "patchbay",
+                        "props": {
+                          "role": "start"
+                        }
+                      },
+                      "background": "background"
+                    },
+                    {
+                      "id": "chat",
+                      "type": "block",
+                      "content": {
+                        "mod": "patchbay-chat"
+                      },
+                      "background": "background"
+                    }
+                  ],
+                  "active": "main"
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "children": [
+                        {
+                          "id": "files",
+                          "type": "block",
+                          "content": {
+                            "mod": "patchbay-files"
+                          }
+                        },
+                        {
+                          "id": "changes",
+                          "type": "block",
+                          "content": {
+                            "mod": "changes",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "side",
+                          "type": "block",
+                          "content": {
+                            "mod": "patchbay-chat",
+                            "props": {
+                              "side": true
+                            }
+                          }
+                        }
+                      ],
+                      "active": "files"
+                    }
+                  ],
+                  "size": {
+                    "px": 368
+                  },
+                  "min": 280,
+                  "max": 900,
+                  "hidden": true,
+                  "padding": [
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ],
+          "padding": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "work-bottom",
+          "type": "row",
+          "size": {
+            "px": 8
+          },
+          "children": []
+        },
+        {
+          "id": "status-row",
+          "type": "row",
+          "children": [
+            {
+              "id": "status",
+              "type": "block",
+              "content": {
+                "mod": "patchbay-tabs",
+                "props": {
+                  "status": true
+                }
+              },
+              "size": {
+                "weight": 1
+              }
+            },
+            {
+              "id": "usage-limits",
+              "type": "block",
+              "content": {
+                "mod": "usage-limits",
+                "props": {
+                  "border": false
+                }
+              },
+              "size": {
+                "weight": 2.200000047683716
+              },
+              "min": 130
+            },
+            {
+              "id": "ports",
+              "type": "block",
+              "content": {
+                "mod": "patchbay-ports"
+              },
+              "size": {
+                "px": 50
+              }
+            },
+            {
+              "id": "disk",
+              "type": "block",
+              "content": {
+                "mod": "patchbay-disk"
+              },
+              "size": {
+                "px": 28
+              }
+            }
+          ],
+          "size": {
+            "px": 28
+          },
+          "resizable": false
+        }
+      ],
+      "resizable": false
+    },
+    {
+      "id": "stripe",
+      "type": "block",
+      "content": {
+        "mod": "patchbay-tabs",
+        "props": {
+          "stripe": true
+        }
+      },
+      "size": {
+        "px": 40
+      },
+      "window_drag": true,
+      "resizable": false
+    }
+  ],
+  "background": "chrome",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 0,
+    "color": "border"
+  },
+  "link_handlers": [
+    "patchbay-code"
+  ],
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "toast": "patchbay-notices"
+}

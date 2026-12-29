@@ -1,0 +1,30 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "herdr-chat-1",
+    "method": "initialize",
+    "params": {
+      "clientInfo": {
+        "name": "spike",
+        "title": "Spike",
+        "version": "1"
+      },
+      "capabilities": {
+        "experimentalApi": true
+      }
+    }
+  },
+  "response": {
+    "id": "herdr-chat-1",
+    "result": {
+      "userAgent": "codex-tui/0.169.0 (Mac OS 27.0.0; arm64) ghostty (spike; 1)",
+      "codexHome": "/Users/me/.codex",
+      "platformFamily": "unix",
+      "platformOs": "macos"
+    }
+  },
+  "then": {
+    "jsonrpc": "2.0",
+    "method": "initialized"
+  }
+}

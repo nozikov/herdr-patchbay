@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+const fs = process.getBuiltinModule("node:fs");
+const os = process.getBuiltinModule("node:os");
+const path = process.getBuiltinModule("node:path");
+const crypto = process.getBuiltinModule("node:crypto");
+
+const [title = "", bodyArg] = process.argv.slice(2);
+if (!title.trim()) {
+  process.stderr.write('usage: patchbay-idea "<title>" ["<body>"]   (no body: it is read from stdin)\n');
+  process.exit(2);
+}
+let body = bodyArg ?? "";
+if (bodyArg === undefined && !process.stdin.isTTY) {
+  try { body = fs.readFileSync(0, "utf8"); } catch { body = ""; }
+}
+
+const herdrAppHome = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
+const dir = path.join(herdrAppHome, "data", "patchbay", "ideas-inbox");
+fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+const name = `${Date.now()}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
+const file = path.join(dir, `${name}.json`);
+const request = { title, body, cwd: process.cwd(), session: process.env.CLAUDE_CODE_SESSION_ID || null,
+  terminal: process.env.HC_TERMINAL_ID || null, at: Date.now() };
+fs.writeFileSync(`${file}.tmp`, JSON.stringify(request), { mode: 0o600 });
+fs.renameSync(`${file}.tmp`, file);
+process.stdout.write(`saved: ${title.trim()}\n`);

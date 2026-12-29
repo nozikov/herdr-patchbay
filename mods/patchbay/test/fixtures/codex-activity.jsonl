@@ -1,0 +1,13 @@
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "session_meta", "payload": {"id": "c1", "cwd": "/Users/a/p"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Fix the build"}], "internal_chat_message_metadata_passthrough": {"content_item_kinds": ["user.text"]}}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "reasoning", "summary": []}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "function_call", "name": "exec_command", "arguments": "{\"cmd\": \"bash -lc npm test\"}", "call_id": "c1"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "function_call_output", "call_id": "c1", "output": "ok"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "function_call", "name": "apply_patch", "arguments": "{}", "call_id": "c2"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "custom_tool_call", "name": "apply_patch", "input": "*** Begin Patch\n*** Update File: src/lib/tree.js\n*** End Patch", "call_id": "c3"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "custom_tool_call_output", "call_id": "c3", "output": "ok"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "function_call_output", "call_id": "c2", "output": "ok"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "function_call", "name": "frobnicate", "arguments": "{}", "call_id": "c4"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "function_call_output", "call_id": "c4", "output": "ok"}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Fixed."}], "internal_chat_message_metadata_passthrough": {"content_item_kinds": ["unknown"]}}}
+{"timestamp": "2026-11-10T09:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Thanks, one more"}], "internal_chat_message_metadata_passthrough": {"content_item_kinds": ["user.text"]}}}

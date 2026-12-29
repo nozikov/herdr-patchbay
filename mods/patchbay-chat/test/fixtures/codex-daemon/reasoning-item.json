@@ -1,0 +1,18 @@
+{
+  "method": "item/completed",
+  "params": {
+    "item": {
+      "type": "reasoning",
+      "id": "rs_00052d81615e1773016af97b34d05087d088ea59d410e66caf",
+      "summary": [],
+      "content": [],
+      "startedAtMs": 1794734900865,
+      "completedAtMs": 1794734900865
+    },
+    "threadId": "01a1de87-ff4a-7700-93e1-07827b579d34",
+    "turnId": "01a1de89-349c-7123-9b52-4bbdbc24d5f5",
+    "contentTokenCount": null,
+    "completedAtMs": 1794734900865
+  },
+  "emittedAtMs": 1794734900870
+}

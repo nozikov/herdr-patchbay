@@ -1,0 +1,791 @@
+{
+ "Read": {
+  "kind": "read",
+  "lines": [
+   {
+    "key": "tool.read",
+    "params": {
+     "path": "c/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.read",
+   "params": {
+    "name": "d.js"
+   }
+  }
+ },
+ "Read, no input": {
+  "kind": "read",
+  "lines": [
+   {
+    "key": "tool.read",
+    "params": {
+     "path": ""
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.read",
+   "params": {
+    "name": ""
+   }
+  }
+ },
+ "Edit": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "c/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "d.js"
+   }
+  },
+  "diff": {
+   "del": [
+    "y"
+   ],
+   "add": [
+    "z"
+   ],
+   "more": 0
+  }
+ },
+ "Edit, no strings": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "c/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "d.js"
+   }
+  }
+ },
+ "Edit, same strings": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "c/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "d.js"
+   }
+  }
+ },
+ "MultiEdit": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "/a/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "d.js"
+   }
+  },
+  "diff": {
+   "del": [
+    "y",
+    "p"
+   ],
+   "add": [
+    "z",
+    "q"
+   ],
+   "more": 0
+  }
+ },
+ "MultiEdit, one edit without strings": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "/a/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "d.js"
+   }
+  }
+ },
+ "MultiEdit, no edits": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "/a/d.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "d.js"
+   }
+  }
+ },
+ "NotebookEdit": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.edit",
+    "params": {
+     "path": "o/t.ipynb"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.edit",
+   "params": {
+    "name": "t.ipynb"
+   }
+  }
+ },
+ "Write": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.write",
+    "params": {
+     "path": "x/y.txt"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.write",
+   "params": {
+    "name": "y.txt"
+   }
+  },
+  "diff": {
+   "del": [],
+   "add": [
+    "one",
+    "two"
+   ],
+   "more": 0
+  }
+ },
+ "Write, empty": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.write",
+    "params": {
+     "path": "x/y.txt"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.write",
+   "params": {
+    "name": "y.txt"
+   }
+  }
+ },
+ "Write, no content": {
+  "kind": "edit",
+  "lines": [
+   {
+    "key": "tool.write",
+    "params": {
+     "path": "x/y.txt"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.write",
+   "params": {
+    "name": "y.txt"
+   }
+  }
+ },
+ "Bash": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.ran",
+    "params": {
+     "cmd": "cd /x && npm test | tail"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.run",
+   "params": {
+    "cmd": "npm test"
+   }
+  },
+  "waiting": false
+ },
+ "Bash, described": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.bash",
+    "params": {
+     "desc": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end",
+     "cmd": "npm run word word word word word word word word word word word word word word w…"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "word word word word word word word word word word word word…"
+   }
+  },
+  "waiting": false
+ },
+ "Bash, background": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.ran",
+    "params": {
+     "cmd": "npm run dev"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.started",
+   "params": {
+    "what": "npm run dev"
+   }
+  }
+ },
+ "Bash, background described": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.bash",
+    "params": {
+     "desc": "Start the server",
+     "cmd": "npm run dev"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.started",
+   "params": {
+    "what": "Start the server"
+   }
+  }
+ },
+ "Bash, hc wait": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.ran",
+    "params": {
+     "cmd": "hc wait t12 --idle"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.waitFor",
+   "params": {
+    "who": "t12"
+   }
+  },
+  "waiting": true
+ },
+ "Bash, hc wait no one": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.ran",
+    "params": {
+     "cmd": "hc wait --any"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.wait"
+  },
+  "waiting": true
+ },
+ "Bash, sleep": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.ran",
+    "params": {
+     "cmd": "echo a; sleep 5"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.wait"
+  },
+  "waiting": true
+ },
+ "Bash, sleep described": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.bash",
+    "params": {
+     "desc": "Wait for the build",
+     "cmd": "sleep 30"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "Wait for the build"
+   }
+  },
+  "waiting": true
+ },
+ "Bash, no input": {
+  "kind": "run",
+  "lines": [
+   {
+    "key": "tool.ran",
+    "params": {
+     "cmd": ""
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.run",
+   "params": {
+    "cmd": ""
+   }
+  },
+  "waiting": false
+ },
+ "Monitor, described": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.watched",
+    "params": {
+     "what": "the build"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.watch",
+   "params": {
+    "what": "the build"
+   }
+  },
+  "waiting": true
+ },
+ "Monitor, command": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.watched",
+    "params": {
+     "what": "tail -f word word word word word word word word word word word word w…"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.watch",
+   "params": {
+    "what": "tail -f word word word word word word word word w…"
+   }
+  },
+  "waiting": true
+ },
+ "Grep": {
+  "kind": "search",
+  "lines": [
+   {
+    "key": "tool.grep",
+    "params": {
+     "pattern": "word word word word word word word word word word…"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.grep",
+   "params": {
+    "pattern": "word word word word word word word word…"
+   }
+  }
+ },
+ "Glob": {
+  "kind": "search",
+  "lines": [
+   {
+    "key": "tool.glob",
+    "params": {
+     "pattern": "**/*.js"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.glob",
+   "params": {
+    "pattern": "**/*.js"
+   }
+  }
+ },
+ "WebSearch": {
+  "kind": "web",
+  "lines": [
+   {
+    "key": "tool.webSearch",
+    "params": {
+     "query": "word word word word word word word word word word word word…"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.web",
+   "params": {
+    "query": "word word word word word word word word…"
+   }
+  }
+ },
+ "WebFetch": {
+  "kind": "web",
+  "lines": [
+   {
+    "key": "tool.webFetch",
+    "params": {
+     "url": "https://www.example.com/a/b"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.fetch",
+   "params": {
+    "host": "example.com"
+   }
+  }
+ },
+ "WebFetch, bad url": {
+  "kind": "web",
+  "lines": [
+   {
+    "key": "tool.webFetch",
+    "params": {
+     "url": "not a url"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.fetch",
+   "params": {
+    "host": "not a url"
+   }
+  }
+ },
+ "Agent": {
+  "kind": "agent",
+  "card": true,
+  "model": "opus",
+  "lines": [
+   {
+    "key": "tool.subagent",
+    "params": {
+     "desc": "Look around"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.subagent"
+  },
+  "waiting": true
+ },
+ "Agent, no model": {
+  "kind": "agent",
+  "card": true,
+  "model": "<undefined>",
+  "lines": [
+   {
+    "key": "tool.subagent",
+    "params": {
+     "desc": "word word word word word word word word word word word word word word…"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.subagent"
+  },
+  "waiting": true
+ },
+ "Task": {
+  "kind": "agent",
+  "card": true,
+  "model": "5",
+  "lines": [
+   {
+    "key": "tool.subagent",
+    "params": {
+     "desc": "Look around"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.subagent"
+  },
+  "waiting": true
+ },
+ "TodoWrite, active form": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "Doing b"
+   }
+  }
+ },
+ "TodoWrite, content": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "Do c"
+   }
+  }
+ },
+ "TodoWrite, none running": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.plan"
+  }
+ },
+ "TodoWrite, no list": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.plan"
+  }
+ },
+ "TaskCreate": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "Making it"
+   }
+  }
+ },
+ "TaskCreate, no form": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.plan"
+  }
+ },
+ "TaskUpdate": {
+  "kind": "plan",
+  "lines": [
+   {
+    "key": "tool.plan"
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "word word word word word word word word word word word word…"
+   }
+  }
+ },
+ "AskUserQuestion": null,
+ "constructor": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": "constructor"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.tool",
+   "params": {
+    "name": "constructor"
+   }
+  }
+ },
+ "toString": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": "toString"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.tool",
+   "params": {
+    "name": "toString"
+   }
+  }
+ },
+ "__proto__": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": "__proto__"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.tool",
+   "params": {
+    "name": "__proto__"
+   }
+  }
+ },
+ "hasOwnProperty, described": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": "hasOwnProperty"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "Something"
+   }
+  }
+ },
+ "mcp tool": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.mcp",
+    "params": {
+     "server": "my_server",
+     "tool": "do-it_now"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.mcp",
+   "params": {
+    "server": "my_server",
+    "tool": "do it now"
+   }
+  }
+ },
+ "unknown": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": "Frobnicate"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.tool",
+   "params": {
+    "name": "Frobnicate"
+   }
+  }
+ },
+ "unknown, described": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": "Frobnicate"
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.desc",
+   "params": {
+    "desc": "word word word word word word word word word word word word…"
+   }
+  }
+ },
+ "empty name": {
+  "kind": "tool",
+  "lines": [
+   {
+    "key": "tool.used",
+    "params": {
+     "name": ""
+    }
+   }
+  ],
+  "doing": {
+   "key": "doing.tool",
+   "params": {
+    "name": ""
+   }
+  }
+ }
+}

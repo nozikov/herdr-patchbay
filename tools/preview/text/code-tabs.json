@@ -1,0 +1,147 @@
+{
+  "project": "library-backend",
+  "java": "package com.acme.library.user;\n\nimport com.acme.library.common.NotFoundException;\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\nimport java.util.List;\n\n@Service\npublic class UserService {\n\n    private static final int PAGE_LIMIT = 50;\n\n    private final UserRepository users;\n    private final UserSearchService search;\n\n    public UserService(UserRepository users, UserSearchService search) {\n        this.users = users;\n        this.search = search;\n    }\n\n    // Returns the user or fails with 404\n    public User findUser(long id) {\n        return users.findById(id)\n            .orElseThrow(() -> new NotFoundException(\"user \" + id));\n    }\n\n    @Transactional\n    public User block(long id, String reason) {\n        User user = findUser(id);\n        user.setStatus(UserStatus.BLOCKED);\n        user.setNote(reason);\n        return users.save(user);\n    }\n\n    public List<User> latest() {\n        return search.latest(PAGE_LIMIT);\n    }\n}",
+  "file": "src/main/java/com/acme/library/user/UserService.java",
+  "agents": [
+    "Блокировка читателя",
+    "Ревью MR 214"
+  ],
+  "tabFiles": [
+    "src/main/java/com/acme/library/user/UserService.java",
+    "build.gradle"
+  ],
+  "about": "Чтение кода как в IDEA. Каждый открытый файл — своя вкладка сессии рядом с агентами: значок вида файла вместо огонька, имя без .java. Справа всегда дерево: значки по видам файлов (класс, интерфейс, перечисление, markdown, docker, скрипт, сборка, настройки), папки исходников, тестов и ресурсов своим цветом, изменённые в git файлы — цветом имени (изменён синим, новый зелёным), файл открытой вкладки подсвечен. Щелчок по файлу в дереве открывает или выбирает его вкладку, дерево не меняется. Вкладка: путь от проекта сверху, ниже код во встроенном редакторе Herdr (номера строк, свёртка, выделение), только чтение. Интерфейс и перечисление дерево узнаёт по началу файла (60 строк видимых .java, запоминается до изменения файла). Вкладка с кодом видна только в полосе вкладок того worktree, где её открыли.",
+  "note": {
+    "tab": "Открыт UserService. Цвета кода на карточке примерные: в приложении их даёт Herdr по теме терминала.",
+    "defs": "⌘‑щелчок по вызову (findUser в строке 30) ведёт к объявлению: одно место — сразу во вкладку на строке, несколько с таким именем — тот же список над словом с выбором. ⌥⌘B — то же с клавиатуры. Объявление ищется по тексту: строка объявления класса, метода или поля.",
+    "usages": "Как в IDEA: ⌘‑щелчок по самому объявлению (findUser в строке 23) открывает под словом плоский список использований: файл, номер строки и строка кода, имя выделено жирным; строки из тестов на зелёной подложке, внизу путь выбранного файла. ↑↓ и Enter или щелчок открывают вкладку файла на строке, Esc и щелчок мимо закрывают. Поиск по тексту (rg -w) в корне проекта, без самого объявления. ⌥⌘U — то же с клавиатуры. Назад и вперёд по местам переходов — ⌃- и ⌃⇧- (⌘[ ⌘] и ⌥⌘←→ уже заняты).",
+    "gone": "Файл удалён или переименован. Вкладка остаётся открытой и восстановит текст, если файл снова появится.",
+    "binary": "Текст заменён двоичным файлом: редактор освобождён, вкладка показывает состояние файла.",
+    "unreadable": "Файл не удалось прочитать. Вкладка остаётся открытой и повторяет чтение при изменении файла или возвращении фокуса.",
+    "markdown": "Markdown открывается в просмотре; переключатель в шапке возвращает исходник. Блок кода можно скопировать.",
+    "page": "Страница HTML видна целиком, картинкой: листается колесом и клавишами, скрипты работают, сеть закрыта. «Обновить» рисует её заново, «Открыть в браузере» открывает живой, «Исходник» показывает код."
+  },
+  "defs": [
+    {
+      "path": "src/main/java/com/acme/library/user/UserService.java",
+      "line": 23,
+      "text": "    public User findUser(long id) {"
+    },
+    {
+      "path": "src/main/java/com/acme/library/admin/AdminUserService.java",
+      "line": 41,
+      "text": "    public AdminUser findUser(String login) {"
+    },
+    {
+      "path": "src/test/java/com/acme/library/user/UserFixtures.java",
+      "line": 12,
+      "text": "    static User findUser(List<User> all, long id) {"
+    }
+  ],
+  "usages": [
+    {
+      "path": "src/main/java/com/acme/library/user/UserService.java",
+      "line": 30,
+      "text": "        User user = findUser(id);"
+    },
+    {
+      "path": "src/main/java/com/acme/library/user/UserController.java",
+      "line": 38,
+      "text": "        return toView(users.findUser(id));"
+    },
+    {
+      "path": "src/main/java/com/acme/library/user/UserController.java",
+      "line": 57,
+      "text": "        User user = users.findUser(id);"
+    },
+    {
+      "path": "src/main/java/com/acme/library/loan/LoanService.java",
+      "line": 73,
+      "text": "        User holder = userService.findUser(loan.getReaderId());"
+    },
+    {
+      "path": "src/main/java/com/acme/library/admin/AdminUserService.java",
+      "line": 88,
+      "text": "        return new AdminView(userService.findUser(id), roles(id));"
+    },
+    {
+      "path": "src/main/java/com/acme/library/fine/FineService.java",
+      "line": 142,
+      "text": "        if (userService.findUser(fine.getReaderId()).isBlocked()) {"
+    },
+    {
+      "path": "src/test/java/com/acme/library/user/UserServiceTest.java",
+      "line": 29,
+      "text": "        assertThrows(NotFoundException.class, () -> service.findUser(404));"
+    },
+    {
+      "path": "src/test/java/com/acme/library/user/UserServiceTest.java",
+      "line": 35,
+      "text": "        assertThat(service.findUser(1).getLogin()).isEqualTo(\"ann\");"
+    },
+    {
+      "path": "src/test/java/com/acme/library/user/UserServiceTest.java",
+      "line": 52,
+      "text": "        assertThat(service.findUser(2).getStatus()).isEqualTo(UserStatus.ACTIVE);"
+    },
+    {
+      "path": "src/test/java/com/acme/library/loan/LoanServiceTest.java",
+      "line": 64,
+      "text": "        when(userService.findUser(7)).thenReturn(holder);"
+    }
+  ],
+  "owner": "UserService",
+  "markdown": "# Library backend\n\nОписание сервиса читателей.\n\n```sh\n./gradlew bootRun\n```\n\n[Руководство](docs/guide.md)",
+  "aboutStates": "Вкладка с кодом, когда файл не показать: файла больше нет, двоичный, нечитаемый; и markdown — сразу просмотром с переключателем «Просмотр / Исходник» в шапке.",
+  "changes": {
+    "aboutNew": "Изменения в новом файле, которого ещё нет в git: откатывать не к чему, поэтому кнопки отката нет.",
+    "about": "Изменения, ещё не попавшие в коммит, как в IDEA. Редактор Herdr не даёт ставить метки у номеров строк, поэтому меток нет: в шапке «изменений: N» и стрелки к предыдущему и следующему (⌃⌥⇧↑ / ⌃⌥⇧↓, как в IDEA). Переход выделяет изменённые строки и открывает под ними окошко со старым текстом. Сравнение — с последним коммитом (git diff HEAD), обновляется вместе с файлом.",
+    "list": [
+      {
+        "kind": "modified",
+        "line": 22,
+        "count": 1,
+        "old": [
+          "    // Returns the user"
+        ]
+      },
+      {
+        "kind": "modified",
+        "line": 31,
+        "count": 1,
+        "old": [
+          "        user.setStatus(UserStatus.LOCKED);"
+        ]
+      },
+      {
+        "kind": "added",
+        "line": 32,
+        "count": 1,
+        "old": []
+      },
+      {
+        "kind": "deleted",
+        "line": 36,
+        "count": 0,
+        "old": [
+          "    // TODO: cache the latest users",
+          "    @Cacheable(\"latest\")"
+        ]
+      }
+    ],
+    "note": {
+      "stripe": "Четыре изменения в файле: о них говорит только счётчик в шапке, код не тронут.",
+      "modified": "Стрелка в шапке или ⌃⌥⇧↓ выделяет изменённые строки: под строкой окошко, как в IDEA. Сверху ↑ ↓ — к соседнему изменению, ↶ — вернуть строки как в последнем коммите (единственное, что вкладка меняет в файле), «Показать diff» — сравнение файла с последним коммитом в окне Git; справа «2 из 4». Ниже прежний текст на красноватой подложке. Esc и щелчок мимо закрывают.",
+      "deleted": "Удалённые строки: окошко показывает, что здесь было; ↶ вставит их обратно.",
+      "added": "Добавленные строки: прежнего текста нет, ↶ уберёт их.",
+      "whole": "Весь файл новый: его нет в последнем коммите (в том числе когда он уже добавлен в индекс). Кнопки ↶ нет: возвращать не к чему, она стёрла бы файл целиком.",
+      "offered": "Откат сделан, прежняя строка снова в файле; «Вернуть» отменяет откат. Из нескольких откатов подряд вернуть можно последний.",
+      "changed": "Файл после отката уже изменил агент или человек: чужое не затирается, отменённые строки можно скопировать. Эта строка стоит, пока её не закроют крестиком."
+    },
+    "undone": {
+      "at": 1,
+      "lines": "        user.setStatus(UserStatus.BLOCKED);"
+    },
+    "aboutUndone": "После отката на месте окошка 10 секунд стоит тихая строка, та же, что у убранного сообщения в чате: «Изменение отменено · Вернуть». Пока указатель на ней, она не исчезает; ушёл — снова 10 секунд. «Вернуть» возвращает файл байт в байт."
+  }
+}

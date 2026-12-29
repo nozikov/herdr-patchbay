@@ -1,0 +1,10 @@
+{"timestamp":"2026-11-12T19:33:39.000Z","type":"session_meta","payload":{"session_id":"01a1d09b-92d2-75b1-a4e1-506e504aaf7a","id":"01a1d09b-92d2-75b1-a4e1-506e504aaf7a","timestamp":"2026-11-12T19:33:39.000Z","cwd":"/Users/a/c","originator":"codex_cli_rs","cli_version":"0.169.0","source":"cli","git":{"commit_hash":"abc","branch":"feature/Y-2"}}}
+{"timestamp":"2026-11-12T19:33:39.100Z","ordinal":1,"type":"response_item","payload":{"type":"message","id":"msg_1","role":"developer","content":[{"type":"input_text","text":"You are Codex"}]}}
+{"timestamp":"2026-11-12T19:33:39.200Z","ordinal":2,"type":"response_item","payload":{"type":"message","id":"msg_2","role":"user","content":[{"type":"input_text","text":"# AGENTS.md instructions for /Users/a/c"}]}}
+{"timestamp":"2026-11-12T19:33:40.000Z","ordinal":3,"type":"turn_context","payload":{"turn_id":"t1","cwd":"/Users/a/c","model":"gpt"}}
+{"timestamp":"2026-11-12T19:33:41.000Z","ordinal":4,"type":"response_item","payload":{"type":"message","id":"msg_3","role":"user","content":[{"type":"input_text","text":"codex question"}],"internal_chat_message_metadata_passthrough":{"turn_id":"t1","content_item_kinds":["user.text"]}}}
+{"timestamp":"2026-11-12T19:33:42.000Z","ordinal":5,"type":"response_item","payload":{"type":"reasoning","summary":[]}}
+{"timestamp":"2026-11-12T19:33:43.000Z","ordinal":6,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"ls\"}","call_id":"c1"}}
+{"timestamp":"2026-11-12T19:33:44.000Z","ordinal":7,"type":"response_item","payload":{"type":"function_call_output","call_id":"c1","output":"codex question.txt"}}
+{"timestamp":"2026-11-12T19:33:45.000Z","ordinal":8,"type":"response_item","payload":{"type":"message","status":"completed","id":"msg_4","role":"assistant","content":[{"type":"output_text","text":"codex answer"}]}}
+{"timestamp":"2026-11-12T19:33:46.000Z","ordinal":9,"type":"event_msg","payload":{"type":"agent_message","message":"codex answer"}}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "herdr-chat-2",
+    "method": "thread/resume",
+    "params": {
+      "threadId": "01a1de87-ff4a-7700-93e1-07827b579d34",
+      "excludeTurns": true
+    }
+  },
+  "response": {
+    "id": "herdr-chat-2",
+    "result": {
+      "approvalPolicy": {
+        "granular": {
+          "sandbox_approval": false,
+          "rules": false,
+          "skill_approval": false,
+          "request_permissions": true,
+          "mcp_elicitations": true
+        }
+      },
+      "sandbox": {
+        "type": "workspaceWrite",
+        "writableRoots": [],
+        "networkAccess": false,
+        "excludeTmpdirEnvVar": false,
+        "excludeSlashTmp": false
+      },
+      "approvalsReviewer": "user",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "low",
+      "thread": {
+        "id": "01a1de87-ff4a-7700-93e1-07827b579d34",
+        "preview": "<hc from=\"t7r\">Say hi in one word. Do not run any commands.</hc>",
+        "modelProvider": "openai",
+        "createdAt": 1794734817,
+        "updatedAt": 1794734859,
+        "status": {
+          "type": "idle"
+        },
+        "path": "/Users/me/.codex/sessions/2026/11/15/rollout-2026-11-15T12-26-57-01a1de87-ff4a-7700-93e1-07827b579d34.jsonl",
+        "cwd": "/Users/me/play",
+        "source": "vscode",
+        "name": "Say hi",
+        "turns": []
+      }
+    }
+  },
+  "note": "response trimmed to the thread's top fields; the full result also carries collaborationMode (with instructions), environments, instructionSources: see thread-resume-keys"
+}

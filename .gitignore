@@ -4,5 +4,9 @@ herdr.d.ts
 jsconfig.json
 .DS_Store
 .superpowers/
-docs/
-node_modules/
+.claude/worktrees/
+docs/superpowers/
+node_modules
+.idea/
+secrets/.build/
+!tools/host-types/*.d.ts

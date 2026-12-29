@@ -1,0 +1,20 @@
+
+  Worked for 6s • 09:01
+
+■ Unexpected argument 'high'. Use '--reasoning=<level>' or '--speed=<tier>'.
+
+• Model changed to gpt-6.3-astra high for this session only
+
+• Model changed to gpt-6.2-astra low for this session only
+
+
+
+
+
+
+
+
+› Ask Codex to do anything
+
+  herdr-patchbay · GPT-6.2-Astra low fast · Context 96% left · 5h 66% left · weekly 40% left · 0.179.0
+  ← for agents · ? for shortcuts                                                                                    ⚠ 6 warnings · f2 to view

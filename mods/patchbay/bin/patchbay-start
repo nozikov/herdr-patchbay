@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+const fs = process.getBuiltinModule("node:fs/promises");
+const fsSync = process.getBuiltinModule("node:fs");
+const os = process.getBuiltinModule("node:os");
+const path = process.getBuiltinModule("node:path");
+const crypto = process.getBuiltinModule("node:crypto");
+const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
+
+const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--brief <file>]
+  Start a session in a project of your world with the brief as its first message (stdin when there is no --brief).
+  Any live Patchbay session can do it while Settings → Starting sessions allows it; all sessions started in a world share its limit of working sessions (4 unless changed).
+`;
+const DEFAULT_WAIT_MS = 90000;
+const START_BRIEF_MAX = 20000;
+const FLAG_KEYS = { "--project": "project", "--name": "name", "--task": "task", "--branch": "branch", "--agent": "agent", "--brief": "briefFile" };
+
+const POLL_MS = 100;
+
+async function writeAsk(asks, kind, args, at, wait) {
+  const name = `${at}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
+  const ask = { kind, terminal: process.env.HC_TERMINAL_ID || null, pid: process.pid,
+    cwd: process.cwd(), args, at, until: at + wait };
+  const file = path.join(asks, `${name}.json`);
+  await fs.writeFile(`${file}.tmp`, JSON.stringify(ask), { mode: 0o600 });
+  await fs.rename(`${file}.tmp`, file);
+  return name;
+}
+
+async function readAnswer(file) {
+  try { return JSON.parse(await fs.readFile(file, "utf8")); } catch { return null; }
+}
+
+async function waitAnswer(file, until) {
+  for (;;) {
+    const answer = await readAnswer(file);
+    if (answer) return answer;
+    if (Date.now() >= until) return null;
+    await sleep(POLL_MS);
+  }
+}
+
+const removeQuietly = (file) => fs.unlink(file).catch(() => {});
+
+function printAnswer(prefix, answer, wait) {
+  if (!answer) {
+    process.stderr.write(`${prefix}: Patchbay did not answer in ${wait / 1000} s; is the Herdr app with Patchbay running?\n`);
+    process.exitCode = 1;
+    return;
+  }
+  if (answer.ok) {
+    process.stdout.write(`${answer.text}\n`);
+    return;
+  }
+  process.stderr.write(`${prefix}: ${answer.error}\n`);
+  process.exitCode = 1;
+}
+
+async function askWorld(kind, args, prefix, defaultWait) {
+  const home = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
+  const dir = path.join(home, "data", "patchbay");
+  const asks = path.join(dir, "agent-asks");
+  const answers = path.join(dir, "agent-answers");
+  await fs.mkdir(asks, { recursive: true, mode: 0o700 });
+  await fs.mkdir(answers, { recursive: true, mode: 0o700 });
+  const wait = Number(process.env.PATCHBAY_ASK_WAIT_MS) || defaultWait;
+  const at = Date.now();
+  const name = await writeAsk(asks, kind, args, at, wait);
+  const answerFile = path.join(answers, `${name}.json`);
+  const answer = await waitAnswer(answerFile, at + wait);
+  await removeQuietly(answer ? answerFile : path.join(asks, `${name}.json`));
+  printAnswer(prefix, answer, wait);
+}
+
+async function cliMain(kind, prefix, defaultWait, parseRun) {
+  const argv = process.argv.slice(2);
+  if (argv.includes("-h") || argv.includes("--help")) {
+    process.stdout.write(USAGE);
+    return;
+  }
+  const askArgs = await parseRun(argv);
+  if (askArgs === null) {
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  if (askArgs.error) {
+    process.stderr.write(`${prefix}: ${askArgs.error}\n`);
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  await askWorld(kind, askArgs, prefix, defaultWait);
+}
+
+function parseArgs(argv) {
+  const args = { project: null, name: null, task: null, branch: null, where: null, agent: null, briefFile: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    const flag = argv[i];
+    if (Object.hasOwn(FLAG_KEYS, flag)) {
+      const value = argv[i + 1];
+      if (!value || value.startsWith("-")) return { error: `${flag} needs a value` };
+      args[FLAG_KEYS[flag]] = value;
+      i += 1;
+    } else if (flag === "--folder" || flag === "--worktree") {
+      const where = flag.slice(2);
+      if (args.where && args.where !== where) return { error: "--folder and --worktree cannot be used together" };
+      args.where = where;
+    } else {
+      return { error: `unknown argument "${flag}"` };
+    }
+  }
+  return { args };
+}
+
+async function readBrief(args) {
+  if (args.briefFile != null) {
+    try { return await fs.readFile(args.briefFile, "utf8"); } catch { return null; }
+  }
+  if (!process.stdin.isTTY) {
+    try { return fsSync.readFileSync(0, "utf8"); } catch { return ""; }
+  }
+  return "";
+}
+
+async function startRun(argv) {
+  const parsed = parseArgs(argv);
+  if (parsed.error) return parsed;
+  const args = parsed.args;
+  if (!args.project) return { error: "--project is missing" };
+  if (!args.name) return { error: "--name is missing" };
+  const brief = await readBrief(args);
+  if (brief === null) return { error: `cannot read the brief file ${args.briefFile}` };
+  if (!brief.trim()) return { error: "the brief is empty" };
+  if (brief.length > START_BRIEF_MAX) return { error: `the brief has ${brief.length} characters; at most ${START_BRIEF_MAX}` };
+  return { project: args.project, name: args.name, brief, task: args.task, branch: args.branch,
+    where: args.where, agent: args.agent };
+}
+
+async function main() {
+  await cliMain("start", "patchbay-start", DEFAULT_WAIT_MS, startRun);
+}
+
+main().catch((e) => {
+  process.stderr.write(`patchbay-start: ${e?.message ?? e}\n`);
+  process.exitCode = 1;
+});
