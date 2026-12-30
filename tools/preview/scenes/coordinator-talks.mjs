@@ -55,10 +55,11 @@ const STATES = {
   failed: { said: "started", asks: [["letter", 5]], answers: { letter: { text: D.own.letter, failed: tr("asks.failed.wake") } }, opened: "letter", talks: [["letter", 5, ASLEEP], ["floor", 7]], folded: true },
   asleep: { said: "asleep", asks: [["remind", 1500], ["news", 1620]], answers: { news: { text: D.own.news } }, opened: "remind", talks: [["remind", 1500, ASLEEP], ["news", 1620, ASLEEP]] },
   held: { said: "started", asks: [["letter", 5]], answers: { letter: { text: D.own.letter } }, opened: "letter", talks: [["letter", 5, { ...RESTS, parked: Date.now() }], ["floor", 7]], folded: true },
+  noRoom: { said: "started", asks: [["letter", 5]], answers: { letter: { text: D.own.letter, noRoom: true } }, opened: "letter", talks: [["letter", 5, ASLEEP], ["floor", 7]], folded: true },
   many: { height: 820, said: "many", asks: D.many, opened: "letter", talks: [["floor", 6], ["loans", 11], ["archive", 14]], folded: true },
   special: { height: 820, said: "many", asks: [["poster", 30]], opened: "poster", talks: [["poster", 30, BLOCKED], ["floor", 6], ["poetry", 40, { ...RESTS, star: true }], ["archive", 50, { state: "waiting" }], ["loans", 90, ASLEEP]] },
 };
-const CASES = new Set(["failed", "held", "asleep", "many", "special"]);
+const CASES = new Set(["failed", "held", "noRoom", "asleep", "many", "special"]);
 for (const [state, { height = USUAL_HEIGHT, ...sample }] of Object.entries(STATES)) {
   both(`${CASES.has(state) ? "CoordinatorTalksCases" : "CoordinatorTalks"}_${state}`, { ...CHAT_SIZE, height }, (tk, dark) => ({ about: D.about, note: D.note[state], ...measuredScene((t, d) => talkChat(t, d, sample))(tk, dark) }));
 }
