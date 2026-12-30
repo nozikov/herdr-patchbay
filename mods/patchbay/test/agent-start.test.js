@@ -95,7 +95,7 @@ beforeEach(async () => {
   board([COORD, API]);
   await makeAskFolders();
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue(); v.queueStart -= 15000;
 });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 

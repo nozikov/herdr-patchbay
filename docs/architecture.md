@@ -570,20 +570,25 @@ answers to sleeping sessions (they stay in the reports' queue, `answersAhead`), 
   that name that was not among the tabs written down before, then for a terminal born since with the same folder and command
   (`bornTab`): the tab of a new space comes back from a killed app without its name, and gets it again. Only when the core is ready, the list has settled and there is none
   does it go back to the line. `opened` makes sure the session's record and its first message were handed over.
-- A repeat is the same name, the same task and options, from the same asker (`isSameTask`, `isSameAsker`: its conversation, its
-  terminal, or the world's coordinator, so `/clear` changes nothing). Repeating it with another `--priority` changes the importance.
+- A repeat is the same name, the same task and options, from the same asker (`isSameTask`, `isSameAsker`: its conversation, the
+  world's coordinator, or its terminal while its old conversation is no longer listed, so `/clear` changes nothing and a newcomer
+  in the same terminal is another session). Repeating it with another `--priority` changes the importance.
   The same name with another task or from another session is refused and changes nothing; so is one task key with the same agent
   under two names, and the name of a live session started in the world.
 - One window runs the queue (`roles/queue-lease.js`): the holder of the lease `patchbay.start.queue.runner` renews it while the queue
-  has rows and lets it go when it is empty. The others leave the commands that need the queue to it (`isForOther`), look every
+  has rows and lets it go when it is empty. The others leave starting and waking to it (`isForOther`) and drop the news meant for its sending
+  (`isOfOtherWindow`); `patchbay-state` any window answers, from the rows the holder shows (`queueRows`). They look every
   30 seconds, and take over a lease that was not renewed for 30 (`runnerIsGone`), reading the file anew. A run that was cut off
   lets go by the clock (`RUN_HELD_MS`, `CHECKOUT_HELD_MS`).
-- For 15 seconds after the window opened, and until the core has loaded its terminals, nothing is woken or counted as closed
-  (`canTell`): a session that is only not listed yet would be opened a second time.
+- For 15 seconds after the window opened, and until the core has loaded its terminals, nothing is started, woken or counted as
+  closed (`canTell`): a session that is only not listed yet would be opened a second time, or not counted in the limit. Only the
+  owner's "start now" does not wait (`startsNow`).
 - `opened` lasts until the brief is taken. An agent that asks for trust or a sign-in keeps its first message (`heldAt`, set by
   `roles/first-send.js`), typed only once Herdr says the agent is idle; the one who asked is told once, and the row takes none of the
   `AT_ONCE` starts. A tab closed before that (`lost: "closed"`), also with Herdr closed in between, turns the row into `failed`
-  with its brief. `lost: "unsure"` is told as such and never typed again.
+  with its brief. `lost: "unsure"` is told as such and never typed again. An agent Herdr knows no state of for 10 minutes on end (`isSilentTooLong`) is not one at a sign-in: the
+  row ends and the brief goes back to the one who asked.
+- A sleeping session of the same name that was there before the start (`opening.known`) is not taken for the one that was opened.
 - A session that has just got its message holds its place for 20 seconds (`keepPlaceAWhile`), until Herdr says it works; an accepted
   wake holds one from the moment of acceptance (`granted`).
 - News that went are remembered in memory too (`queueNewsTold`), so a file that cannot be written does not repeat them.

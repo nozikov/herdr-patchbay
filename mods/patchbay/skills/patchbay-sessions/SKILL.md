@@ -60,7 +60,7 @@ The world has a limit of working sessions. Past it the answer says `"<name>" is 
 - The same start (name and brief) starts nothing twice; another task needs another name, else it is refused. With a new `--priority` it changes the importance of the one that waits: do so only when the owner says so.
 - `patchbay-state` shows the queue, and the ones that could not start with the reason. Put the cause right and start it again under the same name: it takes the place of the failed one.
 - To take your own waiting start back: `patchbay-start --project <id> --name "<name>" --cancel` (a waiting wake: `patchbay-wake <name or id> --cancel`).
-- A message that a session has not taken its brief yet means it asks for trust or a sign-in: tell the owner. The brief goes by itself afterwards; do not start it again or send the brief by hand.
+- A message that a session has not taken its brief yet means it asks for trust or a sign-in: tell the owner. The brief goes by itself afterwards; do not start it again or send the brief by hand, unless a later message gives the brief back to you.
 - When the owner takes one out of the queue, its brief comes back to you. Do not start it again unless the owner asks.
 
 ## Wait for reports

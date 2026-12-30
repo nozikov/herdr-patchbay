@@ -13,6 +13,7 @@ import { askerNow } from "../lib/start-queue.js";
 import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, keepPlaceAWhile, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
+import { isRunner } from "./queue-lease.js";
 import { SESSIONS_BOARD, REPORTS_WAITING } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
@@ -163,6 +164,8 @@ function keptByOwner(entry, cards) {
   return ownerLeads(card, entry.blockOf ? null : reportTarget(cards, card, entry.worldId));
 }
 
+const isOfOtherWindow = (view, entry) => Boolean(entry.queued) && !entry.sending && !entry.out && !isRunner(view);
+
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(entry, cards);
   if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
@@ -229,7 +232,7 @@ export const agentReportMethods = {
     const cards = reportCards(this), ready = new Map();
     tellLateWakes(this, cards, cx);
     if (cards) noteBlockNews(this, cards, cx);
-    removeReports(this, this.reportsWaiting.filter((entry) => keptByOwner(entry, cards)));
+    removeReports(this, this.reportsWaiting.filter((entry) => keptByOwner(entry, cards) || isOfOtherWindow(this, entry)));
     for (const entry of [...this.reportsWaiting]) {
       const target = entry.sending ? null : readyTarget(this, entry, cards, cx);
       if (!target) continue;

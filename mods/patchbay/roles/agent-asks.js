@@ -27,7 +27,7 @@ function taskBoard(view, snap, now) {
   return buildBoard(snap, { config, index: repoIndex(config, snap.remotes.map), sessions, now, world: null, expanded: new Set(COLUMNS) });
 }
 
-const NEEDS_THE_QUEUE = new Set(["start", "wake", "state"]);
+const NEEDS_THE_QUEUE = new Set(["start", "wake"]);
 const isForOther = (view, ask) => NEEDS_THE_QUEUE.has(ask?.kind) && ask.until >= Date.now() && !mayRun(view);
 
 async function answerFiles(view, cx) {
@@ -105,7 +105,7 @@ export const agentAsksMethods = {
   async stateAnswer(ask, cx) {
     const board = shared(SESSIONS_BOARD);
     if (!this.config || !Array.isArray(board?.cards) || staleBoot(board, this.keysStart)) return { ok: false, error: NOT_LISTED };
-    const [snap, doc] = await Promise.all([readTasks(), readIdeas(), this.ownerAsksInTime(cx), this.queue ? null : this.loadQueue()]);
+    const [snap, doc] = await Promise.all([readTasks(), readIdeas(), this.ownerAsksInTime(cx), this.queue || !mayRun(this) ? null : this.loadQueue()]);
     const now = Date.now();
     return stateSummary({ config: this.config, cards: board.cards, tasks: taskBoard(this, snap, now), ideas: doc.ideas,
       asker: { terminal: ask.terminal ?? null, cwd: ask.cwd ?? null }, project: ask.args?.project ?? null,

@@ -10,6 +10,7 @@ import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
 import { IN_A_DIALOG, answersAhead, giveTimeToStart, isLive, isUp, sessionCard, statusOf, takenPlaces, wakeFor } from "./answer-wake.js";
 import { nextAskedAt } from "./start-queue.js";
 import { cancelQueued } from "./agent-start.js";
+import { canTell } from "./queue-lease.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
 const hasText = (entry) => Boolean(entry.text);
@@ -93,7 +94,7 @@ async function lineUpWake(view, { who, card, cards }, text) {
   const saved = await view.editQueue((doc) => ({ ...doc, items: [...doc.items.filter((x) => x !== same), item] }));
   if (!saved) return { ok: false, error: QUEUE_NOT_SAVED };
   const place = waitingIn(view.queue, worldId, Date.now()).findIndex((x) => x.id === item.id) + 1, taken = takenPlaces(view, cards, worldId);
-  return { ok: true, text: queuedText(item, { place, taken, starting: startingNow(view.queue), hasRoom: false }) };
+  return { ok: true, text: queuedText(item, { place, taken, starting: startingNow(view.queue), hasRoom: false, isSettling: !canTell(view) }) };
 }
 
 async function refusedWake(view, { card }) {
@@ -113,7 +114,7 @@ export const agentWakeMethods = {
     const error = await refusedWake(this, request);
     if (error) return { ok: false, error };
     if (!await this.queueInTime(cx)) return { ok: false, error: QUEUE_NOT_READ };
-    if (sameWake(this.queue, card.id) || !hasRoomNow(this, request.cards, who.worldId)) {
+    if (!canTell(this) || sameWake(this.queue, card.id) || !hasRoomNow(this, request.cards, who.worldId)) {
       const answer = await lineUpWake(this, request, text);
       this.reportsTick(cx);
       return answer;
@@ -124,10 +125,10 @@ export const agentWakeMethods = {
     return null;
   },
 
-  async cancelWake({ who, card }, cx) {
+  async cancelWake({ who, card, cards }, cx) {
     if (!await this.queueInTime(cx)) return { ok: false, error: QUEUE_NOT_READ };
     const same = sameWake(this.queue, card.id);
-    return same ? cancelQueued(this, same, parentOf(who)) : { ok: false, error: notInLine(card.name) };
+    return same ? cancelQueued(this, same, { parent: parentOf(who), cards }) : { ok: false, error: notInLine(card.name) };
   },
 
   wakeAnswer(ask, cx, name) {

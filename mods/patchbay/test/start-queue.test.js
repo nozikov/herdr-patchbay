@@ -9,11 +9,11 @@ import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { FIRST } from "../lib/first-message.js";
 import { RAISE_EVERY_MS, effectiveLevel, waitingIn } from "../lib/start-queue.js";
-const { PENDING, SESSIONS_BOARD, SESSION_ACTS, START_QUEUE } = await import("../roles/shared.js");
+const { PENDING, QUEUE_RUNNER, SESSIONS_BOARD, SESSION_ACTS, START_QUEUE } = await import("../roles/shared.js");
 const { sentAgain } = await import("../lib/coordinator-texts.js");
 const { writeAnswer } = await import("../io.js");
-const { queueLines } = await import("../lib/queue-lines.js");
 const { postQueueAct } = await import("../roles/start-queue.js");
+const { letLeaseGo } = await import("../roles/queue-lease.js");
 const { default: Patchbay } = await import("../main.js");
 
 const HOUR = 3600000;
@@ -96,6 +96,7 @@ beforeEach(async (c) => {
   };
   board();
   await openView();
+  v.queueStart -= 15000;
 });
 
 const pass = (c, ms) => { clock += ms; c.mock.timers.setTime(clock); board(); };
@@ -291,22 +292,6 @@ test("a session whose tab came back without its name after the restart is known 
   assert.deepEqual([H.shared[PENDING].map((entry) => [entry.name, entry.tab]), H.shared[FIRST].map((entry) => entry.tab)], [[["Nameless", "bare"]], ["bare"]]);
 });
 
-test("patchbay-state shows the line: place, importance, the raise, the owner's answer first, the failed one with its reason", () => {
-  const now = 10 * 3600000, row = (over) => ({ kind: "start", projectId: "api", priority: "medium", at: now - 600000, task: null, from: "Coordinator", ...over });
-  const queue = { rows: [row({ kind: "answer", name: "Talk", from: undefined }), row({ name: "Screen", priority: "high", task: "AB-7" }), row({ name: "Old", projectId: "site", priority: "low", raised: "medium", at: now - 3 * 3600000 }),
-    row({ name: "Nap", kind: "wake" }), row({ name: "Broken", failed: { text: "The branch is taken." } })] };
-  const lines = queueLines(queue, { now });
-  assert.match(lines[0], /^In the queue for a free place 4 .*never start them again/);
-  assert.deepEqual(lines.slice(1), ["  1. the owner's answer for \"Talk\", waiting 10 min: it is woken before anything else",
-    '  2. "Screen", project api, task AB-7, importance high, waiting 10 min, asked for by "Coordinator"',
-    '  3. "Old", project site, importance low (raised to medium by waiting), waiting 3 h, asked for by "Coordinator"',
-    '  4. "Nap", to be woken, project api, importance medium, waiting 10 min, asked for by "Coordinator"',
-    '  "Broken" could not be started: The branch is taken. It does not start by itself.']);
-  assert.deepEqual(queueLines(queue, { projectId: "site", now }).slice(1).length, 1, "the place stays that of the whole line");
-  assert.equal(queueLines(null, { now }), null);
-  assert.match(queueLines(undefined, { now })[0], /not read yet/);
-});
-
 test("a session closed right after it opened gives its place to the next one at once", async (c) => {
   freeThePlace();
   await start({ name: "Short" }); await start({ name: "Next" });
@@ -493,7 +478,8 @@ test("a spoiled record or file loses nothing silently: the rest goes on, the own
   await start({ name: "Good" });
   const doc = onDisk();
   writeFileSync(QUEUE_FILE(), JSON.stringify({ ...doc, items: [{ ...doc.items[0], id: "bad", parent: {}, args: { brief: 7 } }, ...doc.items] }));
-  await openView(); freeThePlace(); await tick(c); await tick(c);
+  await openView(); freeThePlace();
+  for (let i = 0; i < 4; i += 1) await tick(c);
   assert.deepEqual([H.runs.length, H.notified.length], [1, 1]);
   assert.match(H.notified[0].body, /start-queue\.json\.bad/);
   assert.match(readFileSync(`${QUEUE_FILE()}.bad`, "utf8"), /"bad"/);
@@ -534,4 +520,81 @@ test("the one who asked takes its own waiting task back with a command; another'
   await tick(c); await tick(c);
   assert.match(news()[0], /The coordinator took "Child" out of the queue/);
   assert.equal(H.runs.length, 0);
+});
+
+test("after a restart nothing starts until the sessions are listed, so the limit holds; only start now does not wait", async (c) => {
+  await start({ name: "First" }); await start({ name: "Forced" });
+  live = [COORD]; board();
+  await openView();
+  await tick(c); await tick(c);
+  assert.deepEqual(H.runs, [], "the working session is not listed yet");
+  await start({ name: "Asked early" });
+  assert.match(lastAnswer().text, /"Asked early" is 3rd in the queue.*has just started and first looks which sessions are at work/);
+  postQueueAct("now", v.queue.items[1].id); await tick(c, 1000);
+  assert.deepEqual(H.runs.map(([, args]) => args.name), ["Forced"]);
+  live = [COORD, BUSY]; board();
+  for (let i = 0; i < 4; i += 1) await tick(c);
+  assert.equal(H.runs.length, 1, "the place turned out to be taken");
+});
+
+test("a window that lost the queue does not take the lease from the one that holds it", async () => {
+  await start({ name: "First" });
+  const old = v; await openView();
+  const { token } = H.shared[QUEUE_RUNNER];
+  old.queue = { version: 1, items: [] };
+  await old.editQueue((doc) => ({ ...doc })); await old.takeQueueOver(); letLeaseGo(old);
+  assert.deepEqual([H.shared[QUEUE_RUNNER].token, H.shared[QUEUE_RUNNER].busy], [token, true]);
+});
+
+test("an older sleeping session of the same name does not pass for the one that was cut off", async (c) => {
+  asleep = [{ ...ASLEEP, id: "old", name: "Signs in" }]; board();
+  await openedAndHeld(c);
+  H.spaces[0].tabs.pop(); H.shared[FIRST] = []; H.shared[PENDING] = [];
+  await openView();
+  for (let i = 0; i < 9; i += 1) await tick(c);
+  assert.deepEqual(v.queue.items.map((item) => [item.phase, item.args.brief]), [["failed", "Brief of Signs in"]]);
+  assert.match(news().at(-1), /closed before it took its brief/);
+});
+
+test("an agent that never says its state gives the brief back after ten minutes, one at a sign-in keeps it", async (c) => {
+  await openedAndHeld(c);
+  H.agents.push({ address: "a-new1", status: "blocked" });
+  for (let i = 0; i < 30; i += 1) await tick(c, 60000);
+  assert.deepEqual([v.queue.items.length, news().length], [1, 1]);
+  H.agents.pop();
+  for (let i = 0; i < 14; i += 1) await tick(c, 60000);
+  assert.deepEqual([v.queue.items, H.shared[FIRST], news().length, H.runs.length], [[], [], 2, 1]);
+  assert.match(news()[1], /"Signs in" at a-new1 .*10 minutes[^]*hc send a-new1[^]*Brief of Signs in/);
+});
+
+test("patchbay-state is answered by any window at once, with the rows of the one that holds the queue", async (c) => {
+  await start({ name: "First" });
+  const old = v; await openView();
+  await start({ name: "Second" }); await tick(c);
+  const name = putAsk({}), ask = JSON.parse(readFileSync(askFile(name), "utf8"));
+  writeFileSync(askFile(name), JSON.stringify({ ...ask, kind: "state", args: {} }));
+  await old.answerAgentAsks(cx); await settle();
+  assert.equal(existsSync(askFile(name)), false);
+  assert.match(lastAnswer().text, /1\. "First"[^]*2\. "Second"/);
+});
+
+test("news for a busy coordinator go once, though a second window opened meanwhile", async (c) => {
+  await start({ name: "Out" });
+  H.agents[0].status = "working"; live = [{ ...COORD, state: "working" }, BUSY]; board();
+  postQueueAct("remove", v.queue.items[0].id);
+  for (let i = 0; i < 4; i += 1) await tick(c);
+  const old = v; await openView();
+  const fresh = v;
+  H.agents[0].status = "idle"; live = [COORD, BUSY];
+  for (let i = 0; i < 5; i += 1) { v = old; await tick(c); v = fresh; await tick(c); }
+  assert.equal(news().length, 1);
+});
+
+test("another session that came to the terminal of the one who asked does not take its task back", async () => {
+  live = [COORD, BUSY]; board();
+  await start({ name: "Child" }, { terminal: "t9" });
+  live = [COORD, { ...BUSY, id: "b5", name: "Newcomer" }]; asleep = [{ ...ASLEEP, id: "b1", name: "Busy" }]; board();
+  await start({ name: "Child", cancel: true }, { terminal: "t9" });
+  assert.match(lastAnswer().error, /asked for by another session/);
+  assert.equal(names().length, 1);
 });
