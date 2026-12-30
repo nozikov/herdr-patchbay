@@ -4,6 +4,8 @@ import { bareId, isBareId, idResolvesItself, liveAgents, liveShells, copyTabs, p
 import { stampBare, claimRecord, relink } from "../lib/store.js";
 import { isParkedRecord, claimParked, settleParkedFrom } from "../lib/parked-store.js";
 import { wakeLive, forgetSleep } from "../lib/asleep-store.js";
+import { withFormer } from "../lib/record-base.js";
+import { withAsks } from "../lib/owner-asks-count.js";
 import { asleepSessions } from "../lib/asleep.js";
 import { BINDINGS } from "../lib/binding.js";
 import { matchPending } from "../lib/new-session.js";
@@ -32,12 +34,12 @@ function shareFullSaid(view, full) {
 
 const TALKS_LEFT_BEHIND_MS = 60000;
 
-function shareTalks(view, cards, cx) {
+function shareTalks(view, cards, asks, cx) {
   const timesOf = (id) => {
     const facts = view.logs.get(id)?.facts;
     return { ownerAt: facts?.ownerAt, ownChatAt: facts?.ownChatAt, turnAt: facts?.lastUserAt };
   };
-  const worlds = talksShare(cards, shared(OWNER_ASKS)?.worlds, timesOf), now = Date.now();
+  const worlds = talksShare(cards, asks, timesOf), now = Date.now();
   if (Object.keys(worlds).length) view.talksAt = now;
   else if (now - (view.talksAt ??= now) > TALKS_LEFT_BEHIND_MS) return;
   if (Object.keys(worlds).length || shared(TALKS)) view.share(TALKS, { worlds });
@@ -105,13 +107,15 @@ function bareMoves(view, live) {
 
 function claimed(store, a, entry, now) {
   const waitsForId = isBareId(a.id) && idResolvesItself(a.agent);
-  return claimParked(claimRecord(store, a.id, entry, now), a.id, entry.parkedFrom, { waitsForId, agent: a.agent });
+  const next = claimParked(claimRecord(store, a.id, entry, now), a.id, entry.parkedFrom, { waitsForId, agent: a.agent });
+  return withFormer(next, a.id, entry.parkedFrom, store);
 }
 
 function settled(store, from, to) {
   const wokenFrom = store.records?.[from]?.parkedFrom;
-  if (isBareId(to)) return relink(store, from, to);
-  const next = settleParkedFrom(relink(store, from, to), to);
+  const linked = withFormer(relink(store, from, to), to, from, store);
+  if (isBareId(to)) return linked;
+  const next = withFormer(settleParkedFrom(linked, to), to, wokenFrom, store);
   return wokenFrom && wokenFrom !== to ? forgetSleep(next, wokenFrom) : next;
 }
 
@@ -172,10 +176,10 @@ export const liveMethods = {
     if (this.role !== "sidebar" || !this.loaded || !this.config) return;
     const dark = isDark(this.config.theme, settings()?.dark);
     const tk = tok(dark, this.config.density);
-    const sessions = this.sessions(live);
+    const sessions = this.sessions(live), asks = shared(OWNER_ASKS)?.worlds;
     const shells = liveShells(placedTerminals(), spaces(), this.knownKeys).map((sh) => ({ ...sh, ...placeForSpace(this.config, sh.spaceName, sh.cwd) }));
     const codeTabs = Object.values(shared(CODE_TABS) ?? {}).map((e) => ({ tab: e?.tab, cwd: e?.root, ...placeForSpace(this.config, null, e?.root) }));
-    this.share(TABS, { boot: this.boot, tabs: tabsShare(sessions, this.config, tk.channel),
+    this.share(TABS, { boot: this.boot, tabs: tabsShare(withAsks(sessions, asks), this.config, tk.channel),
       places: tabPlaces(sessions, [...copyTabs(sessions, this.live), ...shells, ...codeTabs], this.config) });
     this.share("patchbay.ui", tabsUi(tk, dark, this.config.language, this.config));
     const rows = sessionRows(sessions, this.live, this.config);
@@ -186,7 +190,7 @@ export const liveMethods = {
     const board = boardShare(boardCards(this.store, sessions, this.config, say, asleepSessions(this.store, sessions, this.config)), shared(SESSION_SAID_ASK));
     this.share(SESSIONS_BOARD, { boot: this.boot, cards: board.cards, ...slatesShare(this.cleanSlates) });
     shareFullSaid(this, board.full);
-    shareTalks(this, board.cards, cx);
+    shareTalks(this, board.cards, asks, cx);
     this.share(IDEAS_WORK, { boot: this.boot, work: ideaWork(sessions, (k, p) => t(this.config.language, k, p)) });
   },
 };

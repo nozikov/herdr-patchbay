@@ -80,3 +80,8 @@ test("a call that says nothing clear is refused before Patchbay is asked", async
   }
   assert.deepEqual(await askFiles(), []);
 });
+
+test("--direct goes along with the session; without it nothing is said about it", async () => {
+  assert.equal((await sent(["Port?", "--session", "t9", "--direct"])).args.direct, true);
+  assert.equal("direct" in (await sent(["Port?", "--session", "t9"])).args, false);
+});

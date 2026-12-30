@@ -9,7 +9,8 @@ import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
 import { t } from "../lib/i18n.js";
-import { closeRefusal, closeTarget } from "../lib/session-close.js";
+import { parseAsks } from "../lib/owner-asks.js";
+import { askedRefusal, closeRefusal, closeTarget } from "../lib/session-close.js";
 const { default: Patchbay } = await import("../main.js");
 const { SESSIONS_BOARD, FINISH_DONE, BLOCKS_KNOWN } = await import("../roles/shared.js");
 const { makeAskFolders, asksDir, answersDir } = await import("../io/agent-asks.js");
@@ -49,6 +50,7 @@ beforeEach(async () => {
       { id: "fw", projects: [{ id: "p", folder: repo, worktreeRoots: [join(dir, "worktrees")] }] },
     ] }), dir) });
   board([PARENT, { ...CHILD, dir: wt }]);
+  view.ownerAsks = parseAsks(null);
 });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
@@ -277,12 +279,33 @@ test("two closes in quick succession both reach the sidebar's archive", async ()
 });
 
 test("a session with a question on the owner's list is not closed; it says which one and what to do", async () => {
-  const { putAsk, parseAsks, withdrawAsk } = await import("../lib/owner-asks.js");
+  const { putAsk, withdrawAsk } = await import("../lib/owner-asks.js");
   view.ownerAsks = putAsk(parseAsks(null), "fw", { text: "CSV or JSON?", to: "session", session: { id: "child", name: "Child", address: "t2" } }, 1).doc;
   const refused = await view.closeResult(ask(), spawning);
   assert.equal(refused.ok, false);
-  assert.match(refused.error, /has not answered q1 "CSV or JSON\?"[^]*patchbay-ask --done q1/);
+  assert.match(refused.error, /has not answered q1 "CSV or JSON\?"/);
+  assert.doesNotMatch(refused.error, /--done/, "an ordinary session may not take questions off");
+  assert.match(askedRefusal("Child", view.ownerAsks.worlds.fw.open, true), /patchbay-ask --done q1/);
   assert.equal(H.runs.length, 0);
   view.ownerAsks = withdrawAsk(view.ownerAsks, "fw", "q1").doc;
   assert.doesNotMatch((await view.closeResult(ask(), spawning)).error ?? "", /has not answered/);
+});
+
+test("a session whose answer is on its way is not closed, and nobody is told that the owner did not answer or to take it off", async () => {
+  const { answerAsk, putAsk } = await import("../lib/owner-asks.js");
+  const asked = putAsk(parseAsks(null), "fw", { text: "CSV or JSON?", to: "session", session: { id: "child", name: "Child", address: "t2" } }, 1).doc;
+  view.ownerAsks = answerAsk(asked, "fw", "q1", "CSV", 2);
+  const { ok, error } = await view.closeResult(ask(), spawning);
+  assert.equal(ok, false);
+  assert.match(error, /answer to q1[^]*on its way/);
+  assert.doesNotMatch(error, /has not answered|--done/);
+});
+
+test("while the owner's questions are not read yet nothing is closed: the reply asks to try again", async () => {
+  view.ownerAsks = null;
+  view.loadOwnerAsks = async () => {};
+  const { ok, error } = await view.closeResult(ask(), spawning);
+  assert.equal(ok, false);
+  assert.match(error, /not read[^]*again/);
+  assert.equal(H.runs.length, 0);
 });

@@ -10,7 +10,7 @@ import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
-import { boxShown, isLive, isUp, sessionCard, wakeFor } from "./answer-wake.js";
+import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, sessionCard, wakeFor } from "./answer-wake.js";
 import { postAct } from "./session-acts.js";
 import { SESSIONS_BOARD, REPORTS_WAITING } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
@@ -92,8 +92,16 @@ const NOT_UP_YET = Object.freeze({ code: null });
 
 async function sendWhole(entries, { target, out, before }, cx) {
   const { doubt } = entries[0];
-  if (!before && entries.some((entry) => entry.wokenAt) && !await boxShown(target)) return NOT_UP_YET;
+  if (!before && entries.some((entry) => entry.to) && statusOf(target) !== IN_A_DIALOG && !await boxShown(target)) {
+    for (const entry of entries) giveTimeToStart(entry);
+    return NOT_UP_YET;
+  }
   return doubt && !before ? sendOnceMore(target, out, doubt, cx) : sendSurely(target, out, cx, Boolean(before));
+}
+
+function liftBlock(target, entries) {
+  const answeredAt = Math.max(...entries.filter((entry) => entry.to).map((entry) => entry.ask.at));
+  if (target.parked && Number.isFinite(answeredAt)) postAct("unpark", target.id, { upTo: answeredAt });
 }
 
 async function deliverBundle(view, run, target, cx) {
@@ -111,7 +119,7 @@ async function deliverBundle(view, run, target, cx) {
     removeReports(view, entries);
     keepWaiting(view);
     await view.answersSent(entries);
-    if (target.parked && entries.some((entry) => entry.to)) postAct("unpark", target.id);
+    liftBlock(target, entries);
   } else keepWaiting(view, true);
   return sent;
 }
@@ -127,7 +135,7 @@ function sendBundle(view, entries, target, cx) {
 
 function placeOfEntry(entry, cards) {
   if (entry.to) {
-    const card = sessionCard(cards, entry.worldId, entry.to);
+    const card = sessionCard(cards, entry.to);
     return { card, target: isLive(card) ? card : null };
   }
   if (entry.ask || entry.blockOf) return { card: null, target: coordinatorFor(cards, entry.worldId) };
@@ -150,13 +158,16 @@ function keptByOwner(entry, cards) {
 
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(entry, cards);
-  if (!target && card?.resumable) wakeFor(view, entry, card);
+  if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
+  if (!target && card?.resumable) wakeFor(view, entry, { card, cards });
   if (turnHolds(entry, target)) {
     entry.until = Date.now() + ANSWER_TRY_MS;
     return null;
   }
   if (expired(view, entry, target) || !target || view.reportsSending.has(target.address)) return null;
-  return isUp(entry, statusOf(target)) ? target : null;
+  if (isUp(entry, target, statusOf(target))) return target;
+  giveTimeToStart(entry);
+  return null;
 }
 
 function readyTarget(view, entry, cards) {

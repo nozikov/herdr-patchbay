@@ -9,15 +9,15 @@ export const ACT_LATE_MS = 30000;
 
 const posted = () => (Array.isArray(shared(SESSION_ACTS)) ? shared(SESSION_ACTS) : []);
 
-export function postAct(kind, id) {
+export function postAct(kind, id, more = {}) {
   const acts = posted();
-  setShared(SESSION_ACTS, [...acts.slice(1 - ACTS_KEPT), { at: Math.max(Date.now(), (acts.at(-1)?.at ?? 0) + 1), kind, id }]);
+  setShared(SESSION_ACTS, [...acts.slice(1 - ACTS_KEPT), { at: Math.max(Date.now(), (acts.at(-1)?.at ?? 0) + 1), kind, id, ...more }]);
 }
 
 const recordOf = (view, id) => view.store?.records?.[id];
 
 const CHANGES = new Map([
-  ["unpark", (view, act) => (recordOf(view, act.id)?.parkedAt < act.at ? unpark(view.store, act.id) : view.store)],
+  ["unpark", (view, act) => (recordOf(view, act.id)?.parkedAt <= act.upTo ? unpark(view.store, act.id) : view.store)],
   ["talkDone", (view, act) => (recordOf(view, act.id)?.talk ? withRecord(view.store, act.id, { talkDoneAt: act.at }) : view.store)],
 ]);
 

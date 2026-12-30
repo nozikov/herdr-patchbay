@@ -1,5 +1,5 @@
 import { isDayKey } from "./status-days.js";
-import { isObj, num, starOf, withRecord } from "./record-base.js";
+import { formerIn, isObj, num, starOf, withRecord } from "./record-base.js";
 import { normAsleep, isAsleepRecord, forgetSleep } from "./asleep-store.js";
 import { normParked, withoutPark, isParkedRecord } from "./parked-store.js";
 
@@ -44,6 +44,7 @@ function normRecord(r) {
   if (typeof r.ideaAt === "number" && Number.isFinite(r.ideaAt)) out.ideaAt = r.ideaAt;
   if (VIEWS.includes(r.view)) out.view = r.view;
   for (const k of ["firstSeenAt", "movedAt", "liveAt", "shownAt", "pinnedAt", "starredAt", "archivedAt", "statusAt", "unreadAt", "finishedAt", "slateTries", "slateTriedAt", "talkDoneAt"]) if (typeof r[k] === "number" && Number.isFinite(r[k])) out[k] = r[k];
+  if (formerIn(r.formerIds).length) out.formerIds = formerIn(r.formerIds);
   normParked(r, out);
   normAsleep(r, out);
   return out;

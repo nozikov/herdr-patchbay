@@ -1,5 +1,6 @@
 import { isCoordinator } from "./session-blocks.js";
 import { t } from "./i18n.js";
+import { isOnItsWay } from "./owner-asks.js";
 import { oneLine } from "./state-lines.js";
 import { lossesOf } from "./worktrees.js";
 
@@ -17,7 +18,17 @@ export function closeTarget(cards, asker, ref) {
   return { card };
 }
 
-export const askedRefusal = (name, asks) => `"${name}" is not closed: the owner has not answered ${asks.map((ask) => `${ask.id} "${oneLine(ask.text, 120)}"`).join(", ")}. Wait for the answer, or take the question off first if it is settled: ${asks.map((ask) => `patchbay-ask --done ${ask.id}`).join(", ")}.`;
+const listed = (asks) => asks.map((ask) => `${ask.id} "${oneLine(ask.text, 120)}"`).join(", ");
+const takeOff = (asks) => `, or take the question off first if it is settled: ${asks.map((ask) => `patchbay-ask --done ${ask.id}`).join(", ")}`;
+
+export function askedRefusal(name, asks, mayTakeOff) {
+  const coming = asks.filter(isOnItsWay), open = asks.filter((ask) => !isOnItsWay(ask));
+  return [`"${name}" is not closed.`,
+    coming.length ? `The owner's answer to ${listed(coming)} is on its way; close it once the answer has arrived and is dealt with.` : null,
+    open.length ? `The owner has not answered ${listed(open)}. Wait for the answer${mayTakeOff ? takeOff(open) : ""}.` : null].filter(Boolean).join(" ");
+}
+
+export const ASKS_UNREAD_ERROR = "Patchbay has not read the owner's questions yet, so it does not know whether one of them is about this session; nothing was closed. Try again in a few seconds.";
 
 const lossLine = (lang, fact) => (fact.kind === "unknown"
   ? `${t(lang, `wt.fact.unknown.${fact.check}`)} ${t(lang, `wt.close.unknown.${fact.check}`)}`

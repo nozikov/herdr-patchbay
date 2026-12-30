@@ -1,7 +1,10 @@
 import { shared } from "herdr";
 import { boxWords, readsBox } from "../lib/sleep-rules.js";
-import { isAbout } from "../lib/owner-asks.js";
+import { busyStarts } from "../lib/coordinator-start.js";
+import { ANSWER_TRY_MS } from "../lib/coordinator-report.js";
+import { isOf } from "../lib/owner-asks.js";
 import { screenOf } from "../io.js";
+import { placedTerminals } from "./placed.js";
 import { PENDING } from "./shared.js";
 import { postAct } from "./session-acts.js";
 
@@ -9,28 +12,68 @@ export const WAKE_KEEP_MS = 120000;
 const WAKE_AGAIN_MS = 35000;
 const WAKES_APART_MS = 3000;
 const SILENT_READY_MS = 5000;
-const READY = new Set(["idle", "done"]);
+const RESTS = new Set(["idle", "done"]);
+export const IN_A_DIALOG = "blocked";
 
-export function sessionCard(cards, worldId, session) {
-  const own = (cards ?? []).filter((card) => card.worldId === worldId), named = own.filter((card) => card.name === session.name);
-  return own.find((card) => card.id === session.id) ?? own.find((card) => isAbout({ session }, card)) ?? (named.length === 1 ? named[0] : null);
-}
+export const sessionCard = (cards, session) => (cards ?? []).find((card) => card.id === session.id) ?? (cards ?? []).find((card) => isOf(session, card)) ?? null;
 
 export const isLive = (card) => Boolean(card && !card.closed && card.address);
 
+export const isBlockedSince = (card, { ask }) => card?.parked?.at > ask.at;
+
 const isOpening = (card) => (shared(PENDING) ?? []).some((entry) => entry?.parkedFrom === card.id);
 
-export function wakeFor(view, entry, card) {
+export function holdAnswer(entry) {
+  Object.assign(entry, { until: Date.now() + ANSWER_TRY_MS, wokenAt: undefined, wakeAskedAt: undefined, upBy: undefined, silentAt: undefined });
+}
+
+export function giveTimeToStart(entry) {
+  entry.upBy ??= Date.now() + WAKE_KEEP_MS;
+  entry.until = Math.max(entry.until, entry.upBy);
+}
+
+const wokenFor = (view, card) => view.reportsWaiting.find((entry) => entry.to && entry.wokenAt && isOf(entry.to, card));
+
+function hasRoom(view, cards, worldId, now) {
+  const busy = busyStarts({ cards, inFlight: view.startsInFlight, worldId, now }).length;
+  const waking = new Set(view.reportsWaiting.filter((entry) => entry.to && entry.wokenAt && entry.worldId === worldId)
+    .map((entry) => sessionCard(cards, entry.to)).filter((card) => card && card.state !== "working").map((card) => card.id));
+  return busy + waking.size < view.config.sessionStarts.limit;
+}
+
+function joinWaking(entry, first) {
+  Object.assign(entry, { wokenAt: first.wokenAt, wakeAskedAt: first.wakeAskedAt, until: first.until });
+}
+
+const isTooSoon = (view, entry, now) => now - (entry.wakeAskedAt ?? 0) < WAKE_AGAIN_MS || now - (view.wokeAt ?? 0) < WAKES_APART_MS;
+
+function waitInTurn(view, entry, card, now) {
+  const first = wokenFor(view, card);
+  if (first) joinWaking(entry, first);
+  else entry.until = now + ANSWER_TRY_MS;
+}
+
+export function wakeFor(view, entry, { card, cards }) {
   const now = Date.now();
-  if (now - (entry.wakeAskedAt ?? 0) < WAKE_AGAIN_MS || now - (view.wokeAt ?? 0) < WAKES_APART_MS || isOpening(card)) return;
-  if (!entry.wokenAt) Object.assign(entry, { wokenAt: now, until: now + WAKE_KEEP_MS });
-  entry.wakeAskedAt = now;
+  if (!entry.wokenAt) waitInTurn(view, entry, card, now);
+  if (isTooSoon(view, entry, now) || isOpening(card)) return;
+  if (!entry.wokenAt) {
+    if (!hasRoom(view, cards, entry.worldId, now)) return;
+    Object.assign(entry, { wokenAt: now, until: now + WAKE_KEEP_MS });
+  }
+  for (const other of view.reportsWaiting) if (other.wokenAt && other.to && isOf(other.to, card)) other.wakeAskedAt = now;
   view.wokeAt = now;
   postAct("wake", card.id);
 }
 
-export function isUp(entry, status) {
-  if (!entry.wokenAt || READY.has(status)) return true;
+function isJustStarted({ address, program }) {
+  const createdAt = placedTerminals().find((term) => term.address === address)?.created_ms ?? 0;
+  return !readsBox(program?.key) && Date.now() - createdAt < SILENT_READY_MS;
+}
+
+export function isUp(entry, target, status) {
+  if (status === IN_A_DIALOG) return true;
+  if (RESTS.has(status)) return !isJustStarted(target);
   if (status !== null) return false;
   entry.silentAt ??= Date.now();
   return Date.now() - entry.silentAt >= SILENT_READY_MS;

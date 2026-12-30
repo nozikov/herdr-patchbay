@@ -1,11 +1,11 @@
-import { isObj, num, withRecord } from "./record-base.js";
+import { goodFlags, isObj, num, withRecord } from "./record-base.js";
 
 export const PARK_LIMITS = { reason: 500, note: 2000, notes: 100 };
 export const SAID_MAX = 4000;
 const SNAP_TEXT = ["name", "projectId", "worldId", "task", "agent", "cwd", "branch", "conv", "said"];
 const textOrNull = (v) => v == null || typeof v === "string";
 const goodSnap = (v) => isObj(v) && typeof v.at === "number" && Number.isFinite(v.at) && SNAP_TEXT.every((k) => textOrNull(v[k]));
-const snapOf = (v) => ({ ...Object.fromEntries(SNAP_TEXT.map((k) => [k, v[k] ?? null])), at: v.at });
+const snapOf = (v) => ({ ...Object.fromEntries(SNAP_TEXT.map((k) => [k, v[k] ?? null])), at: v.at, ...(goodFlags(v.flags) ? { flags: v.flags } : {}) });
 
 export function cutSaid(said) {
   if (typeof said !== "string") return null;
@@ -91,39 +91,41 @@ function eachParked(store, sessions, step) {
   return next;
 }
 
-export const liftParked = (store, sessions, ownerAtById) =>
-  eachParked(store, sessions, (next, s, record) => ((ownerAtById?.get(s.id) ?? 0) > record.parkedAt ? unpark(next, s.id) : next));
+export const liftParked = (store, sessions, ownWordsAt) =>
+  eachParked(store, sessions, (next, s, record) => ((ownWordsAt?.get(s.id) ?? 0) > record.parkedAt ? unpark(next, s.id) : next));
 
-function snapFor(s, conv, now) {
-  const fresh = { name: s.name, projectId: s.projectId, worldId: s.worldId, task: s.task, agent: s.agent, cwd: s.cwd, branch: s.branch, conv, said: cutSaid(s.said), at: now };
+function snapFor(s, conv, now, flags) {
+  const fresh = { name: s.name, projectId: s.projectId, worldId: s.worldId, task: s.task, agent: s.agent, cwd: s.cwd, branch: s.branch, conv, said: cutSaid(s.said), at: now, flags };
   return snapOf(fresh);
 }
 
-const sameSnap = (a, b) => isObj(a) && SNAP_TEXT.every((k) => a[k] === b[k]);
+const sameFlags = (a, b) => (a ?? []).join("\n") === (b ?? []).join("\n");
+const sameSnap = (a, b) => isObj(a) && SNAP_TEXT.every((k) => a[k] === b[k]) && sameFlags(a.flags, b.flags);
+const flagsNow = (old, fresh) => ((fresh.flags ?? old.flags) ? { flags: fresh.flags ?? old.flags } : {});
 
 function keptSnap(old, fresh, guessedName) {
   const kept = Object.fromEntries(SNAP_TEXT.map((k) => [k, fresh[k] ?? old[k] ?? null]));
   if (guessedName && old.name) kept.name = old.name;
-  return { ...kept, at: fresh.at };
+  return { ...kept, at: fresh.at, ...flagsNow(old, fresh) };
 }
 
 const FROZEN_WHILE_WORKING = new Set(["name", "said"]);
 
 function workingSnap(old, fresh) {
   const kept = Object.fromEntries(SNAP_TEXT.map((k) => [k, FROZEN_WHILE_WORKING.has(k) ? old[k] ?? null : old[k] ?? fresh[k] ?? null]));
-  return { ...kept, at: fresh.at };
+  return { ...kept, at: fresh.at, ...flagsNow(old, fresh) };
 }
 
 const nextSnap = (old, fresh, working, guessedName) => (working ? workingSnap(old, fresh) : keptSnap(old, fresh, guessedName));
 
-function snapStep(convById, now, readIds) {
+function snapStep(convById, now, { readIds, flagsOf }) {
   return (next, s, record) => {
     const old = isObj(record.parkedSnap) ? record.parkedSnap : null;
-    const fresh = snapFor(s, convById?.get(s.id) ?? null, now);
+    const fresh = snapFor(s, convById?.get(s.id) ?? null, now, flagsOf?.(s, record));
     const guessedName = !record.name && Boolean(readIds) && !readIds.has(s.id);
     const snap = old ? nextSnap(old, fresh, s.state === "working", guessedName) : fresh;
     return sameSnap(old, snap) ? next : withRecord(next, s.id, { parkedSnap: snap });
   };
 }
 
-export const snapParked = (store, sessions, convById, now, readIds) => eachParked(store, sessions, snapStep(convById, now, readIds));
+export const snapParked = (store, sessions, convById, now, known = {}) => eachParked(store, sessions, snapStep(convById, now, known));

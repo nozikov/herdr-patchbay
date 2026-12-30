@@ -12,6 +12,7 @@ const LIVE_KEY = "patchbay.notices.live";
 const UI_KEY = "patchbay.ui";
 const TICK = 500;
 const AFTER_HOVER = 3000;
+const TOLD_KEPT = 100;
 const MARK = `${Date.now()}-${Math.random()}`;
 let filed = 0;
 
@@ -19,9 +20,9 @@ const zoomNow = () => Number(settings()?.zoom) || 1;
 const prefs = () => ({ keep: DEFAULT_KEEP, merge: true, ...(shared(UI_KEY)?.notices ?? {}) });
 const liveNow = () => {
   const live = shared(LIVE_KEY);
-  return live?.mark === MARK ? { stack: live.stack ?? null, list: Array.isArray(live.list) ? live.list : [] } : { stack: null, list: [] };
+  return live?.mark === MARK ? { stack: live.stack ?? null, list: Array.isArray(live.list) ? live.list : [], told: live.told ?? [] } : { stack: null, list: [], told: [] };
 };
-const writeLive = (live) => setShared(LIVE_KEY, { mark: MARK, stack: live.stack, list: live.list });
+const writeLive = (live) => setShared(LIVE_KEY, { mark: MARK, stack: live.stack, list: live.list, told: live.told });
 const viewport = () => globalThis.window?.viewport_size?.() ?? null;
 
 function openStack() {
@@ -32,7 +33,9 @@ function openStack() {
 export function receive(p, now = Date.now()) {
   const { keep, merge } = prefs();
   const n = noticeOf(p, { agents: agents(), tabs: shared(TABS)?.tabs ?? {}, now, keep, id: `${MARK}-${++filed}` });
-  settle(admit(expire(liveNow().list, now), n, merge));
+  const { list, told } = liveNow();
+  if (n.asked && told.includes(n.asked)) return;
+  settle(admit(expire(list, now), n, merge), n.asked ? [...told, n.asked].slice(-TOLD_KEPT) : told);
 }
 
 function go(n) {
@@ -46,10 +49,10 @@ function stackFor(list, live) {
   return list.length < live.list.length || !live.stack ? openStack() : live.stack;
 }
 
-function settle(list) {
+function settle(list, told = liveNow().told) {
   const live = liveNow();
   if (live.stack && list.length < live.list.length) closeOverlay(live.stack);
-  writeLive({ stack: stackFor(list, live), list });
+  writeLive({ stack: stackFor(list, live), list, told });
 }
 
 class Notices extends View {
@@ -63,7 +66,7 @@ class Notices extends View {
 
   async close() {
     const live = liveNow();
-    if (this.view === STACK_VIEW && live.stack && live.stack === props()?.overlay) writeLive({ stack: null, list: live.list });
+    if (this.view === STACK_VIEW && live.stack && live.stack === props()?.overlay) writeLive({ ...live, stack: null });
   }
 
   take() {
@@ -78,7 +81,7 @@ class Notices extends View {
   tick() {
     if (this.hovered) return;
     const { list } = liveNow();
-    const left = unanswered(expire(list, Date.now()), agents(), Date.now());
+    const left = unanswered(expire(list, Date.now()), agents(), Date.now(), shared(TABS)?.tabs);
     if (left.length !== list.length) settle(left);
   }
 

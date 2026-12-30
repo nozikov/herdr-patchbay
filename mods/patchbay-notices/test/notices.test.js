@@ -114,3 +114,18 @@ test("a notice may bring its own icon, but only one of a mod's own pictures", ()
   assert.equal(given("mods/../../secret.svg"), undefined);
   assert.equal(given("bell"), undefined);
 });
+
+const ASKED = { tab2: { name: "Topic", asked: { key: "fw/q1/5", text: "CSV or JSON?" } } };
+const finished = (tabs) => make({ title: "Claude finished", action: focus("t2") }, { tabs });
+
+test("a session that ended its turn with a question on the owner's list waits for the owner, it did not finish", () => {
+  const n = finished(ASKED);
+  assert.deepEqual([n.kind, n.until, saidNow(n, ASKED)], ["waiting", null, "CSV or JSON?"]);
+  assert.equal(finished({ tab2: { name: "Topic" } }).kind, "done");
+});
+
+test("the card of such a question stays until the question is answered, though the agent is not in a dialog", () => {
+  const n = finished(ASKED), later = NOW + ANSWER_GRACE + 1;
+  assert.deepEqual(unanswered([n], AGENTS, later, ASKED), [n]);
+  assert.deepEqual(unanswered([n], AGENTS, later, { tab2: { name: "Topic" } }), []);
+});

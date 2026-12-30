@@ -37,7 +37,7 @@ function sessionOf(agent, tabs) {
   if (!agent) return { tab: null, session: null, glyph: null, hue: null, project: null };
   const tab = (tabs ?? {})[agent.tab] ?? {};
   return { tab: agent.tab ?? null, session: tab.name ?? agent.tab_name ?? null, glyph: tab.glyph ?? null, ...markOf(tab), project: tab.project ?? null,
-    ask: tab.ask ?? null, told: tab.told ?? null };
+    ask: tab.asked?.text ?? tab.ask ?? null, told: tab.told ?? null };
 }
 
 const actionOf = (p) => (p?.action?.name ? { name: p.action.name, args: p.action.args ?? {} } : null);
@@ -45,16 +45,23 @@ const MOD_ICON = /^mods\/[\w-]+\/icons\/[\w-]+\.svg$/;
 const iconOf = (p) => (MOD_ICON.test(p?.icon ?? "") ? { icon: p.icon } : {});
 const textOf = (v) => (typeof v === "string" ? v : "");
 
+const askedBy = (agent, tabs) => (agent ? tabs?.[agent.tab]?.asked?.key ?? null : null);
+
+function whatHappened(p, agent, tabs) {
+  const kind = kindOf(p, agent), asked = kind === "done" ? askedBy(agent, tabs) : null;
+  return asked ? { kind: WAITING, asked } : { kind, asked: "" };
+}
+
 export function noticeOf(p, { agents = [], tabs = {}, now, keep, id }) {
   const terminal = terminalOf(p);
   const agent = terminal ? agents.find((a) => a.address === terminal) ?? null : null;
-  const kind = kindOf(p, agent);
+  const { kind, asked } = whatHappened(p, agent, tabs);
   const title = String(p?.title ?? "");
   const body = textOf(p?.body);
   return {
     id, kind, title, body, terminal, at: now, until: STAYS.has(kind) ? null : untilOf(p, keep, now), count: 1,
-    ...sessionOf(agent, tabs), ...iconOf(p), action: actionOf(p), login: LOGIN.exec(body)?.[1] ?? null,
-    key: JSON.stringify([kind, terminal ?? title, terminal ? "" : body]),
+    ...sessionOf(agent, tabs), ...iconOf(p), action: actionOf(p), login: LOGIN.exec(body)?.[1] ?? null, ...(asked ? { asked } : {}),
+    key: JSON.stringify([kind, terminal ?? title, terminal ? asked : body]),
   };
 }
 
@@ -77,13 +84,15 @@ export function stackAt(viewport, zoom) {
 
 export function saidNow(n, tabs) {
   const tab = n.tab ? (tabs ?? {})[n.tab] ?? {} : {};
+  if (n.asked) return n.ask;
   if (n.kind === WAITING) return tab.ask ?? n.ask ?? null;
   if (n.kind === "done") return tab.told ?? n.told ?? null;
   return null;
 }
 
-export function unanswered(list, agents, now) {
+export function unanswered(list, agents, now, tabs = {}) {
   const live = new Map((agents ?? []).map((a) => [a.address, a.status]));
-  const answered = (n) => n.kind === WAITING && n.terminal && now - n.at > ANSWER_GRACE && live.get(n.terminal) !== "blocked";
+  const stillAsks = (n) => (n.asked ? tabs[n.tab]?.asked?.key === n.asked : live.get(n.terminal) === "blocked");
+  const answered = (n) => n.kind === WAITING && n.terminal && now - n.at > ANSWER_GRACE && !stillAsks(n);
   return list.filter((n) => !answered(n));
 }

@@ -2,7 +2,7 @@ import { say } from "./phrases.js";
 
 export const talksOf = (published, worldId) => (worldId && Array.isArray(published?.worlds?.[worldId]) ? published.worlds[worldId] : []);
 
-const isOf = (session, talk) => session?.id === talk.id || Boolean(session?.address && session.address === talk.address && session.name === talk.name);
+const isOf = (session, talk) => session?.id === talk.id;
 export const goesToSession = (ask) => ask?.to === "session" && Boolean(ask.session);
 export const talkOfAsk = (talks, ask) => (goesToSession(ask) ? talks.find((talk) => isOf(ask.session, talk)) ?? null : null);
 
@@ -33,6 +33,8 @@ export function talkLook(T, talk) {
   const [, mark, key] = RESTING.find(([fits]) => fits(talk));
   return { mark, words: T[key] };
 }
+
+export const isHeld = (talk, ask) => typeof talk?.parked === "number" && talk.parked > (ask.answer?.at ?? Infinity);
 
 export function askedState(T, talk) {
   if (talk?.asleep) return T["talks.wakes"];

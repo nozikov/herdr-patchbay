@@ -2,6 +2,7 @@ import { toggleView, toggleFollow, toggleFollowWorld, worldOf, TABS } from "../l
 import { ensureRecords, dismiss, pruneRecords, setView, archive, reviveArchived, toggleStar, STATUS_VIEWS } from "../lib/store.js";
 import { liftParked, snapParked } from "../lib/parked-store.js";
 import { actSession } from "../lib/view.js";
+import { flagsAfterStop } from "../lib/launch-flags.js";
 import { knownId } from "../lib/session-id.js";
 import { isDayKey } from "../lib/status-days.js";
 import { noteFinished, workingIds } from "../lib/finished.js";
@@ -55,6 +56,11 @@ function writtenOver(lateView) {
   return lateView.flush();
 }
 
+function flagsToReturnWith(view, s, { seatFlags }) {
+  const running = view.logs.get(s.id)?.facts?.running;
+  return seatFlags && running ? flagsAfterStop(s.agent, seatFlags, { ...running, closed: true }, true) : undefined;
+}
+
 export const recordMethods = {
   async keepRecords() {
     this.live = this.snapshot();
@@ -67,9 +73,9 @@ export const recordMethods = {
     this.wasWorking = workingIds(sessions);
     const liveIds = this.live.map((a) => a.id);
     next = reviveArchived(next, liveIds, now);
-    next = liftParked(next, sessions, new Map([...this.logs].map(([id, log]) => [id, log?.facts?.ownerAt])));
+    next = liftParked(next, sessions, new Map([...this.logs].map(([id, log]) => [id, log?.facts?.ownChatAt])));
     const read = new Set([...this.logs].filter(([, log]) => log?.facts).map(([id]) => id));
-    next = snapParked(next, sessions, new Map(sessions.map((s) => [s.id, knownId(s.id)])), now, read);
+    next = snapParked(next, sessions, new Map(sessions.map((s) => [s.id, knownId(s.id)])), now, { readIds: read, flagsOf: (s, record) => flagsToReturnWith(this, s, record) });
     if (this.pidsOk && now - this.prunedAt >= PRUNE_EVERY_MS) {
       this.prunedAt = now;
       next = pruneRecords(next, this.live.map((a) => a.id), now);

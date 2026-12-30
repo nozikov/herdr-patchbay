@@ -1,7 +1,7 @@
 import { shared } from "herdr";
-import { answerDelivered, answerFailed, answerText, answersToSend, hasSessionAsks, settledInChat, withoutSessions } from "../lib/owner-asks.js";
+import { answerDelivered, answerFailed, answerText, answersToSend, followSessions, hasSessionAsks, namesSessions, settledInChat, withoutSessions } from "../lib/owner-asks.js";
 import { ownerWroteIn } from "../lib/talks.js";
-import { FINISH_DONE, TALKS } from "./shared.js";
+import { FINISH_DONE, SESSIONS_BOARD, TALKS } from "./shared.js";
 import { t } from "../lib/i18n.js";
 import { ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 
@@ -23,6 +23,7 @@ const failedBecause = (entry, target) => {
 export const ownerAnswersMethods = {
   queueAnswers(cx) {
     if (!this.ownerAsks) { cx.spawn(() => this.loadOwnerAsks()); return; }
+    this.followAsked(cx);
     this.settleElsewhere(cx);
     if (this.answersGone.size) cx.spawn(() => this.strikeAnswered());
     const wanted = new Map(answersToSend(this.ownerAsks).map((x) => [keyOf(x), x]));
@@ -31,6 +32,12 @@ export const ownerAnswersMethods = {
     for (const [key, { worldId, ask, open, to }] of wanted) {
       if (!this.answersGone.has(key)) this.reportsWaiting.push({ worldId, ask, ...(to ? { to } : {}), text: answerText(open), until: Date.now() + ANSWER_TRY_MS });
     }
+  },
+
+  followAsked(cx) {
+    if (!namesSessions(this.ownerAsks)) return;
+    const follow = (doc) => followSessions(doc, shared(SESSIONS_BOARD)?.cards);
+    if (follow(this.ownerAsks) !== this.ownerAsks) cx.spawn(() => this.editOwnerAsks(follow));
   },
 
   settleElsewhere(cx) {

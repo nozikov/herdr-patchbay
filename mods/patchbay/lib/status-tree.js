@@ -2,9 +2,10 @@ import { daysWithOwn } from "./status-days.js";
 import { remembered } from "./memo.js";
 import { markOf } from "./world-mark.js";
 import { asksRest } from "./owner-asks-count.js";
+import { FOLDED } from "./folded.js";
 import { pluralForm } from "./i18n.js";
 
-export const FOLDED = new Set(["sleeping", "lost"]);
+export { FOLDED };
 
 const FENCE_LINE = /^\s*```/;
 const TABLE_SEPARATOR_ROW = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;

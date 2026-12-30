@@ -1,6 +1,6 @@
 import { shared } from "herdr";
 import { askerOf } from "../lib/state-summary.js";
-import { askedRefusal, closeRefusal, closeTarget } from "../lib/session-close.js";
+import { ASKS_UNREAD_ERROR, askedRefusal, closeRefusal, closeTarget } from "../lib/session-close.js";
 import { staleBoot } from "../lib/jump.js";
 import { underRoots } from "../lib/tree.js";
 import { repoFolders } from "../lib/worktrees.js";
@@ -37,8 +37,9 @@ export const agentCloseMethods = {
     if (who.error || !who.card) return { ok: false, error: "Only a Patchbay session can close sessions." };
     const target = closeTarget(cards, { ...who.card, worldId: who.worldId }, ask.args?.session);
     if (target.error) return { ok: false, error: target.error };
-    const card = target.card, open = this.ownerAsks ? asksAbout(this.ownerAsks, who.worldId, card) : [];
-    if (open.length) return { ok: false, error: askedRefusal(card.name, open) };
+    if (!this.ownerAsks) return { ok: false, error: ASKS_UNREAD_ERROR };
+    const card = target.card, open = asksAbout(this.ownerAsks, who.worldId, card);
+    if (open.length) return { ok: false, error: askedRefusal(card.name, open, who.coordinator) };
     const options = closeOptions(this, card, cards);
     const result = await closeAndRemove(options, cx);
     if (!result.ok) return { ok: false, error: refusalText(options, result) };

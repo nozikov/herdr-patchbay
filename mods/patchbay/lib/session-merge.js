@@ -4,7 +4,7 @@ import { rememberedPer } from "./memo.js";
 import { taskOf } from "./task.js";
 import { sessionState, restsThoughReportedWorking, replyParts, withoutCode, asksItself } from "./state.js";
 import { VIEWS } from "./store.js";
-import { starOf, talkOf } from "./record-base.js";
+import { formerOf, starOf, talkOf } from "./record-base.js";
 import { coordinatedWorld } from "./coordinator.js";
 
 export const UNTITLED = "Untitled";
@@ -77,6 +77,7 @@ function kept(record, live) {
     shownAt: record?.shownAt ?? 0,
     ...starOf(record),
     ...talkOf(record),
+    ...formerOf(record),
   };
 }
 

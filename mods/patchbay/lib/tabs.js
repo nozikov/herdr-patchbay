@@ -45,7 +45,7 @@ export function tabsShare(sessions, config, channel) {
     const s = best.get(tab);
     const mark = markOf(s.worldId == null ? null : marks.get(s.worldId));
     out[tab] = { name: s.name, state: s.state, glyph: glyphOf(s.program), ...mark, ch: mark.hue == null ? null : channel(mark.hue),
-      project: shareProject(s, projects, worldNames), ...saidOf(s), ...viewShare(s, config) };
+      project: shareProject(s, projects, worldNames), ...saidOf(s), ...(s.asked ? { asked: s.asked } : {}), ...viewShare(s, config) };
   }
   return out;
 }

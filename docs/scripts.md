@@ -44,9 +44,9 @@ It asks Patchbay through `agent-asks` and waits up to 120 seconds (`PATCHBAY_ASK
 
 A world's coordinator keeps the owner's open questions with it, and a topic it started (`patchbay-start --talk`) puts its own; any other session is refused.
 
-- `patchbay-ask "<question>" [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id>]` puts a question last on the list and prints its number. With `--session` the answer goes straight to that session; a topic's question is always about itself. At most 30 open questions, 5 ready answers each. The same question about the same session is not put twice; one the owner dismissed in the last 7 days is not put again.
-- `patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <…>]` changes what is named; options given replace all the old ones.
-- `patchbay-ask --done <id>` takes a settled question off.
+- `patchbay-ask "<question>" [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id> [--direct]]` puts a question last on the list, prints its number and says who gets the answer. `--session` names the session it is about; the answer still comes to the coordinator. With `--direct` it goes straight to that session instead. A topic's question is always about itself, and its answer goes to it. At most 30 open questions, 5 ready answers each. The same question about the same session is not put twice; one the owner dismissed in the last 7 days is not put again.
+- `patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <…> [--direct]]` changes what is named; options given replace all the old ones, and a session named without `--direct` brings the answer back to the coordinator.
+- `patchbay-ask --done <id>` takes a settled question off; it is refused while the owner's answer is on its way.
 
 It asks Patchbay through `agent-asks`, as `patchbay-state` does. The answer arrives as a message in the terminal of the coordinator, or of the session the question is for (`docs/architecture.md`, Questions to the owner).
 

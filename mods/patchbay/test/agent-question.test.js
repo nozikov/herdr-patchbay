@@ -45,7 +45,7 @@ test("with no questions nothing is published, so a quiet panel carries no extra 
 
 test("the coordinator's question is written to the disk and published with the session it is about", async () => {
   const r = await put();
-  assert.deepEqual(r, { ok: true, text: "q1 is on the owner's list (1 open)." });
+  assert.deepEqual(r, { ok: true, text: "q1 is on the owner's list (1 open). The owner's answer comes to you." });
   assert.deepEqual(listed().map((a) => [a.id, a.text, a.why, a.options, a.session]), [["q1", "Publish the video?", "Ready.", ["Yes", "No"], { id: "s1", name: "API", address: "t12" }]]);
   assert.match(readFileSync(file, "utf8"), /Publish the video/);
 });

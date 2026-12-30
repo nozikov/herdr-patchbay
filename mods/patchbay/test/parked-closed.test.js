@@ -127,7 +127,7 @@ test("keepRecords gives no snapshot to a session whose block it just lifted, and
   const view = keeper(snapped(), [live({ turnAt: 5000 })]);
   await view.keepRecords();
   assert.equal(view.store.records[CONV].parkedAt, 1000, "a turn that is not the owner's lifts nothing");
-  view.logs.set(CONV, { facts: { ownerAt: 5000 } });
+  view.logs.set(CONV, { facts: { ownChatAt: 5000 } });
   await view.keepRecords();
   assert.equal(view.store.records[CONV].parkedAt, 0);
   assert.equal(Object.hasOwn(view.store.records[CONV], "parkedSnap"), false);
@@ -151,16 +151,16 @@ const STUB = { name: "zsh — tab", task: null, branch: null, said: null };
 
 test("a session whose log is not read yet leaves a good snapshot as it is: no null over a value, no fallback name over a name", () => {
   const first = snapped();
-  assert.equal(snapParked(first, [live(STUB)], convs(), 3000, new Set()), first);
-  const read = snapParked(first, [live(STUB)], convs(), 3000, new Set([CONV]));
+  assert.equal(snapParked(first, [live(STUB)], convs(), 3000, { readIds: new Set() }), first);
+  const read = snapParked(first, [live(STUB)], convs(), 3000, { readIds: new Set([CONV]) });
   assert.deepEqual([read.records[CONV].parkedSnap.name, read.records[CONV].parkedSnap.said, read.records[CONV].parkedSnap.branch],
     ["zsh — tab", "Готово.", "ab-7"], "a read log's own title is a name, nulls still keep the old values");
 });
 
 test("the owner's own name is never a fallback, and a session without a snapshot gets one from whatever is known", () => {
   const owned = { ...snapped(), records: { [CONV]: { ...snapped().records[CONV], name: "Своё" } } };
-  assert.equal(snapParked(owned, [live({ name: "Своё" })], convs(), 3000, new Set()).records[CONV].parkedSnap.name, "Своё");
-  const fresh = snapParked(parked(), [live(STUB)], convs(), 2000, new Set()).records[CONV].parkedSnap;
+  assert.equal(snapParked(owned, [live({ name: "Своё" })], convs(), 3000, { readIds: new Set() }).records[CONV].parkedSnap.name, "Своё");
+  const fresh = snapParked(parked(), [live(STUB)], convs(), 2000, { readIds: new Set() }).records[CONV].parkedSnap;
   assert.deepEqual([fresh.name, fresh.said, fresh.cwd], ["zsh — tab", null, "/h/p1"]);
 });
 

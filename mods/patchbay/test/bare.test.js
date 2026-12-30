@@ -82,7 +82,7 @@ test('reload reconciles a persisted temporary record when the same process alrea
  const p=sidebar(),t=term('a','codex',100),id=bareId('a',100);t.labels['revive.session']='real';p.addressIds=null;
  p.store.records[id]={name:'Saved',task:'T',projectId:'p',statusAt:123};p.store.records.real={name:'Resumed'};
  const ls=live([t]);p.followIds(ls);p.dropBare(ls);
- assert.deepEqual(p.store.records,{real:{name:'Resumed',task:'T',projectId:'p',statusAt:123}});
+ assert.deepEqual(p.store.records,{real:{name:'Resumed',task:'T',projectId:'p',statusAt:123,formerIds:[id]}});
 });
 test('losing a real id never moves its persistent record onto an ephemeral bare id',()=>{
  const t=term('a','claude',100);t.labels['revive.session']='real';const prev=addressIds(live([t]));delete t.labels['revive.session'];

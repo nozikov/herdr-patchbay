@@ -7,7 +7,7 @@ import { resumeOf } from "./history-agents.js";
 import { agentProgram } from "./asleep.js";
 import { isAsleepRecord, stoppedMark } from "./asleep-store.js";
 import { freeDays } from "./status-days.js";
-import { starOf, talkOf } from "./record-base.js";
+import { formerOf, starOf, talkOf } from "./record-base.js";
 
 export const COLUMNS = ["idle", "working", "others", "mine", "done"];
 export const SESSIONS_TAB = "sessions";
@@ -42,7 +42,7 @@ const wordsFor = (s, t) => (s.parked && s.state !== "waiting" ? null : wordsOf(s
 const stateFields = (s) => ({ projectId: s.projectId ?? null, ...(s.coordinates != null ? { coordinates: s.coordinates } : {}),
   startedBy: s.startedBy ?? null, startedFrom: s.startedFrom ?? null,
   waitingFor: s.waitingFor ?? null, command: s.command ?? null, address: s.address ?? null, dir: s.dir ?? s.cwd ?? null, ...(s.star ? { star: true } : {}),
-  ...(s.talk ? { talk: true, ...(s.talkDoneAt ? { talkDoneAt: s.talkDoneAt } : {}) } : {}) });
+  ...(s.talk ? { talk: true, ...(s.talkDoneAt ? { talkDoneAt: s.talkDoneAt } : {}) } : {}), ...(s.formerIds ? { formerIds: s.formerIds } : {}) });
 
 function cardOf(s, place, t) {
   const parked = s.parked ?? null;
@@ -62,7 +62,7 @@ function closedSession(id, record, config) {
   const led = coordinatedWorld(config, record, snap.cwd);
   const place = led ? { worldId: led, projectId: null, coordinates: led } : placeOf(config, { projectId: snap.projectId }, snap.cwd);
   return { id, name: snap.name || record.name || UNTITLED, ...place, task: snap.task, state: "closed", program: agentProgram(snap.agent),
-    startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null, ...starOf(record), ...talkOf(record),
+    startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null, ...starOf(record), ...talkOf(record), ...formerOf(record),
     branch: snap.branch, said: snap.said, parked: { at: record.parkedAt, reason: record.parkedReason ?? "" }, notes: record.notes ?? [], seenAt: record.seenAt ?? 0 };
 }
 
@@ -72,6 +72,11 @@ const viewKept = (record) => (record.view ? { view: record.view } : {});
 
 const isFromBeforeLastRights = ({ agent, flags, stopped }) => (stopped ? !stopped.lastRights : false) || !namesItsRights(agent, flags);
 const flagsKept = (snap) => (isFromBeforeLastRights(snap) ? flagsAfterStop(snap.agent, snap.flags, null, false) : snap.flags);
+
+function parkedFlags({ parkedSnap: { agent, flags }, seatFlags }) {
+  const kept = flags ?? (seatFlags ? flagsAfterStop(agent, seatFlags, null, false) : null);
+  return kept?.length ? { flags: kept } : {};
+}
 
 function wakeRequestOf(id, record) {
   const { agent, cwd, tabName } = record.asleepSnap, flags = flagsKept(record.asleepSnap);
@@ -85,7 +90,7 @@ export function resumeRequestOf(id, record) {
   const snap = record?.parkedSnap;
   if (!isParkedRecord(record) || record.archived || !isResumable(snap)) return null;
   return { kind: "resume", agent: snap.agent, id: snap.conv, cwd: snap.cwd, name: snap.name ?? record.name ?? null, task: snap.task,
-    projectId: snap.projectId, parkedFrom: id, ...viewKept(record) };
+    projectId: snap.projectId, parkedFrom: id, ...viewKept(record), ...parkedFlags(record) };
 }
 
 export function closedWord(card) {

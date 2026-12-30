@@ -2,7 +2,7 @@ import { div, svg } from "gpui-kit";
 import { v_flex, h_flex, Input } from "gpui-base";
 import { say } from "../phrases.js";
 import { askAge, askState } from "../asks.js";
-import { askedState, goesToSession, isWorking } from "../talks.js";
+import { askedState, goesToSession, isHeld, isWorking } from "../talks.js";
 import { ownAnswerKey } from "../chat/asks.js";
 import { BTN, chevron, rBox, tint } from "./look.js";
 import { led } from "./led.js";
@@ -67,7 +67,7 @@ function answers(chat, tk, ask, shown) {
 function resend(chat, tk, ask, state) {
   const T = tk.text;
   const back = button(`pb-ask-back-${ask.id}`, T["asks.back"], { kind: "ghost", onClick: (_e, cx) => chat.tellVerdict("back", ask.id, "", cx) }, tk);
-  if (!state.failed) return actsRow([back]);
+  if (!state.failed && !state.held) return actsRow([back]);
   return actsRow([button(`pb-ask-again-${ask.id}`, T.sendNow, { kind: "primary", onClick: (_e, cx) => chat.answerOwner(ask.id, state.text, cx) }, tk), back]);
 }
 
@@ -76,13 +76,13 @@ const saidLine = (tk, state) => div().w_full().text_size(13).text_color(tk.color
 function details(chat, tk, ask, shown, state) {
   return v_flex().w_full().px(ITEM_PX).pb(ITEM_PX).gap(8)
     .when(Boolean(ask.why), (el) => el.child(div().max_w(WHY_MAX_W).text_size(13).text_color(tk.color.fg2).child(ask.why)))
-    .when(Boolean(state?.failed && state.text), (el) => el.child(saidLine(tk, state)))
+    .when(Boolean((state?.failed || state?.held) && state.text), (el) => el.child(saidLine(tk, state)))
     .child(ask.answer && state ? resend(chat, tk, ask, state) : answers(chat, tk, ask, shown));
 }
 
 function item(chat, tk, ask, shown) {
   const talk = chat.talkAsked(ask), itsTurn = goesToSession(ask) ? Boolean(talk && isWorking(talk)) : chat.busy() === "working";
-  const state = askState(tk.text, ask, shown.posted(ask), { busy: itsTurn, asleep: talk?.asleep });
+  const state = askState(tk.text, ask, shown.posted(ask), { busy: itsTurn, asleep: talk?.asleep, held: isHeld(talk, ask) });
   return v_flex().flex_none().mx(ITEM_GAP).mb(ITEM_GAP).rounded(tk.size.r).bg(tk.color.panel)
     .child(askLine(chat, tk, ask, { shown, state, talk }))
     .when(shown.opened === ask.id, (el) => el.child(details(chat, tk, ask, shown, state)));

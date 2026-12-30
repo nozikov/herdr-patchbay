@@ -1,6 +1,6 @@
 import { InputState } from "gpui-base";
 import * as fs from "fs/promises";
-import { appHome, exec, shared, setShared } from "herdr";
+import { appHome, exec, home, shared, setShared } from "herdr";
 import { ownerAsks, sessionRows, worldTalks } from "../live.js";
 import { asksOfTalk, goesToSession, talksOf } from "../talks.js";
 import { openSession } from "./talks.js";
@@ -14,11 +14,13 @@ let posts = 0;
 
 const verdictName = (at) => `${at}-${++posts}-${Math.floor(Math.random() * HEX ** HEX_CHARS).toString(HEX).padStart(HEX_CHARS, "0")}`;
 
-async function postVerdict(addr, args) {
+const asCoordinator = (world) => ({ terminal: null, cwd: `${home().replace(/\/+$/, "")}/.herdr/coordinators/${world}` });
+
+async function postVerdict(from, args) {
   const at = Date.now(), dir = `${appHome()}/data/patchbay/agent-asks`;
   const file = `${dir}/${verdictName(at)}.json`;
   await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(`${file}.tmp`, JSON.stringify({ kind: "verdict", terminal: addr, args, at, until: at + VERDICT_KEPT_MS }));
+  await fs.writeFile(`${file}.tmp`, JSON.stringify({ kind: "verdict", ...from, args, at, until: at + VERDICT_KEPT_MS }));
   await exec("mv", [`${file}.tmp`, file]);
 }
 
@@ -111,9 +113,9 @@ export const asksMethods = {
     const had = ask && postedNow(ask, this.askPosted.get(key), at);
     if (!ask || (had && !had.lost)) return;
     this.askPosted.set(key, { at, text, action });
-    const addr = this.addr;
+    const from = this.ledWorld() ? { terminal: this.addr } : asCoordinator(world);
     cx.spawn(async (cx) => {
-      try { await postVerdict(addr, { action, id, text }); } catch (e) { console.log(`patchbay-chat: the owner's word was not written: ${e?.message ?? e}`); }
+      try { await postVerdict(from, { action, id, text }); } catch (e) { console.log(`patchbay-chat: the owner's word was not written: ${e?.message ?? e}`); }
       await cx.sleep(POSTED_LOST_MS + REDRAW_SLACK_MS);
       cx.notify();
     });

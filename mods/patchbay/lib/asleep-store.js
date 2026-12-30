@@ -1,11 +1,10 @@
-import { isObj, num, withRecord } from "./record-base.js";
+import { goodFlags, isObj, num, withRecord } from "./record-base.js";
 import { cutSaid } from "./parked-store.js";
 
 const SNAP_TEXT = ["name", "projectId", "worldId", "agent", "cwd", "branch", "said", "icon"];
 
 export const isAsleepRecord = (record) => num(record?.asleepAt) > 0 && isObj(record.asleepSnap);
 
-const goodFlags = (flags) => Array.isArray(flags) && flags.length > 0 && flags.every((x) => typeof x === "string");
 const stoppedOf = (v) => (isObj(v.stopped) ? { stopped: { cut: v.stopped.cut === true, ...(v.stopped.lastRights === true ? { lastRights: true } : {}) } } : {});
 const knowsNoFlags = (v) => isObj(v.stopped) && Array.isArray(v.flags) && v.flags.length === 0;
 const snapOf = (v) => ({ ...Object.fromEntries(SNAP_TEXT.map((k) => [k, typeof v[k] === "string" ? v[k] : null]).filter(([k, text]) => k !== "icon" || text)), lastAt: num(v.lastAt),

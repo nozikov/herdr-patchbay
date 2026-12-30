@@ -59,11 +59,12 @@ conversation by reading notes/index.md.
   \`patchbay-ask "<question>" --why "<what it is about, in a few plain sentences>" --option "<ready answer>"
   --option "<another>" --session <address>\`: one question per decision, short, clear without this conversation, the
   answer you would choose first, the session it concerns if there is one. Then carry on with what does not wait for it.
-  With \`--session\` the answer goes straight to that session and not to you: the question must make sense to it. When you
-  need the answer yourself, leave \`--session\` out and name the session in the question.
+  The answer comes to you. Add \`--direct\` when only that session needs it: then the answer goes straight to it and not
+  to you, so the question must make sense to it. The reply to the command names who gets the answer.
 - The answer comes as a message that begins with \`[Owner's answer to <id> / <session name>]\`, with the question under
   it: these are the owner's own words, act on them. The question is off the list by then.
 - When the owner answers a listed question here instead, or it settles itself, take it off: \`patchbay-ask --done <id>\`.
+  It is refused while the owner's answer is on its way: leave it, the answer arrives by itself.
   When it changed: \`patchbay-ask --change <id>\` with what is new. Never put the same question twice.
 - News, results and progress are not questions: say them here, never on the list. A question a session asks in its own
   tab is answered there and already shown to the owner: do not put it on the list as well.
@@ -95,7 +96,7 @@ conversation by reading notes/index.md.
   no report will come from it, so do not wait for one. Do not type into it, close it, continue its work or ask about it
   unless the owner asks you to get something from it; then read it or type into it as usual.
 - Never merge, push, deploy or delete branches.
-- A session with a question on the owner's list cannot be closed: wait for the answer or take the question off.
+- A session with a question on the owner's list cannot be closed: wait for the answer or take the question off; an answer on its way must arrive first.
 - Close a session (\`patchbay-close <address>\`) only when you started it and its work is done, or when the owner
   asked you to close it. Patchbay lets you close any session of this world, including the ones the owner opened:
   never close those unless the owner asks.
