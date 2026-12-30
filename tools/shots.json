@@ -96,5 +96,12 @@
     "lead": "GitHub issues and Jira tasks<br>next to your agents, in Herdr",
     "asset": {"package": "issues", "file": "assets/panel.png", "crop": [2, 2, 729, 966]},
     "window": {"width": 318}
+  },
+  "secrets": {
+    "target": "secrets/preview.png",
+    "title": "Your agent needs<br>a password.",
+    "muted": "You decide.",
+    "lead": "A command gets the secret<br>when you say yes with Touch ID,<br>in Patchbay for Herdr",
+    "window": {"width": 440}
   }
 }

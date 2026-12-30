@@ -60,4 +60,5 @@ await import("./scenes/shots.mjs");
 await import("./scenes/shots-window.mjs");
 await import("./scenes/shots-panels.mjs");
 await import("./scenes/shots-code.mjs");
+await import("./scenes/shots-secrets.mjs");
 await import("./scenes/start.mjs");
