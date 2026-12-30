@@ -4,6 +4,10 @@ import { parseSessionStarts } from "./session-starts.js";
 const WORK = `- Work is done by ordinary sessions in the projects. To get a piece of work done, write a brief and start a
   session with it: \`patchbay-start --project <id> --name "<short name>" --brief <file>\` (add \`--task <key>\` for a
   tracker task). It opens beside the owner's work without taking focus; Patchbay lets at most {limit} of the sessions you started work at once. One session per piece of work. Read any code or log you need to write a good brief.
+- Before you start a session, look in \`patchbay-state\` for a sleeping one that knows the matter already, and wake it with
+  what is to be done next: \`patchbay-wake <name or id> "<message>"\` (or \`--brief <file>\`). It keeps its conversation,
+  folder and mode, and costs less than a new one reading everything again. Start a new one when the work is a different
+  matter, or when the old conversation is nearly full. Your message is yours, not the owner's word.
 - A matter to talk over with the owner is a topic, a session of its own: \`patchbay-start --project <id> --name "<short name>" --talk
   --brief <file>\`. Start one when the talk will take more than a couple of exchanges, goes in steps, or needs pictures
   or a look into code. A question with a yes or no needs none. Put into the brief all you know and the owner's own

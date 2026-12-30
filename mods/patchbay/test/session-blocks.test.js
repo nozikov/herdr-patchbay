@@ -55,7 +55,7 @@ test("patchbay-state shows every block with its reason: live, waiting, asleep, s
 - id s5 "Gone", closed, project app, task #512, 38 min: Думаем
 `), text);
   assert.ok(text.indexOf("Blocked by the owner 5") < text.indexOf("Coordinator\n"), "a long summary is cut at its end, never here");
-  assert.match(text, /Asleep \([^)]*\) 1: "Sleeps"\n {2}Closed 1: "Gone"/);
+  assert.match(text, /Asleep \([^)]*\) 1:\n {4}"Sleeps" asleep, id s3, .*blocked by the owner.*\n {2}Closed 1: "Gone"/);
 });
 
 test("one project shows its own blocks, and a world without blocks says nothing of them", () => {

@@ -4,6 +4,7 @@ import { busyStarts } from "../lib/coordinator-start.js";
 import { ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 import { isOf } from "../lib/owner-asks.js";
 import { screenOf } from "../io.js";
+import { agents } from "./now.js";
 import { placedTerminals } from "./placed.js";
 import { PENDING } from "./shared.js";
 import { postAct } from "./session-acts.js";
@@ -21,6 +22,11 @@ export const isLive = (card) => Boolean(card && !card.closed && card.address);
 
 export const isBlockedSince = (card, { ask }) => card?.parked?.at > ask.at;
 
+export function statusOf(target) {
+  const status = agents().find((item) => item.address === target.address)?.status ?? null;
+  return status === "working" && target.rests ? "done" : status;
+}
+
 const isOpening = (card) => (shared(PENDING) ?? []).some((entry) => entry?.parkedFrom === card.id);
 
 export function holdAnswer(entry) {
@@ -34,7 +40,7 @@ export function giveTimeToStart(entry) {
 
 const wokenFor = (view, card) => view.reportsWaiting.find((entry) => entry.to && entry.wokenAt && isOf(entry.to, card));
 
-function hasRoom(view, cards, worldId, now) {
+export function hasRoom(view, cards, worldId, now) {
   const busy = busyStarts({ cards, inFlight: view.startsInFlight, worldId, now }).length;
   const waking = new Set(view.reportsWaiting.filter((entry) => entry.to && entry.wokenAt && entry.worldId === worldId)
     .map((entry) => sessionCard(cards, entry.to)).filter((card) => card && card.state !== "working").map((card) => card.id));

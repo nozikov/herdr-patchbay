@@ -1,3 +1,4 @@
+import { WOKEN_MARK } from "./session-wake.js";
 import { CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST, PATCHBAY_MARK, START_TAIL, NO_WAIT } from "./coordinator-texts.js";
 
 const PASTE_TAG = /<\/?pasted_content\b[^>]*>/g;
@@ -21,6 +22,7 @@ export function ownerWrote(raw) {
   const sent = withoutWrap(raw);
   if (SENDER_LINE.test(sent) || SENT_BY_OTHER.test(sent)) return false;
   const text = sent.replace(NOTE_LINE, "").replace(NOTE, "").trim();
+  if (text.startsWith(WOKEN_MARK)) return false;
   if (ANSWER_FROM_LIST.test(text)) return true;
   if (!text || text.startsWith(INTERRUPTED) || typedByPatchbay(text)) return false;
   return text.startsWith(SKILL_COMMAND) || !PROGRAM_TAG.test(text);
