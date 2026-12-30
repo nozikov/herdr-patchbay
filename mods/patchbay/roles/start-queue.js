@@ -1,25 +1,24 @@
-import { shared, setShared } from "herdr";
+import { shared, setShared, notify } from "herdr";
 import { spaces } from "./now.js";
-import { PHASES, changeItem, claimsOf, dropItem, effectiveLevel, isListed, isRaised, itemOf, nextToStart, parseQueue, serializeQueue, waitingIn } from "../lib/start-queue.js";
+import { PHASES, changeItem, claimsOf, dropItem, effectiveLevel, isListed, isRaised, itemOf, isInFlight, nextToStart, parseQueue, serializeQueue, spoiledIn, waitingIn } from "../lib/start-queue.js";
 import { returnedNews } from "../lib/queue-texts.js";
 import { isLevel } from "../lib/priority.js";
 import { oneLine } from "../lib/state-lines.js";
-import { readStartQueue, writeStartQueue } from "../io.js";
+import { t } from "../lib/i18n.js";
+import { keepSpoiledQueue, readStartQueue, writeStartQueue } from "../io.js";
 import { answersAhead, answersInLine, isLive, sessionCard, takenPlaces } from "./answer-wake.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { ACT_LATE_MS, postAct } from "./session-acts.js";
-import { START_QUEUE, QUEUE_ACTS, QUEUE_RUNNER } from "./shared.js";
+import { isHeldForWork, isRunner, keepLease, letLeaseGo, mayRun, runnerIsGone, takeLease } from "./queue-lease.js";
+import { START_QUEUE, QUEUE_ACTS } from "./shared.js";
 
 const LOAD_WAIT_MS = 1000;
 const ACTS_KEPT = 20;
 const BRIEF_SHOWN = 400;
 const ANSWER_ROW = "answer:";
+const WORLD_GONE_MS = 600000;
 
-export const isRunner = (view) => shared(QUEUE_RUNNER) === view.queueToken;
-function mayRun(view) {
-  const since = Number.parseInt(shared(QUEUE_RUNNER) ?? "", 10) || 0;
-  return isRunner(view) || since <= view.queueStart || since > Date.now();
-}
+export const nextAskedAt = (view) => Math.max(Date.now(), ...view.queue.items.map((item) => item.at + 1));
 export const isRunning = (view, id) => (view.queueRuns.get(id) ?? 0) > Date.now();
 export const allTabs = () => spaces().flatMap((space) => space.tabs ?? []);
 
@@ -65,11 +64,33 @@ const ACTS = new Map([
 
 const isQueueAwake = (view) => !view.queueShownOnce || view.queueShownRows || view.queue.items.length > 0 || view.reportsWaiting.length > 0;
 
+function dropGoneWorlds(view, cx) {
+  const known = new Set(view.config.worlds.map((world) => world.id)), gone = known.size ? view.queue.items.filter((item) => !known.has(item.worldId) && !isInFlight(item)) : [];
+  if (!gone.length) { view.queueGoneAt = null; return; }
+  view.queueGoneAt ??= Date.now();
+  if (Date.now() - view.queueGoneAt < WORLD_GONE_MS) return;
+  view.queueGoneAt = null;
+  const ids = new Set(gone.map((item) => item.id)), isKept = (item) => !ids.has(item.id);
+  cx.spawn(() => view.editQueue((doc) => ({ ...doc, items: doc.items.filter(isKept) })));
+}
+
+function tellSpoiled(view, copy) {
+  const lang = view.config?.language;
+  notify({ title: t(lang, "queue.spoiled"), body: t(lang, "queue.spoiled.body", { path: copy }), level: "warning" });
+}
+
+function followSafely(view, item, cards, cx) {
+  try { view.followQueued(item, cards, cx); } catch (error) {
+    console.log(`patchbay: the queue could not follow "${item.name}": ${error?.message ?? error}`);
+  }
+}
+
 export const startQueueMethods = {
   initQueue() {
     this.queue = null;
     this.queueRuns = new Map();
     this.queueSeen = new Set();
+    this.queueNewsTold = new Map();
     this.queueStart = Date.now();
     this.queueActsAt = this.queueStart - ACT_LATE_MS;
     this.queueToken = `${this.queueStart}-${Math.random()}`;
@@ -80,16 +101,24 @@ export const startQueueMethods = {
   async loadQueue() {
     if (this.queue) return;
     let raw;
-    try { raw = await readStartQueue(); } catch { return; }
-    this.queue ??= parseQueue(raw);
-    if (this.queue.items.length && mayRun(this)) setShared(QUEUE_RUNNER, this.queueToken);
+    try { raw = await readStartQueue((copy) => tellSpoiled(this, copy)); } catch { return; }
+    if (this.queue) return;
+    this.queue = parseQueue(raw);
+    const isFirst = !this.queueLoaded;
+    this.queueLoaded = true;
+    if (isFirst && this.queue.items.length) takeLease(this);
+    if (spoiledIn(raw, this.queue) > 0) tellSpoiled(this, await keepSpoiledQueue(raw));
   },
 
   async takeQueueOver() {
     if (isRunner(this) || !mayRun(this)) return;
-    setShared(QUEUE_RUNNER, this.queueToken);
+    const isCutOff = isHeldForWork();
+    takeLease(this);
     this.queue = null;
+    if (isCutOff) this.queueSlowAt = Date.now();
+    this.queueSeen.clear();
     await this.loadQueue();
+    if (!this.queue?.items.length) letLeaseGo(this);
   },
 
   async queueInTime(cx) {
@@ -102,10 +131,12 @@ export const startQueueMethods = {
     if (!this.queue || !isRunner(this)) return false;
     const was = this.queue, next = change(was);
     if (next === was) return true;
+    keepLease(this);
     this.queue = next;
     const saved = await saveInTurn(this, "queue", () => writeStartQueue(serializeQueue(this.queue)));
     if (!saved && this.queue === next) this.queue = was;
-    return saved;
+    if (!this.queue.items.length) letLeaseGo(this);
+    return saved && isRunner(this);
   },
 
   setQueueItem(id, change) {
@@ -139,10 +170,13 @@ export const startQueueMethods = {
 
   queueTick(cards, cx) {
     if (!this.queue) { cx.spawn(() => this.loadQueue()); return; }
+    if (runnerIsGone(this)) { cx.spawn(() => this.takeQueueOver()); return; }
     if (!cards || !isQueueAwake(this)) return;
-    if (this.queue.items.length && !isRunner(this)) return;
+    if (!isRunner(this) && (this.queue.items.length || !mayRun(this))) return;
+    if (this.queue.items.length) keepLease(this);
     this.takeQueueActs(cx);
-    for (const item of this.queue.items) if (!isRunning(this, item.id)) this.followQueued(item, cards, cx);
+    dropGoneWorlds(this, cx);
+    for (const item of this.queue.items) if (!isRunning(this, item.id)) followSafely(this, item, cards, cx);
     for (const item of startsNow(this, this.queue, cards)) this.beginQueued(item, cx);
     this.publishQueue(cards);
   },

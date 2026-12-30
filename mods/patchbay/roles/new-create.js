@@ -64,7 +64,8 @@ export function queueFirst(plan, entry, known) {
     ...(entry.startedBy ? { startedBy: entry.startedBy, name: entry.name } : {}),
     ...(entry.tab ? { tab: entry.tab } : { before: entry.space ? entry.before : [...known], ...(entry.tabName ? { tabName: entry.tabName } : {}) }) };
   const waiting = shared(FIRST);
-  setShared(FIRST, [...(Array.isArray(waiting) ? waiting.slice(-(FIRST_KEEP - 1)) : []), first]);
+  const list = Array.isArray(waiting) ? waiting : [], cutBefore = list.length - (FIRST_KEEP - 1);
+  setShared(FIRST, [...list.filter((other, i) => i >= cutBefore || other.startedBy), first]);
 }
 
 export const agentChoices = (programs) => (programs ?? []).filter((p) => p.installed !== false && p.run?.length)

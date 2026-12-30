@@ -558,21 +558,37 @@ answers to sleeping sessions (they stay in the reports' queue, `answersAhead`), 
 - Importance (`priority` in a record, `lib/priority.js`): highest, high, medium, low, lowest; medium is not written. It only
   decides who takes a free place and never stops a working session. Every 2 hours of waiting count as one level more, up to
   high (`effectiveLevel`), so the lowest does not wait for ever; what the owner set is not changed. From Jira it is read
-  once, when the session is made; a name that is not one of the five is medium. Nothing is written to Jira.
+  once, when the session is made, from the list of tasks Patchbay holds for the owner: a task that is not in that list, and a
+  name that is not one of the five, is medium. Nothing is written to Jira.
 - A row goes `waiting` → `starting` → `opening` → `opened` → gone, and every step is on the disk before the next act
   (`roles/queue-start.js`). The conditions are checked at the start, whatever they were when it was asked for: project, block,
   branch, folder. They are also looked at once the row is in the line (`answerInLine`): what cannot start at all is taken out and
-  the command is refused at once. It is written down first, so a git that hangs holds up nothing and loses nothing. A failure keeps the row as `failed` with its reason, and it does not start by itself; the same start asked for again under its
-  name takes its place.
+  the command is refused at once. It is written down first, so a git that hangs holds up nothing and loses nothing. A failure
+  keeps the row as `failed` with its reason, and it does not start by itself; the same asker's start under its name takes its place.
 - Nothing starts twice. After a reload (`roles/queue-follow.js`) `starting` goes back to the line: no tab can be open yet, and
   a worktree it made is known by the path and branch written before `git worktree add`. `opening` looks for a new tab of
   that name that was not among the tabs written down before, then for a terminal born since with the same folder and command
   (`bornTab`): the tab of a new space comes back from a killed app without its name, and gets it again. Only when the core is ready, the list has settled and there is none
   does it go back to the line. `opened` makes sure the session's record and its first message were handed over.
-- The same name in the project, or the same task with the same agent, is one request; a live session of that name started in the
-  world refuses it. Repeating it with another `--priority` changes the importance.
-- Only the newest copy of Patchbay runs the queue (`patchbay.queue.runner`), and a run that was cut off lets go by the clock
-  (`RUN_HELD_MS`, `CHECKOUT_HELD_MS`).
+- A repeat is the same name, the same task and options, from the same asker (`isSameTask`, `isSameAsker`: its conversation, its
+  terminal, or the world's coordinator, so `/clear` changes nothing). Repeating it with another `--priority` changes the importance.
+  The same name with another task or from another session is refused and changes nothing; so is one task key with the same agent
+  under two names, and the name of a live session started in the world.
+- One window runs the queue (`roles/queue-lease.js`): the holder of the lease `patchbay.start.queue.runner` renews it while the queue
+  has rows and lets it go when it is empty. The others leave the commands that need the queue to it (`isForOther`), look every
+  30 seconds, and take over a lease that was not renewed for 30 (`runnerIsGone`), reading the file anew. A run that was cut off
+  lets go by the clock (`RUN_HELD_MS`, `CHECKOUT_HELD_MS`).
+- For 15 seconds after the window opened, and until the core has loaded its terminals, nothing is woken or counted as closed
+  (`canTell`): a session that is only not listed yet would be opened a second time.
+- `opened` lasts until the brief is taken. An agent that asks for trust or a sign-in keeps its first message (`heldAt`, set by
+  `roles/first-send.js`), typed only once Herdr says the agent is idle; the one who asked is told once, and the row takes none of the
+  `AT_ONCE` starts. A tab closed before that (`lost: "closed"`), also with Herdr closed in between, turns the row into `failed`
+  with its brief. `lost: "unsure"` is told as such and never typed again.
+- News that went are remembered in memory too (`queueNewsTold`), so a file that cannot be written does not repeat them.
+- `--cancel` takes one's own waiting row out; the coordinator may take out anyone's, and the brief goes back to who asked.
+- The files are the owner's only (0600 in a folder 0700, `io/safe-doc.js`; older ones are put right when read). A spoiled file or
+  record is copied to `start-queue.json.bad`, the owner is told, the rest goes on. The rows of a world that is no longer in the
+  settings are dropped after 10 minutes.
 - The one who asked is told by a `[Patchbay]` message through the reports' queue when it started, could not, or was taken out
   (the brief comes back with it). When there was room at once, the command itself answers, as before the queue, also
   after a reload in the middle of the start while it still waits. A news sent twice is known by its first text (`queueTold`).

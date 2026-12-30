@@ -35,19 +35,23 @@ export function firstTarget(entry, terms, spaceList, taken) {
   return t ? targetOf(t) : null;
 }
 
+const ranOutOfTries = (entry, now) => (entry.heldAt ? (entry.looks ?? 0) > FIRST_LOOKS_MAX : now - (entry.absentAt ?? entry.at) >= FIRST_MAX);
+const silentIsReady = (entry, target, { bareAt }, now) => Boolean(!entry.heldAt && target.bare && bareAt != null && now - bareAt >= FIRST_BARE);
+
 export function firstStep(entry, target, tabs, state, now) {
+  if (entry.lost) return "keep";
   if (entry.tab && !tabs.has(entry.tab)) return "drop";
   if (state.sending) return "wait";
   if (entry.out && target) return "look";
-  if (now - (entry.absentAt ?? entry.at) >= FIRST_MAX) return "fail";
+  if (ranOutOfTries(entry, now)) return "fail";
   if (!target || now - state.triedAt < FIRST_RETRY) return "wait";
   if (target.status === "idle") return "send";
-  return target.bare && state.bareAt != null && now - state.bareAt >= FIRST_BARE ? "send" : "wait";
+  return silentIsReady(entry, target, state, now) ? "send" : "wait";
 }
 
 export function foundAbsent({ out: _out, ...entry }, now) {
   const looks = (entry.looks ?? 0) + 1;
-  return looks > FIRST_LOOKS_MAX ? entry : { ...entry, looks, absentAt: now };
+  return looks > FIRST_LOOKS_MAX && !entry.heldAt ? entry : { ...entry, looks, absentAt: now };
 }
 
 export const firstArgs = (address, text) => ["send", address, "--json", "--", text];

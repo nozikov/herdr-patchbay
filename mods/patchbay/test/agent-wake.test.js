@@ -11,7 +11,7 @@ import { boardCards } from "../lib/parked.js";
 import { ownerWrote } from "../lib/owner-words.js";
 import { parseAsks } from "../lib/owner-asks.js";
 import { WAKE_ANSWER_BY_MS, WAKE_GIVE_UP_MS } from "../lib/session-wake.js";
-const { SESSIONS_BOARD, SESSION_ACTS } = await import("../roles/shared.js");
+const { QUEUE_RUNNER, SESSIONS_BOARD, SESSION_ACTS } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
 const config = (limit = 3, on = true) => ({ ...parseConfig(JSON.stringify({ version: 1, language: "en", worlds: [
@@ -53,13 +53,13 @@ beforeEach((c) => {
   said = []; asked = 0;
   H.exec = (command, args) => {
     if (command === "mv" && args[1].includes("agent-answers")) said.push(JSON.parse(readFileSync(args[0], "utf8")));
-    return { code: command === "mv" || folders.has(args.at(-1)) ? 0 : 1, stdout: "", stderr: "" };
+    return { code: command === "mv" || command === "chmod" || folders.has(args.at(-1)) ? 0 : 1, stdout: "", stderr: "" };
   };
   statuses({ t3: "idle", t12: "idle", t13: "idle", t14: "idle" });
   board([COORD, PARENT], [slept(API), slept(OTHER)]);
   v = Object.assign(Object.create(Patchbay.prototype), { config: config(), keysStart: clock - 1000 });
   v.publishOwnerAsks = () => {};
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue(); v.queueStart -= 15000;
   v.ownerAsks = parseAsks(null);
 });
 
@@ -237,4 +237,32 @@ test("a session that is waking up holds its place for patchbay-wake and patchbay
   await v.startAnswer({ terminal: "t3", cwd: "/w", args: { project: "backend", name: "New", brief: "Do it." }, until: clock + 60000 }, cx, `${clock}-1-0000000f`);
   await settled();
   assert.match(answers()[1].text, /^"New" is 2nd in the queue/);
+});
+
+test("four wakes at once with two places: two wake, two wait in the queue, none fails", async (c) => {
+  v.config = config(2);
+  board([COORD], ["s1", "s2", "s3", "s4"].map((id) => slept(API, { id, name: `N${id}` })));
+  await Promise.all(["s1", "s2", "s3", "s4"].map((session) => wake({ session })));
+  assert.equal(answers().filter((answer) => /in the queue/.test(answer.text)).length, 2);
+  for (let i = 0; i < 25; i += 1) { pass(c, 5000); if (i < 10) await tick(); }
+  assert.equal(new Set(wakes()).size, 2);
+});
+
+test("after a restart nothing is woken while the core still loads its terminals: the session may be there already", async (c) => {
+  v.config = config(1);
+  await wake({ session: "Menu" });
+  await wake({ session: "API", text: "Go on" });
+  const [item] = v.queue.items;
+  const next = Object.assign(Object.create(Patchbay.prototype), { config: config(2), keysStart: clock });
+  next.publishOwnerAsks = () => {}; next.ownerAsks = parseAsks(null);
+  next.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  next.queue = { version: 1, items: [{ ...item, phase: "starting", since: clock }] };
+  H.shared[SESSION_ACTS] = []; H.shared[QUEUE_RUNNER] = { token: next.queueToken, at: clock, busy: true }; next.reportsWaiting = [];
+  H.machines = [{ name: null, layout: "loading" }]; v = next;
+  for (let i = 0; i < 12; i += 1) { pass(c, 5000); await tick(); }
+  assert.deepEqual([wakes(), next.queue.items[0].phase], [[], "starting"]);
+  H.machines = [{ name: null, layout: "ready" }]; board([COORD, API], [slept(OTHER)]);
+  for (let i = 0; i < 8; i += 1) { pass(c, 5000); await tick(); }
+  assert.deepEqual(wakes(), []);
+  assert.match(sent()[0]?.[1] ?? "", /^\[Patchbay\] /, "the news carries the mark");
 });

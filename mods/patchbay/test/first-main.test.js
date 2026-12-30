@@ -136,3 +136,28 @@ test("no status at all: sent after FIRST_BARE, once, and a shell in front is nev
   v.tick(cx); await settle();
   assert.equal(H.hcs.length, 1);
 });
+
+const fromTheQueue = () => { H.shared[FIRST][0] = { ...H.shared[FIRST][0], startedBy: "fw", name: "Signs in" }; };
+test("a task from the queue is held while the agent asks to sign in, the owner is told once, and it goes when the agent is ready", async () => {
+  fromTheQueue(); H.terminals[0].status = "blocked";
+  const v = sidebar();
+  for (let i = 0; i < 6; i += 1) { now += 60000; v.tick(cx); await settle(); }
+  assert.deepEqual([H.hcs, H.notified.length, clipboard], [[], 1, undefined]);
+  assert.ok(H.shared[FIRST][0].heldAt);
+  H.terminals[0].status = null; H.terminals[0].foreground = { argv: ["claude"], name: "claude" };
+  for (let i = 0; i < 5; i += 1) { now += 10000; v.tick(cx); await settle(); }
+  assert.deepEqual(H.hcs, [], "a held one is not typed into a screen without a state");
+  H.terminals[0].status = "idle"; v.tick(cx); await settle();
+  assert.equal(H.hcs.length, 1); assert.deepEqual(H.shared[FIRST], []);
+});
+test("a task from the queue whose tab is gone is marked for the queue, not dropped", async () => {
+  fromTheQueue(); H.spaces[0].tabs = [];
+  const v = sidebar(); v.tick(cx); await settle(); v.tick(cx); await settle();
+  assert.deepEqual(H.shared[FIRST].map((entry) => entry.lost), ["closed"]);
+});
+test("the ninth message does not push out a task that is held", async () => {
+  const { queueFirst } = await import("../roles/new-create.js");
+  fromTheQueue();
+  for (let i = 0; i < 9; i += 1) queueFirst({ firstMessage: `m${i}` }, { at: now + i + 1, cwd: "/w", tab: `x${i}` }, new Set());
+  assert.equal(H.shared[FIRST].some((entry) => entry.name === "Signs in"), true);
+});

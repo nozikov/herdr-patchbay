@@ -47,6 +47,9 @@ function changeEntry(entry, change) {
 }
 
 const forgotten = () => [];
+const isQueued = (entry) => Boolean(entry.startedBy);
+const lost = (why) => ({ out: _out, ...entry }) => (isQueued(entry) ? [{ ...entry, lost: why }] : []);
+const held = ({ absentAt: _at, ...entry }) => ({ ...entry, heldAt: Date.now(), looks: 0 });
 const refused = ({ out: _out, ...entry }) => [entry];
 const absent = (entry) => [foundAbsent(entry, Date.now())];
 
@@ -56,7 +59,7 @@ function endFirst(view, entry, end, cx) {
     view.firstState.set(entry.at, { triedAt: Date.now(), bareAt: null });
     return;
   }
-  changeEntry(entry, forgotten);
+  changeEntry(entry, end === "unsure" ? lost("unsure") : forgotten);
   view.firstState.delete(entry.at);
   if (end === "unsure") unsureFirst(view, entry, cx);
 }
@@ -84,15 +87,21 @@ function stepEntry(view, ctx, entry, target, cx) {
   state.bareAt = target?.bare ? state.bareAt ?? Date.now() : null;
   view.firstState.set(entry.at, state);
   const step = firstStep(entry, target, ctx.tabs, { ...state, sending: isHeld(view, holdName(entry)) }, Date.now());
-  if (step === "drop") return null;
-  if (step === "fail") {
-    failedFirst(view, entry, cx);
-    return null;
-  }
+  if (step === "drop") return lost("closed")(entry)[0] ?? null;
+  if (step === "fail") return failFirst(view, entry, cx);
   if (step !== "send" && step !== "look") return entry;
   const marked = step === "send" ? { ...entry, out: { at: Date.now(), typed: entry.text } } : entry;
   ctx.deliveries.push({ entry: marked, target, looks: step === "look" });
   return marked;
+}
+
+function failFirst(view, entry, cx) {
+  if (entry.heldAt) {
+    unsureFirst(view, entry, cx);
+    return lost("unsure")(entry)[0];
+  }
+  failedFirst(view, entry, cx);
+  return isQueued(entry) ? held(entry) : null;
 }
 
 function unsureFirst(view, entry, cx) {
@@ -105,7 +114,7 @@ function unsureFirst(view, entry, cx) {
 function failedFirst(view, entry, cx) {
   const lang = view.config.language;
   if (entry.startedBy) {
-    notify({ title: t(lang, "first.failed.started", { name: entry.name }), level: "warning" });
+    notify({ title: t(lang, "first.held", { name: entry.name }), body: t(lang, "first.held.body"), level: "warning" });
     return;
   }
   cx.write_to_clipboard(entry.text);

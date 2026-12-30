@@ -1,7 +1,7 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, readFileSync, renameSync, existsSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { H, resetHost } from "./stubs/ui.mjs";
@@ -11,6 +11,7 @@ import { FIRST } from "../lib/first-message.js";
 import { RAISE_EVERY_MS, effectiveLevel, waitingIn } from "../lib/start-queue.js";
 const { PENDING, SESSIONS_BOARD, SESSION_ACTS, START_QUEUE } = await import("../roles/shared.js");
 const { sentAgain } = await import("../lib/coordinator-texts.js");
+const { writeAnswer } = await import("../io.js");
 const { queueLines } = await import("../lib/queue-lines.js");
 const { postQueueAct } = await import("../roles/start-queue.js");
 const { default: Patchbay } = await import("../main.js");
@@ -43,6 +44,7 @@ const names = () => waitingIn(v.queue, "fw", clock).map((item) => item.name);
 
 function host(command, args) {
   if (command === "mv") { renameSync(args[0], args[1]); return { code: 0, stdout: "", stderr: "" }; }
+  if (command === "chmod") { for (const path of args.slice(1)) if (existsSync(path)) chmodSync(path, Number.parseInt(args[0], 8)); return { code: 0, stdout: "", stderr: "" }; }
   if (command === "test") return { code: args[1] === "/w/api" || trees.has(args[1]) ? 0 : 1, stdout: "", stderr: "" };
   if (command !== "git") return { code: 1, stdout: "", stderr: "" };
   if (args.includes("worktree")) {
@@ -99,8 +101,11 @@ beforeEach(async (c) => {
 const pass = (c, ms) => { clock += ms; c.mock.timers.setTime(clock); board(); };
 async function tick(c, ms = 5000) { pass(c, ms); v.reportsTick(cx); await settle(); }
 async function start(args, over = {}) {
-  cx.spawn(() => v.startAnswer({ terminal: "t3", cwd: "/x", until: clock + 90000, args: { project: "api", brief: `Brief of ${args.name}`, ...args }, ...over }, cx,
-    `${clock}-1-${String(asked += 1).padStart(8, "0")}`));
+  const name = `${clock}-1-${String(asked += 1).padStart(8, "0")}`;
+  cx.spawn(async () => {
+    const answer = await v.startAnswer({ terminal: "t3", cwd: "/x", until: clock + 90000, args: { project: "api", brief: `Brief of ${args.name}`, ...args }, ...over }, cx, name);
+    if (typeof answer === "object") await writeAnswer(name, answer);
+  });
   await settle();
 }
 const freeThePlace = () => { live = [COORD, { ...BUSY, state: "idle" }]; board(); };
@@ -215,7 +220,7 @@ test("patchbay-wake waits in the same line and wakes once; the owner's answer go
   v.queueAnswers = () => {};
   await tick(c);
   assert.deepEqual(H.shared[START_QUEUE].worlds.fw.rows.map((row) => [row.kind, row.name]), [["answer", "Sleeper"], ["start", "New"], ["wake", "Sleeper"]]);
-  freeThePlace(); await tick(c);
+  freeThePlace(); await tick(c); await tick(c);
   assert.deepEqual([H.runs.length, H.shared[SESSION_ACTS].map((act) => act.id)], [0, ["z1"]]);
 });
 
@@ -327,4 +332,206 @@ test("what cannot start at all is refused at once and does not stay in the line"
   await start({ name: "Same task", task: "AB-9" });
   assert.match(lastAnswer().error, /blocked/i);
   assert.deepEqual(names(), []);
+});
+
+const QUEUE_FILE = () => join(home, "data", "patchbay", "start-queue.json");
+const askFile = (name) => join(home, "data", "patchbay", "agent-asks", `${name}.json`);
+function putAsk(args) {
+  const name = `${clock}-1-${String(asked += 1).padStart(8, "0")}`;
+  mkdirSync(join(home, "data", "patchbay", "agent-asks"), { recursive: true });
+  writeFileSync(askFile(name), JSON.stringify({ kind: "start", terminal: "t3", cwd: "/x", at: clock, until: clock + 90000, args: { project: "api", brief: `Brief of ${args.name}`, ...args } }));
+  return name;
+}
+
+test("two windows: the one that holds the queue answers, and when it is closed the other goes on by itself", async (c) => {
+  await start({ name: "First" });
+  const old = v;
+  await openView();
+  const fresh = v;
+  await start({ name: "Second" });
+  assert.match(lastAnswer().text, /^"Second" is 2nd in the queue/);
+  const name = putAsk({ name: "Third" });
+  await old.answerAgentAsks(cx); await settle();
+  assert.equal(existsSync(askFile(name)), true, "left for the window that holds the queue");
+  await fresh.answerAgentAsks(cx); await settle();
+  assert.match(lastAnswer().text, /^"Third" is 3rd in the queue/);
+  v = old; freeThePlace();
+  for (let i = 0; i < 30; i += 1) await tick(c);
+  assert.deepEqual(H.runs.map(([, args]) => args.name), ["First"]);
+  await start({ name: "Fourth" });
+  assert.match(lastAnswer().text, /in the queue/);
+});
+
+test("an idle window does not keep the queue from the other one", async (c) => {
+  await start({ name: "Out" });
+  const old = v;
+  postQueueAct("remove", v.queue.items[0].id);
+  for (let i = 0; i < 6; i += 1) await tick(c);
+  assert.deepEqual(old.queue.items, []);
+  await openView();
+  const fresh = v;
+  await start({ name: "New" });
+  assert.match(lastAnswer().text, /1st in the queue/);
+  assert.notEqual(fresh, old);
+  v = old; for (let i = 0; i < 8; i += 1) await tick(c);
+  await start({ name: "Later" });
+  assert.match(lastAnswer().text, /2nd in the queue/, "the closed window left its row on the disk");
+});
+
+test("the same name with another task, or from another session, is refused and changes nothing", async () => {
+  await start({ name: "One" });
+  await start({ name: "One", brief: "Something else.", priority: "highest" });
+  assert.match(lastAnswer().error, /"One" .*another task.*another name/);
+  live = [COORD, BUSY, { ...BUSY, id: "b2", name: "Other", address: "t9", state: "working" }]; board();
+  await start({ name: "One", priority: "highest" }, { terminal: "t9" });
+  assert.match(lastAnswer().error, /another session/);
+  assert.deepEqual(v.queue.items.map((item) => [item.name, item.priority, item.args.brief]), [["One", "medium", "Brief of One"]]);
+});
+
+test("the coordinator after /clear is the same one: its repeat is a repeat and the news reach it", async (c) => {
+  await start({ name: "One" });
+  live = [{ ...COORD, id: "c2" }, BUSY]; board();
+  await start({ name: "One", priority: "high" });
+  assert.match(lastAnswer().text, /already 1st in the queue; its importance is now high/);
+  postQueueAct("remove", v.queue.items[0].id); await tick(c); await tick(c);
+  assert.equal(news().length, 1);
+});
+
+test("an ordinary session after /clear still gets its news", async (c) => {
+  live = [COORD, BUSY]; board();
+  await start({ name: "Child" }, { terminal: "t9" });
+  assert.equal(v.queue.items[0].parent.id, "b1");
+  live = [COORD, { ...BUSY, id: "b7", state: "idle" }]; H.agents.push({ address: "t9", status: "idle" }); board();
+  postQueueAct("remove", v.queue.items[0].id); await tick(c); await tick(c);
+  assert.deepEqual(H.hcs.filter((args) => args[0] === "send").map((args) => args[1]), ["t9"]);
+});
+
+test("a file that cannot be written does not send the same news again and again", async (c) => {
+  await start({ name: "Out" });
+  postQueueAct("remove", v.queue.items[0].id); await tick(c);
+  const { exec: works } = H;
+  H.exec = async (command, args) => (command === "mv" && args[1].includes("start-queue") ? { code: 1, stdout: "", stderr: "full" } : works(command, args));
+  for (let i = 0; i < 12; i += 1) await tick(c, 10000);
+  assert.equal(news().length, 1);
+  H.exec = works;
+  for (let i = 0; i < 4; i += 1) await tick(c, 10000);
+  assert.deepEqual([news().length, onDisk().items], [1, []]);
+});
+
+async function openedAndHeld(c) {
+  freeThePlace(); await start({ name: "Signs in" });
+  H.shared[FIRST] = H.shared[FIRST].map((entry) => ({ ...entry, heldAt: clock }));
+  for (let i = 0; i < 40; i += 1) await tick(c, 5000);
+}
+
+test("an agent that asks to sign in keeps its brief in the queue, and the one who asked is told once", async (c) => {
+  await openedAndHeld(c);
+  assert.deepEqual([v.queue.items[0].phase, news().length], ["opened", 1]);
+  assert.match(news()[0], /"Signs in" is open at a-new1 but has not taken its brief yet.*trust or a sign-in/);
+  H.shared[FIRST] = [];
+  for (let i = 0; i < 4; i += 1) await tick(c);
+  assert.deepEqual([v.queue.items, H.runs.length, news().length], [[], 1, 1]);
+});
+
+test("six sessions waiting for a sign-in do not stop the line", async (c) => {
+  await openedAndHeld(c);
+  const [held] = v.queue.items;
+  v.queue = { version: 1, items: Array.from({ length: 6 }, (_, i) => ({ ...held, id: `h${i}`, name: `Held ${i}` })) };
+  H.shared[FIRST] = [{ ...H.shared[FIRST][0] }];
+  await start({ name: "Next" }); await tick(c);
+  assert.equal(H.runs.at(-1)[1].name, "Next");
+});
+
+test("closed before it took its brief: the task stays in the queue with the reason, and start now begins it anew", async (c) => {
+  await openedAndHeld(c);
+  H.spaces[0].tabs.pop(); H.shared[FIRST] = H.shared[FIRST].map((entry) => ({ ...entry, lost: "closed" }));
+  for (let i = 0; i < 3; i += 1) await tick(c);
+  assert.equal(H.shared[START_QUEUE].worlds.fw.rows[0].failed.key, "queue.failed.closed");
+  assert.match(news().at(-1), /closed before it took its brief/);
+  assert.deepEqual(H.shared[FIRST], []);
+  postQueueAct("now", v.queue.items[0].id); await tick(c); await tick(c);
+  assert.equal(H.runs.length, 2);
+});
+
+test("Herdr closed before the brief was taken and the tab is gone after it: the task is not lost", async (c) => {
+  await openedAndHeld(c);
+  H.spaces[0].tabs.pop(); H.shared[FIRST] = []; H.shared[PENDING] = [];
+  await openView();
+  for (let i = 0; i < 9; i += 1) await tick(c);
+  assert.deepEqual(v.queue.items.map((item) => [item.name, item.phase, item.args.brief]), [["Signs in", "failed", "Brief of Signs in"]]);
+  assert.equal(H.runs.length, 1);
+});
+
+test("a tab that is only not listed yet after a restart does not count as closed", async (c) => {
+  await openedAndHeld(c);
+  H.shared[FIRST] = H.shared[FIRST].map((entry) => ({ ...entry, lost: "closed" }));
+  await openView();
+  for (let i = 0; i < 9; i += 1) await tick(c);
+  assert.deepEqual([v.queue.items[0].phase, H.shared[FIRST][0].lost], ["opened", undefined]);
+});
+
+test("nobody can say whether the brief arrived: the one who asked is told to look, and nothing is started again", async (c) => {
+  freeThePlace(); await start({ name: "Unsure" });
+  H.shared[FIRST] = H.shared[FIRST].map((entry) => ({ ...entry, lost: "unsure" }));
+  for (let i = 0; i < 5; i += 1) await tick(c);
+  assert.match(news()[0], /could not confirm that "Unsure" at a-new1 got its brief/);
+  assert.deepEqual([H.runs.length, v.queue.items], [1, []]);
+});
+
+test("the queue's files are for the owner only, also those written before", async () => {
+  const folder = join(home, "data", "patchbay");
+  for (const file of ["start-queue.json", "start-queue.json.tmp", "start-queue.json.bad"]) writeFileSync(join(folder, file), file.endsWith("json") ? '{"version":1,"items":[]}' : "x", { mode: 0o644 });
+  chmodSync(folder, 0o755);
+  await openView();
+  await start({ name: "Private" });
+  const modeOf = (path) => (statSync(path).mode & 0o777).toString(8);
+  assert.equal(modeOf(folder), "700");
+  for (const file of readdirSync(folder).filter((name) => name.startsWith("start-queue"))) assert.equal(modeOf(join(folder, file)), "600", file);
+});
+
+test("a spoiled record or file loses nothing silently: the rest goes on, the owner is told where the copy is", async (c) => {
+  await start({ name: "Good" });
+  const doc = onDisk();
+  writeFileSync(QUEUE_FILE(), JSON.stringify({ ...doc, items: [{ ...doc.items[0], id: "bad", parent: {}, args: { brief: 7 } }, ...doc.items] }));
+  await openView(); freeThePlace(); await tick(c); await tick(c);
+  assert.deepEqual([H.runs.length, H.notified.length], [1, 1]);
+  assert.match(H.notified[0].body, /start-queue\.json\.bad/);
+  assert.match(readFileSync(`${QUEUE_FILE()}.bad`, "utf8"), /"bad"/);
+  writeFileSync(QUEUE_FILE(), "{broken");
+  await openView();
+  assert.equal(H.notified.length, 2);
+});
+
+test("the records of a world that was removed go after a while, and not when no world is known", async (c) => {
+  await start({ name: "Orphan" });
+  v.config = { ...config(), worlds: [] };
+  for (let i = 0; i < 5; i += 1) await tick(c, 300000);
+  assert.equal(v.queue.items.length, 1);
+  v.config = { ...config(), worlds: [{ ...CFG.worlds[0], id: "other" }] };
+  await tick(c, 300000); assert.equal(v.queue.items.length, 1);
+  for (let i = 0; i < 4; i += 1) await tick(c, 300000);
+  assert.deepEqual(v.queue.items, []);
+});
+
+test("many starts at once: the answer says that others are starting, not that there is no place", async () => {
+  v.config = config({ limit: 20 }); freeThePlace();
+  for (let i = 1; i <= 7; i += 1) await start({ name: `N${i}` });
+  assert.match(lastAnswer().text, /"N7" is 1st in the queue.*6 others are just being started/);
+  assert.doesNotMatch(lastAnswer().text, /no free place/);
+});
+
+test("the one who asked takes its own waiting task back with a command; another's only the coordinator does", async (c) => {
+  await start({ name: "Mine" });
+  await start({ name: "Mine", cancel: true }, { terminal: "t9" });
+  assert.match(lastAnswer().error, /asked for by another session/);
+  await start({ name: "Mine", brief: undefined, cancel: true });
+  assert.match(lastAnswer().text, /"Mine" is out of the queue and was not started/);
+  await start({ name: "Mine", cancel: true });
+  assert.match(lastAnswer().error, /No "Mine" waits in the queue/);
+  await start({ name: "Child" }, { terminal: "t9" });
+  await start({ name: "Child", cancel: true });
+  H.agents.push({ address: "t9", status: "idle" }); live = [COORD, { ...BUSY, state: "idle" }];
+  await tick(c); await tick(c);
+  assert.match(news()[0], /The coordinator took "Child" out of the queue/);
+  assert.equal(H.runs.length, 0);
 });

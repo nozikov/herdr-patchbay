@@ -9,6 +9,7 @@ import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
+import { askerNow } from "../lib/start-queue.js";
 import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
@@ -144,7 +145,7 @@ function placeOfEntry(entry, cards) {
     return { card, target: isLive(card) ? card : null };
   }
   if (entry.ask || entry.blockOf) return { card: null, target: coordinatorFor(cards, entry.worldId) };
-  const card = entry.queued ? { startedFrom: entry.parentId } : (cards ?? []).find((item) => item.id === entry.cardId);
+  const card = entry.queued ? { startedFrom: askerNow(cards, entry.parent)?.id } : (cards ?? []).find((item) => item.id === entry.cardId);
   return { card, target: reportTarget(cards, card, entry.worldId) };
 }
 
@@ -196,7 +197,7 @@ function queuedText(to, { held, working }) {
 
 export const agentReportMethods = {
   initReports() {
-    this.reportsWaiting = (shared(REPORTS_WAITING) ?? []).map((entry) => ({ ...entry, until: Date.now() + REPORT_KEEP_MS }));
+    this.reportsWaiting = (shared(REPORTS_WAITING) ?? []).map((entry) => ({ ...entry, ...(entry.wake?.item ? { wake: { ...entry.wake, at: Date.now() } } : {}), until: Date.now() + REPORT_KEEP_MS }));
     this.reportsKept = [...this.reportsWaiting];
     this.reportsSending = new Map();
     this.answersGone = new Map();

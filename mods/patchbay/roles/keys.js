@@ -97,13 +97,12 @@ const sideActsStamp = () => {
   return Array.isArray(acts) ? `${acts.length}:${acts.at(-1)?.at ?? ""}` : "";
 };
 const viewSign = (view) => (view.unsaved.size ? ALWAYS : `${focused()?.tab ?? ""}|${shared(VIEW_ACT)?.at ?? ""}`);
-const narrowSign = () => `${shared(WINDOW_WIDTH)?.at ?? ""}`;
 const sideBusy = (view) => Boolean(view.sideStarting?.size || view.sideEdits?.length);
 const sideSign = (view) => (sideBusy(view) ? ALWAYS : `${focused()?.tab ?? ""}|${sideActsStamp()}`);
 
 const keysPulse = pulse("keys", [
   { name: "view", step: (view) => view.viewTick(), sign: viewSign },
-  { name: "narrow", step: (view) => view.narrowTick(), sign: narrowSign },
+  { name: "narrow", step: (view) => view.narrowTick() },
   { name: "new request", step: (view) => newRequest(view) },
   { name: "settings request", step: (view) => view.settingsRequestTick() },
   { name: "tasks request", step: (view) => view.tasksRequestTick() },

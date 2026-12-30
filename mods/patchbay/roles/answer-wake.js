@@ -7,6 +7,7 @@ import { screenOf } from "../io.js";
 import { agents } from "./now.js";
 import { placedTerminals } from "./placed.js";
 import { PENDING } from "./shared.js";
+import { canTell } from "./queue-lease.js";
 import { postAct } from "./session-acts.js";
 
 export const WAKE_KEEP_MS = 120000;
@@ -27,7 +28,7 @@ export function statusOf(target) {
   return status === "working" && target.rests ? "done" : status;
 }
 
-const isOpening = (card) => (shared(PENDING) ?? []).some((entry) => entry?.parkedFrom === card.id);
+export const isOpening = (card) => (shared(PENDING) ?? []).some((entry) => entry?.parkedFrom === card.id);
 
 export function holdAnswer(entry) {
   Object.assign(entry, { until: Date.now() + ANSWER_TRY_MS, wokenAt: undefined, noRoomSince: undefined, wakeAskedAt: undefined, upBy: undefined, silentAt: undefined });
@@ -81,6 +82,7 @@ function takePlace(view, entry, cards, now) {
     entry.noRoomSince ??= now;
     return false;
   }
+  if (!canTell(view)) return false;
   Object.assign(entry, { wokenAt: now, until: now + WAKE_KEEP_MS, noRoomSince: undefined });
   return true;
 }
@@ -89,7 +91,7 @@ export function wakeFor(view, entry, { card, cards }) {
   const now = Date.now();
   if (!entry.wokenAt) waitInTurn(view, entry, card, now);
   if (isTooSoon(view, entry, now) || isOpening(card)) return;
-  if (!entry.wokenAt && !takePlace(view, entry, cards, now)) return;
+  if (entry.wokenAt ? !canTell(view) : !takePlace(view, entry, cards, now)) return;
   for (const other of view.reportsWaiting) if (other.wokenAt && other.to && isOf(other.to, card)) other.wakeAskedAt = now;
   view.wokeAt = now;
   postAct("wake", card.id);

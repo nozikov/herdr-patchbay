@@ -76,6 +76,7 @@ beforeEach(async () => {
       { address: "t12", pid: 50, state: "live" }],
     spaces: [{ id: "sp1", name: "backend", tabs: [{ id: "old" }] }] });
   H.exec = async (command, args) => {
+    if (command === "chmod") return { code: 0, stdout: "", stderr: "" };
     if (command === "mv") return { code: 0, ...await execFileP(command, args, { encoding: "utf8" }) };
     if (command === "ps") return { code: 0, stdout: "123 100\n100 40\n40 30\n30 1\n", stderr: "" };
     if (command === "git") return typeof gitResult === "function" ? gitResult(args) : gitResult;
@@ -260,10 +261,10 @@ test("a coordinator's session whose brief cannot be delivered is not copied to t
   v.config = { ...CFG, language: "en" };
   v.deliverFirst({ write_to_clipboard: (text) => copied.push(text) });
   assert.deepEqual(copied, []);
-  assert.deepEqual(H.shared[FIRST], []);
+  assert.deepEqual(H.shared[FIRST].map((entry) => [entry.text, Boolean(entry.heldAt)]), [["Private brief", true]]);
   assert.equal(H.notified.length, 1);
-  assert.equal(H.notified[0].title, 'The first message for "Build API" was not delivered');
-  assert.equal(H.notified[0].body, undefined);
+  assert.match(H.notified[0].title, /Build API.*has not taken its task yet/);
+  assert.doesNotMatch(H.notified[0].body, /Private/);
 });
 
 test("without the new terminal in five seconds the answer still names the session", async () => {

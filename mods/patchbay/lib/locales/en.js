@@ -6,7 +6,8 @@ const COORDINATOR = "Coordinator";
 
 export default {
   "first.failed": "The first message was not delivered",
-  "first.failed.started": "The first message for \"{name}\" was not delivered",
+  "first.held": "“{name}” has not taken its task yet",
+  "first.held.body": "The agent may be asking for a sign-in or for trust in the folder: answer it in its terminal. The task goes by itself once it is ready.",
   "first.unsure": "Not known whether the first message arrived",
   "first.unsure.body": "Look in the agent's terminal. If the message is not there, paste it: the text is on the clipboard.",
   "first.unsure.started": "Not known whether the first message for \"{name}\" arrived",
@@ -118,6 +119,9 @@ export default {
   "queue.failed.folder": "Its folder is gone",
   "queue.failed.unsure": "Woken, but whether the message arrived is not known",
   "queue.failed.wake": "Could not be woken",
+  "queue.failed.closed": "Closed before it took its task",
+  "queue.spoiled": "The queue of starts could not be read whole",
+  "queue.spoiled.body": "Some records are spoiled. A copy is kept: {path}",
   "queue.ahead": "Ahead: {names}",
   "queue.ahead.one": "“{name}”",
   "queue.ahead.answer": "your answer for “{name}”",
