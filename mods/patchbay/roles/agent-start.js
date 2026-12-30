@@ -12,6 +12,7 @@ import { readTasks, writeAnswer } from "../io.js";
 import { SESSIONS_BOARD } from "./shared.js";
 import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
 import { takenPlaces } from "./answer-wake.js";
+import { planOf } from "./queue-start.js";
 import { isRunning, startsNow } from "./start-queue.js";
 
 const nonempty = (value) => typeof value === "string" && value.trim();
@@ -82,7 +83,17 @@ async function lineUp(view, request, asked, cx) {
   const item = itemOf(view.queue, id);
   if (!item || !isWaiting(item) || isRunning(view, id)) return null;
   if (item.ask) await view.setQueueItem(id, { ask: null });
-  return { ok: true, text: queuedText(item, { place: placeOf(view, item), taken: takenPlaces(view, request.cards, request.worldId) }) };
+  cx.spawn(() => answerInLine(view, request, id, asked.name));
+  return null;
+}
+
+async function answerInLine(view, request, id, name) {
+  const { error } = await planOf(view, itemOf(view.queue, id)).catch(() => ({}));
+  const item = itemOf(view.queue, id), isStill = Boolean(item) && isWaiting(item) && !isRunning(view, id);
+  if (error && isStill && await view.dropQueueItem(id)) { await writeAnswer(name, refused(error.text)); return; }
+  if (!item) return;
+  const text = isStill ? queuedText(item, { place: placeOf(view, item), taken: takenPlaces(view, request.cards, request.worldId) }) : alreadyStarting(item);
+  await writeAnswer(name, { ok: true, text });
 }
 
 export const agentStartMethods = {

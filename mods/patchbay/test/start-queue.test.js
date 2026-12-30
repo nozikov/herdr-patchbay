@@ -10,6 +10,7 @@ import { boardCards } from "../lib/parked.js";
 import { FIRST } from "../lib/first-message.js";
 import { RAISE_EVERY_MS, effectiveLevel, waitingIn } from "../lib/start-queue.js";
 const { PENDING, SESSIONS_BOARD, SESSION_ACTS, START_QUEUE } = await import("../roles/shared.js");
+const { sentAgain } = await import("../lib/coordinator-texts.js");
 const { queueLines } = await import("../lib/queue-lines.js");
 const { postQueueAct } = await import("../roles/start-queue.js");
 const { default: Patchbay } = await import("../main.js");
@@ -258,6 +259,33 @@ for (const project of ["api", "site"]) {
   }
 }
 
+test("a command that still waits after the restart gets its answer, and no message besides", async (c) => {
+  freeThePlace(); cut = { left: 6, after: false };
+  await start({ name: "Asked" }); pass(c, 1000);
+  assert.deepEqual([onDisk().items[0].phase, answers().length], ["opening", 0]);
+  cut = null;
+  await openView();
+  for (let i = 0; i < 6; i += 1) await tick(c);
+  assert.match(lastAnswer().text, /"Asked" .*is started at/);
+  assert.deepEqual([H.runs.length, news()], [1, []]);
+});
+
+test("a session whose tab came back without its name after the restart is known by its terminal and is not opened again", async (c) => {
+  await start({ name: "Nameless" }); freeThePlace(); cut = { left: 5, after: false };
+  H.onRun = (command, args) => {
+    if (command === "tab.rename") { Object.assign(H.spaces[0].tabs.find((tab) => tab.id === args.id), { name: args.name, named: true }); return; }
+    H.spaces[0].tabs.push({ id: "bare", name: "1", named: false });
+    H.terminals.push({ address: "t20", state: "live", created_ms: clock, cwd: args.folder, argv: ["zsh", "-lic", ...args.argv], labels: { "herdr.tab": "bare", "herdr.space": "sp1" } });
+  };
+  await tick(c); await tick(c, 1000);
+  assert.equal(onDisk().items[0].phase, "opening");
+  cut = null; H.shared[FIRST] = []; H.shared[PENDING] = [];
+  await openView();
+  for (let i = 0; i < 9; i += 1) await tick(c);
+  assert.deepEqual(H.runs.map(([command]) => command), ["tab.new", "tab.rename"]);
+  assert.deepEqual([H.shared[PENDING].map((entry) => [entry.name, entry.tab]), H.shared[FIRST].map((entry) => entry.tab)], [[["Nameless", "bare"]], ["bare"]]);
+});
+
 test("patchbay-state shows the line: place, importance, the raise, the owner's answer first, the failed one with its reason", () => {
   const now = 10 * 3600000, row = (over) => ({ kind: "start", projectId: "api", priority: "medium", at: now - 600000, task: null, from: "Coordinator", ...over });
   const queue = { rows: [row({ kind: "answer", name: "Talk", from: undefined }), row({ name: "Screen", priority: "high", task: "AB-7" }), row({ name: "Old", projectId: "site", priority: "low", raised: "medium", at: now - 3 * 3600000 }),
@@ -272,4 +300,31 @@ test("patchbay-state shows the line: place, importance, the raise, the owner's a
   assert.deepEqual(queueLines(queue, { projectId: "site", now }).slice(1).length, 1, "the place stays that of the whole line");
   assert.equal(queueLines(null, { now }), null);
   assert.match(queueLines(undefined, { now })[0], /not read yet/);
+});
+
+test("a session closed right after it opened gives its place to the next one at once", async (c) => {
+  freeThePlace();
+  await start({ name: "Short" }); await start({ name: "Next" });
+  assert.deepEqual([H.runs.length, names()], [1, ["Next"]]);
+  H.spaces[0].tabs.pop(); H.shared[FIRST] = [];
+  await tick(c); await tick(c);
+  assert.deepEqual(H.runs.map(([, args]) => args.name), ["Short", "Next"]);
+});
+
+test("news that had to be sent again is told, not kept for ever", async (c) => {
+  await start({ name: "Out" });
+  postQueueAct("remove", v.queue.items[0].id);
+  await tick(c, 100);
+  const [entry] = v.reportsWaiting.filter((x) => x.queued);
+  await v.queueTold({ ...entry, text: sentAgain(entry.text) });
+  assert.equal(v.queue.items.some((item) => item.news), false);
+});
+
+test("what cannot start at all is refused at once and does not stay in the line", async () => {
+  await start({ name: "\u0414\u043e\u043c", project: "site" });
+  assert.match(lastAnswer().error, /Latin letters/);
+  live = [COORD, BUSY, { ...BUSY, id: "p1", name: "Held", address: "t8", task: "AB-9", parked: { at: 1, reason: "Wait" } }]; board();
+  await start({ name: "Same task", task: "AB-9" });
+  assert.match(lastAnswer().error, /blocked/i);
+  assert.deepEqual(names(), []);
 });
