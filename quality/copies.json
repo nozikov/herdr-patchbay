@@ -1175,5 +1175,19 @@
       "mods/patchbay-disk/lib.js"
     ],
     "note": "A mod shipped on its own follows Herdr's theme while no \"patchbay.ui\" is published; the palettes sit in its FALLBACK."
+  },
+  {
+    "id": "shell-words",
+    "original": "mods/patchbay-chat/restart.js",
+    "names": ["SHELLS", "POSIX_QUOTING_SHELLS", "programName", "isShell", "lines", "shellQuiet"],
+    "copies": ["mods/patchbay/lib/shell-line.js"],
+    "note": "Which programs are shells and when a shell waits for a line: the chat restarts an agent for a new model, the sidebar for a new version, both in the same terminal."
+  },
+  {
+    "id": "shell-quote",
+    "original": "mods/patchbay-chat/agent.js",
+    "names": ["shellQuote"],
+    "copies": ["mods/patchbay/lib/shell-line.js"],
+    "note": "One word of a command typed into a POSIX shell."
   }
 ]

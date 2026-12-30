@@ -9,7 +9,7 @@ import { takeRestart, readsBox } from "../restart.js";
 import { cutShort } from "../arrival.js";
 import { terminalNow, argvInFront } from "./foreground.js";
 import { sendOut, nothingTypedNow } from "./type-out.js";
-import { slateHolds, tellWrote, keepTalkFor } from "./slate-watch.js";
+import { slateHolds, updatingTo, tellWrote, keepTalkFor } from "./slate-watch.js";
 import { DEBUG, SENDREQ, VIEW_ACT, RESTARTREQ, restarting, stopHeld, stopMarked, stopMarks } from "./shared.js";
 import { standsAlone } from "../alone.js";
 
@@ -78,7 +78,8 @@ export const sendMethods = {
   },
 
   send({ text, files }, cx, outside = false) {
-    const what = decide({ text, files, status: this.busy(), ready: Boolean(this.addr) && this.phase === "ready" });
+    const status = updatingTo(this.addr) === null ? this.busy() : "working";
+    const what = decide({ text, files, status, ready: Boolean(this.addr) && this.phase === "ready" });
     if (what === "none" || (what === "hold" && !outside)) return what;
     const msg = this.stampBranch(newMessage(this.addr, this.machine, this.kind, text, files));
     tellWrote(msg.addr);

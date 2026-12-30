@@ -38,7 +38,7 @@ async function movedOn(view, s, a) {
   return true;
 }
 
-async function factsOf(view, s, processes) {
+export async function factsOf(view, s, processes) {
   const a = view.live.find((x) => x.id === s.id);
   const folder = resumeFolder(s.agent, view.logs.get(s.id)?.path, [s.cwd, a.cwd, a.dir]);
   const [there, draft, screen, list, moved, process] = await Promise.all([folder ? folderExists(folder) : false, hasChatDraft(s.id), screenOf(s.address),
@@ -49,7 +49,7 @@ async function factsOf(view, s, processes) {
     tabName: mustBeSure(s.agent) ? ownTabName(s) : undefined };
 }
 
-async function stored(view, cx) {
+export async function stored(view, cx) {
   await view.flush();
   for (let waited = 0; (view.saving || view.dirty) && waited < SAVE_WAIT_MS; waited += SAVE_POLL_MS) await cx.sleep(SAVE_POLL_MS);
   return !view.saving && !view.dirty;

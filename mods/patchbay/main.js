@@ -65,6 +65,7 @@ import { queueWakeMethods } from "./roles/queue-wake.js";
 import { sessionActsMethods } from "./roles/session-acts.js";
 import { parkedResumeMethods } from "./roles/parked-resume.js";
 import { sleepMethods } from "./roles/sleep.js";
+import { updateMethods } from "./roles/update.js";
 import { stoppedMethods } from "./roles/stopped.js";
 import { renameDragMethods } from "./roles/rename-drag.js";
 import { sidebarRenderMethods } from "./roles/sidebar-render.js";
@@ -106,6 +107,6 @@ mixIn(Patchbay, commonMethods, menuCopyMethods, brandMethods, startMethods, fini
   tasksWindowMethods, newWindowMethods, newCreateMethods, newProjectMethods, settingsMethods, ideasWindowMethods, ideasInboxMethods, historyWindowMethods, findMethods,
   gitStartMethods, gitWindowMethods, keysMethods, visitsMethods, keysOpenMethods, historyStartMethods, tasksRefreshMethods, tasksEpicMethods, tasksAddMethods, tasksRenameMethods, tasksPaneMethods, tasksSessionsMethods, viewMethods, narrowMethods, sideMethods, sideTickMethods,
   logMethods, logReadMethods, firstMethods, liveMethods, sidebarInitMethods, sidebarStartMethods, recordMethods, launchMethods,
-  sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, leadMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, startQueueMethods, queueStartMethods, queueFollowMethods, queueWakeMethods, sleepMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);
+  sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, leadMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, startQueueMethods, queueStartMethods, queueFollowMethods, queueWakeMethods, sleepMethods, updateMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);
 
 export default stillView(Patchbay);

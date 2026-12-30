@@ -9,5 +9,6 @@ export default {
   "when.today": "сегодня {time}",
   "when.yesterday": "вчера {time}",
   "when.date": "{date} {time}",
+  "retry": "Повторить",
   "show": "Показать",
 };

@@ -63,8 +63,8 @@ export const sidebarHost = (tk, model, ui = {}, lang = LANG) => sidebarRoot(tk)
 
 export const { sessionMenuView, moveMenuView } = await imp("ui/menu.js");
 export const { MENU, moveRows, menuHeight, rowsHeight } = await imp("lib/menu.js");
-export const menuScene = (name, items, hoveredItem, moreSceneFields = {}) => both(name, { width: MENU.width, height: menuHeight(items, tokens(false).size.row) },
-  (tk) => ({ ...moreSceneFields, build: () => sessionMenuView({ handle: null, items, at: hoveredItem }, tk, LANG, handlers()) }));
+export const menuScene = (name, items, hoveredItem, moreSceneFields = {}, ui = {}) => both(name, { width: MENU.width, height: menuHeight(items, tokens(false).size.row) },
+  (tk) => ({ ...moreSceneFields, build: () => sessionMenuView({ handle: null, items, at: hoveredItem, ...ui }, tk, LANG, handlers()) }));
 
 export const { tabsUi, tabsShare, tabPlaces } = await imp("lib/tabs.js");
 export const publishedUi = (tk, dark, config = null, lang = LANG) => tabsUi(tk, dark, lang, config);

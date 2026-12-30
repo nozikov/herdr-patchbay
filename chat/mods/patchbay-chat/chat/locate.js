@@ -6,6 +6,7 @@ import { sessionOfPath } from "../queue.js";
 import * as slash from "../slash.js";
 import * as agent from "../agent.js";
 import { SESSIONS, restarting } from "./shared.js";
+import { isAway } from "./slate-watch.js";
 import { sidePath, searchesForks } from "./side-locate.js";
 
 export const STALE = Symbol("stale");
@@ -29,7 +30,7 @@ async function liveTerminal(chat, addr, cx) {
   if (ended || unknown || restarting.has(addr)) return null;
   const kind = kindOf(terminal.status?.app, programName(terminal));
   if (kind) return { t: terminal, kind };
-  if (!chat.mayBeStarting()) chat.set("unsupported", cx);
+  if (!chat.mayBeStarting() && !isAway(addr)) chat.set("unsupported", cx);
   return null;
 }
 

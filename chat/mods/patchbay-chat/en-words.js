@@ -172,6 +172,8 @@ export const EN_WORDS = Object.freeze({
   "editQueued": "Edit",
   "context": "Context {pct}%",
   "cleanSlate": "Start a clean slate",
+  "update.new": "{to} is installed, this is {from}",
+  "update.now": "Update now",
   "new": "New",
   "wrap": "Wrap lines",
   "scroll": "Scroll",

@@ -4,6 +4,7 @@ import { resetSection } from "../lib/settings.js";
 import { editConfig } from "../lib/json-edit.js";
 import { launchView, fitPick } from "../lib/launch.js";
 import { CHAT_AGENTS } from "../lib/view.js";
+import { updatesAlone } from "../lib/update-rules.js";
 import { contextKnown } from "../lib/clean-slate-auto.js";
 import { segmented, toggle, settingRow, sectionHeading, sectionNote } from "./controls.js";
 import { agentOptions, pickList } from "./settings-pick.js";
@@ -70,12 +71,12 @@ function mayRows(v) {
 
 function talkRows(v) {
   const { t, tk, co } = v;
-  if (!contextKnown(co.agent)) return [];
-  return [
-    sectionHeading(t("settings.co.talk"), tk),
-    settingRow(t("settings.co.autoCleanSlate"), t("settings.co.autoCleanSlate.sub"),
-      toggle("pb-co-clean", co.autoCleanSlate, v.save("autoCleanSlate"), tk), tk, "settings.co.autoCleanSlate"),
-  ];
+  const cleanSlate = settingRow(t("settings.co.autoCleanSlate"), t("settings.co.autoCleanSlate.sub"),
+    toggle("pb-co-clean", co.autoCleanSlate, v.save("autoCleanSlate"), tk), tk, "settings.co.autoCleanSlate");
+  const update = settingRow(t("settings.co.autoUpdate"), t("settings.co.autoUpdate.sub"),
+    toggle("pb-co-update", co.autoUpdate, v.save("autoUpdate"), tk), tk, "settings.co.autoUpdate");
+  const rows = [contextKnown(co.agent) && cleanSlate, updatesAlone(co.agent) && update].filter(Boolean);
+  return rows.length ? [sectionHeading(t("settings.co.talk"), tk), ...rows] : [];
 }
 
 export const coordinator = {

@@ -744,6 +744,52 @@ error), and whether the conversation was cleared. Nothing of the conversation's 
 run that ends without a word (a reload, a script Herdr stopped) stays there with its last step and no `endedAt`. Such a
 run also never lets go of its place in `cleanSlates`; an entry past its `until` is dropped (`dropLostSlates`).
 
+### Moving to a new version of the agent
+
+An agent's program goes on running the version it was started with. Patchbay never updates the programs; it sees that
+another version is installed and closes and opens the conversation again (`roles/update.js`; pure parts in
+`lib/update-rules.js`, `lib/update-left.js`, `lib/cli-version.js`).
+
+**Which version runs** (`io/cli-version.js`). One `sh` script for all asked processes finds the running program (`lsof -d txt`
+or `/proc/<pid>/exe`; for node programs the script of the command line) and what is installed in its place:
+- a folder of versions (Claude): the running version is in the path, the installed one is where the link in
+  `~/.local/bin` leads;
+- an npm package (Codex, OpenCode, Pi): the nearest `package.json` above; npm moves a running package aside to
+  `.name-XXXXXXXX`, which is read as the package's own place;
+- one replaced file (Antigravity): `--version` of the installed file, asked once per change of the file.
+
+A program replaced in its place no longer says what it was. `data/patchbay/cli-versions.json` keeps for each place the last 20
+versions and when each came; the running version is the one that stood there when the process started. Started before
+anything was known, it stays unknown, and unknown means nothing is done. Coordinators are asked on the timer of the
+sleep pass (every 10 min), an ordinary session only when its menu opens (at most 1.5 s, then without the item).
+
+**When.** By itself only a coordinator (`aloneRefusal`), with `coordinator.autoUpdate` on (the default), an hour of quiet
+(`UPDATE_QUIET_MS`, by `lastTouched`), not on the screen, a day since the last try (`updatedAt` in the record), one a pass.
+Asked for («Update now» in the menu or under the chat field), any session of this computer, without the hour, the day and
+the screen. Both ways need: no turn, question or permission request, block, subagent or background command, draft in the
+chat or words in the terminal's box, clean slate, report on its way, second copy, and a folder and a shell to come back
+to. What cannot be read counts as a no: so Pi, whose box Patchbay cannot read, never moves, and says why. The standing
+questions of `patchbay-ask` do not hold it: they are Patchbay's own and stay.
+
+**How** (`roles/update-run.js`, `roles/update-steps.js`). It is sleep and wake in one terminal: the same checks (`factsOf`), the same
+flags read off the running agent (`launchFlagsOf`), the same record of a sleeping session, saved before anything is
+closed, and the same command as a wake (`resumePlan`). Only the tab stays. Closing it would close the space of a
+coordinator alone in it, and a new address would lose its place, the chat's queue and the reports on their way.
+- The role is written anew (`refreshRole`), then a last look at the process, the box and the state.
+- `TERM` to the agent's process; within 15 s its shell must be in front (a terminal without a shell behind the agent is refused).
+- `cd <folder> && <command>` is typed at the prompt; within a minute the agent must answer or show its box, with the
+  same conversation.
+
+Meanwhile the slate of the address has the phase `update` (`{ id, to }` more than a clean slate's) and `patchbay.chat.restarting`
+names the terminal: the chat queues what the owner writes and keeps the conversation on the screen, reports, answers and
+wakes wait (`heldByCleanSlate`, `isMoving`), and `parkResume` opens no second copy. All of it ends by itself after
+`UPDATE_HOLD_MS` (3 min), so a script Herdr stopped holds nothing.
+
+**When it does not open.** The session is asleep, with `updateLeft.failed` in its record: the row says so and has «Try
+again», as do the notice and the menu; opening the row does the same. The try goes to the same terminal while its shell is in
+front, otherwise it is an ordinary wake. Nothing repeats by itself. An agent that does not close stays as it was. A move
+cut short by a reload counts as not opened once its three minutes are over and the conversation is not alive.
+
 ### Session rows, new session now, and the keys copy
 
 `jump.js` builds the live-session rows (`jumpRows`: every live session with a tab, of every world, the waiting first;

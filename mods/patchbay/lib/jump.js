@@ -61,7 +61,7 @@ export function newNowArgs(config, session, focused, programs) {
   return out;
 }
 
-export function sessionRows(sessions, live, config) {
+export function sessionRows(sessions, live, config, updates = new Map()) {
   const project = new Map((sessions ?? []).map((s) => [s.id, s.projectId ?? null]));
   const view = new Map((sessions ?? []).map((s) => [s.id, s.view === "chat" || s.view === "terminal" ? s.view : null]));
   const current = [...(live ?? [])].reverse();
@@ -81,7 +81,8 @@ export function sessionRows(sessions, live, config) {
     .map((r) => ({ ...r, address: address.get(r.id) ?? null, cwd: cwd.get(r.id) ?? null, dir: dir.get(r.id) ?? null, projectId: project.get(r.id) ?? null, view: view.get(r.id) ?? null,
       agent: agent.get(r.id) ?? null, ...(review.has(r.id) ? { review: review.get(r.id) } : {}),
       ...(asks.has(r.id) ? { line: asks.get(r.id) } : {}), ...(parked.has(r.id) ? { parked: parked.get(r.id) } : {}),
-      ...(noTask.has(r.id) ? { noTask: true } : {}), ...(cleanSlate.has(r.id) ? { cleanSlate: true } : {}), ...(leads.has(r.id) ? { coordinates: leads.get(r.id) } : {}) }));
+      ...(noTask.has(r.id) ? { noTask: true } : {}), ...(cleanSlate.has(r.id) ? { cleanSlate: true } : {}), ...(leads.has(r.id) ? { coordinates: leads.get(r.id) } : {}),
+      ...(updates.has(r.id) ? { update: updates.get(r.id) } : {}) }));
 }
 
 export const STALE_MS = 10000;

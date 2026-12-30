@@ -16,6 +16,7 @@ export const CMD = "patchbay.cmd";
 export const ROWS = "patchbay.sessions";
 export const SESSIONS_BOARD = "patchbay.sessions.board";
 export const SLATES = "patchbay.slates";
+export const CHAT_RESTARTS = "patchbay.chat.restarting";
 export const CHAT_WROTE = "patchbay.chat.wrote";
 export const CHAT_PREFS = "patchbay.chat.prefs";
 export const REPORTS_WAITING = "patchbay.reports.waiting";

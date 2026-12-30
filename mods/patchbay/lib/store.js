@@ -2,6 +2,7 @@ import { isDayKey } from "./status-days.js";
 import { isLevel } from "./priority.js";
 import { formerIn, isObj, num, starOf, withRecord } from "./record-base.js";
 import { normAsleep, isAsleepRecord, forgetSleep } from "./asleep-store.js";
+import { normUpdate } from "./update-left.js";
 import { normParked, withoutPark, isParkedRecord } from "./parked-store.js";
 
 const POSITIONS = ["tab", "background", "asleep"];
@@ -49,6 +50,7 @@ function normRecord(r) {
   if (formerIn(r.formerIds).length) out.formerIds = formerIn(r.formerIds);
   normParked(r, out);
   normAsleep(r, out);
+  normUpdate(r, out);
   return out;
 }
 

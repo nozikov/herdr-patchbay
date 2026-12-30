@@ -26,7 +26,7 @@ const TABLE = {
   chat: ["settings.chat.defaultView", "settings.chat.defaultAgent", "settings.chat.model", "settings.chat.effort", "settings.chat.browsers", "settings.chat.quick"],
   coordinator: [
     "settings.co.agent", "settings.co.model", "settings.co.effort", "settings.co.view",
-    "settings.co.autoCleanSlate", "settings.co.typeInto",
+    "settings.co.autoCleanSlate", "settings.co.autoUpdate", "settings.co.typeInto",
   ],
   starts: ["settings.st.on", "settings.st.limit", "settings.st.agent", "settings.st.perm"],
   shortcuts: [...SHORTCUT_IDS.map((id) => `settings.keys.${id}`), "settings.keys.change.row"],

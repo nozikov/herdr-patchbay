@@ -4,7 +4,8 @@ import { sinceCut } from "../side-cut.js";
 import { pickAgent, chatShown, chatSelected, sideShown, sideBranch, sideAddrs, listOnly } from "../showing.js";
 import { adapterFor, kindOf, programName } from "../agents/index.js";
 import { PX, SIDE_PX } from "../ui/look.js";
-import { SIDE, SIDE_SENT, PREFS, VIEW_SHOWN, restarting, branchKey } from "./shared.js";
+import { SIDE, SIDE_SENT, PREFS, VIEW_SHOWN, branchKey } from "./shared.js";
+import { isAway } from "./slate-watch.js";
 
 const OF_THE_ROWS = ["opened", "results", "unfolded", "workOpen", "natural"];
 
@@ -120,7 +121,7 @@ export const targetMethods = {
   },
 
   retargetNow() {
-    if (restarting.has(this.addr)) return false;
+    if (isAway(this.addr)) return false;
     const w = this.target();
     if (!this.side) { if (w !== this.addr) this.follow_to(w); return true; }
     this.branchAt = shared(SIDE)?.at ?? null;
@@ -130,7 +131,7 @@ export const targetMethods = {
 
   retarget(cx) {
     if (this.side) { this.retargetSideSoon(cx); return; }
-    const other = this.target() !== this.addr && !restarting.has(this.addr);
+    const other = this.target() !== this.addr && !isAway(this.addr);
     if (other) this.retargetNow();
     this.waitForAgent(cx);
     const back = this.backFromTerminal() || this.noAgentNews;
@@ -142,7 +143,7 @@ export const targetMethods = {
   retargetSideSoon(cx) {
     const want = this.target();
     const moved = want !== undefined && branchKey(want) !== branchKey(this.branch);
-    if (!moved || this.retargeting || restarting.has(this.addr)) return;
+    if (!moved || this.retargeting || isAway(this.addr)) return;
     this.retargeting = true;
     cx.timer.after(0, (cx) => { this.retargeting = false; this.retargetNow(); cx.notify(); });
   },

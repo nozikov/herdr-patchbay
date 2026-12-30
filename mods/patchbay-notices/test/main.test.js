@@ -147,3 +147,14 @@ test("one question of a session is told once, however many turns end while it is
   asks("fw/q2/9"); ended();
   assert.deepEqual(list(), [["waiting", 1]]);
 });
+
+test("a session that did not open offers Try again under the words; a press runs its command", () => {
+  host({ agents: [] });
+  copy({ title: "Coordinator did not open", body: "The conversation is safe", level: "error", action: { name: "patchbay.update-retry" } });
+  state.props = { view: "stack", overlay: state.shared[LIVE].stack };
+  const v = Object.create(Notices.prototype);
+  v.init(null, { timer: { every() {} } });
+  assert.match(JSON.stringify(tree(v.render()), (_key, part) => (typeof part === "function" ? undefined : part)), /Try again/);
+  v.stackHandlers().go(state.shared[LIVE].list[0]);
+  assert.equal(state.runs.at(-1)[0], "patchbay.update-retry");
+});

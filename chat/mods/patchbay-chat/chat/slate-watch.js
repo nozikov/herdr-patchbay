@@ -1,10 +1,14 @@
 import { shared, setShared } from "herdr";
-import { slateAt, holdsWords, withWrote, wroteOver } from "../slate.js";
-import { SLATES, WROTE } from "./shared.js";
+import { slateAt, holdsWords, isUpdating, withWrote, wroteOver } from "../slate.js";
+import { SLATES, WROTE, restarting } from "./shared.js";
 
 const slateNow = (addr) => slateAt(shared(SLATES), addr, Date.now());
 
 export const slateHolds = (addr) => holdsWords(slateNow(addr));
+
+export const updatingTo = (addr) => { const slate = slateNow(addr); return isUpdating(slate) ? slate.to : null; };
+
+export const isAway = (addr) => restarting.has(addr) || updatingTo(addr) !== null;
 
 export const tellWrote = (addr) => setShared(WROTE, withWrote(shared(WROTE), addr, Date.now()));
 
@@ -16,6 +20,7 @@ export function keepTalkFor(addr) {
 function wordNow(addr) {
   const slate = slateNow(addr);
   if (!slate) return null;
+  if (isUpdating(slate)) return "slate.update";
   if (holdsWords(slate)) return "slate.clear";
   return wroteOver(shared(WROTE), slate) ? null : "slate.notebook";
 }

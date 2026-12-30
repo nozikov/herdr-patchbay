@@ -59,8 +59,16 @@ function stoppedLine(s, t) {
   return { kind: "stopped", line: [t("asleep.stopped"), lineOf(s.outcome)].filter(Boolean).join(t("sep")) };
 }
 
+const updateLine = ({ failed, to }, t) => ({ kind: "update", line: t(failed ? "update.lead.failed" : "update.lead.going", { to }) });
+
+function asleepLine(s, t) {
+  if (s.asleep.update) return updateLine(s.asleep.update, t);
+  return s.asleep.stopped ? stoppedLine(s, t) : null;
+}
+
 function ownLine(s, t) {
-  if (s.asleep?.stopped) return stoppedLine(s, t);
+  const asleep = s.asleep ? asleepLine(s, t) : null;
+  if (asleep) return asleep;
   if (s.bare) return s.program?.name && s.name !== s.program.name ? {kind: "program", line: s.program.name} : null;
   if (s.state === "waiting" || s.state === "done" || s.state === "seen") return cardLine(s);
   if (s.state === "working") return s.activity ? { kind: "activity", line: t(`chat.doing.${s.activity.key}`, s.activity.params) } : helpersLine(s, t);

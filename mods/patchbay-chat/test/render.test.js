@@ -324,6 +324,25 @@ test("the hint asks the sidebar like the menu item", () => {
   assert.deepEqual([Object.keys(act).sort(), act.name, act.kind, act.id, typeof act.at], [["at", "id", "kind", "name"], "cleanSlate", "session", "coord-1", "number"]);
 });
 
+test("a newer version is named under the box, and the button asks the sidebar for the update", () => {
+  const c = shownWithOpenQuestionLast("idle"), calls = [];
+  state.shared = { "patchbay.sessions": { rows: [{ id: "coord-1", address: "t1", name: "c", coordinates: "fw", update: { from: "2.1.356", to: "2.1.358" } }] } };
+  c.conv.meta = {};
+  const drawn = idsAndWordsDrawn(() => c.footer(c.tk));
+  assert.ok(drawn.includes("#pb-chat-update") && drawn.some((x) => x.includes("2.1.358") && x.includes("2.1.356")));
+  state.calls = calls; state.sets = [];
+  try { c.footer(c.tk); } finally { state.calls = null; state.shared = {}; }
+  calls.slice(calls.findIndex((k) => k[0] === "id" && k[1] === "pb-chat-update")).find((k) => k[0] === "on_click")[1]({}, { stop_propagation() {} });
+  const act = state.sets.findLast(([k]) => k === "patchbay.menu.act")?.[1];
+  assert.deepEqual([act.name, act.id], ["updateNow", "coord-1"]);
+});
+test("while the agent moves to a new version the line over the box says where to", () => {
+  const c = shownWithOpenQuestionLast("idle");
+  c.slateLine = "t1";
+  state.shared = { "patchbay.slates": [{ id: "coord-1", address: "t1", at: Date.now(), until: Date.now() + 60000, phase: "update", to: "2.1.358" }] };
+  try { assert.ok(idsAndWordsDrawn(() => c.statusRow(c.tk)).some((x) => x.includes("2.1.358"))); } finally { state.shared = {}; }
+});
+
 test("Quote under a reply: an icon part after Copy; a press on it quotes that reply", () => {
   const c = shownWithOpenQuestionLast("idle");
   const band = c.rows().find((r) => r.kind === "band" && r.bar.side === "agent");

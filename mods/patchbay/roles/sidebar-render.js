@@ -43,6 +43,7 @@ function sidebarHandlers(view) {
     menu: (s) => { view.peekMute(s?.kind === "queued" ? `${QUEUE_KEY}${s.id}` : s?.id); view.menu(s); },
     startNow: (id) => { view.peekMute(`${QUEUE_KEY}${id}`); postQueueAct("now", id); },
     coordinator: (worldId, cx) => view.coordinator(worldId, cx),
+    updateRetry: (id, cx) => cx.spawn((cx) => view.updateRetry(id, cx)),
     asks: (worldId, cx) => view.openAsks(worldId, cx),
     cancelRename: (cx) => view.endRename(cx),
     dragPress: (item, e) => view.dragPress(item, e),

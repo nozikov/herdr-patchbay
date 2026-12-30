@@ -1,6 +1,8 @@
 export const slateAt = (slates, addr, now) => (Array.isArray(slates) ? slates : []).find((s) => s?.address === addr && now < s.until) ?? null;
 
-export const holdsWords = (slate) => slate?.phase === "clear";
+const HOLDING_PHASES = new Set(["clear", "update"]);
+export const holdsWords = (slate) => HOLDING_PHASES.has(slate?.phase);
+export const isUpdating = (slate) => slate?.phase === "update";
 
 export const WROTE_KEPT_MS = 3600000;
 

@@ -329,6 +329,29 @@ test("a held report does not keep one for another session waiting", async () => 
   assert.equal(v.reportsWaiting.length, 1);
 });
 
+test("a report waits while the coordinator moves to a new version, also while no process of it runs, and goes to the same conversation", async () => {
+  const MOVING = { phase: "update", to: "2.1.358" };
+  board([STARTED_BY_COORD]);
+  slates(slate(MOVING));
+  await answer();
+  await tick();
+  assert.deepEqual(H.hcs, []);
+  board([COORD, STARTED_BY_COORD]);
+  await tick();
+  assert.deepEqual(H.hcs, [["send", "t3", "--json", "--", "[backend / API] Done."]]);
+});
+
+test("a report to an ordinary session that moves to a new version waits for it", async () => {
+  board([COORD, CHILD]);
+  slates(slate({ id: "p1", address: "t7", worldId: null, phase: "update", to: "2.1.358" }));
+  await answer();
+  await tick();
+  assert.deepEqual(H.hcs, []);
+  board([COORD, PARENT, CHILD]);
+  await tick();
+  assert.deepEqual(H.hcs.map((args) => args[1]), ["t7"]);
+});
+
 test("a report during a clean slate waits and goes to the new conversation", async () => {
   board([COORD, STARTED_BY_COORD]);
   slates(slate());
