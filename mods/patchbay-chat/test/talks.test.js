@@ -130,3 +130,9 @@ test("a question belongs to a session by its id alone: another one with the same
   publish([{ ...b, id: "k9" }], [ask("q1", b)]);
   assert.deepEqual(strip().ids.filter((id) => id.startsWith("pb-talk-k")), ["pb-talk-k9"]);
 });
+
+test("while a woken topic still has a temporary id, its question stays its own and it stands in one place", () => {
+  const a = talk("k1", { state: "done" });
+  publish([{ ...a, id: "t-t2-9", formerIds: ["k1"] }], [ask("q1", a)]);
+  assert.deepEqual(c.quietTalks(), []);
+});
