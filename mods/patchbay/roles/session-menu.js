@@ -8,7 +8,7 @@ import { underRoots } from "../lib/tree.js";
 import { shellClose } from "../lib/live.js";
 import { pin, unpin, moveTo, markUnread, markRead } from "../lib/store.js";
 import { park, unpark, addNote } from "../lib/parked-store.js";
-import { parkedWhileAsleep } from "../lib/asleep-store.js";
+import { leftAsleep, parkedWhileAsleep } from "../lib/asleep-store.js";
 import { sleepItem } from "../lib/sleep-rules.js";
 import { MENU, menuItems, moveRows, menuHeight, unreadItem, parkItem, placeItems, restartItem } from "../lib/menu.js";
 import { cleanSlateOffered } from "../lib/coordinator.js";
@@ -66,14 +66,20 @@ function unreadAct(view, a, cx) {
   commit(view, cx);
 }
 
+function unblocked(view, id) {
+  const asked = Object.values(shared(OWNER_ASKS)?.worlds ?? {}).flat().some((ask) => goesToSession(ask) && isAbout(ask, { id }));
+  const isClosed = !view.sessions().some((s) => s.id === id && !s.asleep);
+  return unpark(asked && isClosed ? leftAsleep(view.store, id, Date.now()) : view.store, id);
+}
+
 function unparkAct(view, a, cx) {
-  view.store = unpark(view.store, a.id);
+  view.store = unblocked(view, a.id);
   commit(view, cx);
 }
 
 const PARK_OF_KIND = new Map([
   ["park", (store, req) => park(parkedWhileAsleep(store, req.id, Date.now()), req.id, req.reason, Date.now())],
-  ["unpark", (store, req) => unpark(store, req.id)],
+  ["unpark", (_store, req, view) => unblocked(view, req.id)],
   ["note", (store, req) => addNote(store, req.id, req.text, Date.now())],
   ["settings", (store, req) => applySettings(store, req.id, req, Date.now())],
 ]);
@@ -201,7 +207,7 @@ export const sessionMenuMethods = {
     }
     const apply = PARK_OF_KIND.get(req.kind);
     if (!apply) return;
-    const next = apply(this.store, req);
+    const next = apply(this.store, req, this);
     if (next === this.store) return;
     this.store = next;
     commit(this, cx);
