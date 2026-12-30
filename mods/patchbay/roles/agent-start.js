@@ -14,6 +14,7 @@ import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
 import { takenPlaces } from "./answer-wake.js";
 import { planOf } from "./queue-start.js";
 import { isRunning, nextAskedAt, startsNow } from "./start-queue.js";
+import { canTell } from "./queue-lease.js";
 
 const nonempty = (value) => typeof value === "string" && value.trim();
 const refused = (error) => ({ ok: false, error });
@@ -49,14 +50,14 @@ async function taskLevel({ task, args }) {
 
 const placeOf = (view, item) => waitingIn(view.queue, item.worldId, Date.now()).findIndex((other) => other.id === item.id) + 1;
 
-const nameOfOther = (item, { args, parent }) => {
-  const isOthers = !isSameAsker(item, parent);
+const nameOfOther = (item, { args, parent, cards }) => {
+  const isOthers = !isSameAsker(item, parent, cards);
   return isOthers || (item.phase !== PHASES.failed && !isSameTask(item, args)) ? nameTaken(item, isOthers) : null;
 };
 
 const whyNotNow = (view, request) => {
   const taken = takenPlaces(view, request.cards, request.worldId);
-  return { taken, starting: startingNow(view.queue), hasRoom: taken.length < view.config.sessionStarts.limit };
+  return { taken, starting: startingNow(view.queue), hasRoom: taken.length < view.config.sessionStarts.limit, isSettling: !canTell(view) };
 };
 
 async function answerSame(view, { item, by }, request) {
@@ -107,9 +108,9 @@ async function answerInLine(view, request, id, name) {
   await writeAnswer(name, { ok: true, text });
 }
 
-export async function cancelQueued(view, item, parent) {
+export async function cancelQueued(view, item, { parent, cards }) {
   if (!isListed(item) || isRunning(view, item.id)) return refused(alreadyStarting(item));
-  const isOwn = isSameAsker(item, parent);
+  const isOwn = isSameAsker(item, parent, cards);
   if (!isOwn && !parent.coordinator) return refused(NOT_YOURS_TO_CANCEL);
   const saved = isOwn ? await view.dropQueueItem(item.id) : await view.setQueueItem(item.id, { phase: PHASES.returned, since: Date.now(), news: returnedNews(item, "The coordinator") });
   return saved ? { ok: true, text: cancelled(item) } : refused(QUEUE_NOT_SAVED);
@@ -117,7 +118,7 @@ export async function cancelQueued(view, item, parent) {
 
 function cancelStart(view, request) {
   const same = sameRequest(view.queue, { ...request, task: null });
-  return same ? cancelQueued(view, same.item, request.parent) : refused(notInLine(request.name));
+  return same ? cancelQueued(view, same.item, request) : refused(notInLine(request.name));
 }
 
 export const agentStartMethods = {

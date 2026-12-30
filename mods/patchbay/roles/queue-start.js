@@ -88,7 +88,7 @@ export const hearsAnswer = ({ ask }) => Boolean(ask) && Date.now() < ask.until -
 const errorOf = (error) => ({ text: cannotStart(oneLine(String(error?.message ?? error))) });
 
 async function openPlanned(view, item, plan, run) {
-  const opening = { at: Date.now(), argv: plan.agentArgv, name: plan.record.name, cwd: plan.cwd, text: plan.firstMessage, record: plan.record, before: allTabs().map((tab) => tab.id) };
+  const opening = { at: Date.now(), argv: plan.agentArgv, name: plan.record.name, cwd: plan.cwd, text: plan.firstMessage, record: plan.record, before: allTabs().map((tab) => tab.id), known: boardNow().filter((card) => card.name === item.name).map((card) => card.id) };
   if (!await view.setQueueItem(item.id, { phase: PHASES.opening, since: Date.now(), opening }) || !holdsRun(view, item, run)) return null;
   try { return openedNow(view, item, plan); } catch (error) {
     return openedTab(allTabs(), opening) ? null : { error: errorOf(error) };

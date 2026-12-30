@@ -1,7 +1,7 @@
 import { shared, setShared } from "herdr";
-import { run, spaces, terminals } from "./now.js";
+import { agents, run, spaces, terminals } from "./now.js";
 import { NEWS_KEEP_MS, PHASES, askerNow, bornTab, openedTab } from "../lib/start-queue.js";
-import { CLOSED_EARLY, failedNews, heldNews, startedNews, unsureNews } from "../lib/queue-texts.js";
+import { CLOSED_EARLY, failedNews, heldNews, silentNews, startedNews, unsureNews } from "../lib/queue-texts.js";
 import { START_CLAIM_MS } from "../lib/coordinator-start.js";
 import { REPORT_KEEP_MS, reportTarget } from "../lib/coordinator-report.js";
 import { tabOfTerm } from "../lib/term-place.js";
@@ -13,10 +13,12 @@ import { hearsAnswer } from "./queue-start.js";
 import { writeAnswer } from "../io.js";
 import { PENDING } from "./shared.js";
 
+const SILENT_MAX_MS = 600000;
 const AT_WORK = new Set(["working", "waiting", "done"]);
 
 const listOf = (key) => (Array.isArray(shared(key)) ? shared(key) : []);
-const bornHere = (item, cards) => cards.find((card) => !card.closed && card.address && card.startedBy === item.worldId && card.projectId === item.projectId && card.name === item.name);
+const isItsOwn = (item) => (card) => card.startedBy === item.worldId && card.projectId === item.projectId && card.name === item.name && !(item.opening?.known ?? []).includes(card.id);
+const bornHere = (item, cards) => cards.filter(isItsOwn(item)).find((card) => !card.closed && card.address);
 
 function handOver(item, tab, cards) {
   const { text, cwd, record } = item.opening;
@@ -53,7 +55,6 @@ function followOpening(view, item, cards) {
 
 const changeFirst = (at, change) => setShared(FIRST, listOf(FIRST).flatMap((entry) => (entry.at === at ? change(entry) : [entry])));
 const closedEarly = (item) => ({ phase: PHASES.failed, since: Date.now(), force: false, held: false, reason: { text: CLOSED_EARLY, key: "queue.failed.closed" }, news: failedNews(item, CLOSED_EARLY) });
-const hasItsConversation = (item, cards) => cards.some((card) => card.startedBy === item.worldId && card.projectId === item.projectId && card.name === item.name);
 
 function isSettled(item, tab, cards) {
   if (tab && coreIsReady() && !isThere(tab)) return true;
@@ -71,9 +72,29 @@ function followLost(view, item, tab, entry) {
   return entry.lost === "closed" ? closedEarly(item) : { phase: PHASES.over, news: unsureNews(item, addressOf(tab)) };
 }
 
+function isSilentTooLong(view, item, address) {
+  if (!canTell(view) || agents().some((agent) => agent.address === address && agent.status != null)) {
+    view.queueSilent.delete(item.id);
+    return false;
+  }
+  const since = view.queueSilent.get(item.id) ?? Date.now();
+  view.queueSilent.set(item.id, since);
+  return Date.now() - since >= SILENT_MAX_MS;
+}
+
+function giveBackSilent(view, item, address, entry) {
+  view.queueSilent.delete(item.id);
+  changeFirst(entry.at, () => []);
+  const news = entry.out ? unsureNews(item, address) : silentNews(item, address, SILENT_MAX_MS / 60000);
+  return { phase: PHASES.returned, since: Date.now(), held: false, news };
+}
+
 function followFirst(view, item, tab, entry) {
   if (entry.lost) return followLost(view, item, tab, entry);
-  return entry.heldAt && !item.held && !item.news ? { held: true, news: heldNews(item, addressOf(tab)) } : null;
+  if (!entry.heldAt) return null;
+  const address = addressOf(tab);
+  if (isSilentTooLong(view, item, address)) return giveBackSilent(view, item, address, entry);
+  return !item.held && !item.news ? { held: true, news: heldNews(item, address) } : null;
 }
 
 function followAfterReload(view, item, tab, cards) {
@@ -81,7 +102,7 @@ function followAfterReload(view, item, tab, cards) {
   view.queueSeen.add(item.id);
   if (isThere(tab)) return { tab, first: handOver(item, tab, cards) };
   changeFirst(item.first, () => []);
-  return hasItsConversation(item, cards) ? { phase: PHASES.over } : closedEarly(item);
+  return cards.some(isItsOwn(item)) ? { phase: PHASES.over } : closedEarly(item);
 }
 
 function followOpened(view, item, cards) {

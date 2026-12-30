@@ -28,7 +28,7 @@ export function keepLease(view) {
 }
 
 export function letLeaseGo(view) {
-  if (leaseNow()?.busy) setShared(QUEUE_RUNNER, { token: view.queueToken, at: Date.now(), busy: false });
+  if (isRunner(view) && leaseNow().busy) setShared(QUEUE_RUNNER, { token: view.queueToken, at: Date.now(), busy: false });
 }
 
 export function runnerIsGone(view) {

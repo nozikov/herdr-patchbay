@@ -79,7 +79,8 @@ export function sameRequest(doc, wanted) {
 const askedWith = ({ priority: _level, cancel: _cancel, project: _project, ...args }) =>
   JSON.stringify(Object.entries(args).filter(([, value]) => value != null && value !== false).sort(([a], [b]) => (a < b ? -1 : 1)));
 export const isSameTask = (item, args) => askedWith(item.args) === askedWith(args);
-export const isSameAsker = (item, parent) => item.parent.id === parent.id || Boolean(item.parent.coordinator && parent.coordinator) || Boolean(parent.address && item.parent.address === parent.address);
+const isCleared = (item, parent, cards) => Boolean(parent.address) && item.parent.address === parent.address && !cards.some((card) => card.id === item.parent.id);
+export const isSameAsker = (item, parent, cards) => item.parent.id === parent.id || Boolean(item.parent.coordinator && parent.coordinator) || isCleared(item, parent, cards);
 export const askerNow = (cards, parent) => (cards ?? []).find((card) => !card.closed && card.address && card.id === parent.id)
   ?? (parent.address ? (cards ?? []).find((card) => !card.closed && card.address === parent.address) : null) ?? null;
 

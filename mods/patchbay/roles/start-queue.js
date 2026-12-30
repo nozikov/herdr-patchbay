@@ -9,7 +9,7 @@ import { keepSpoiledQueue, readStartQueue, writeStartQueue } from "../io.js";
 import { answersAhead, answersInLine, isLive, sessionCard, takenPlaces } from "./answer-wake.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { ACT_LATE_MS, postAct } from "./session-acts.js";
-import { isHeldForWork, isRunner, keepLease, letLeaseGo, mayRun, runnerIsGone, takeLease } from "./queue-lease.js";
+import { canTell, isHeldForWork, isRunner, keepLease, letLeaseGo, mayRun, runnerIsGone, takeLease } from "./queue-lease.js";
 import { START_QUEUE, QUEUE_ACTS } from "./shared.js";
 
 const LOAD_WAIT_MS = 1000;
@@ -29,8 +29,11 @@ export function postQueueAct(kind, id, more = {}) {
 
 const roomIn = (view, cards) => (worldId) => view.config.sessionStarts.limit - takenPlaces(view, cards, worldId).length - answersAhead(view, cards, worldId);
 
-export const startsNow = (view, doc, cards) => nextToStart(doc, { roomIn: roomIn(view, cards), isOn: view.config.sessionStarts.on, now: Date.now(),
-  isFreeOfRoom: (item) => item.kind === "wake" && isLive(sessionCard(cards, item.session)) }).filter((item) => !isRunning(view, item.id));
+export function startsNow(view, doc, cards) {
+  const isSettled = canTell(view);
+  return nextToStart(doc, { roomIn: roomIn(view, cards), isOn: view.config.sessionStarts.on, now: Date.now(),
+  isFreeOfRoom: (item) => item.kind === "wake" && isLive(sessionCard(cards, item.session)) }).filter((item) => (isSettled || item.force) && !isRunning(view, item.id));
+}
 
 function rowOf(item, now) {
   const brief = item.kind === "wake" ? item.text : item.args.brief;
@@ -91,6 +94,7 @@ export const startQueueMethods = {
     this.queueRuns = new Map();
     this.queueSeen = new Set();
     this.queueNewsTold = new Map();
+    this.queueSilent = new Map();
     this.queueStart = Date.now();
     this.queueActsAt = this.queueStart - ACT_LATE_MS;
     this.queueToken = `${this.queueStart}-${Math.random()}`;
@@ -182,6 +186,8 @@ export const startQueueMethods = {
   },
 
   queueRows(worldId, cards, now) {
+    const shown = isRunner(this) ? null : shared(START_QUEUE);
+    if (shown) return shown.worlds?.[worldId] ?? null;
     return this.queue ? worldQueue(this, worldId, cards, now) : undefined;
   },
 

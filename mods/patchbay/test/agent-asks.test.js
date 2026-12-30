@@ -253,7 +253,7 @@ test("a run started by the timer uses the cx of its own task", async () => {
     async sleep() {},
   };
   v.initAgentAsks(cx);
-  v.queue = emptyQueue();
+  v.queue = emptyQueue(); v.queueStart -= 15000;
   const poll = every.find(([ms]) => ms === ASK_POLL_WATCHED_MS)[1];
   for (const [index, kind] of ["start", "report"].entries()) {
     const name = nameOf(index + 1);

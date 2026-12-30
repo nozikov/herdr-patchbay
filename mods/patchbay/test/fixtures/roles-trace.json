@@ -267,6 +267,7 @@
     "queueSeen",
     "queueShownOnce",
     "queueShownRows",
+    "queueSilent",
     "queueStart",
     "queueToken",
     "reportsKept",
