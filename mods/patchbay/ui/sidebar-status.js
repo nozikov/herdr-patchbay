@@ -179,7 +179,7 @@ function dayBlock(v, d) {
 
 export function statusView(v) {
   const s = v.model.status;
-  if (!s || (!s.groups.length && !s.sleeping)) return [none(v)];
+  if (!s || (!s.groups.length && !s.sleeping)) return [none(v, v.model.lead?.kind === "row" ? "status.lead.alone" : undefined)];
   const out = [];
   for (const g of s.groups) {
     if (g.id === "project") { out.push(...projectBlock(v, g)); continue; }

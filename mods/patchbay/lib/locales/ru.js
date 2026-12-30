@@ -78,6 +78,7 @@ export default {
   "status.byProject": "По проектам",
   "status.lead.none": "Координатора нет",
   "status.lead.sub": "Раздаёт работу",
+  "status.lead.alone": "Других сессий нет",
   "status.lead.start": "Завести",
   "status.lead.starting": "Запускается…",
   "status.lead.looking": "Проверяю, запущен ли…",

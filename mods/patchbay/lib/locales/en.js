@@ -54,6 +54,7 @@ export default {
   "status.byProject": "By project",
   "status.lead.none": "No coordinator",
   "status.lead.sub": "Hands out the work",
+  "status.lead.alone": "No other sessions",
   "status.lead.start": "Start",
   "status.lead.starting": "Starting…",
   "status.lead.looking": "Checking whether it runs…",

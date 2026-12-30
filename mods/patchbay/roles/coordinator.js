@@ -1,10 +1,11 @@
 import { home, knownAgents, notify, shared } from "herdr";
 import { spaces } from "./now.js";
+import { blockedCoordinator } from "../lib/parked.js";
 import { HeldSet } from "../lib/hold.js";
 import { t } from "../lib/i18n.js";
 import { coordinatorsOf, coordinatorFiles, coordinatorFolder, NOTES_INDEX, NOTES_START } from "../lib/coordinator.js";
 import { coordinatorLaunch } from "../lib/coordinator-launch.js";
-import { installedProgram } from "../lib/new-session.js";
+import { UNCLAIMED_PENDING_MS, installedProgram, ownNewTab } from "../lib/new-session.js";
 import { permitsFor, PERMITS_FILE } from "../lib/coordinator-permits.js";
 import { writeCoordinatorFiles } from "../io.js";
 import { openTab, pushPending } from "./new-create.js";
@@ -14,7 +15,7 @@ import { closeSession } from "./finish.js";
 import { finishSession } from "./session-menu.js";
 import { missingAgentKey, withCoordinatorAgent } from "../lib/agent-pick.js";
 
-const START_HELD_MS = 60000;
+const START_HELD_MS = 180000;
 const APPEAR_WAIT_MS = 45000;
 const APPEAR_POLL_MS = 1000;
 
@@ -33,18 +34,34 @@ async function appeared(view, worldId, known, cx) {
   return false;
 }
 
-const pendingStart = (worldId) => {
-  const pending = shared(PENDING);
-  return (Array.isArray(pending) ? pending : []).find((e) => e?.coordinates === worldId && e.tab
-    && spaces().some((s) => (s.tabs ?? []).some((tab) => tab.id === e.tab)));
-};
+const pendingOf = (worldId) => (Array.isArray(shared(PENDING)) ? shared(PENDING) : []).filter((e) => e?.coordinates === worldId && Date.now() - e.at < UNCLAIMED_PENDING_MS);
+const tabsNow = () => spaces().flatMap((s) => s.tabs ?? []);
 
-const isBeingOpened = (worldId) => {
-  const pending = shared(PENDING);
-  return (Array.isArray(pending) ? pending : []).some((e) => e?.coordinates === worldId && !e.tab && Date.now() - e.at < APPEAR_WAIT_MS);
-};
+function tabOfStart(entry) {
+  const tabs = tabsNow();
+  return entry.tab ? tabs.find((tab) => tab.id === entry.tab) : ownNewTab(tabs, new Set(entry.before ?? []), entry.tabName);
+}
 
-export const isCoordinatorStarting = (view, worldId) => startingOf(view).has(worldId) || isBeingOpened(worldId) || Boolean(pendingStart(worldId));
+function pendingStart(worldId) {
+  for (const entry of pendingOf(worldId)) {
+    const tab = tabOfStart(entry);
+    if (tab) return { ...entry, tab: tab.id };
+  }
+  return null;
+}
+
+const isBeingOpened = (worldId) => pendingOf(worldId).some((entry) => !entry.tab);
+
+export function startingLead(view, worldId) {
+  const hasTab = Boolean(pendingStart(worldId));
+  return { starting: hasTab || startingOf(view).has(worldId) || isBeingOpened(worldId), hasTab };
+}
+
+function latestStart(view, worldId) {
+  const runs = (view.coordinatorRuns ??= new Map()), mine = Symbol(worldId);
+  runs.set(worldId, mine);
+  return () => runs.get(worldId) === mine;
+}
 
 const bornAt = (view, id) => view.store?.records?.[id]?.firstSeenAt ?? 0;
 
@@ -74,6 +91,13 @@ export function toReplace(view, worldId) {
     ?? mine.sort((a, b) => bornAt(view, a.id) - bornAt(view, b.id))[0];
 }
 
+async function wroteFiles(lang, folder, texts, permits) {
+  const files = await writeCoordinatorFiles(folder, texts, { path: NOTES_INDEX, text: NOTES_START }, permits ? "" : PERMITS_FILE);
+  if (!files.ok) notify({ title: t(lang, "coordinator.failed", { error: files.error }), level: "error" });
+  else if (files.kept) notify({ title: t(lang, "coordinator.settingsKept"), level: "info" });
+  return files.ok;
+}
+
 export const coordinatorMethods = {
   coordinator(worldId, cx) {
     if (!this.config) return;
@@ -87,6 +111,11 @@ export const coordinatorMethods = {
     const stopped = this.listed().find((s) => s.asleep && s.coordinates === worldId);
     if (stopped) {
       this.open(stopped, cx);
+      return;
+    }
+    const blocked = blockedCoordinator(this.store, this.sessions().map((s) => s.id), this.config, worldId);
+    if (blocked) {
+      this.open(blocked, cx);
       return;
     }
     const waiting = pendingStart(worldId);
@@ -117,7 +146,7 @@ export const coordinatorMethods = {
   },
 
   async startCoordinator(world) {
-    const lang = this.config.language;
+    const lang = this.config.language, isLatest = latestStart(this, world.id);
     let programs;
     try { programs = await knownAgents(); } catch (error) {
       console.log(`patchbay: coordinator: knownAgents failed: ${error?.message ?? error}`);
@@ -134,15 +163,10 @@ export const coordinatorMethods = {
     const worldName = world.name || world.id;
     const folder = coordinatorFolder(home(), world.id);
     const permits = permitsFor(config.access, world, folder);
-    const files = await writeCoordinatorFiles(folder, coordinatorFiles(worldName, co, config.sessionStarts, permits),
-      { path: NOTES_INDEX, text: NOTES_START }, permits ? "" : PERMITS_FILE);
-    if (!files.ok) {
-      notify({ title: t(lang, "coordinator.failed", { error: files.error }), level: "error" });
-      return false;
-    }
-    if (files.kept) notify({ title: t(lang, "coordinator.settingsKept"), level: "info" });
+    if (!(await wroteFiles(lang, folder, coordinatorFiles(worldName, co, config.sessionStarts, permits), permits))) return false;
     const launch = coordinatorLaunch({ config, world, program, spaceList: spaces(),
       name: t(lang, "sidebar.coordinator"), label: t(lang, "coordinator.space", { world: worldName }), folder });
+    if (!isLatest() || pendingOf(world.id).length) return false;
     const { where } = openTab(launch.command, launch.args, launch.record.view);
     pushPending({ at: Date.now(), ...launch.record, ...where });
     return true;

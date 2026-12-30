@@ -16,6 +16,7 @@ const { config: CFG, coordinatorOf } = picturedWorlds(D.worlds);
 const LEADS = Object.fromEntries(Object.entries(D.states).map(([name, row]) => [name, coordinatorOf(row)]));
 LEADS.waiting.asks = { n: QUESTIONS, text: LEADS.waiting.question, at: ago(ASKED_MINUTES) };
 LEADS.asleep.asleep = { at: ago(SLEPT_MINUTES) };
+LEADS.blocked = { ...LEADS.asleep, asleep: undefined, parked: { at: ago(SLEPT_MINUTES), reason: D.blocked } };
 const PLAIN_LEAD = coordinatorOf(D.others.find(([world]) => world === PLAIN));
 const WORK = D.sessions.map((row) => S(row)), PLAIN_WORK = D.openSource.map((row) => S(row));
 
@@ -31,6 +32,8 @@ const led = (name, size, state, options) => scene(name, size, (tk) => sidebarHos
 for (const state of ["waiting", "working", "unread", "asleep"]) led(state, SIDE, state);
 for (const missing of ["none", "starting", "looking"]) scene(missing, SHORT, (tk) => sidebarHost(tk, modelOf(PLAIN_WORK, PLAIN, { missing })));
 scene("no-picture", SHORT, (tk) => sidebarHost(tk, modelOf([PLAIN_LEAD, ...PLAIN_WORK], PLAIN)));
+led("blocked", SIDE, "blocked");
+scene("alone", SHORT, (tk) => sidebarHost(tk, modelOf([PLAIN_LEAD], PLAIN)));
 led("by-project", SIDE, "working", { by: "project" });
 led("narrow", NARROW, "waiting");
 scene("rail", RAIL, (tk) => {

@@ -1,6 +1,6 @@
 import { toggleView, toggleFollow, toggleFollowWorld, worldOf, TABS } from "../lib/tree.js";
 import { ensureRecords, dismiss, pruneRecords, setView, archive, reviveArchived, toggleStar, STATUS_VIEWS } from "../lib/store.js";
-import { liftParked, snapParked } from "../lib/parked-store.js";
+import { isParkedRecord, liftParked, snapParked } from "../lib/parked-store.js";
 import { actSession } from "../lib/view.js";
 import { flagsAfterStop } from "../lib/launch-flags.js";
 import { knownId } from "../lib/session-id.js";
@@ -107,7 +107,7 @@ export const recordMethods = {
   },
 
   open(target, cx) {
-    if (!target?.tab && this.isAsleep(target?.id)) { cx.spawn(() => this.parkResume(target.id)); return; }
+    if (!target?.tab && (this.isAsleep(target?.id) || isParkedRecord(this.store?.records?.[target?.id]))) { cx.spawn(() => this.parkResume(target.id)); return; }
     if (!target?.tab) return;
     showTab(target.tab);
   },
