@@ -266,3 +266,16 @@ test("after a restart nothing is woken while the core still loads its terminals:
   assert.deepEqual(wakes(), []);
   assert.match(sent()[0]?.[1] ?? "", /^\[Patchbay\] /, "the news carries the mark");
 });
+
+test("a session that has just got its message keeps its place until Herdr says it works", async (c) => {
+  v.config = config(1);
+  await wake({ session: "API", text: "Go on" });
+  await wake({ session: "Menu" });
+  board([COORD, API], [slept(OTHER)]);
+  await tick();
+  assert.equal(sent().length, 1);
+  pass(c, 5000); await tick();
+  assert.deepEqual(wakes(), ["s1"], "still idle for a moment, but its place is taken");
+  for (let i = 0; i < 8; i += 1) { pass(c, 5000); await tick(); }
+  assert.deepEqual(wakes(), ["s1", "s2"], "it never began: the place is free again");
+});

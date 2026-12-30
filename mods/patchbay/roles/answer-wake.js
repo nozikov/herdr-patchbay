@@ -13,6 +13,7 @@ import { postAct } from "./session-acts.js";
 export const WAKE_KEEP_MS = 120000;
 const WAKE_AGAIN_MS = 35000;
 const WAKES_APART_MS = 3000;
+const JUST_TOLD_MS = 20000;
 const SILENT_READY_MS = 5000;
 const RESTS = new Set(["idle", "done"]);
 export const IN_A_DIALOG = "blocked";
@@ -41,9 +42,18 @@ export function giveTimeToStart(entry) {
 
 const wokenFor = (view, card) => view.reportsWaiting.find((entry) => entry.to && entry.wokenAt && isOf(entry.to, card));
 
+export function keepPlaceAWhile(view, { to, text, worldId }) {
+  if (to && text) view.justTold = [...(view.justTold ?? []), { to, worldId, until: Date.now() + JUST_TOLD_MS }];
+}
+
+function beginning(view, worldId) {
+  view.justTold = (view.justTold ?? []).filter((entry) => Date.now() < entry.until);
+  return view.justTold.filter((entry) => entry.worldId === worldId);
+}
+
 function wakingNames(view, cards, worldId) {
   const waking = (view.reportsWaiting ?? []).filter((entry) => entry.to && (entry.wokenAt || entry.granted) && entry.worldId === worldId)
-    .map((entry) => sessionCard(cards, entry.to)).filter((card) => card && card.state !== "working");
+    .concat(beginning(view, worldId)).map((entry) => sessionCard(cards, entry.to)).filter((card) => card && card.state !== "working");
   return [...new Set(waking)].map((card) => `${card.name} (waking up)`);
 }
 

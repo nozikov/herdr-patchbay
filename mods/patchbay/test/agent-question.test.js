@@ -35,7 +35,7 @@ beforeEach(async () => {
   mkdirSync(join(appHome, "data", "patchbay"), { recursive: true });
   file = join(appHome, "data", "patchbay", "owner-asks.json");
   resetHost({ appHome, terminals: [{ address: "t12", state: "live" }, { address: "t3", state: "live" }] });
-  H.exec = async (cmd, args) => { if (cmd !== "mv") return { code: 1, stdout: "", stderr: "" }; renameSync(args[0], args[1]); return { code: 0, stdout: "", stderr: "" }; };
+  H.exec = async (cmd, args) => { if (cmd === "chmod") return { code: 0, stdout: "", stderr: "" }; if (cmd !== "mv") return { code: 1, stdout: "", stderr: "" }; renameSync(args[0], args[1]); return { code: 0, stdout: "", stderr: "" }; };
   board([COORD, API]);
   await start();
 });
