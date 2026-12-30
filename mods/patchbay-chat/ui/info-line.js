@@ -5,6 +5,7 @@ import { adapterFor } from "../agents/index.js";
 import { contextPct } from "../quote.js";
 import { sessionRows } from "../live.js";
 import { say } from "../phrases.js";
+import { isAway } from "../chat/slate-watch.js";
 import { MENU_ACT } from "../chat/shared.js";
 import { BOX_TEXT_PX, ACT_PAD } from "./look.js";
 import { textActBox } from "./bar.js";
@@ -51,12 +52,12 @@ export const infoLineMethods = {
     const pct = contextShare(this, meta);
     const word = meta.mode?.key ? tk.text[meta.mode.key] : undefined;
     const row = cleanSlateRow(this, meta);
-    const newer = sessionRow(this);
-    if (pct === null && !word && !row && !newer?.update) return null;
+    const own = sessionRow(this), newer = own?.update && !isAway(this.addr) ? own : null;
+    if (pct === null && !word && !row && !newer) return null;
     const c = tk.color;
     return h_flex().id("pb-chat-info").w_full().px(BOX_TEXT_PX).pt(4).gap(INFO_GAP).items_center().text_size(11.5).text_color(c.fg3)
       .when(pct !== null || Boolean(row), (el) => el.child(contextPart(this, tk, pct, row)))
       .when(Boolean(word), (el) => el.child(div().flex_none().text_color(meta.mode.free ? c.wait : c.fg3).child(word)))
-      .when(Boolean(newer?.update), (el) => el.child(versionPart(tk, newer)));
+      .when(Boolean(newer), (el) => el.child(versionPart(tk, newer)));
   },
 };

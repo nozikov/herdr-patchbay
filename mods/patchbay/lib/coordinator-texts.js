@@ -44,7 +44,7 @@ export const reportRecipient = (target, world, held = false) => (held || target?
   ? `the coordinator of "${world}"` : `the session "${target?.name ?? ""}"`);
 export const reportDelivered = (to) => `Delivered to ${to}.`;
 export const reportQueued = (to) => `Your report will reach ${to} within ten minutes; you do not need to wait.`;
-export const reportHeld = (to) => `${to[0].toUpperCase()}${to.slice(1)} is starting a new conversation; your report will reach it right after that, you do not need to wait.`;
+export const reportHeld = (to) => `${to[0].toUpperCase()}${to.slice(1)} is starting a new conversation or a new version of its program; your report will reach it right after that, you do not need to wait.`;
 export const reportAfterTurn = (to) => `${to[0].toUpperCase()}${to.slice(1)} is in the middle of a turn; your report will reach it when its turn ends, you do not need to wait.`;
 export const reportExpired = (worldId) => `patchbay: report for world "${worldId}" expired after ten minutes`;
 const HEADING = /^(\[[^\n]*?\] )?/;

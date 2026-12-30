@@ -85,6 +85,7 @@ export function typedSinceNote(facts, inputsBefore) {
   return Number.isFinite(inputsBefore) && facts?.inputs !== inputsBefore + 1;
 }
 
-export function slatesShare(holds) {
-  return holds?.size ? { slates: [...holds.values()].map(({ run: _run, ...slate }) => slate) } : {};
+export function slatesShare(holds, unopened = []) {
+  const slates = [...[...(holds?.values() ?? [])].map(({ run: _run, ...slate }) => slate), ...unopened];
+  return slates.length ? { slates } : {};
 }

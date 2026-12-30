@@ -13,6 +13,13 @@ export function normUpdate(r, out) {
 export const updateLeftOf = (record) => (isAsleepRecord(record) && isObj(record.updateLeft) ? record.updateLeft : null);
 export const updateFailed = (record) => updateLeftOf(record)?.failed === true;
 
+const UNTIL_OPENED = Number.MAX_SAFE_INTEGER;
+
+export function unopened(store) {
+  return Object.entries(store?.records ?? {}).filter(([, r]) => updateFailed(r) && !r.archived)
+    .map(([id, r]) => ({ id, address: r.updateLeft.address, worldId: r.coordinates ?? null, at: r.updateLeft.at, phase: "unopened", until: UNTIL_OPENED }));
+}
+
 export const leaveMark = (store, id, left) => withRecord(store, id, { updatedAt: left.at, updateLeft: { ...left, failed: false } });
 export const markFailed = (store, id) => withRecord(store, id, { updateLeft: { ...store.records[id].updateLeft, failed: true } });
 

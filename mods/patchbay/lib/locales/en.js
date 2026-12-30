@@ -157,6 +157,8 @@ export default {
   "update.no.commands.body": "Try again when it ends",
   "update.no.typed": "Not updated: there is text in the input box",
   "update.no.typed.body": "Send it or delete it",
+  "update.no.daemon": "Not updated: Codex holds the conversation in the background",
+  "update.no.daemon.body": "It would stay on the old version. This happens when codex was started by hand, not by Patchbay",
   "update.no.unreadable": "Not updated: the input box cannot be read",
   "update.no.unreadable.body": "Your text may be in it. Close and open the session yourself",
   "update.no.slate": "Not updated: a new conversation is starting",

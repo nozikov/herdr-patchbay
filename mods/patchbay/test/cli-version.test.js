@@ -45,6 +45,7 @@ function packageAt(folder, version) {
 test("the version is read from the path a program runs from, without build marks", () => {
   assert.equal(versionInPath("/h/.local/share/claude/versions/bundles/2.1.358@2e91.8c/claude.app/Contents/MacOS/claude"), "2.1.358");
   assert.equal(versionInPath("/h/.local/share/claude/versions/2.1.356"), "2.1.356");
+  assert.equal(versionInPath("/h/.nvm/versions/node/v24.17.0/lib/node_modules/@openai/codex/bin/codex"), null);
   assert.equal(versionInPath("/opt/lib/node_modules/@openai/codex/bin/codex"), null);
   assert.deepEqual(["agy 1.6.6\n", "0.180.0-darwin-arm64", "none", null].map(plainVersion), ["1.6.6", "0.180.0", null, null]);
 });
@@ -87,6 +88,19 @@ test("a live process is found with its installed version: an npm package, also a
   packageAt(pkg, "0.9.1");
   const moved = await started(process.execPath, [join(aside, "bin/agent.js")]);
   assert.deepEqual(looked(moved).map((x) => [x.version, x.place]), [["0.9.1", join(pkg, "package.json")]]);
+});
+
+test("a node program that renamed itself is found by the launcher of its name beside the node it runs on, under nvm too, whose folder of versions is not the program's", async () => {
+  const pkg = join(root, "nvm/versions/node/v24.1.0/lib/node_modules/renamed"), bin = join(root, "nvm/versions/node/v24.1.0/bin");
+  packageAt(pkg, "1.6.0");
+  mkdirSync(bin, { recursive: true });
+  copyFileSync(realpathSync(process.execPath), join(bin, "node"));
+  chmodSync(join(bin, "node"), 0o755);
+  writeFileSync(join(pkg, "bin/agent.js"), `process.title = "renamed";${SLEEP}`);
+  symlinkSync(join(pkg, "bin/agent.js"), join(bin, "renamed"));
+  let pid;
+  try { pid = await started(join(bin, "node"), [join(pkg, "bin/agent.js")]); } catch { return; }
+  assert.equal((await seen(pid))?.version, "1.6.0");
 });
 
 test("a process that is gone gives nothing", () => assert.deepEqual(looked(999999), []));

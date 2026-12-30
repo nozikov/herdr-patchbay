@@ -1,14 +1,14 @@
-import { exec, hc } from "herdr";
+import { hc } from "herdr";
 import { cutShort, unsettled } from "../lib/arrival.js";
 import { resumePlan } from "../lib/history.js";
 import { isShell, lineIn, shellQuiet } from "../lib/shell-line.js";
 import { boxWords, readsBox } from "../lib/sleep-rules.js";
-import { screenOf, programsOfThisRun } from "../io.js";
+import { endProgram, screenOf, programsOfThisRun } from "../io.js";
 import { stillOurs } from "./update-hold.js";
 
 const POLL_MS = 500;
-const QUIT_WAIT_MS = 15000;
-const PROMPT_WAIT_MS = 10000;
+const SHELL_WAIT_MS = 5000;
+const PROMPT_WAIT_MS = 3000;
 const BACK_WAIT_MS = 60000;
 const SHELL_AGAIN_MS = 5000;
 const SILENT_UP_MS = 8000;
@@ -33,9 +33,8 @@ async function until(cx, waitMs, look) {
 }
 
 export async function endAgent(run, cx) {
-  const killed = await exec("kill", ["-TERM", String(run.pid)]).catch(() => null);
-  if (killed?.code !== 0) return "alive";
-  const end = await until(cx, QUIT_WAIT_MS, async () => {
+  await endProgram(run.pid);
+  const end = await until(cx, SHELL_WAIT_MS, async () => {
     const terminal = await terminalAt(run.address);
     if (terminal?.ended) return "ended";
     return shellInFront(terminal) ? "shell" : null;
@@ -50,8 +49,10 @@ export async function startLine(view, run, request) {
 }
 
 export async function typeStart(run, cx) {
-  await until(cx, PROMPT_WAIT_MS, async () => shellQuiet(await screenOf(run.address)));
+  const isQuiet = await until(cx, PROMPT_WAIT_MS, async () => shellQuiet(await screenOf(run.address)));
   if (!shellInFront(await terminalAt(run.address))) return false;
+  if (!isQuiet) await hc(["keys", run.address, "ctrl+u"]).catch(() => null);
+  run.typedAt = Date.now();
   try {
     const sent = await hc(["send", run.address, "--json", "--", run.line]);
     return sent.code === 0 || unsettled(sent);
@@ -69,7 +70,7 @@ async function isUp(run, terminal, seen) {
 }
 
 export async function waitUp(view, run, cx) {
-  const seen = { typedAt: Date.now() };
+  const seen = { typedAt: run.typedAt };
   const end = await until(cx, BACK_WAIT_MS, async () => {
     if (!stillOurs(view, run)) return "lost";
     const terminal = await terminalAt(run.address);

@@ -26,7 +26,8 @@ function wordNow(addr) {
 }
 
 const JUST_OPENED_MS = 5000;
-const mayStart = (chat) => chat.busy() === "working" || Boolean(chat.queues.get(chat.addr)?.length) || Date.now() - (chat.followedAt ?? 0) < JUST_OPENED_MS;
+const AWAY_OR_WORKING = new Set([undefined, null, "working"]);
+const mayStart = (chat) => AWAY_OR_WORKING.has(chat.busy()) || Boolean(chat.queues.get(chat.addr)?.length) || Date.now() - (chat.followedAt ?? 0) < JUST_OPENED_MS;
 
 export function slateWord(chat) {
   const { addr } = chat;

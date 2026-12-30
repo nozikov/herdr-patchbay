@@ -11,7 +11,7 @@ import { withAsks } from "../lib/owner-asks-count.js";
 import { railModel } from "../lib/rail.js";
 import { worldFilter } from "../lib/world-filter.js";
 import { glyphOf } from "../lib/glyph.js";
-import { agentProgram } from "../lib/asleep.js";
+import { agentProgram, withoutLeft } from "../lib/asleep.js";
 import { QUEUE_KEY, queueView } from "../lib/queue-view.js";
 import { t } from "../lib/i18n.js";
 import { sidebarView } from "../ui/sidebar.js";
@@ -104,7 +104,7 @@ export const sidebarRenderMethods = {
         world,
         lead,
         pinned: pinnedSessions(sessions, config),
-        worlds: buildSidebar(withAsks(withEpicGroups(sessions, this.epicSnap, config), asks), config, project, liveShells(placedTerminals(), spaces(), this.knownKeys), { ...view, asks }),
+        worlds: buildSidebar(withAsks(withEpicGroups(sessions, this.epicSnap, config), asks), config, project, withoutLeft(liveShells(placedTerminals(), spaces(), this.knownKeys), sessions.filter((s) => s.asleep)), { ...view, asks }),
         queue: this.queueShown(world.picked),
         status: tab === "status" ? all : undefined,
       },

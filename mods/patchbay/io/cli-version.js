@@ -16,7 +16,11 @@ changed() { stat -f %c "$1" 2>/dev/null || stat -c %Z "$1"; }
 program() {
   exe=$(readlink "/proc/$1/exe" 2>/dev/null) || exe=$(lsof -nP -a -p "$1" -d txt -Fn 2>/dev/null | sed -n 's/^n//p' | sed -n 1p)
   case \${exe##*/} in
-    node|bun) script=$(ps -ww -o args= -p "$1" | awk '{ print $2 }'); exe=$(realpath "$script" 2>/dev/null) ;;
+    node|bun)
+      words=$(ps -ww -o args= -p "$1")
+      script=$(printf '%s' "$words" | awk '{ print $2 }')
+      [ -f "$script" ] || script=\${exe%/*}/$(printf '%s' "$words" | awk '{ print $1 }')
+      exe=$(realpath "$script" 2>/dev/null) ;;
   esac
 }
 package() {
@@ -34,16 +38,20 @@ for pid in "$@"; do
   program "$pid"
   [ -n "$exe" ] || continue
   place= version=
+  own=$exe
   case $exe in
     */versions/*)
+      own=
       for link in "$launchers"/*; do
         [ -L "$link" ] || continue
         target=$(readlink "$link")
         case $target in "\${exe%%/versions/*}/versions/"*) place=$link version=\${target##*/versions/}; break ;; esac
       done ;;
-    *) now=$(printf '%s' "$exe" | sed 's|/\\.\\([^/]*\\)-[A-Za-z0-9]\\{8\\}/|/\\1/|g')
-      package "$now" || { [ -f "$exe" ] && place=$exe; } ;;
   esac
+  if [ -z "$place" ]; then
+    now=$(printf '%s' "$exe" | sed 's|/\\.\\([^/]*\\)-[A-Za-z0-9]\\{8\\}/|/\\1/|g')
+    package "$now" || { [ -f "$own" ] && place=$own; }
+  fi
   [ -n "$place" ] || continue
   printf '%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' "$pid" "$(LC_ALL=C TZ=UTC0 ps -o lstart= -p "$pid")" "$exe" "$place" "$(changed "$place")" "$version"
 done
