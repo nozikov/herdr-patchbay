@@ -29,10 +29,10 @@ function head(chat, tk, shown) {
     .child(svg(chevron(!shown.folded)).size(tk.size.icon).flex_none().text_color(c.fg3));
 }
 
-function under(tk, ask, { state, now, talk }) {
+function under(tk, ask, { state, now, talk, open }) {
   const c = tk.color, T = tk.text;
   if (state) return div().w_full().truncate().text_size(12).text_color(state.failed ? c.wait : c.fg3).child(state.words);
-  return div().w_full().truncate().text_size(12).text_color(c.fg3).child([ask.session?.name, askAge(T, now - ask.at), askedState(T, talk)].filter(Boolean).join(" · "));
+  return div().w_full().when(!open, (el) => el.truncate()).text_size(12).text_color(c.fg3).child([ask.session?.name, askAge(T, now - ask.at), askedState(T, talk)].filter(Boolean).join(" · "));
 }
 
 function askLine(chat, tk, ask, { shown, state, talk }) {
@@ -44,7 +44,7 @@ function askLine(chat, tk, ask, { shown, state, talk }) {
     .on_click((_e, cx) => { cx.stop_propagation(); chat.chooseAsk(ask.id, shown.opened); cx.notify(); })
     .child(v_flex().flex_1().min_w(0).when(open, (el) => el.pt(FIRST_LINE_BESIDE_BUTTON))
       .child(div().w_full().when(!open, (el) => el.truncate()).text_size(13).font_weight(600).text_color(c.fg).child(ask.text))
-      .child(under(tk, ask, { state, now: shown.now, talk })))
+      .child(under(tk, ask, { state, now: shown.now, talk, open })))
     .when(!open && !ask.answer, (el) => el.child(button(`pb-ask-reply-${ask.id}`, tk.text["asks.reply"], { kind: "plain", onClick: () => chat.chooseAsk(ask.id, shown.opened) }, tk)))
     .when(Boolean(ask.session) && ask.session.address !== chat.addr, (el) => el.child(button(`pb-ask-open-${ask.id}`, tk.text["asks.open"], { kind: "ghost", onClick: () => chat.openAskedSession(ask) }, tk)));
 }
