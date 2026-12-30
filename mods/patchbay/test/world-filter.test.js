@@ -105,10 +105,11 @@ test("the sidebar: a choice filters both views and the narrow panel, not the cou
   v.setStatusWorld("fw", quiet);
   assert.equal(v.worldsOpen, false);
   assert.equal(v.store.ui.statusWorld, "fw");
-  assert.deepEqual(shownIds(), ["b", "k"]);
+  assert.deepEqual(shownIds(), ["b"]);
+  assert.equal(v.model().sidebar.lead.row.sessionId, "k", "the coordinator of the chosen world stands above the list");
   assert.equal(v.model().sidebar.waiting, 2);
   assert.deepEqual(v.model().railStatus().groups[0].rows.map((r) => r.sessionId), ["b"]);
   assert.equal(v.status(LIST).count, 2, "the next waiting one is looked for in all worlds");
   v.setStatusView("project", quiet);
-  assert.deepEqual(shownIds(), ["b", "k"]);
+  assert.deepEqual(shownIds(), ["b"]);
 });

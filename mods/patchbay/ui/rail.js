@@ -17,7 +17,7 @@ const COUNT_EDGE = -8;
 const openTile = (s, handlers) => (_e, cx) => (s.asks ? handlers.asks(s.coordinates, cx) : handlers.open(s, cx));
 const tileCount = (s, tk) => div().id(`pb-asks-rail-${s.id}`).absolute().top(COUNT_EDGE).right(COUNT_EDGE).child(asksCount(s.asks, tk));
 
-function railTile(s, tk, handlers) {
+export function railTile(s, tk, handlers) {
   const c = tk.color;
   return h_flex().id(`pb-rail-s-${s.id}`).h(tk.size.row + SHOWN_INSET).mx(SHOWN_INSET).flex_none().justify_center().items_center()
     .rounded(tk.size.r)

@@ -14,6 +14,7 @@ import { t } from "../lib/i18n.js";
 import { sidebarView } from "../ui/sidebar.js";
 import { railView } from "../ui/rail.js";
 import { railWorld } from "../ui/world-pick.js";
+import { railLead } from "../ui/lead.js";
 import { sidebarRoot, loadingRoot, railList } from "../ui/sidebar-root.js";
 import { readTasks } from "../io.js";
 import { placedTerminals } from "./placed.js";
@@ -62,9 +63,12 @@ export const sidebarRenderMethods = {
     return sessions;
   },
 
-  status(sessions, lang = this.config?.language ?? "en", by = "state", asks = asksShown()) {
-    return buildStatus(withAsks(sessions, asks), this.config, { order: this.config.sidebar.queueOrder, hold: this.hold, by, unfolded: [...(this.unfolded ?? []), ...(this.store?.ui?.toggledDays ?? [])],
-      t: (key, params) => t(lang, key, params) });
+  statusOptions(lang = this.config?.language ?? "en", by = "state") {
+    return { order: this.config.sidebar.queueOrder, hold: this.hold, by, unfolded: [...(this.unfolded ?? []), ...(this.store?.ui?.toggledDays ?? [])], t: (key, params) => t(lang, key, params) };
+  },
+
+  status(sessions, lang, by, asks = asksShown()) {
+    return buildStatus(withAsks(sessions, asks), this.config, this.statusOptions(lang, by));
   },
 
   model() {
@@ -79,17 +83,19 @@ export const sidebarRenderMethods = {
     const view = only ? followedView(stored, this.follow) : stored;
     const by = this.store?.ui?.statusView ?? "state";
     const { sessions: chosen, world } = worldFilter(withAsks(sessions, asks), config, this.store?.ui?.statusWorld);
-    const all = this.status(chosen, undefined, by, asks);
+    const { lead, rest } = this.leadOf({ sessions, chosen, picked: world.picked, options: this.statusOptions() });
+    const all = this.status(rest, undefined, by, asks);
     const tab = this.tab;
     return {
       project,
       status: all,
-      railStatus: () => (by === "state" ? all : this.status(chosen, undefined, "state", asks)),
+      railStatus: () => (by === "state" ? all : this.status(rest, undefined, "state", asks)),
       sidebar: {
         tab,
         by,
         waiting: world.waiting,
         world,
+        lead,
         pinned: pinnedSessions(sessions, config),
         worlds: buildSidebar(withAsks(withEpicGroups(sessions, this.epicSnap, config), asks), config, project, liveShells(placedTerminals(), spaces(), this.knownKeys), { ...view, asks }),
         status: tab === "status" ? all : undefined,
@@ -125,7 +131,7 @@ export const sidebarRenderMethods = {
     const sized = root.on_size_change(({ width }, cx) => {
       if (width !== this.width) { this.width = width; cx.notify(); }
     });
-    if (isRail(this.width)) return sized.children(railWorld(sidebar.world, tk, (key, params) => t(lang, key, params), handlers)).child(railList(railView(railModel(railStatus()), tk, lang, handlers, this.railFreeOpen === true)));
+    if (isRail(this.width)) return sized.children(railWorld(sidebar.world, tk, (key, params) => t(lang, key, params), handlers)).children(railLead(sidebar.lead, tk, handlers)).child(railList(railView(railModel(railStatus()), tk, lang, handlers, this.railFreeOpen === true)));
     return sized.children(sidebarView(sidebar, { now, project, hoveredProject: this.hoveredProject, over: this.over,
       openChildren: [...(this.openChildren ?? [])],
       hovered: this.hovered, editing: this.editing, worldsOpen: this.worldsOpen === true,

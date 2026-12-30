@@ -1,4 +1,5 @@
 import { compactMasks } from "./card-masks.mjs";
+import { FIRST_SCENE_CARDS } from "./sidebar-cards.mjs";
 process.env.PREVIEW_THEME = "vars";
 await import("./hooks.mjs");
 const { mkdirSync, writeFileSync, copyFileSync } = await import("node:fs");
@@ -256,9 +257,7 @@ const CARDS = [
   ["CleanSlate", "Чат", ["sidebar-worlds_coordinator-menu", "chat-info_clean-slate"], ABOUT_OF_FIRST_SCENE],
   ["SessionSleep", SIDEBAR, ["session-sleep_status", "session-sleep_worlds", "session-sleep_stopped", "session-sleep_stopped-worlds", "session-sleep_menu", "session-sleep_wake", "session-sleep_settings"], ABOUT_OF_FIRST_SCENE],
   ["CommandsLeft", SIDEBAR, ["commands-left_status", "commands-left_chat"], ABOUT_OF_FIRST_SCENE],
-  ["WorldFilter", SIDEBAR, ["world-filter_picked", "world-filter_open"], ABOUT_OF_FIRST_SCENE],
-  ["WorldFilterMore", SIDEBAR, ["world-filter_by-project", "world-filter_other", "world-filter_empty", "world-filter_rail"], ABOUT_OF_FIRST_SCENE],
-  ["OwnSessions", SIDEBAR, ["own-sessions_status", "own-sessions_open", "own-sessions_worlds", "own-sessions_hover", "own-sessions_lit"], ABOUT_OF_FIRST_SCENE],
+  ...Object.entries(FIRST_SCENE_CARDS).map(([comp, names]) => [comp, SIDEBAR, names, ABOUT_OF_FIRST_SCENE]),
   ["FilesTree", "Файлы", ["files-tree"], "Панель файлов: дерево проекта."],
   ["CodeTab", "Файлы", ["code-tab", "code-tab_definitions", "code-tab_usages"], ABOUT_OF_FIRST_SCENE],
   ["CodeChanges", "Файлы", ["code-changes", "code-changes_modified", "code-changes_deleted", "code-changes_added"], ABOUT_OF_FIRST_SCENE],
