@@ -1,7 +1,7 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { tmpdir } from "node:os";
@@ -76,6 +76,25 @@ test("the notebook is the coordinator's: a second start rewrites the role but ne
   await writeCoordinatorFiles(folder, { "AGENTS.md": "v2" }, { path: NOTES_INDEX, text: NOTES_START });
   assert.equal(readFileSync(join(folder, "AGENTS.md"), "utf8"), "v2");
   assert.equal(readFileSync(join(folder, NOTES_INDEX), "utf8"), "# Notebook\n- contract: notes/api.md\n");
+});
+
+test("a rewrite names the files it changed, and one that changed nothing names none", async () => {
+  const folder = join(mkdtempSync(join(tmpdir(), "pb-coord-")), "fw");
+  const notes = { path: NOTES_INDEX, text: NOTES_START };
+  await writeCoordinatorFiles(folder, { "AGENTS.md": "v1", "CLAUDE.md": "c" }, notes);
+  assert.deepEqual(await writeCoordinatorFiles(folder, { "AGENTS.md": "v2", "CLAUDE.md": "c" }, notes), { ok: true, changed: ["AGENTS.md"] });
+  assert.deepEqual(await writeCoordinatorFiles(folder, { "AGENTS.md": "v2", "CLAUDE.md": "c" }, notes), { ok: true });
+});
+
+test("a disk with no space leaves the old role whole, not an empty file", async () => {
+  const folder = join(mkdtempSync(join(tmpdir(), "pb-coord-")), "fw");
+  const notes = { path: NOTES_INDEX, text: NOTES_START };
+  await writeCoordinatorFiles(folder, { "AGENTS.md": "v1" }, notes);
+  H.exec = (command, args) => realExec("sh", ["-c", `ulimit -f 0; trap '' XFSZ; exec "$@"`, "sh", command, ...args]);
+  const r = await writeCoordinatorFiles(folder, { "AGENTS.md": "v2" }, notes);
+  assert.equal(r.ok, false);
+  assert.equal(readFileSync(join(folder, "AGENTS.md"), "utf8"), "v1");
+  assert.deepEqual(readdirSync(folder).sort(), ["AGENTS.md", "notes"]);
 });
 
 test("a folder that cannot be made is a failure with a reason, not an exception", async () => {

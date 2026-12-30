@@ -3,6 +3,7 @@ import { coordinatorRole } from "./coordinator-role.js";
 import { newConversationOf } from "./models.js";
 
 export const COORDINATORS_UNDER_HOME = ".herdr/coordinators";
+export const ROLE_FILE = "AGENTS.md";
 export const NOTES_INDEX = "notes/index.md";
 export const NOTES_START = "# Notebook\n";
 
@@ -11,7 +12,7 @@ export function coordinatorFolder(home, worldId) {
 }
 
 export function coordinatorFiles(worldName, co, starts, permits = null) {
-  return { "AGENTS.md": coordinatorRole(worldName, co, starts), "CLAUDE.md": "@AGENTS.md\n@notes/index.md\n",
+  return { [ROLE_FILE]: coordinatorRole(worldName, co, starts), "CLAUDE.md": "@AGENTS.md\n@notes/index.md\n",
     ...(permits ? { [PERMITS_FILE]: permits } : {}) };
 }
 

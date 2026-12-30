@@ -373,7 +373,8 @@ A start runs the same parts as the New session window, only without a project: `
 argv and the `space.new` / `tab.new` plan into the coordinator's own space, `io/coordinator.js`
 (`writeCoordinatorFiles`) makes the folder, rewrites the two files and writes `notes/index.md` only when it does
 not exist (anything else under `notes/` Patchbay never touches) in one `sh` command through `exec`, because Herdr
-lets a mod write with `fs/promises` only under its own data folder and the coordinator folder lies outside it, and
+lets a mod write with `fs/promises` only under its own data folder and the coordinator folder lies outside it (each
+file is written beside and renamed over the old one, so a full disk never leaves half a role), and
 `roles/coordinator.js` opens the tab and posts the record to `patchbay.pending` with `coordinates`, exactly as the
 window posts a project session; the sidebar claims it like any pending entry.
 
@@ -404,7 +405,8 @@ writes `access: "full"` once, when the installed `patchbay` mod has no `lib/acce
 With `ask`, starting a coordinator writes `.claude/settings.json` into its folder (`lib/coordinator-permits.js`):
 what it may run without asking, and what always asks even where the person's own rules allow everything. Claude
 Code matches each part of a compound command and checks redirections as writes, which was tried against a real
-agent; other agents have no such list from us. With `full` nothing is written, and a list written earlier is removed.
+agent; other agents have no such list from us. With `full` nothing is written, and a start removes a list written
+earlier. The clean slate writes the role and the list anew too (below).
 `patchbay-report` (`kind: "report"`) sends a session's text to the live session that started it (its
 `startedFrom`), or to the most recently active live coordinator of its world when the parent is closed or gone, as
 `[<project> / <session name>] <text>` through `hc send`, never with `--force`; a send the owner's draft holds waits
@@ -594,11 +596,41 @@ anything is typed, and so is a second press during a run. The steps (`STEPS`), n
 - The turn ends (`CLEAN_START_MS` to take the note up, `CLEAN_TURN_MS` for the turn).
 - The reply in the log ends with the line `NOTEBOOK_READY`, within `CLEAN_READY_MS`. Without it nothing is cleared and
   the owner is told. If more messages than the note came in since (`inputs` in Claude's facts), nothing is cleared either.
+- The role is written anew (`refreshRole` in `roles/clean-slate-role.js`), so the new conversation starts with the role of
+  the installed Patchbay, not of the day the coordinator was started (below).
 - The agent's new-conversation command (`newConversationOf` in `lib/models.js`: `/clear` for Claude, `/new` for Pi).
 - A new session id on the same address, within `CLEAN_ID_MS` (`needPids` on each poll). `followIds` then moves the
   record to it, with the `startedFrom` of the sessions it started.
 - `cleanSlateFirst` (`roles/clean-slate-first.js`), tried again for `CLEAN_FIRST_MS` while it is refused: read the notebook, run `patchbay-state`, say where things stand,
   and move questions a notebook still holds under «Unanswered questions» to the list; those on the list are not repeated.
+
+The role step runs the same `writeCoordinatorFiles` with the same texts as a start, for the world as it is named now and
+with today's settings; the role's text does not depend on the agent, so another agent chosen in the settings changes
+nothing for the one that runs. It differs from a start in this:
+- It is given no notebook at all: `notes/` is neither written nor made.
+- With access `full` a permission list written earlier stays: the running agent may have been started to ask, and without
+  its list it would stop at the very `patchbay-state` it is told to run. With `ask` the list becomes the one a start would
+  write. The person's own `.claude/settings.json` stays, as at a start, and nothing is said of it again.
+- A failure does not stop the run: the old files stay, and once the conversation is cleared the owner is told, once.
+
+When `AGENTS.md` changed, the first message says so (`ROLE_UPDATED`): the notebook may still describe the old commands.
+A run stopped between the writing and the clear leaves the old conversation with the old role, so the news is kept for
+the next run (`view.roleNews`, by conversation, in memory: after a reload of the mod the role is new all the same, only the
+sentence is missing). The step stands before the last look for the owner's hands, which stays right before the clear.
+
+Every agent reads its instructions again for a new conversation; tried on 30 December 2026 by changing `AGENTS.md` between
+two conversations of one process and looking at what the agent sent to its model (for Antigravity, at its answer):
+
+| Agent | Command | Role in the new conversation | Role within the old conversation |
+| --- | --- | --- | --- |
+| Claude Code 2.1.358 | `/clear` | the new one, through `@AGENTS.md` in `CLAUDE.md` | the old one |
+| Pi 1.6.0 | `/new` | the new one | the old one |
+| Codex 0.180.0 | `/new`, `/clear` | the new one | the old one |
+| OpenCode 2.6.7 | `/new` | the new one | the new one is added |
+| Antigravity 1.6.6 | `/clear` | the new one | the new one, with the next message |
+
+Patchbay starts a clean slate only for Claude and Pi (`NEW_CONVERSATION`). For the other three nothing rewrites the files
+but a start: a new conversation the owner begins by hand reads the role as the last start left it.
 
 A send cut short on a busy computer may have gone in all the same. The first message is then looked for with
 `firstArrived`, as in First messages above; the terminal's turns are counted before the send (`turnsBefore`), because
@@ -655,7 +687,7 @@ try again. A mark without a count (from before the count) is one try long ago. W
 run (`isInterruption`), nothing is said and the mark goes: the next try needs that reply read and another half hour.
 
 Every run, by hand or by itself, is written to `data/patchbay/clean-slates.json` (`roles/clean-slate-runs.js`, the last
-50): the conversation's id, the world, when it began, the step it is at (`note`, `turn`, `notebook`, `owner`, `clear`,
+50): the conversation's id, the world, when it began, the step it is at (`note`, `turn`, `notebook`, `role`, `owner`, `clear`,
 `newId`, `first`) and since when, the end and its reason (`done` or the stop's kind, with `cause`, the kind of `hc`'s
 error), and whether the conversation was cleared. Nothing of the conversation's text. It is written at each step, so a
 run that ends without a word (a reload, a script Herdr stopped) stays there with its last step and no `endedAt`. Such a

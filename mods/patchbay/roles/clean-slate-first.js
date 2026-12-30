@@ -11,7 +11,7 @@ function holdLonger(view, run) {
 }
 
 async function typeOnce(view, run, send, cx) {
-  const typed = cleanSlateFirst(run.question);
+  const typed = cleanSlateFirst(run.question, run.roleChanged);
   const out = { typed, turnsBefore: await turnsOf(run.address), at: Date.now() };
   const sent = await send(run.address, typed);
   if (sent.ok) return "sent";

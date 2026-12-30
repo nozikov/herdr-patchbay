@@ -1195,6 +1195,8 @@ export default {
   "cleanSlate.running": "The clean slate is already running",
   "cleanSlate.started": "The coordinator is writing its notebook, then it will start a new conversation",
   "cleanSlate.done": "The coordinator of “{world}” started a clean slate. The old conversation is in History",
+  "cleanSlate.oldRole": "“{world}”: the coordinator’s role is not updated",
+  "cleanSlate.oldRole.body": "Its new conversation may go by the old role. {error}",
   "cleanSlate.autoFailed": "The coordinator of “{world}” could not start a clean slate: {reason}. It will not try again by itself",
   "cleanSlate.autoFailedForNow": "The coordinator of “{world}” could not start a clean slate: {reason}. It will try again later, once you have read its reply",
   "cleanSlate.reason.notReady": "it did not confirm that its notebook is ready, so the conversation stays",
