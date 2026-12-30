@@ -52,7 +52,7 @@ export default {
   "status.day.older": "Older",
   "status.sleeping": "Sleeping",
   "status.byProject": "By project",
-  "status.lead.none": "No coordinator yet",
+  "status.lead.none": "No coordinator",
   "status.lead.sub": "Hands out the work",
   "status.lead.start": "Start",
   "status.lead.starting": "Starting…",
