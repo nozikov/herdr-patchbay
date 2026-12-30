@@ -23,8 +23,18 @@ const OTHER = { ...API, id: "s2", name: "Menu", address: "t13", startedFrom: "s9
 const PARENT = { ...API, id: "s9", name: "Parent", address: "t14" };
 const SENT = { code: 0, stdout: "{}", stderr: "" };
 const NEVER = () => new Promise(() => {});
-const settled = async () => { for (let i = 0; i < 60; i += 1) await new Promise((resolve) => setImmediate(resolve)); await new Promise((resolve) => setTimeout(resolve, 15)); };
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: NEVER, timer: { every() {} } };
+const TURNS_MAX = 250, QUIET_TURNS = 12;
+const running = new Set();
+async function settled() {
+  let quiet = 0, seen = "";
+  for (let i = 0; i < TURNS_MAX && quiet < QUIET_TURNS; i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 1));
+    const now = `${running.size} ${H.execs.length} ${H.hcs.length} ${said.length}`;
+    quiet = now === seen ? quiet + 1 : 0;
+    seen = now;
+  }
+}
+const cx = { spawn(f) { const job = Promise.resolve().then(() => f(cx)); running.add(job); job.finally(() => running.delete(job)); return job; }, sleep: NEVER, timer: { every() {} } };
 const slept = (s, over = {}) => ({ ...s, address: null, state: "idle", asleep: { at: 1 }, ...over });
 let v, clock, folders, said, asked;
 
@@ -37,7 +47,9 @@ const answers = () => said;
 const statuses = (map) => { H.agents = Object.entries(map).map(([address, status]) => ({ address, status })); };
 const tick = async () => { v.reportsTick(cx); await settled(); };
 async function wake(args, terminal = "t3") {
+  const before = new Set(running);
   v.wakeAnswer({ terminal, cwd: "/w", args }, cx, `${clock}-1-${String(asked += 1).padStart(8, "0")}`);
+  await Promise.all([...running].filter((job) => !before.has(job)));
   await settled();
 }
 const pass = (c, ms) => c.mock.timers.setTime(clock += ms);
