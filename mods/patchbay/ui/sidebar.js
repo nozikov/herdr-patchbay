@@ -7,6 +7,7 @@ import { sidebarCtx } from "./sidebar-rows.js";
 import { worldsView } from "./sidebar-worlds.js";
 import { statusView } from "./sidebar-status.js";
 import { worldPick } from "./world-pick.js";
+import { leadBlock } from "./lead.js";
 
 const HEAD_CELL = 24;
 
@@ -17,7 +18,7 @@ export function sidebarView(model, ui, tk, lang, handlers) {
   const list = v_flex().id("pb-list").flex_1().min_h(0).pt(4).pb(8).gap(1).overflow_y_scrollbar().children(rows)
     .on_mouse_up("left", (_e, cx) => handlers.dragEnd(cx))
     .on_hover((on, cx) => { if (!on) { handlers.dragCancel(cx); handlers.peekOut?.(cx); } });
-  return [head, list];
+  return [head, ...(model.tab === "status" ? leadBlock(v) : []), list];
 }
 
 const headCell = (id, name, color, tk) => div().id(id).size(HEAD_CELL).flex_none().flex().items_center().justify_center()

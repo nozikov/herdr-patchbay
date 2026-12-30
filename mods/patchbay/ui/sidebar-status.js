@@ -30,7 +30,7 @@ const slot = (v, child) => {
   const el = div().w(v.tk.size.tile).h(v.tk.size.icon).flex_none().flex().items_center().justify_center();
   return child ? el.child(child) : el;
 };
-const lineFrom = (v) => ROW_PAD + v.tk.size.tile + ROW_GAP;
+export const lineFrom = (v) => ROW_PAD + v.tk.size.tile + ROW_GAP;
 const openRow = (v, r) => (_e, cx) => v.handlers.open({ id: r.sessionId, tab: r.tab, state: r.state }, cx);
 const menuRow = (v, r) => (_e, cx) => { cx.stop_propagation(); v.handlers.menu({ id: r.sessionId, projectId: r.projectId }, cx); };
 
@@ -66,7 +66,7 @@ function placePart(v, r) {
 }
 
 const waits = (r) => groupOf(r) === "waiting";
-const quiet = (v) => v.tk.color.blockQuiet ?? v.tk.color.fg3;
+export const quiet = (v) => v.tk.color.blockQuiet ?? v.tk.color.fg3;
 
 function secondLine(v, r, text, chip) {
   const words = (el) => el.text_size(12).text_color(waits(r) ? v.c.fg : quiet(v));
@@ -107,7 +107,7 @@ function paintRow(v, r, el, tinted) {
   return (tinted ? el.bg(v.waitTint) : el).hover((h) => h.bg(v.c.raise));
 }
 
-function statusRow(v, r, group, chip = true) {
+export function statusRow(v, r, group, chip = true) {
   const ed = editingRow(v, "session", r.sessionId);
   const el = statusLine(v, r, chip, ed);
   return ed ? el : paintRow(v, r, el, !chip && group === "waiting");

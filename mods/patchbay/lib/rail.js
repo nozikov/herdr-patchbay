@@ -5,7 +5,7 @@ const REST_GROUP = "free";
 
 const rowsOf = (status, id) => status?.groups?.find((g) => g.id === id)?.rows ?? [];
 
-const railSession = (r) => ({ id: r.sessionId, tab: r.tab ?? null, state: r.state, name: r.name, project: r.project ?? null,
+export const railSession = (r) => ({ id: r.sessionId, tab: r.tab ?? null, state: r.state, name: r.name, project: r.project ?? null,
   ...markOf(r), ...(r.program ? { program: r.program } : {}), ...(r.asks ? { asks: r.asks, coordinates: r.coordinates } : {}), shown: r.shown === true, canOpen: Boolean(r.tab || r.asleep), row: r });
 
 export function railModel(status) {

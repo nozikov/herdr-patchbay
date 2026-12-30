@@ -39,6 +39,13 @@ const pendingStart = (worldId) => {
     && spaces().some((s) => (s.tabs ?? []).some((tab) => tab.id === e.tab)));
 };
 
+const isBeingOpened = (worldId) => {
+  const pending = shared(PENDING);
+  return (Array.isArray(pending) ? pending : []).some((e) => e?.coordinates === worldId && !e.tab && Date.now() - e.at < APPEAR_WAIT_MS);
+};
+
+export const isCoordinatorStarting = (view, worldId) => startingOf(view).has(worldId) || isBeingOpened(worldId) || Boolean(pendingStart(worldId));
+
 const bornAt = (view, id) => view.store?.records?.[id]?.firstSeenAt ?? 0;
 
 const replacedAlready = (view, worldId, id) => coordinatorsOf(view.sessions(), worldId)
@@ -88,11 +95,12 @@ export const coordinatorMethods = {
       return;
     }
     const starting = startingOf(this);
-    if (starting.has(worldId)) return;
+    if (starting.has(worldId) || isBeingOpened(worldId)) return;
     starting.add(worldId);
-    cx.spawn(async () => {
+    cx.notify();
+    cx.spawn(async (cx) => {
       try { await this.startCoordinator(world); }
-      finally { starting.delete(worldId); }
+      finally { starting.delete(worldId); cx.notify(); }
     });
   },
 

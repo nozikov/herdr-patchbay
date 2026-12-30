@@ -48,6 +48,7 @@ import { sessionMenuMethods } from "./roles/session-menu.js";
 import { cleanSlateMethods } from "./roles/clean-slate.js";
 import { cleanSlateAutoMethods } from "./roles/clean-slate-auto.js";
 import { coordinatorMethods } from "./roles/coordinator.js";
+import { leadMethods } from "./roles/lead.js";
 import { agentAsksMethods } from "./roles/agent-asks.js";
 import { agentStartMethods } from "./roles/agent-start.js";
 import { agentReportMethods } from "./roles/agent-report.js";
@@ -101,6 +102,6 @@ mixIn(Patchbay, commonMethods, menuCopyMethods, brandMethods, startMethods, fini
   tasksWindowMethods, newWindowMethods, newCreateMethods, newProjectMethods, settingsMethods, ideasWindowMethods, ideasInboxMethods, historyWindowMethods, findMethods,
   gitStartMethods, gitWindowMethods, keysMethods, visitsMethods, keysOpenMethods, historyStartMethods, tasksRefreshMethods, tasksEpicMethods, tasksAddMethods, tasksRenameMethods, tasksPaneMethods, tasksSessionsMethods, viewMethods, narrowMethods, sideMethods, sideTickMethods,
   logMethods, logReadMethods, firstMethods, liveMethods, sidebarInitMethods, sidebarStartMethods, recordMethods, launchMethods,
-  sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, sleepMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);
+  sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, leadMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, sleepMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);
 
 export default stillView(Patchbay);
