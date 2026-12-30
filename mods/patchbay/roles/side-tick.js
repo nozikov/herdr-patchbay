@@ -12,8 +12,8 @@ function noteSeen(view, terms) {
   for (const x of terms) if (x?.address) view.sideSeen.add(x.address);
 }
 
-function endDead(view, terms, tabs) {
-  const all = view.sideBranches();
+function endDead(view, { terms, tabs, justRead }) {
+  const all = justRead ?? view.sideBranches();
   const dead = new Set(deadBranches(all, terms, tabs).filter((tab) => view.sideSeen.has(all[tab]?.addr) || !stillStarting(view, all[tab])));
   const twiceDead = [...dead].filter((tab) => view.sideDying?.has(tab));
   for (const tab of twiceDead) { dead.delete(tab); view.hideSide(tab); }
@@ -63,11 +63,11 @@ function followPanel(view) {
 export const sideTickMethods = {
   sideTick(cx) {
     takeActs(this, cx);
-    retrySaves(this, cx);
+    const justRead = retrySaves(this, cx);
     const terms = terminals();
     const tabs = spaces().length ? new Set(spaces().flatMap((s) => (s.tabs ?? []).map((x) => x.id))) : null;
     noteSeen(this, terms);
-    const branches = endDead(this, terms, tabs);
+    const branches = endDead(this, { terms, tabs, justRead });
     this.sideKilled ??= new Set();
     noteRan(this, branches, terms);
     for (const tab of this.sideOpening?.keys() ?? []) if (!this.sideStarting?.has(tab)) this.sideOpening.delete(tab);

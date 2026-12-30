@@ -42,7 +42,7 @@ const start = () => {
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: clock - 1000 });
   v.publishOwnerAsks = () => {};
   v.editOwnerAsks = async (edit) => { const r = edit(v.ownerAsks), next = r.worlds ? r : r.doc; if (!r.error && next) v.ownerAsks = next; return r; };
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue(); v.queueStart -= 15000;
 };
 
 beforeEach((c) => {

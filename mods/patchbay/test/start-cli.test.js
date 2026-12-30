@@ -9,9 +9,11 @@ import { fileURLToPath } from "node:url";
 const cli = join(dirname(fileURLToPath(import.meta.url)), "..", "bin", "patchbay-start");
 const ASK_NAME = /^\d{13}-\d+-[0-9a-f]{8}$/;
 const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--priority <level>] [--brief <file>] [--talk]
+       patchbay-start --project <id> --name "<name>" --cancel
   Start a session in a project of your world with the brief as its first message (stdin when there is no --brief).
   Any live Patchbay session can do it while Settings → Starting sessions allows it; all sessions started in a world share its limit of working sessions (4 unless changed).
   With no free place it waits in the queue: the answer names its place, Patchbay starts it by itself and sends you a message. Do not start it again.
+  --cancel  take your own waiting start out of the queue; one that has begun is not stopped
   --priority  highest, high, medium, low or lowest: who goes first in the queue (without it, that of the Jira task, else medium)
   --talk  a topic to talk over with the owner: it asks the owner itself, the answers go straight to it, and it opens in the project's folder unless --worktree is given (coordinators only)
 `;
