@@ -2,6 +2,7 @@ import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { t, formatAge } from "../lib/i18n.js";
 import { summary } from "../lib/tree.js";
+import { updateWord } from "../lib/update-word.js";
 import { parkedTip } from "../lib/parked.js";
 import { icon } from "./icons.js";
 import { asksCount } from "./kit.js";
@@ -63,8 +64,8 @@ function asleepTip(asleep) {
   if (!asleep.stopped) return "asleep.tip";
   return asleep.cut ? "asleep.tip.cut" : "asleep.tip.stopped";
 }
-const updateMark = (v, { to, failed }, key, color) => div().id(`pb-update-${key}`).flex().flex_none()
-  .tooltip(v.tr(failed ? "update.lead.failed" : "update.lead.going", { to })).child(icon(failed ? "refresh" : "arrow-up", failed ? v.c.wait : color, v.tk));
+const updateMark = (v, { to, failed, asks }, key, color) => div().id(`pb-update-${key}`).flex().flex_none()
+  .tooltip(v.tr(updateWord({ failed, asks }), { to })).child(icon(failed ? "refresh" : "arrow-up", failed || asks ? v.c.wait : color, v.tk));
 const moonMark = (v, asleep, key, color) => div().id(`pb-asleep-${key}`).flex().flex_none()
   .tooltip(v.tr(asleepTip(asleep), { age: v.age(asleep.at) })).child(icon("moon", asleep.cut ? v.c.wait : color, v.tk));
 export const asleepMark = (v, asleep, key, color = v.c.fg3) => (asleep.update ? updateMark(v, asleep.update, key, color) : moonMark(v, asleep, key, color));

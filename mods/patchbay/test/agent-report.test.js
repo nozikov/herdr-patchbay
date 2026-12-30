@@ -402,3 +402,30 @@ test("a parent Herdr has no state for: a report waits while it works or asks, as
     assert.equal(H.hcs.length, 1);
   }
 });
+
+test("a report is not typed into a question that stands in the place of the box, even when the agent looks at rest; it goes once the box is back", async () => {
+  board([{ ...COORD, program: { key: "claude" } }, API]);
+  H.agents = [{ address: "t3", status: "idle" }];
+  let screen = "Resume this conversation?\n\n❯ Resume\n  Start a new conversation\n\nenter to confirm";
+  H.hcResult = (args) => (args[0] === "read" ? { code: 0, stdout: screen, stderr: "" } : SENT);
+  const sent = () => H.hcs.filter(([verb]) => verb === "send").length;
+  await answer();
+  await tick();
+  assert.deepEqual([sent(), v.reportsWaiting.length], [0, 1]);
+  const rule = "─".repeat(20);
+  screen = ["done", rule, "❯ ", rule, "  ? for shortcuts"].join("\n");
+  await tick();
+  await flush();
+  assert.deepEqual([sent(), v.reportsWaiting.length], [1, 0]);
+});
+
+test("a report whose coordinator shows no box for the whole time is told as missed, not kept in silence", async (c) => {
+  c.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  board([{ ...COORD, program: { key: "claude" } }, API]);
+  H.agents = [{ address: "t3", status: "idle" }];
+  H.hcResult = (args) => (args[0] === "read" ? { code: 0, stdout: "no box here", stderr: "" } : SENT);
+  await answer();
+  for (let i = 0; i < 3; i++) { c.mock.timers.tick(REPORT_KEEP_MS / 2); await tick(); }
+  await tick();
+  assert.deepEqual([H.hcs.filter(([verb]) => verb === "send").length, v.reportsWaiting.length], [0, 0]);
+});

@@ -20,13 +20,15 @@ export function keepTalkFor(addr) {
 function wordNow(addr) {
   const slate = slateNow(addr);
   if (!slate) return null;
-  if (isUpdating(slate)) return "slate.update";
+  if (isUpdating(slate)) return slate.asks ? "slate.asks" : "slate.update";
   if (holdsWords(slate)) return "slate.clear";
   return wroteOver(shared(WROTE), slate) ? null : "slate.notebook";
 }
 
+export const asksAfterUpdate = (addr) => slateNow(addr)?.asks === true;
+
 const JUST_OPENED_MS = 5000;
-const AWAY_OR_WORKING = new Set([undefined, null, "working"]);
+const AWAY_OR_WORKING = new Set([undefined, null, "working", "blocked"]);
 const mayStart = (chat) => AWAY_OR_WORKING.has(chat.busy()) || Boolean(chat.queues.get(chat.addr)?.length) || Date.now() - (chat.followedAt ?? 0) < JUST_OPENED_MS;
 
 export function slateWord(chat) {

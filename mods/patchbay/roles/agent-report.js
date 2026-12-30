@@ -1,6 +1,7 @@
 import { isMoving, isUnopened } from "./update-hold.js";
 import { shared, setShared } from "herdr";
 import { placedTerminals } from "./placed.js";
+import { readsBox } from "../lib/sleep-rules.js";
 import { isSilentTerm } from "../lib/live.js";
 import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
@@ -91,12 +92,17 @@ function endUnknown(view, entries, { target, out, cx }) {
   }
 }
 
+function waitForBox(entry) {
+  if (entry.to) giveTimeToStart(entry);
+  else entry.until = (entry.noBoxUntil ??= Date.now() + REPORT_KEEP_MS);
+}
+
 const NOT_UP_YET = Object.freeze({ code: null });
 
 async function sendWhole(entries, { target, out, before }, cx) {
   const { doubt } = entries[0];
-  if (!before && entries.some((entry) => entry.to) && statusOf(target) !== IN_A_DIALOG && !await boxShown(target)) {
-    for (const entry of entries) giveTimeToStart(entry);
+  if (!before && readsBox(target.program?.key) && statusOf(target) !== IN_A_DIALOG && !await boxShown(target)) {
+    for (const entry of entries) waitForBox(entry);
     return NOT_UP_YET;
   }
   if (!out.typed) return { code: 0 };
@@ -191,7 +197,7 @@ function readyTarget(view, entry, cards, cx) {
   if (entry.to) return readySession(view, entry, cards);
   const { card, target } = placeOfEntry(entry, cards);
   if (isHeld(card, target, entry.worldId) || turnHolds(entry, target)) {
-    entry.until = Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS);
+    Object.assign(entry, { until: Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS), noBoxUntil: undefined });
     return null;
   }
   return expired(view, entry, target) || !target || view.reportsSending.has(target.address) ? null : target;

@@ -36,9 +36,11 @@ function withoutSleep(store, id, change) {
 
 export const forgetSleep = (store, id, change = {}) => (isAsleepRecord(store?.records?.[id]) ? withoutSleep(store, id, change) : store);
 
+const comesBack = (record) => isObj(record?.updateLeft) && record.updateLeft.failed !== true;
+
 export function wakeLive(store, live, closing, now) {
   let next = store;
-  for (const a of live ?? []) if (!closing?.has(a.id)) next = forgetSleep(next, a.id, { shownAt: now, ...(stoppedMark(next?.records?.[a.id])?.cut ? { unreadAt: 0 } : {}) });
+  for (const a of live ?? []) if (!closing?.has(a.id) && !comesBack(store?.records?.[a.id])) next = forgetSleep(next, a.id, { shownAt: now, ...(stoppedMark(next?.records?.[a.id])?.cut ? { unreadAt: 0 } : {}) });
   return next;
 }
 

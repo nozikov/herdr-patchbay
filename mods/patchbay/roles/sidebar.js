@@ -137,7 +137,7 @@ function safetyPass(view) {
     view.needPids = true;
     view.pidsTried.clear();
     await view.reloadConfig(cx);
-    view.updateTick();
+    view.updateTick(cx);
   };
 }
 

@@ -10,10 +10,10 @@ import { parseConfig } from "../lib/config.js";
 import { t } from "../lib/i18n.js";
 import { isAsleepRecord } from "../lib/asleep-store.js";
 import { updateFailed, updateLeftOf } from "../lib/update-left.js";
-import { UPDATE_EVERY_MS, UPDATE_HOLD_MS, UPDATE_QUIET_MS } from "../lib/update-rules.js";
+import { UPDATE_EVERY_MS, UPDATE_QUIET_MS } from "../lib/update-rules.js";
 
 const { default: Patchbay } = await import("../main.js");
-const { CHAT_RESTARTS, CHAT_WROTE, HISTORY_START, REPORTS_SENDING, SLATES } = await import("../roles/shared.js");
+const { CHAT_RESTARTS, CHAT_WROTE, HISTORY_START, REPORTS_SENDING, SLATES, UPDATE_LEAD } = await import("../roles/shared.js");
 
 const NOW = Date.UTC(2026, 11, 30, 10);
 const LONG_AGO = NOW - UPDATE_QUIET_MS - 60000;
@@ -40,13 +40,16 @@ function terminalNow() {
 function hcNow([verb, , ...rest]) {
   if (verb === "get") return ok(JSON.stringify(terminalNow()));
   if (verb === "keys") { desk.keys.push(rest.at(-1)); desk.litter = ""; }
+  if (verb === "read" && desk.asks) return ok(QUESTION);
   if (verb === "read") return ok(desk.front === "agent" ? ["done", rule, `❯ ${desk.box}`, rule, "  ⏵⏵ bypass permissions on (shift+tab to cycle)"].join("\n") : `~/x\n❯${desk.litter}`);
   if (verb === "send") {
     desk.typed.push(rest.at(-1));
-    if (desk.opens) Object.assign(desk, { front: "agent", pid: NEW_PID, argv: ["claude", "--resume", ID], state: "idle", statusAt: Date.now() + 1 });
+    if (desk.opens) Object.assign(desk, { front: "agent", pid: NEW_PID, argv: ["claude", "--resume", ID], state: "idle", statusAt: Date.now() + 1, ...desk.back });
   }
   return ok();
 }
+
+const QUESTION = ["Resume this conversation?", "", "❯ Resume", "  Start a new conversation", "", "enter to confirm"].join("\n");
 
 const isEnd = (command, args) => command === "sh" && args[2] === "patchbay-end";
 
@@ -146,6 +149,9 @@ const NOT_NOW = {
   "the owner has just written": () => { H.shared[CHAT_WROTE] = { t1: NOW - 1000 }; },
   "a clean slate runs": () => { view.cleanSlates.set("t1", { id: ID, address: "t1", until: NOW + 60000 }); },
   "a report is being typed in": () => { H.shared[REPORTS_SENDING] = { t1: NOW - 1000 }; },
+  "the chat restarts the agent for another model": () => { H.shared[CHAT_RESTARTS] = { addr: "t1", tab: "tab1", until: NOW + 1000000 }; },
+  "its log is not read yet": () => { view.logs.set(ID, { read: false, facts: null }); },
+  "another window of Herdr moves it": () => { H.shared[UPDATE_LEAD] = { run: { token: "other", at: NOW } }; },
   "the conversation is open twice": () => { view.live = [...view.live, { ...view.live[0], address: "t2" }]; },
 };
 
@@ -236,18 +242,23 @@ test("a report that began to be typed after the check keeps the old process", as
 test("closed, but Herdr does not answer: it is told as not opened with one more try, not as still running", async () => {
   H.hcResult = (args) => { if (args[0] === "get" && desk.killed.length) throw new Error("stopped"); return hcNow(args); };
   await now();
+  assert.deepEqual([updateFailed(record()), isAsleepRecord(record()), titles()], [false, true, []]);
+  await clock.advance(70000);
   assert.deepEqual([updateFailed(record()), isAsleepRecord(record()), titles()], [true, true, [say("update.failed.coordinator", { world: "Eastley" })]]);
 });
 
 test("one more try while the agent is in front after all, or while Herdr does not answer, opens no second copy", async () => {
   desk.opens = false;
   await now();
-  desk.front = "agent";
-  view.sessions = () => [];
-  await runs((cx) => view.updateRetry(ID, cx));
   H.hcResult = () => { throw new Error("stopped"); };
   await runs((cx) => view.updateRetry(ID, cx));
   assert.deepEqual([H.shared[HISTORY_START], updateFailed(record()), desk.typed.length], [undefined, true, 1]);
+  H.hcResult = hcNow;
+  Object.assign(desk, { front: "agent", pid: NEW_PID });
+  view.sessions = () => [];
+  await runs((cx) => view.updateRetry(ID, cx));
+  await clock.advance(30000);
+  assert.deepEqual([H.shared[HISTORY_START], updateLeftOf(record()), desk.typed.length], [undefined, null, 1]);
 });
 
 test("an agent that does not close stays as it was and is not tried again today", async () => {
@@ -280,16 +291,182 @@ test("the terminal closed together with the agent: one more try opens the conver
   assert.deepEqual([H.shared[HISTORY_START].id, H.shared[HISTORY_START].kind], [ID, "resume"]);
 });
 
-test("a move cut short by a restart of Patchbay is told as not opened once its time is over", async () => {
-  desk.front = "shell";
+function cutShort(front) {
+  desk.front = front;
   view.tick();
-  record().asleepAt = NOW;
-  record().asleepSnap = { agent: "claude", cwd: "/h/p1" };
-  record().updateLeft = { at: NOW, address: "t1", tab: "tab1", from: "1", to: "2", failed: false };
-  view.updateTick();
-  assert.equal(updateFailed(record()), false);
-  mock.timers.tick(UPDATE_HOLD_MS);
-  view.updateTick();
-  view.updateTick();
+  Object.assign(record(), { asleepAt: NOW, asleepSnap: { agent: "claude", cwd: "/h/p1" }, updateLeft: { at: NOW, address: "t1", tab: "tab1", from: "1", to: "2.1.358", failed: false } });
+}
+
+test("a move cut short by a restart of Patchbay is told as not opened once the terminal shows it", async () => {
+  cutShort("shell");
+  view.updateTick(clock.cx);
+  await clock.advance(6000);
+  assert.deepEqual([updateFailed(record()), titles()], [false, []]);
+  await clock.advance(20000);
+  view.updateTick(clock.cx);
   assert.deepEqual([updateFailed(record()), titles().length], [true, 1]);
+});
+
+test("a move cut short after the agent came back is over without a word", async () => {
+  cutShort("agent");
+  view.updateTick(clock.cx);
+  await clock.advance(9000);
+  assert.deepEqual([updateLeftOf(record()), isAsleepRecord(record()), titles()], [null, false, []]);
+});
+
+for (const [as, back] of [["says so to Herdr", { asks: true, state: "blocked" }], ["looks at rest to Herdr", { asks: true, state: "idle" }]]) {
+  test(`a question of the agent on the way back, when it ${as}, is neither a success nor a failure: words wait, the owner is told, the answer ends it`, async () => {
+    desk.back = back;
+    await now();
+    assert.deepEqual(titles(), [say("update.asks.coordinator", { world: "Eastley" })]);
+    assert.equal(H.notified[0].body, say("update.asks.body"));
+    await clock.advance(600000);
+    assert.deepEqual([titles().length, updateLeftOf(record()).asks, H.shared[SLATES].map((x) => [x.address, x.phase, x.asks])], [1, true, [["t1", "update", true]]]);
+    Object.assign(desk, { asks: false, state: "idle" });
+    await clock.advance(9000);
+    assert.deepEqual([updateLeftOf(record()), isAsleepRecord(record()), H.shared[SLATES], titles().length], [null, false, [], 1]);
+  });
+}
+
+test("the question left without an answer and the agent closed: it did not open", async () => {
+  desk.back = { asks: true, state: "blocked" };
+  await now();
+  Object.assign(desk, { asks: false, front: "shell" });
+  await clock.advance(30000);
+  assert.deepEqual([updateFailed(record()), titles().at(-1)], [true, say("update.failed.coordinator", { world: "Eastley" })]);
+});
+
+test("another window that took the lead before the signal keeps the old process", async () => {
+  const flush = view.flush;
+  view.flush = async () => { H.shared[UPDATE_LEAD] = { run: { token: "other", at: Date.now() } }; await flush(); };
+  await now();
+  assert.deepEqual([desk.killed, titles()], [[], [say("update.no.another")]]);
+});
+
+test("a version it once moved to is not tried again by itself, even if it still runs another; a newer one and the owner's press are", async () => {
+  await pass();
+  const stays = () => { Object.assign(desk, { front: "agent", pid: OLD_PID, argv: AGENT_ARGV, killed: [] }); view.tick(); mock.timers.tick(2 * UPDATE_EVERY_MS); };
+  stays();
+  await pass();
+  assert.deepEqual(desk.killed, []);
+  desk.installed = "2.1.359";
+  await pass();
+  assert.equal(desk.killed.length, 1);
+});
+
+test("versions that could not be read this time stay as they were for the same process", async () => {
+  desk.box = "wait";
+  await pass();
+  assert.equal(view.cliVersions.get(ID).installed, "2.1.358");
+  H.exec = (command, args) => { if (args[1]?.includes?.("package.json")) throw new Error("took too long"); return execNow(command, args); };
+  await pass();
+  assert.equal(view.cliVersions.get(ID).installed, "2.1.358");
+});
+
+test("the computer slept in the middle: the move goes on instead of being told as not opened", async () => {
+  const swap = H.exec;
+  H.exec = (command, args) => {
+    const done = swap(command, args);
+    if (isEnd(command, args)) mock.timers.tick(5 * 3600000);
+    return done;
+  };
+  await now();
+  assert.deepEqual([desk.typed.length, updateLeftOf(record()), titles()], [1, null, []]);
+});
+
+test("the computer slept right after the start was typed: the shell seen once is not a failure", async () => {
+  desk.opens = false;
+  H.hcResult = (args) => {
+    const done = hcNow(args);
+    if (args[0] === "send") { mock.timers.tick(5 * 3600000); desk.lateAt = Date.now() + 2000; }
+    if (desk.lateAt && Date.now() >= desk.lateAt) Object.assign(desk, { front: "agent", pid: NEW_PID, state: "idle", lateAt: 0 });
+    return done;
+  };
+  await now();
+  assert.deepEqual([updateLeftOf(record()), titles()], [null, []]);
+});
+
+test("a coordinator the owner leads is not moved by itself, only when asked", async () => {
+  record().starredAt = NOW;
+  await pass();
+  assert.deepEqual(desk.killed, []);
+  await now();
+  assert.equal(desk.killed.length, 1);
+});
+
+test("after a reload in the middle of a question the watch waits out the mark of the view that is gone and goes on by itself", async () => {
+  desk.back = { asks: true, state: "blocked" };
+  desk.asks = true;
+  cutShort("agent");
+  record().updateLeft.asks = true;
+  H.shared[UPDATE_LEAD] = { [ID]: { token: "gone", at: Date.now() } };
+  view.updateTick(clock.cx);
+  assert.equal(H.shared[SLATES].length, 1);
+  Object.assign(desk, { asks: false, state: "idle" });
+  await clock.advance(20000);
+  assert.equal(updateLeftOf(record()).asks, true);
+  await clock.advance(20000);
+  assert.deepEqual([updateLeftOf(record()), H.shared[SLATES]], [null, []]);
+});
+
+test("another conversation in the terminal the session was to come back to: the old one sleeps and can be opened, it is not lost", async () => {
+  cutShort("agent");
+  view.tick = () => { view.live = [{ id: "0a1b2c3d-3333-4222-8333-444455556662", address: "t1", pid: NEW_PID, agent: "claude", cwd: "/h/p1" }]; };
+  view.tick();
+  view.updateTick(clock.cx);
+  await clock.advance(30000);
+  assert.deepEqual([isAsleepRecord(record()), updateLeftOf(record()), titles(), H.shared[SLATES]], [true, null, [], []]);
+});
+
+test("cut short before the signal: the old process goes on, and the version is still to be moved to", async () => {
+  cutShort("agent");
+  record().updateLeft.pid = OLD_PID;
+  view.updateTick(clock.cx);
+  await clock.advance(30000);
+  assert.deepEqual([isAsleepRecord(record()), record().updatedTo, titles()], [false, undefined, []]);
+  mock.timers.tick(2 * UPDATE_EVERY_MS);
+  await pass();
+  assert.deepEqual(desk.killed, [String(OLD_PID)]);
+});
+
+test("back and already at work counts as back", async () => {
+  cutShort("agent");
+  desk.state = "working";
+  view.updateTick(clock.cx);
+  await clock.advance(9000);
+  assert.equal(updateLeftOf(record()), null);
+});
+
+test("two windows tell one failure once", async () => {
+  cutShort("shell");
+  const other = Object.assign(Object.create(Patchbay.prototype), { ...view, store: structuredClone(view.store), cleanSlates: new Map() });
+  view.updateTick(clock.cx);
+  other.updateTick(clock.cx);
+  await clock.advance(120000);
+  assert.deepEqual([updateFailed(record()), updateFailed(other.store.records[ID]), titles().length], [true, true, 1]);
+});
+
+test("on a slow computer the run is not watched as cut short while it goes on, and the question is told once", async () => {
+  desk.back = { asks: true, state: "idle" };
+  H.hcResult = (args) => { mock.timers.tick(3000); return hcNow(args); };
+  let over = false;
+  clock.cx.spawn(async (cx) => { await view.updateNow(ID, cx); over = true; });
+  for (let i = 0; i < 400 && !over; i++) { await clock.advance(500); view.updateTick(clock.cx); }
+  await clock.advance(20000);
+  assert.deepEqual([over, titles(), desk.killed.length, desk.typed.length], [true, [say("update.asks.coordinator", { world: "Eastley" })], 1, 1]);
+});
+
+test("no clean slate is begun over a question on the way back", async () => {
+  desk.back = { asks: true, state: "idle" };
+  await now();
+  const sent = desk.typed.length;
+  view.cleanSlate(ID, clock.cx);
+  await clock.advance(5000);
+  assert.deepEqual([desk.typed.length, view.cleanSlates.size], [sent, 0]);
+});
+
+test("facts of a log that is still being read are not trusted: the button says so and ends nothing", async () => {
+  view.logs.set(ID, { ...view.logs.get(ID), read: false });
+  await now();
+  assert.deepEqual([desk.killed, titles()], [[], [say("update.no.unread")]]);
 });

@@ -12,6 +12,11 @@ export function hold(view, name, forMs) {
   };
 }
 
+export function prolong(view, name, ms) {
+  const holding = view.holds?.get(name);
+  if (holding) holding.until = Date.now() + ms;
+}
+
 export function isHeld(view, name) {
   const holding = view.holds?.get(name);
   return Boolean(holding) && Date.now() < holding.until;

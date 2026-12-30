@@ -8,7 +8,8 @@ import { cutLine, glyph, iconButton, inColumn, mono, onPress } from "./blocks.js
 import { queueRows } from "./queue-rows.js";
 
 const ENDED_BEFORE_WORK_MS = 2000;
-const AWAY = new Set(["slate.clear", "slate.update"]);
+const ASKS = "slate.asks";
+const AWAY = new Set(["slate.clear", "slate.update", ASKS]);
 
 function begunAt({ turns, items }, workingSince) {
   const { start = 0, end = 0 } = turns.at(-1) ?? {};
@@ -27,8 +28,9 @@ function commandsLeftRow(chat, tk) {
 
 function awayRow(chat, tk, slate) {
   const words = say(tk.text, slate, { to: updatingTo(chat.addr) });
-  return statusRow(chat, tk, "pb-chat-status", tk.color.fg2, [
-    led(tk.color.run, true, `slate:${chat.addr}`), cutLine(words, 12, tk.color.fg2).id("pb-chat-slate").tooltip(words)]);
+  const asks = slate === ASKS, row = statusRow(chat, tk, "pb-chat-status", tk.color.fg2, [
+    led(asks ? tk.color.wait : tk.color.run, !asks, `slate:${chat.addr}`), cutLine(words, 12, tk.color.fg2).id("pb-chat-slate").tooltip(words)]);
+  return asks ? row.cursor_pointer().on_click(onPress(() => chat.openTerminal())) : row;
 }
 
 function doingLine({ doing }, slate, tk) {

@@ -5,7 +5,7 @@ import { knownId } from "../lib/session-id.js";
 import { quotesAsPosix } from "../lib/shell-line.js";
 import { boxWords } from "../lib/sleep-rules.js";
 import { heldByDaemon, onlyBoxHolds } from "../lib/update-rules.js";
-import { leaveMark, markFailed, withoutMark } from "../lib/update-left.js";
+import { leaveMark, markAsks, markFailed, opened } from "../lib/update-left.js";
 import { withRecord } from "../lib/record-base.js";
 import { screenOf } from "../io.js";
 import { boxWithoutSuggestion } from "./box-probe.js";
@@ -13,13 +13,20 @@ import { refreshRole, settleRole } from "./clean-slate-role.js";
 import { ownerWroteSince } from "./clean-slate-share.js";
 import { factsOf, stored } from "./sleep.js";
 import { holdSession, isSentTo, letGo } from "./update-hold.js";
-import { endAgent, startLine, terminalAt, typeStart, waitUp } from "./update-steps.js";
+import { RUN, takeLead } from "./update-lead.js";
+import { terminalAt } from "./update-look.js";
+import { endAgent, startLine, typeStart, waitUp } from "./update-steps.js";
+import { holdLeft } from "./update-watch.js";
 
 const ID_WAIT_MS = 20000;
 const ID_POLL_MS = 500;
 const RESTS = new Set(["idle", "done"]);
 const UP = { kind: "up" };
 const LOST = { kind: "lost" };
+const ASKS = { kind: "asks" };
+const UNKNOWN = { kind: "unknown" };
+const OUTCOMES = new Map([["up", UP], ["asks", ASKS], ["shell", LOST], ["ended", LOST]]);
+const GOES_ON = new Set([ASKS, UNKNOWN]);
 const kept = (reason) => ({ kind: "kept", reason });
 
 function change(view, store) {
@@ -59,8 +66,9 @@ async function talkIsBack(view, run, cx) {
 }
 
 async function openInPlace(view, run, cx) {
-  const isBack = await typeStart(run, cx) && await waitUp(view, run, cx) && await talkIsBack(view, run, cx);
-  return isBack ? UP : LOST;
+  if (!await typeStart(run, cx)) return UNKNOWN;
+  const outcome = OUTCOMES.get(await waitUp(view, run, cx)) ?? UNKNOWN;
+  return outcome === UP && !await talkIsBack(view, run, cx) ? LOST : outcome;
 }
 
 async function swapProgram(view, run, cx) {
@@ -68,27 +76,30 @@ async function swapProgram(view, run, cx) {
   await refreshRole(view, run);
   if (!await startLine(view, run, resumeRequestOf(run.sessionId, view.store.records[run.sessionId]))) return kept("failed");
   if (await isTouched(run)) return kept("typed");
+  if (!takeLead(view, RUN)) return kept("another");
   run.ending = true;
   const end = await endAgent(run, cx);
   if (end === "alive") return kept("alive");
-  return end === "shell" ? openInPlace(view, run, cx) : LOST;
+  return end === "shell" ? openInPlace(view, run, cx) : OUTCOMES.get(end) ?? UNKNOWN;
 }
 
 function keepOutcome(view, run, { kind, reason }) {
   const { sessionId: id } = run;
   if (kind === "lost") change(view, markFailed(view.store, id));
-  else if (kind === "up") change(view, withoutMark(view.store, id));
-  else change(view, withRecord(forgetSleep(view.store, id), id, reason === "alive" ? {} : { updatedAt: run.updatedBefore }));
+  else if (kind === "up") change(view, opened(view.store, id));
+  else if (kind === "asks") change(view, markAsks(view.store, id));
+  else if (kind === "kept") change(view, withRecord(forgetSleep(view.store, id), id, reason === "alive" ? {} : { updatedAt: run.updatedBefore }));
 }
 
 async function runHeld(view, run, steps, cx) {
-  let outcome = LOST;
+  let outcome = UNKNOWN;
   try { holdSession(view, run); outcome = await steps(view, run, cx); } catch (e) {
     console.log(`patchbay: update: ${e?.message ?? e}`);
     if (!run.ending) outcome = kept("failed");
   } finally {
     if (view.store.records[run.sessionId]?.updateLeft) keepOutcome(view, run, outcome);
     letGo(view, run);
+    if (GOES_ON.has(outcome) && view.store.records[run.sessionId]?.updateLeft) holdLeft(view, run.sessionId);
     run.cleared = outcome === UP;
     settleRole(view, run);
     view.tick(cx);
@@ -109,7 +120,7 @@ export function moveSession(view, session, facts, versions, cx) {
   const { id, address, tab, space } = session;
   const run = { ...runOf(view, session, versions), address, tab, pid: facts.pid, words: facts.words, updatedBefore: view.store.records?.[id]?.updatedAt ?? 0 };
   const now = Date.now(), { from, to } = versions;
-  change(view, leaveMark(fallAsleep(view.store, session, facts, now), id, { at: now, address, tab, space, from, to }));
+  change(view, leaveMark(fallAsleep(view.store, session, facts, now), id, { at: now, address, tab, space, from, to, pid: facts.pid }));
   return runHeld(view, run, swapProgram, cx);
 }
 

@@ -30,6 +30,7 @@ async function runStart(view, start, reached, cx) {
   if (view.loaded || view.starts !== start) return;
   reached("showing the sessions");
   view.keepStart(config, store);
+  view.updateTick(cx);
   view.tick();
   cx.notify();
   view.readDue(cx);

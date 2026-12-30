@@ -1,20 +1,19 @@
-import { notify, run, setShared, shared } from "herdr";
-import { t } from "../lib/i18n.js";
-import { hold } from "../lib/hold.js";
+import { run, setShared, shared } from "herdr";
+import { hold, isHeld } from "../lib/hold.js";
 import { updateOf } from "../lib/cli-version.js";
 import { UPDATE_HOLD_MS, aloneRefusal, mayUpdate, placeRefusal, sessionRefusal } from "../lib/update-rules.js";
-import { markFailed, updateFailed, updateLeftOf, withoutMark } from "../lib/update-left.js";
-import { isMoving, isSentTo } from "./update-hold.js";
+import { markAsks, updateFailed, updateLeftOf, withoutMark } from "../lib/update-left.js";
+import { isMoving, isRestarting, isSentTo } from "./update-hold.js";
+import { RUN, leaveLead, takeLead } from "./update-lead.js";
+import { shellInFront, terminalAt } from "./update-look.js";
 import { moveSession, openAgain, placeFacts } from "./update-run.js";
-import { shellInFront, terminalAt } from "./update-steps.js";
+import { tellLost, tellOnce, warn } from "./update-tell.js";
 import { readVersions, versionsOf } from "./update-versions.js";
+import { holdLeft, watchLeft } from "./update-watch.js";
 import { MENU_ACT } from "./shared.js";
 
-export const RETRY_COMMAND = "patchbay.update-retry";
 const PASS_HELD_MS = 540000;
-const RUN = "update";
 
-const say = (view, key, params) => t(view.config?.language, key, params);
 const recordOf = (view, id) => view.store?.records?.[id];
 const listedOf = (view, id) => view.listed().find((s) => s.id === id) ?? null;
 
@@ -24,26 +23,18 @@ function inputOf(view, id) {
     on: view.config.coordinator?.autoUpdate, now: Date.now() };
 }
 
-function warn(view, id, reason) {
-  if (reason === "gone") return;
-  const who = listedOf(view, id)?.coordinates != null ? "coordinator" : "session";
-  const busy = reason === "working" ? `update.no.working.${who}` : `update.no.${reason}`;
-  notify({ title: say(view, busy), body: say(view, `update.no.${reason}.body`), level: "warning" });
-}
-
-function tellLost(view, id) {
-  const session = listedOf(view, id);
-  if (!session || !updateFailed(recordOf(view, id))) return;
-  const world = view.config.worlds.find((w) => w.id === session.coordinates);
-  const title = world ? say(view, "update.failed.coordinator", { world: world.name || world.id }) : say(view, "update.failed.session", { name: session.name });
-  notify({ title, body: say(view, "update.failed.body"), level: "error", action: { name: RETRY_COMMAND } });
-}
-
 function refusalNow(view, id, alone) {
   const input = inputOf(view, id);
   if (view.cleanSlates.has(input.session?.address)) return "slate";
   if (isSentTo(input.session?.address)) return "working";
+  if (isRestarting(input.session?.address)) return "restarting";
   return alone ? aloneRefusal(input) : sessionRefusal(input);
+}
+
+function told(view, id, { kind, reason }, cx) {
+  tellOnce(view, id, kind);
+  if (kind === "asks" || kind === "unknown") cx.spawn((cx) => watchLeft(view, id, cx));
+  return kind === "kept" ? reason : null;
 }
 
 async function tryUpdate(view, id, alone, cx) {
@@ -54,40 +45,54 @@ async function tryUpdate(view, id, alone, cx) {
   const facts = await placeFacts(view, inputOf(view, id).session, alone, cx);
   const no = placeRefusal(facts) ?? refusalNow(view, id, alone);
   if (no) return no;
+  if (versionsOf(view, id)?.pid !== facts.pid) return "another";
   const { session } = inputOf(view, id);
-  const { kind, reason } = await moveSession(view, session, facts, versions, cx);
-  if (kind === "lost") tellLost(view, id);
-  return kind === "kept" ? reason : null;
+  return told(view, id, await moveSession(view, session, facts, versions, cx), cx);
 }
 
 async function oneRun(view, body) {
   const running = hold(view, RUN, UPDATE_HOLD_MS);
   if (!running) return "another";
-  try { return await body(); } finally { running.free(); }
+  try { return takeLead(view, RUN) ? await body() : "another"; } finally {
+    leaveLead(view, RUN);
+    running.free();
+  }
 }
 
-function failCutShort(view) {
-  const now = Date.now();
+const isRunHere = (view, id) => [...view.cleanSlates.values()].some((slate) => slate.id === id && Date.now() < slate.until);
+
+function watchCutShort(view, cx) {
+  if (isHeld(view, RUN)) return;
   for (const [id, record] of Object.entries(view.store.records)) {
     const left = updateLeftOf(record);
-    if (!left || left.failed || now - left.at < UPDATE_HOLD_MS || view.closing?.has(id)) continue;
-    view.store = markFailed(view.store, id);
-    view.dirty = true;
-    tellLost(view, id);
+    if (!left || left.failed || isRunHere(view, id)) continue;
+    holdLeft(view, id);
+    cx.spawn((cx) => watchLeft(view, id, cx));
   }
+}
+
+const showTab = ({ tab }) => { if (tab) run("tab.select", { id: tab }); };
+
+function comesBack(view, id, cx) {
+  view.store = markAsks(view.store, id);
+  view.dirty = true;
+  cx.spawn((cx) => watchLeft(view, id, cx));
 }
 
 async function reopen(view, id, cx) {
   const left = updateLeftOf(recordOf(view, id)), session = listedOf(view, id);
-  if (!left?.failed || !session) return;
+  if (!left || !session) return;
+  if (left.asks) { showTab(left); return; }
+  if (!left.failed) return;
   const terminal = await terminalAt(left.address);
   if (shellInFront(terminal)) {
-    if ((await openAgain(view, session, left, cx)).kind === "lost") tellLost(view, id);
+    told(view, id, await openAgain(view, session, left, cx), cx);
     return;
   }
   if (!terminal?.ended) {
-    if (left.tab) run("tab.select", { id: left.tab });
-    if (!terminal) tellLost(view, id);
+    showTab(left);
+    if (terminal) comesBack(view, id, cx);
+    else tellLost(view, id);
     return;
   }
   view.store = withoutMark(view.store, id);
@@ -130,8 +135,8 @@ export const updateMethods = {
     } finally { passing.free(); }
   },
 
-  updateTick() {
-    if (this.loaded && this.config) failCutShort(this);
+  updateTick(cx) {
+    if (this.loaded && this.config) watchCutShort(this, cx);
   },
 };
 

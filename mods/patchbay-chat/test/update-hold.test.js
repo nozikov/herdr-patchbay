@@ -41,6 +41,14 @@ test("the line about the new version shows with nothing queued too, once the pro
   assert.equal(slateWord(chat()), "slate.update");
 });
 
+test("while the agent asks on the way back the words wait and the line sends the owner to the terminal", () => {
+  state.shared[SLATES][0].asks = true;
+  const c = chat();
+  assert.equal(c.send({ text: "release it", files: [] }, cx), "queue");
+  c.sendTick(cx);
+  assert.deepEqual([sent, slateWord(c)], [[], "slate.asks"]);
+});
+
 test("the queue is not given up as gone while the agent is away", () => {
   const c = chat();
   c.send({ text: "release it", files: [] }, cx);

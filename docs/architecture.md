@@ -766,7 +766,9 @@ anything was known, it stays unknown, and unknown means nothing is done. Coordin
 sleep pass (every 10 min), with one session of every other agent, so that the list of versions has no gaps; an ordinary session only when its menu opens (at most 1.5 s, then without the item).
 
 **When.** By itself only a coordinator (`aloneRefusal`), with `coordinator.autoUpdate` on (the default), an hour of quiet
-(`UPDATE_QUIET_MS`, by `lastTouched`), not on the screen, a day since the last try (`updatedAt` in the record), one a pass.
+(`UPDATE_QUIET_MS`, by `lastTouched`), not on the screen, a day since the last try (`updatedAt` in the record), one a pass, not one the owner
+leads (the star), and never twice to one version (`updatedTo`): a version that never comes to match would restart it daily.
+A log not read yet and a model being changed by the chat refuse both ways. Versions that could not be read keep their last value for the same process.
 Asked for («Update now» in the menu or under the chat field), any session of this computer, without the hour, the day and
 the screen. Both ways need: no turn, question or permission request, block, subagent or background command, draft in the
 chat or words in the terminal's box, clean slate, report on its way, second copy, and a folder and a shell to come back
@@ -782,6 +784,18 @@ coordinator alone in it, and a new address would lose its place, the chat's queu
   else open it: refused (`heldByDaemon`). Patchbay and Herdr start it with the flag.
 - Right before the signal the box is read again (empty, or the same words as at the check; unreadable counts as touched), and
   so are the reports being typed (`patchbay.reports.sending`, written by the view that sends them) and the owner's last send.
+- A program counts as open when its box is seen (`lookAt` in `roles/update-look.js`), not by its state: Claude may ask something
+  before it goes back to a long conversation («Resume this conversation?»), and a report typed there would answer it. A state
+  `blocked`, or 15 s without a box, is the outcome `asks`: the record keeps `updateLeft.asks`, the owner is told once, and
+  `watchLeft` looks every 3 s until the box shows, the shell is back or the terminal is gone.
+- Every report, not only an answer to a named session, is typed only when the box of the target is seen (`waitForBox`).
+- The watch asks which process and which conversation are there: the old process still in front (cut before the signal) drops
+  the mark without `updatedTo`; another conversation leaves the old one asleep, to be opened as any. One outcome is told once
+  for all windows (`patchbay.updates.told`). A report that finds no box for ten minutes is listed as missed.
+- One window leads: `patchbay.updates.lead` names who runs the moves and who watches each session, by a token that expires;
+  it is taken before the checks and again right before the signal.
+- Only a look at the terminal decides that it did not open: the shell seen ten times in a row, by looks and not by the clock,
+  so a computer that slept in between changes nothing.
 - "Try again" opens a second terminal only when the first one is known to have ended; with the agent in front or no answer from
   Herdr it only shows the tab. Answers to a session that did not open wait as reports do (`isUnopened`).
 - The chat stays on a session that moves only until the owner opens another one.
@@ -802,7 +816,12 @@ wakes wait (`heldByCleanSlate`, `isMoving`), and `parkResume` opens no second co
 again», as do the notice and the menu; opening the row does the same. The try goes to the same terminal while its shell is in
 front, otherwise it is an ordinary wake. Nothing repeats by itself: a wake asked for by a waiting report or answer (`quiet`) does nothing here. Reports wait until it
 opens (`unopened` stays among the board's `slates`). An agent that does not close stays as it was. A move
-cut short by a reload counts as not opened once its three minutes are over and the conversation is not alive.
+cut short (`updateLeft` neither failed nor over) is watched from the next start of the sidebar, holds reports and wakes, and ends as its
+terminal shows. The agent back in it but not named yet is shown as the same session (`namedBack`).
+
+A terminal whose agent did not open stays a bare shell: `hc send` to its address runs the text as a command. Patchbay itself
+sends nothing there, for the session has no address while it is asleep, but an agent that kept the address could. Closing
+the terminal would take the place of the coordinator with it.
 
 ### Session rows, new session now, and the keys copy
 
