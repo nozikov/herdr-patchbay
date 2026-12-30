@@ -8,7 +8,7 @@ import { t } from "../lib/i18n.js";
 import { CLEAN_HOLD_MS } from "../lib/clean-slate.js";
 import { openAsks, answeredAsks, parseAsks, putAsk } from "../lib/owner-asks.js";
 import { talksShare } from "../lib/talks.js";
-const { SESSIONS_BOARD, SESSION_ACTS, TALKS, PENDING, FINISH_DONE } = await import("../roles/shared.js");
+const { SESSIONS_BOARD, SESSION_ACTS, TALKS, PENDING, FINISH_DONE, OWNER_ASKS } = await import("../roles/shared.js");
 const { WAKE_KEEP_MS } = await import("../roles/answer-wake.js");
 const { default: Patchbay } = await import("../main.js");
 
@@ -383,4 +383,24 @@ test("ten answers to sleeping sessions: as many are up at once as may work, the 
     pass(c, 5000); await tick();
   }
   assert.deepEqual([open().length, sent().length], [0, 10]);
+});
+
+test("with every place taken the answer says so on its card, and after ten minutes comes back with the reason to send again", async (c) => {
+  await ask({ text: "A?" });
+  v.config = { ...CFG, sessionStarts: { ...CFG.sessionStarts, limit: 1 } };
+  delete v.publishOwnerAsks;
+  const card = () => H.shared[OWNER_ASKS].worlds.fw[0].answer;
+  const busy = (state) => board([COORD, { ...PLAIN, startedBy: "fw", state }], { asleep: [{ ...TALK, address: null, state: "idle", asleep: { at: 1 } }] });
+  busy("working");
+  await answer("q1"); await tick();
+  assert.deepEqual([card().noRoom, wakes()], [true, []]);
+  busy("idle"); pass(c, 5000); await tick();
+  assert.deepEqual([card().noRoom, wakes()], [undefined, ["k1"]]);
+  busy("working"); await answer("q1", "JSON");
+  v.reportsWaiting = v.reportsWaiting.filter((entry) => entry.ask.text === "JSON"); await tick();
+  for (let i = 0; i < 118; i += 1) { pass(c, 5000); await tick(); }
+  assert.equal(card().failed, undefined);
+  for (let i = 0; i < 4; i += 1) { pass(c, 5000); await tick(); }
+  assert.match(card().failed, /every place for working sessions is taken/);
+  assert.deepEqual(wakes(), ["k1"]);
 });

@@ -506,14 +506,17 @@ Who gets the answer is written on the question: `to: "session"` for a topic's qu
 and `--direct`, otherwise the coordinator. `--session` alone keeps its old meaning, what the question is about, because
 coordinators already at work know it so; the command's reply names who gets the answer. A topic's own question carries
 `own: true`: a topic changes and takes off only those. The owner's word is taken only from the coordinator's terminal or
-folder, and a topic's chat gives it from the folder. The session is found by its id alone, or by one it had before
+folder, and a topic's chat gives it from the folder. That stops a mistake, not a program that writes a request file in
+another terminal's name: everything here runs as one user, and Patchbay draws no boundary inside it. The session is found by its id alone, or by one it had before
 (`formerIds` in the record, kept when a resumed conversation gets a new id), and the question then follows it
 (`followSessions`). An answer to a session:
 - is not held by the coordinator's clean slate and costs it no turn; `patchbay-state` shows the last ones for 7 days;
 - waits for that session's turn to end, not the coordinator's;
 - wakes a sleeping session (`roles/answer-wake.js`): the panel opens its conversation without taking the focus, sessions
   are woken `WAKES_APART_MS` (3 s) apart, a tab that is opening already is not opened twice, no more are up at
-  once than the limit of working sessions allows, and a second answer to the same session joins the first. Not up in `WAKE_KEEP_MS` (2 minutes), the question stays with the reason;
+  once than the limit of working sessions allows, and a second answer to the same session joins the first. While every place is taken the card says so
+  (`noRoom` on the published answer), and after `ROOM_WAIT_MS` (10 minutes) the question stays with that reason, to be sent
+  again. Not up in `WAKE_KEEP_MS` (2 minutes), the question stays with the reason;
 - is typed only when the agent is idle and its message box is on the screen, whoever opened the session (`isUp`,
   `boxShown`);
 - lifts the owner's block of that session when the block is older than the answer; the card warns of it beforehand. A
@@ -542,7 +545,14 @@ through the same queue and the same waking as an owner's answer (`wakeFor`, `isU
 the name of the answer file instead of `ask`, goes alone and never in a bundle, and lifts no block. The answer is written when the
 message is typed, or when it is certain that it will not be: after `WAKE_GIVE_UP_MS` (90 s) the entry is dropped, so nothing
 arrives later. The message begins with `[Patchbay] Woken by `, which `ownerWrote` never takes for the owner's words, whatever
-the text says.
+the text says. Cut off by a reload in the middle of typing, the entry is only looked into, never woken or typed again, and
+is told as unsure once the owner blocks or leads the session or the time is over. A session the owner closes while it opens
+stays closed. `takenPlaces` counts the working sessions, the starting ones and those waking up, for `patchbay-start` too.
+
+What the `keys` copy asks of the panel (`patchbay.session.acts`) is taken at every publishing of the panel, topics or not.
+A blocked session whose tab was closed comes back with its model, effort and other flags, but its mode only when the log
+names one narrower than manual: the log of a living session does not tell of a mode changed with shift+tab, and a mode that
+is not known is manual, on every way back (`parkedFlags`, `flagsOfUnknownMode`).
 
 A block («Заблокировать», `parkedAt` and `parkedReason` in the record) stops a session for everyone but the owner:
 - Lifting (`liftParked`): only the owner's own message in its chat newer than the block (`ownChatAt`), an answer from the

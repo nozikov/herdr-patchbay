@@ -7,7 +7,7 @@ import { wakeLive, forgetSleep } from "../lib/asleep-store.js";
 import { withFormer } from "../lib/record-base.js";
 import { withAsks } from "../lib/owner-asks-count.js";
 import { asleepSessions } from "../lib/asleep.js";
-import { BINDINGS } from "../lib/binding.js";
+import { BINDINGS, bindingFor } from "../lib/binding.js";
 import { matchPending } from "../lib/new-session.js";
 import { lookDue, rereadEvery } from "../lib/created.js";
 import { isDark } from "../lib/tokens.js";
@@ -34,7 +34,7 @@ function shareFullSaid(view, full) {
 
 const TALKS_LEFT_BEHIND_MS = 60000;
 
-function shareTalks(view, cards, asks, cx) {
+function shareTalks(view, cards, asks) {
   const timesOf = (id) => {
     const facts = view.logs.get(id)?.facts;
     return { ownerAt: facts?.ownerAt, ownChatAt: facts?.ownChatAt, turnAt: facts?.lastUserAt };
@@ -43,7 +43,6 @@ function shareTalks(view, cards, asks, cx) {
   if (Object.keys(worlds).length) view.talksAt = now;
   else if (now - (view.talksAt ??= now) > TALKS_LEFT_BEHIND_MS) return;
   if (Object.keys(worlds).length || shared(TALKS)) view.share(TALKS, { worlds });
-  if (cx) view.takeSessionActs(cx);
 }
 
 function stampStore(view) {
@@ -119,9 +118,11 @@ function settled(store, from, to) {
   return wokenFrom && wokenFrom !== to ? forgetSleep(next, wokenFrom) : next;
 }
 
+const boundInTheChat = (term) => bindingFor(shared(BINDINGS), term, shared(ROWS)?.boot);
+
 export const liveMethods = {
   snapshot() {
-    return liveAgents(placedTerminals(), { agents: agents(), spaces: spaces(), pids: this.pids, bindings: shared(BINDINGS), boot: shared(ROWS)?.boot, known: this.knownKeys });
+    return liveAgents(placedTerminals(), { agents: agents(), spaces: spaces(), pids: this.pids, boundTo: boundInTheChat, known: this.knownKeys });
   },
 
   tick(cx) {
@@ -190,7 +191,8 @@ export const liveMethods = {
     const board = boardShare(boardCards(this.store, sessions, this.config, say, asleepSessions(this.store, sessions, this.config)), shared(SESSION_SAID_ASK));
     this.share(SESSIONS_BOARD, { boot: this.boot, cards: board.cards, ...slatesShare(this.cleanSlates) });
     shareFullSaid(this, board.full);
-    shareTalks(this, board.cards, asks, cx);
+    shareTalks(this, board.cards, asks);
     this.share(IDEAS_WORK, { boot: this.boot, work: ideaWork(sessions, (k, p) => t(this.config.language, k, p)) });
+    if (cx) this.takeSessionActs(cx);
   },
 };

@@ -44,7 +44,7 @@ It asks Patchbay through `agent-asks` and waits up to 120 seconds (`PATCHBAY_ASK
 
 `patchbay-wake <name or id> ["<message>" | --brief <file>]` wakes a sleeping session (or one that stopped by itself) with its conversation, folder, mode, model and effort, waits until its agent is ready, and types the message once; at most 20000 characters. Without a message it only wakes. The focus stays where it is.
 
-- A coordinator wakes any session of its world, another session only those it started. Refused with the reason: a session the owner blocked or leads with the star, a missing folder, the limit of working sessions reached, sessions being off in Settings, two sessions of one name (the reply lists their ids).
+- A coordinator wakes any session of its world, another session only those it started. Refused with the reason: a session the owner blocked or leads with the star, a missing folder, the limit of working sessions reached (those waking up count too, also for `patchbay-start`), sessions being off in Settings, two sessions of one name (the reply lists their ids).
 - A session that is awake already gets nothing; the reply names its address for `hc send`.
 - Not ready in 90 seconds, or asking something on its screen (trust, sign-in, a permission): the message is not sent, and the reply says so. The command itself waits up to 115 seconds.
 

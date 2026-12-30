@@ -5,6 +5,7 @@ import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
 import { parkItem } from "../lib/menu.js";
 import { park, isParkedRecord, snapParked } from "../lib/parked-store.js";
+import { leftAsleep } from "../lib/asleep-store.js";
 import { closedCards, resumeRequestOf } from "../lib/parked.js";
 
 const { default: Patchbay } = await import("../main.js");
@@ -169,6 +170,11 @@ test("a closed session with an open question to it is left asleep when its block
   const record = lifted(own), req = resumeRequestOf(CONV, record);
   assert.equal(isParkedRecord(record), false);
   assert.deepEqual([req.id, req.cwd, req.name, req.flags], [CONV, "/h/a", "Topic", FLAGS]);
+  const launchedWide = { ...blocked, records: { [CONV]: { ...blocked.records[CONV], seatFlags: ["--dangerously-skip-permissions", "--model", "haiku"], parkedSnap: { ...blocked.records[CONV].parkedSnap, flags: undefined } } } };
+  assert.deepEqual(resumeRequestOf(CONV, leftAsleep(launchedWide, CONV, NOW).records[CONV]).flags, ["--permission-mode", "manual", "--model", "haiku"], "the mode is not known, so manual");
+  const unknown = { ...launchedWide, records: { [CONV]: { ...launchedWide.records[CONV], seatFlags: undefined } } };
+  assert.deepEqual(resumeRequestOf(CONV, unknown.records[CONV]).flags, ["--permission-mode", "manual"], "nothing is known: manual, not what the settings give");
+  assert.deepEqual(resumeRequestOf(CONV, leftAsleep(unknown, CONV, NOW).records[CONV]).flags, ["--permission-mode", "manual"]);
   assert.equal(resumeRequestOf(CONV, lifted({ ...own, to: undefined })), null, "the coordinator gets that answer");
   assert.equal(resumeRequestOf(CONV, lifted(own, [session])), null, "a live one stays live");
 });

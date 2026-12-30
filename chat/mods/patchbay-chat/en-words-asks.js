@@ -29,5 +29,6 @@ export const ASKS_WORDS = Object.freeze({
   "talks.wakes": "asleep, the answer wakes it",
   "talks.unblocks": "blocked by you, the answer unblocks it",
   "talks.waking": "Goes once the session is awake: {text}",
+  "talks.noRoom": "Every place is taken; goes when one is free: {text}",
   "talks.held": "Held: you blocked the session after answering",
 });

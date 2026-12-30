@@ -354,9 +354,9 @@ async function flagsOfBlockedAndClosed(mode) {
   return resumePlan(resumeRequestOf(ID, record), CONFIG, PROGRAMS).agentArgv;
 }
 
-test("a blocked session whose tab was closed comes back with its mode, model and allowed commands, never with wider rights", async () => {
+test("a blocked session whose tab was closed comes back with its model and allowed commands; its mode is kept only when it is narrower than manual", async () => {
   const REST = ["--model", "haiku", "--allowedTools", "Bash(patchbay-ask *)", "Bash(patchbay-report *)", "--resume", ID];
-  assert.deepEqual(await flagsOfBlockedAndClosed("bypassPermissions"), ["claude", "--dangerously-skip-permissions", ...REST]);
+  assert.deepEqual(await flagsOfBlockedAndClosed("bypassPermissions"), ["claude", "--permission-mode", "manual", ...REST], "narrowed with shift+tab, the log of a living session does not tell");
   assert.deepEqual(await flagsOfBlockedAndClosed("plan"), ["claude", "--permission-mode", "plan", ...REST]);
   assert.deepEqual(await flagsOfBlockedAndClosed(undefined), ["claude", "--permission-mode", "manual", ...REST]);
 });

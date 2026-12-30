@@ -9,6 +9,7 @@ const HC_BLOCKED = 9;
 const keyOf = ({ worldId, ask }) => `${worldId}/${ask.id}/${ask.at}`;
 const sessionFailed = (entry, target) => {
   if (entry.unsure) return "asks.failed.unsure";
+  if (entry.noRoomSince !== undefined) return "asks.failed.noRoom";
   if (entry.wokenAt && entry.code !== HC_BLOCKED) return "asks.failed.wake";
   if (!target) return "asks.failed.closed";
   return entry.code === HC_BLOCKED ? "asks.failed.itsDialog" : "asks.failed.itsTerminal";
@@ -20,7 +21,24 @@ const failedBecause = (entry, target) => {
   return entry.code === HC_BLOCKED ? "asks.failed.asking" : "asks.failed.failed";
 };
 
+const waitsForRoom = (view, worldId, ask) => (view.reportsWaiting ?? []).some((entry) => entry.ask && entry.noRoomSince !== undefined
+  && entry.worldId === worldId && entry.ask.id === ask.id && entry.ask.at === ask.answer?.at);
+export const roomSignature = (view) => (view.reportsWaiting ?? []).filter((entry) => entry.ask && entry.noRoomSince !== undefined).map(keyOf).join();
+
 export const ownerAnswersMethods = {
+  asksWithRoom(worlds) {
+    if (!roomSignature(this)) return worlds;
+    const shown = (worldId) => (ask) => (waitsForRoom(this, worldId, ask) ? { ...ask, answer: { ...ask.answer, noRoom: true } } : ask);
+    return Object.fromEntries(Object.entries(worlds).map(([worldId, asks]) => [worldId, asks.map(shown(worldId))]));
+  },
+
+  tellOfRoom() {
+    const now = roomSignature(this);
+    if (now === (this.roomTold ?? "")) return;
+    this.roomTold = now;
+    this.publishOwnerAsks();
+  },
+
   queueAnswers(cx) {
     if (!this.ownerAsks) { cx.spawn(() => this.loadOwnerAsks()); return; }
     this.followAsked(cx);

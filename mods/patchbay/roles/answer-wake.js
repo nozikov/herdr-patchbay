@@ -10,6 +10,7 @@ import { PENDING } from "./shared.js";
 import { postAct } from "./session-acts.js";
 
 export const WAKE_KEEP_MS = 120000;
+export const ROOM_WAIT_MS = 600000;
 const WAKE_AGAIN_MS = 35000;
 const WAKES_APART_MS = 3000;
 const SILENT_READY_MS = 5000;
@@ -30,7 +31,7 @@ export function statusOf(target) {
 const isOpening = (card) => (shared(PENDING) ?? []).some((entry) => entry?.parkedFrom === card.id);
 
 export function holdAnswer(entry) {
-  Object.assign(entry, { until: Date.now() + ANSWER_TRY_MS, wokenAt: undefined, wakeAskedAt: undefined, upBy: undefined, silentAt: undefined });
+  Object.assign(entry, { until: Date.now() + ANSWER_TRY_MS, wokenAt: undefined, noRoomSince: undefined, wakeAskedAt: undefined, upBy: undefined, silentAt: undefined });
 }
 
 export function giveTimeToStart(entry) {
@@ -40,15 +41,19 @@ export function giveTimeToStart(entry) {
 
 const wokenFor = (view, card) => view.reportsWaiting.find((entry) => entry.to && entry.wokenAt && isOf(entry.to, card));
 
-export function hasRoom(view, cards, worldId, now) {
-  const busy = busyStarts({ cards, inFlight: view.startsInFlight, worldId, now }).length;
-  const waking = new Set(view.reportsWaiting.filter((entry) => entry.to && entry.wokenAt && entry.worldId === worldId)
-    .map((entry) => sessionCard(cards, entry.to)).filter((card) => card && card.state !== "working").map((card) => card.id));
-  return busy + waking.size < view.config.sessionStarts.limit;
+function wakingNames(view, cards, worldId) {
+  const waking = (view.reportsWaiting ?? []).filter((entry) => entry.to && entry.wokenAt && entry.worldId === worldId)
+    .map((entry) => sessionCard(cards, entry.to)).filter((card) => card && card.state !== "working");
+  return [...new Set(waking)].map((card) => `${card.name} (waking up)`);
 }
 
+export const takenPlaces = (view, cards, worldId, now = Date.now()) =>
+  [...busyStarts({ cards, inFlight: view.startsInFlight, worldId, now }), ...wakingNames(view, cards, worldId)];
+
+const hasRoom = (view, entry, cards) => takenPlaces(view, cards, entry.worldId).length < view.config.sessionStarts.limit;
+
 function joinWaking(entry, first) {
-  Object.assign(entry, { wokenAt: first.wokenAt, wakeAskedAt: first.wakeAskedAt, until: first.until });
+  Object.assign(entry, { noRoomSince: undefined, wokenAt: first.wokenAt, wakeAskedAt: first.wakeAskedAt, until: first.until });
 }
 
 const isTooSoon = (view, entry, now) => now - (entry.wakeAskedAt ?? 0) < WAKE_AGAIN_MS || now - (view.wokeAt ?? 0) < WAKES_APART_MS;
@@ -59,14 +64,23 @@ function waitInTurn(view, entry, card, now) {
   else entry.until = now + ANSWER_TRY_MS;
 }
 
+export const isTiredOfWaiting = ({ noRoomSince }, now) => noRoomSince !== undefined && now - noRoomSince >= ROOM_WAIT_MS;
+
+function takePlace(view, entry, cards, now) {
+  if (!hasRoom(view, entry, cards)) {
+    entry.noRoomSince ??= now;
+    if (isTiredOfWaiting(entry, now)) entry.until = now;
+    return false;
+  }
+  Object.assign(entry, { wokenAt: now, until: now + WAKE_KEEP_MS, noRoomSince: undefined });
+  return true;
+}
+
 export function wakeFor(view, entry, { card, cards }) {
   const now = Date.now();
   if (!entry.wokenAt) waitInTurn(view, entry, card, now);
   if (isTooSoon(view, entry, now) || isOpening(card)) return;
-  if (!entry.wokenAt) {
-    if (!hasRoom(view, cards, entry.worldId, now)) return;
-    Object.assign(entry, { wokenAt: now, until: now + WAKE_KEEP_MS });
-  }
+  if (!entry.wokenAt && !takePlace(view, entry, cards, now)) return;
   for (const other of view.reportsWaiting) if (other.wokenAt && other.to && isOf(other.to, card)) other.wakeAskedAt = now;
   view.wokeAt = now;
   postAct("wake", card.id);

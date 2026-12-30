@@ -72,6 +72,8 @@ export function flagsAfterStop(agent, launched, used, sure) {
   return known?.afterStop ? known.afterStop(launched ?? [], used, sure) : launched;
 }
 
+export const flagsOfUnknownMode = (agent, launched) => flagsAfterStop(agent, launched, null, false);
+
 function unitsWithWords(flags) {
   const units = [];
   for (const word of flags) {
