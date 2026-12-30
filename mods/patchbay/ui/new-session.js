@@ -5,6 +5,7 @@ import { icon } from "./icons.js";
 import { worldMark, worldCell, somePic } from "./kit.js";
 import { floatingList } from "./controls.js";
 import { createPart } from "./new-project.js";
+import { priorityField } from "./new-priority.js";
 import { launchPart } from "./new-launch.js";
 
 const MONO = "JetBrains Mono";
@@ -174,6 +175,7 @@ function advancedPart(v) {
       .child(div().flex_1().min_w(0).child(field(v, t(lang, "new.task"), input(v, "task", true), true)))
       .child(div().flex_1().min_w(0).child(field(v, t(lang, "new.branch"), input(v, "branch", true), true))),
     field(v, t(lang, "new.from"), input(v, "from", true), m.fromDefault ? t(lang, "new.from.default", { from: m.fromDefault }) : true),
+    ...(m.priority ? [priorityField(v)] : []),
     ...(agent ? [field(v, t(lang, "new.agent"), agent)] : []),
     ...launchPart(v),
     ...(agent ? [field(v, t(lang, "new.first"), input(v, "first"), true)] : []),

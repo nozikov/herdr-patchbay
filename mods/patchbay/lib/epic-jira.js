@@ -1,8 +1,9 @@
+import { trackerPriority } from "./priority.js";
 import { base, isObj, str, time } from "./tracker-base.js";
 
 const API = "/rest/api/2";
 const BLOCKED_BY = "is blocked by";
-const STORY_FIELDS = "summary,status,issuetype,assignee,updated,issuelinks";
+const STORY_FIELDS = "summary,status,issuetype,assignee,updated,issuelinks,priority";
 const EPIC_LINK = "Epic Link";
 const EPIC_LINK_TYPE = "com.pyxis.greenhopper.jira:gh-epic-link";
 const CUSTOM_FIELD = /^customfield_(\d+)$/;
@@ -59,7 +60,7 @@ const itemOf = (issue, parent, { baseUrl, me }) => {
   return {
     key: issue.key, repo: null, title: str(f.summary), url: `${base(baseUrl)}/browse/${issue.key}`, done: isDone(f.status),
     status: str(f.status?.name), type: str(f.issuetype?.name), parent, assignee: assigneeOf(f, me), deps: depsOf(f),
-    updatedAt: time(f.updated) ?? 0,
+    updatedAt: time(f.updated) ?? 0, ...trackerPriority(f.priority),
   };
 };
 

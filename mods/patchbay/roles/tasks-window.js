@@ -183,8 +183,8 @@ export const tasksWindowMethods = {
   },
 
   startFromCard(card, action) {
-    const { id, kind, key, taskKey, title, url, projectId, repoFolder, branch, worldId } = card;
-    setShared(TASKS_START, { card: { id, kind, key, taskKey, title, url, projectId, repoFolder, branch, worldId }, action: action ?? "start", at: Date.now() });
+    const { id, kind, key, taskKey, title, url, projectId, repoFolder, branch, worldId, priority } = card;
+    setShared(TASKS_START, { card: { id, kind, key, taskKey, title, url, projectId, repoFolder, branch, worldId, ...(priority ? { priority } : {}) }, action: action ?? "start", at: Date.now() });
     closeOverlay(props().overlay);
   },
 };

@@ -54,19 +54,19 @@ test("menu: world, project, child and shell rows have their groups", () => {
   const spec = menuOf(v, { id: "s1", projectId: "a" });
   assert.equal(spec.props.kind, "session", "no kind: a session");
   assert.deepEqual(spec.props.rows, moveRows(CONFIG, "a"));
-  assert.deepEqual(spec.props.items, menuItems([["pin", "markUnread", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]));
+  assert.deepEqual(spec.props.items, menuItems([["pin", "markUnread", "priority", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]));
 });
 
 test("menu: a session's rows are pin, rename and move, finish; pinned shows unpin; a list with no project, no move", () => {
   const live = (extra) => [{ id: "s1", address: "a1", ...extra }];
   const items = (v) => menuOf(v, { id: "s1", projectId: "a" }).props.items;
-  assert.deepEqual(items(sidebar({ live: live({}) })), menuItems([["pin", "markUnread", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]), "no agent beside in the menu");
+  assert.deepEqual(items(sidebar({ live: live({}) })), menuItems([["pin", "markUnread", "priority", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]), "no agent beside in the menu");
   const pinned = { version: 1, records: { s1: { pinnedAt: 5 } } };
-  assert.deepEqual(items(sidebar({ store: pinned })), menuItems([["unpin", "markUnread", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]));
+  assert.deepEqual(items(sidebar({ store: pinned })), menuItems([["unpin", "markUnread", "priority", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]));
   const unpinned = { version: 1, records: { s1: { pinnedAt: 0 } } };
-  assert.deepEqual(items(sidebar({ store: unpinned })), menuItems([["pin", "markUnread", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]));
+  assert.deepEqual(items(sidebar({ store: unpinned })), menuItems([["pin", "markUnread", "priority", "park"], ["sessionSettings", "rename", "move", "copyId"], ["finish"]]));
   const empty = parseConfig("{}", "/h");
-  assert.deepEqual(items(sidebar({ config: empty })), menuItems([["pin", "markUnread", "park"], ["sessionSettings", "rename", "copyId"], ["finish"]]), "no project to move to");
+  assert.deepEqual(items(sidebar({ config: empty })), menuItems([["pin", "markUnread", "priority", "park"], ["sessionSettings", "rename", "copyId"], ["finish"]]), "no project to move to");
 });
 
 test("unreadItem: nothing for working and waiting; mark read for done or an unread mark; otherwise mark unread", () => {
@@ -102,7 +102,7 @@ test("menu: a session with its agent's id offers to copy it and carries the id t
   assert.ok(real.props.items.includes("copyId"));
   const bare = menuOf(sidebar({ live: [{ id: BARE, address: "t8z", agent: "claude", pid: 93840 }] }), { id: BARE, projectId: "a" });
   assert.equal(bare.props.copyId, undefined);
-  assert.deepEqual(bare.props.items, menuItems([["pin", "markUnread", "park"], ["sessionSettings", "rename", "move"], ["finish"]]));
+  assert.deepEqual(bare.props.items, menuItems([["pin", "markUnread", "priority", "park"], ["sessionSettings", "rename", "move"], ["finish"]]));
 });
 
 test("menu: an OpenCode session's id is looked up in its database by folder and start, then offered", async () => {

@@ -6,7 +6,8 @@ import { chosenCoordinatorAgent } from "../lib/agent-pick.js";
 import { showRuns } from "./open-tab.js";
 import { underRoots } from "../lib/tree.js";
 import { shellClose } from "../lib/live.js";
-import { pin, unpin, moveTo, markUnread, markRead } from "../lib/store.js";
+import { levelOf } from "../lib/priority.js";
+import { pin, unpin, moveTo, setPriority, markUnread, markRead } from "../lib/store.js";
 import { park, unpark, addNote } from "../lib/parked-store.js";
 import { leftAsleep, parkedWhileAsleep } from "../lib/asleep-store.js";
 import { sleepItem } from "../lib/sleep-rules.js";
@@ -40,7 +41,7 @@ function sessionGroups(view, s, rows, copyId) {
   const session = view.listed().find((x) => x.id === s.id);
   const rename = session?.coordinates != null ? null : "rename";
   const sleep = sleepItem(session);
-  return [[sleep === "wake" && sleep, record?.pinnedAt > 0 ? "unpin" : "pin", unreadItem(session?.state, record), parkItem(record), sleep === "sleep" && sleep], ["sessionSettings", rename, ...placeItems(session, rows, !session?.asleep && cleanSlateOffered(session)), restartItem(session, chosenCoordinatorAgent(view.config)), copyId && "copyId"], ["finish"]];
+  return [[sleep === "wake" && sleep, record?.pinnedAt > 0 ? "unpin" : "pin", unreadItem(session?.state, record), session?.coordinates == null && "priority", parkItem(record), sleep === "sleep" && sleep], ["sessionSettings", rename, ...placeItems(session, rows, !session?.asleep && cleanSlateOffered(session)), restartItem(session, chosenCoordinatorAgent(view.config)), copyId && "copyId"], ["finish"]];
 }
 
 function worldGroups(view, worldId) {
@@ -118,6 +119,7 @@ const MENU_ACTS = new Map([
   ["settingsWorld", settingsAct],
   ["settingsProject", settingsAct],
   ["move", moveAct],
+  ["priority", (view, a, cx) => { view.store = setPriority(view.store, a.id, a.level); commit(view, cx); }],
 ]);
 
 function projectOf(config, id) {
@@ -153,7 +155,7 @@ export const sessionMenuMethods = {
     const items = menuItems(menuGroups(this, s, kind, rows, copyId));
     if (!items.length) return null;
     openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: menuHeight(items, tok(false, this.config.density).size.row), at: "pointer",
-      props: { role: "menu", view: "menu", kind, id: s.id, ...(kind === "child" ? { sessionId: s.sessionId } : {}), ...(copyId ? { copyId } : {}), rows, items,
+      props: { role: "menu", view: "menu", kind, id: s.id, ...(kind === "child" ? { sessionId: s.sessionId } : {}), ...(copyId ? { copyId } : {}), rows, items, ...(items.includes("priority") ? { level: levelOf(this.store?.records?.[s.id]?.priority) } : {}),
         lang: this.config.language, dark: isDark(this.config.theme, settings()?.dark), density: this.config.density } });
     return null;
   },

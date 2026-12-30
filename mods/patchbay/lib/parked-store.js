@@ -41,14 +41,15 @@ export const unpark = (store, id) => withoutPark(store, id);
 
 const talkFields = ({ talkDoneAt }) => ({ talk: true, ...(talkDoneAt ? { talkDoneAt } : {}) });
 
+const KEPT_ON_MOVE = ["startedBy", "startedFrom", "priority"];
+
 export function moveParked(store, fromId, toId) {
   const from = store?.records?.[fromId];
   if (fromId === toId || !isParkedRecord(from)) return store;
   const notes = [...(store.records[toId]?.notes ?? []), ...(from.notes ?? [])].slice(-PARK_LIMITS.notes);
   const next = withRecord(store, toId, { parkedAt: from.parkedAt, parkedReason: from.parkedReason ?? "", notes });
-  if (from.startedBy) next.records[toId].startedBy = from.startedBy;
+  for (const key of KEPT_ON_MOVE) if (from[key]) next.records[toId][key] = from[key];
   if (from.starredAt > 0) next.records[toId].starredAt = from.starredAt;
-  if (from.startedFrom) next.records[toId].startedFrom = from.startedFrom;
   if (from.talk) Object.assign(next.records[toId], talkFields(from));
   if (from.parkedSnap && !next.records[toId].parkedSnap) next.records[toId].parkedSnap = from.parkedSnap;
   delete next.records[fromId];

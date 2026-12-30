@@ -29,7 +29,7 @@ function owner(store, sessions = []) {
   const cx = { notify() { calls.push("notify"); }, spawn(f) { return f(cx); } };
   return { v, calls, cx };
 }
-const firstGroup = (v) => { v.menu({ id: "s1", projectId: "a" }); return H.opened[0].props.items.slice(0, 3); };
+const firstGroup = (v) => { v.menu({ id: "s1", projectId: "a" }); return H.opened[0].props.items.slice(0, 4); };
 
 test("parkItem: park for a session without a block, unpark for a parked one", () => {
   assert.equal(parkItem(undefined), "park");
@@ -38,12 +38,12 @@ test("parkItem: park for a session without a block, unpark for a parked one", ()
 });
 
 test("menu: the first group is pin, the unread mark and park; a parked session shows unpark in its place", () => {
-  assert.deepEqual(firstGroup(owner({ version: 1, records: {} }).v), ["pin", "markUnread", "park"]);
+  assert.deepEqual(firstGroup(owner({ version: 1, records: {} }).v), ["pin", "markUnread", "priority", "park"]);
   H.opened.length = 0;
-  assert.deepEqual(firstGroup(owner(PARKED).v), ["pin", "markUnread", "unpark"]);
+  assert.deepEqual(firstGroup(owner(PARKED).v), ["pin", "markUnread", "priority", "unpark"]);
   H.opened.length = 0;
   const working = owner(PARKED, [{ id: "s1", name: "S", state: "working" }]).v;
-  assert.deepEqual(firstGroup(working), ["pin", "unpark", "-"], "no unread mark while working");
+  assert.deepEqual(firstGroup(working), ["pin", "priority", "unpark", "-"], "no unread mark while working");
 });
 
 test("menuAct unpark: lifts the block at once, publishes and saves, and opens no window", () => {

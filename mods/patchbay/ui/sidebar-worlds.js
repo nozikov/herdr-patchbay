@@ -3,6 +3,7 @@ import { h_flex } from "gpui-base";
 import { shownChildren } from "../lib/children.js";
 import { signal, glyphOf } from "./signal.js";
 import { unreadDot, waitDot } from "./unread.js";
+import { priorityMarks } from "./priority.js";
 import { icon } from "./icons.js";
 import { worldMark } from "./kit.js";
 import { finishedUnread, foldedDot } from "../lib/unread.js";
@@ -132,7 +133,8 @@ function sessionMeta(v, s, place, waiting) {
 }
 
 function withMarks(v, el, s) {
-  const locked = s.parked ? el.child(parkedMark(v, s.parked, s.id)) : el;
+  const marked = s.priority ? el.children(priorityMarks(s.priority, v.tk)) : el;
+  const locked = s.parked ? marked.child(parkedMark(v, s.parked, s.id)) : marked;
   return s.asleep ? locked.child(asleepMark(v, s.asleep, s.id)) : locked;
 }
 
@@ -145,7 +147,7 @@ function sessionRow(v, s, depth, place = false) {
     .child(editing ? nameField(v, ui.editing.state) : starName(v, s, { text: s.name, state: s.state, shown: s.shown }))
     .when((s.children?.length ?? 0) > 0 && !editing, (x) => x.child(kidsMark(v, s)))
     .when(Boolean(s.worktree), (x) => x.child(icon("branch", c.fg3, tk)))
-    .when(Boolean(s.parked || s.asleep), (x) => withMarks(v, x, s))
+    .when(Boolean(s.parked || s.asleep || s.priority), (x) => withMarks(v, x, s))
     .child(ui.over === `s:${s.id}` && !editing ? more(v, `s-${s.id}`, s) : sessionMeta(v, s, place, waiting))
     .when(finishedUnread(s) && !editing && ui.over !== `s:${s.id}`, (x) => x.child(unreadDot(tk)))
     .on_mouse_down("right", (_e, cx) => { cx.stop_propagation(); handlers.menu(s, cx); });

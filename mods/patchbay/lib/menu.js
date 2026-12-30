@@ -1,10 +1,15 @@
 import { isUnread } from "./store.js";
 import { isParkedRecord } from "./parked-store.js";
+import { LEVELS } from "./priority.js";
 import { markOf } from "./world-mark.js";
 
 export const MENU = Object.freeze({ width: 232, pad: 4, row: 28, head: 24, sep: 9, maxHeight: 420 });
 
 export const SEP = "-";
+export const LISTS = new Set(["move", "priority"]);
+
+export const levelRows = (level) => LEVELS.map((id) => ({ kind: "level", id, checked: id === level }));
+export const isChoice = (row) => Boolean(row) && row.kind !== "world";
 
 export function menuItems(groups) {
   const out = [];

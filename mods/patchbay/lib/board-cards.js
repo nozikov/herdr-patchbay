@@ -1,3 +1,4 @@
+import { priorityOf } from "./priority.js";
 import { DAY, IDLE_DAYS, LOUD, lookup, prefixOf, taskKeyOf, mrShort, stripKey, days, lc, inList } from "./board-base.js";
 import { markOf } from "./world-mark.js";
 
@@ -195,7 +196,7 @@ function issueItem(B, { col, issue: i, hide, unmapped }, T) {
   const card = B.base({
     id: `issue:${i.key}`, kind: "issue", column: col, worldId, ...B.markOf(worldId), key: gh ? B.shortOf(i.key) : i.key, title: i.title, meta: gh ? { repo: i.repo } : { status: i.status },
     note, state, session, program, parked, fresh, url: i.url, projectId: loc?.projectId ?? null, repoFolder: loc?.folder ?? null, taskKey: i.key,
-    action: issueAction(session, i.status, T),
+    action: issueAction(session, i.status, T), ...priorityOf(i),
   });
   return item(col, card, i.updatedAt, { fresh, hide, unmapped: unmapped === true });
 }

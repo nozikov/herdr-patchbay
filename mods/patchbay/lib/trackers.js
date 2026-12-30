@@ -1,4 +1,5 @@
 import { PER_PAGE, isObj, str, time, base } from "./tracker-base.js";
+import { trackerPriority } from "./priority.js";
 import { oneLine } from "./activity.js";
 
 export const MESSAGES = {
@@ -75,7 +76,7 @@ export function remoteKey(remoteUrl) {
 }
 
 const JIRA_JQL = "assignee=currentUser() AND resolution=Unresolved";
-const JIRA_FIELDS = "summary,status,issuetype,parent,updated,created";
+const JIRA_FIELDS = "summary,status,issuetype,parent,updated,created,priority";
 export function jiraRequest(cfg) {
   const url = `${base(cfg?.url)}/rest/api/2/search?jql=${encodeURIComponent(JIRA_JQL)}&fields=${JIRA_FIELDS}&maxResults=${PER_PAGE}`;
   return { url, headers: (token) => ({ Authorization: `Bearer ${token}`, Accept: "application/json" }) };
@@ -88,7 +89,7 @@ export function parseJira(json, baseUrl) {
     return {
       source: "jira", key: i.key, title: str(f.summary), url: `${b}/browse/${i.key}`, status: str(f.status?.name),
       type: str(f.issuetype?.name), parent: str(f.parent?.key) || null, repo: null,
-      updatedAt: time(f.updated) ?? 0, createdAt: time(f.created) ?? 0,
+      updatedAt: time(f.updated) ?? 0, createdAt: time(f.created) ?? 0, ...trackerPriority(f.priority),
     };
   });
 }

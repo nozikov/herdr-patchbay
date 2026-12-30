@@ -321,7 +321,7 @@ test("the Task field, once typing has paused LOOKUP_PAUSE_MS on a tracker key wi
   type("task", "AB-9");
   await wait();
   assert.equal(fetched.length, 1, "not in the snapshot: one request");
-  assert.equal(fetched[0][0], "https://jira.x/rest/api/2/issue/AB-9?fields=summary", "to Jira");
+  assert.equal(fetched[0][0], "https://jira.x/rest/api/2/issue/AB-9?fields=summary,priority", "to Jira");
   assert.equal(fetched[0][1].headers.Authorization, "Bearer tok-secret", "with the token");
   assert.equal(values(v).name, "", "an error: nothing visible changes");
   globalThis.fetch = async (url) => { fetched.push([url]); return { status: 200, ok: true, text: async () => "", json: async () => ({ key: "AB-10", fields: { summary: "Ten things" } }) }; };

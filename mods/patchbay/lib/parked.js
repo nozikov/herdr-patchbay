@@ -6,6 +6,7 @@ import { coordinatedWorld } from "./coordinator.js";
 import { resumeOf } from "./history-agents.js";
 import { agentProgram } from "./asleep.js";
 import { isAsleepRecord, stoppedMark } from "./asleep-store.js";
+import { priorityOf } from "./priority.js";
 import { freeDays } from "./status-days.js";
 import { formerOf, starOf, talkOf } from "./record-base.js";
 
@@ -41,7 +42,7 @@ const wordsFor = (s, t) => (s.parked && s.state !== "waiting" ? null : wordsOf(s
 
 const stateFields = (s) => ({ projectId: s.projectId ?? null, ...(s.coordinates != null ? { coordinates: s.coordinates } : {}),
   startedBy: s.startedBy ?? null, startedFrom: s.startedFrom ?? null,
-  waitingFor: s.waitingFor ?? null, command: s.command ?? null, address: s.address ?? null, dir: s.dir ?? s.cwd ?? null, ...(s.star ? { star: true } : {}),
+  waitingFor: s.waitingFor ?? null, command: s.command ?? null, address: s.address ?? null, dir: s.dir ?? s.cwd ?? null, ...(s.star ? { star: true } : {}), ...priorityOf(s),
   ...(s.talk ? { talk: true, ...(s.talkDoneAt ? { talkDoneAt: s.talkDoneAt } : {}) } : {}), ...(s.formerIds ? { formerIds: s.formerIds } : {}) });
 
 function cardOf(s, place, t) {
@@ -62,7 +63,7 @@ function closedSession(id, record, config) {
   const led = coordinatedWorld(config, record, snap.cwd);
   const place = led ? { worldId: led, projectId: null, coordinates: led } : placeOf(config, { projectId: snap.projectId }, snap.cwd);
   return { id, name: snap.name || record.name || UNTITLED, ...place, task: snap.task, state: "closed", program: agentProgram(snap.agent),
-    startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null, ...starOf(record), ...talkOf(record), ...formerOf(record),
+    startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null, ...starOf(record), ...priorityOf(record), ...talkOf(record), ...formerOf(record),
     branch: snap.branch, said: snap.said, parked: { at: record.parkedAt, reason: record.parkedReason ?? "" }, notes: record.notes ?? [], seenAt: record.seenAt ?? 0 };
 }
 

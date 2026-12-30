@@ -1,4 +1,5 @@
 import { isDayKey } from "./status-days.js";
+import { isLevel } from "./priority.js";
 import { formerIn, isObj, num, starOf, withRecord } from "./record-base.js";
 import { normAsleep, isAsleepRecord, forgetSleep } from "./asleep-store.js";
 import { normParked, withoutPark, isParkedRecord } from "./parked-store.js";
@@ -43,6 +44,7 @@ function normRecord(r) {
   if (goodIdea(r.idea)) out.idea = r.idea;
   if (typeof r.ideaAt === "number" && Number.isFinite(r.ideaAt)) out.ideaAt = r.ideaAt;
   if (VIEWS.includes(r.view)) out.view = r.view;
+  if (isLevel(r.priority)) out.priority = r.priority;
   for (const k of ["firstSeenAt", "movedAt", "liveAt", "shownAt", "pinnedAt", "starredAt", "archivedAt", "statusAt", "unreadAt", "finishedAt", "slateTries", "slateTriedAt", "talkDoneAt"]) if (typeof r[k] === "number" && Number.isFinite(r[k])) out[k] = r[k];
   if (formerIn(r.formerIds).length) out.formerIds = formerIn(r.formerIds);
   normParked(r, out);
@@ -171,6 +173,7 @@ export function claimRecord(store, id, choice, now) {
     if (typeof choice?.[key] === "string" && choice[key]) change[key] = choice[key];
   }
   if (choice?.talk === true) change.talk = true;
+  if (isLevel(choice?.priority)) change.priority = choice.priority;
   if (typeof projectId === "string" && projectId) { change.projectId = projectId; change.movedAt = now; }
   return withRecord(store, id, change);
 }
@@ -184,6 +187,8 @@ export function setTask(store, id, task) {
   const value = typeof task === "string" ? task.trim() : "";
   return withRecord(store, id, value ? { task: value, noTask: false } : { task: null, noTask: true });
 }
+
+export const setPriority = (store, id, level) => (isLevel(level) ? withRecord(store, id, { priority: level }) : store);
 
 export function moveTo(store, id, projectId, now) {
   return typeof projectId === "string" && projectId ? withRecord(store, id, { projectId, movedAt: now }) : store;
