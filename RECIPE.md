@@ -78,7 +78,7 @@ Other marks: a moon (asleep: the program was closed to free memory; a click cont
 
 6. The agent commands and the skill, needed by coordinators and by any agent that starts, reports to or closes sessions. The simplest way is to run `scripts/install.sh` from a clone of the repository: it does steps 1 to 6, backs up what it replaces, and needs Node.js 22.15 or newer and git. By hand, do exactly this:
    - `chmod +x ~/.config/herdr-app/mods/patchbay/bin/*`;
-   - link `patchbay-idea`, `patchbay-beside`, `patchbay-state`, `patchbay-start`, `patchbay-report`, `patchbay-close`, `patchbay-unblock` and `patchbay-ask` from that folder into `~/.local/bin/`, which must be on the `PATH` of the agents' terminals;
+   - link `patchbay-idea`, `patchbay-beside`, `patchbay-state`, `patchbay-start`, `patchbay-wake`, `patchbay-report`, `patchbay-close`, `patchbay-unblock` and `patchbay-ask` from that folder into `~/.local/bin/`, which must be on the `PATH` of the agents' terminals;
    - link `mods/patchbay/skills/patchbay-sessions` into `~/.claude/skills/` and `~/.agents/skills/`;
    - never replace a file or link that is already there without asking.
 

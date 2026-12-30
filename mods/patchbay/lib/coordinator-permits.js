@@ -2,7 +2,7 @@ import { ASK } from "./access.js";
 
 export const PERMITS_FILE = ".claude/settings.json";
 
-const COMMANDS = ["state", "start", "close", "ask", "report", "beside", "idea"];
+const COMMANDS = ["state", "start", "wake", "close", "ask", "report", "beside", "idea"];
 const HC_ALLOWED = ["read", "get", "send"];
 const GIT_READS = ["status", "log", "show"];
 const GIT_DIFFS = ["diff", "diff --stat", "diff HEAD", "diff HEAD --stat", "diff --cached", "diff --cached --stat"];

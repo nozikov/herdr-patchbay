@@ -16,7 +16,7 @@ const starts = (list, command) => list.some((rule) => rule === `Bash(${command})
 
 test("without asking: the coordinator's own commands, reading and messaging terminals, reading its world, writing in its folder", () => {
   const { allow } = rules();
-  for (const name of ["state", "start", "close", "ask", "report", "beside", "idea"]) assert.ok(starts(allow, `patchbay-${name}`), name);
+  for (const name of ["state", "start", "wake", "close", "ask", "report", "beside", "idea"]) assert.ok(starts(allow, `patchbay-${name}`), name);
   for (const command of ["hc read", "hc get", "hc send", "git -C /w/site log", "git -C /w/api show"]) assert.ok(starts(allow, command), command);
   assert.ok(allow.includes("Read(//w/trees/**)") && allow.includes("Edit(//h/.herdr/coordinators/w/**)"));
   assert.equal(allow.filter((rule) => rule.startsWith("Edit(")).length, 1);

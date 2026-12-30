@@ -1,5 +1,4 @@
 import { shared, setShared } from "herdr";
-import { agents } from "./now.js";
 import { placedTerminals } from "./placed.js";
 import { isSilentTerm } from "../lib/live.js";
 import { askerOf } from "../lib/state-summary.js";
@@ -10,7 +9,8 @@ import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
-import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, sessionCard, wakeFor } from "./answer-wake.js";
+import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
+import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
 import { SESSIONS_BOARD, REPORTS_WAITING } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
@@ -41,11 +41,6 @@ function reportRequest(view, ask) {
 
 function isHeld(card, target, worldId) {
   return heldByCleanSlate(shared(SESSIONS_BOARD)?.slates, { card, target, worldId, now: Date.now() });
-}
-
-function statusOf(target) {
-  const status = agents().find((item) => item.address === target.address)?.status ?? null;
-  return status === "working" && target.rests ? "done" : status;
 }
 
 const isSilentHere = (target) => isSilentTerm(placedTerminals().find((t) => t.address === target.address));
@@ -81,9 +76,10 @@ function giveUp(view, entry, target) {
   else noteMissed(entry, target);
 }
 
-function endUnknown(view, entries, target, out) {
+function endUnknown(view, entries, { target, out, cx }) {
   for (const entry of entries) {
-    if (entry.ask || entry.doubt) giveUp(view, entry, target);
+    if (entry.wake) endUnsureWake(view, entry, target, cx);
+    else if (entry.ask || entry.doubt) giveUp(view, entry, target);
     else Object.assign(entry, { doubt: out, text: sentAgain(entry.text), until: Date.now() + REPORT_KEEP_MS });
   }
 }
@@ -96,11 +92,12 @@ async function sendWhole(entries, { target, out, before }, cx) {
     for (const entry of entries) giveTimeToStart(entry);
     return NOT_UP_YET;
   }
+  if (!out.typed) return { code: 0 };
   return doubt && !before ? sendOnceMore(target, out, doubt, cx) : sendSurely(target, out, cx, Boolean(before));
 }
 
 function liftBlock(target, entries) {
-  const answeredAt = Math.max(...entries.filter((entry) => entry.to).map((entry) => entry.ask.at));
+  const answeredAt = Math.max(...entries.filter((entry) => entry.to && entry.ask).map((entry) => entry.ask.at));
   if (target.parked && Number.isFinite(answeredAt)) postAct("unpark", target.id, { upTo: answeredAt });
 }
 
@@ -114,12 +111,13 @@ async function deliverBundle(view, run, target, cx) {
   if (current !== run && !sent) return false;
   if (current?.entries[0] === entries[0]) view.reportsSending.delete(target.address);
   for (const entry of entries) Object.assign(entry, { sending: false, code: result.code, unsure: result.unsure === true, out: undefined });
-  if (result.unsure) endUnknown(view, entries, target, out);
+  if (result.unsure) endUnknown(view, entries, { target, out, cx });
   if (sent) {
     removeReports(view, entries);
     keepWaiting(view);
     await view.answersSent(entries);
     liftBlock(target, entries);
+    for (const entry of entries) if (entry.wake) endWoken(view, entry, target, cx);
   } else keepWaiting(view, true);
   return sent;
 }
@@ -170,7 +168,8 @@ function readySession(view, entry, cards) {
   return null;
 }
 
-function readyTarget(view, entry, cards) {
+function readyTarget(view, entry, cards, cx) {
+  if (entry.wake) return readyWake(view, entry, cards, cx);
   if (entry.to) return readySession(view, entry, cards);
   const { card, target } = placeOfEntry(entry, cards);
   if (isHeld(card, target, entry.worldId) || turnHolds(entry, target)) {
@@ -180,7 +179,7 @@ function readyTarget(view, entry, cards) {
   return expired(view, entry, target) || !target || view.reportsSending.has(target.address) ? null : target;
 }
 
-const sameSend = (first, entry) => !first || (first.out?.at === entry.out?.at && first.doubt?.at === entry.doubt?.at);
+const sameSend = (first, entry) => !first || (!first.wake && !entry.wake && first.out?.at === entry.out?.at && first.doubt?.at === entry.doubt?.at);
 
 function queuedText(to, { held, working }) {
   if (held) return reportHeld(to);
@@ -218,10 +217,11 @@ export const agentReportMethods = {
     lettingGoOfLost(this, Date.now());
     this.queueAnswers(cx);
     const cards = reportCards(this), ready = new Map();
+    tellLateWakes(this, cards, cx);
     if (cards) noteBlockNews(this, cards, cx);
     removeReports(this, this.reportsWaiting.filter((entry) => keptByOwner(entry, cards)));
     for (const entry of [...this.reportsWaiting]) {
-      const target = entry.sending ? null : readyTarget(this, entry, cards);
+      const target = entry.sending ? null : readyTarget(this, entry, cards, cx);
       if (!target) continue;
       const bundle = ready.get(target.address) ?? { target, entries: [] };
       if (bundle.entries.length < BUNDLE_MAX && sameSend(bundle.entries[0], entry)) bundle.entries.push(entry);

@@ -2,6 +2,7 @@ import { coordinatedWorld } from "./coordinator.js";
 import { projectForCwd } from "./config.js";
 import { finishedUnread } from "./unread.js";
 import { oneLine, sessionLines } from "./state-lines.js";
+import { asleepLines, restedWords } from "./asleep-lines.js";
 import { blockedBlock } from "./session-blocks.js";
 
 export const SUMMARY_LIMIT = 8000;
@@ -72,9 +73,7 @@ function namesLine(label, cards, cut) {
   return `  ${label} ${cards.length}: ${names}${more}`;
 }
 
-const ASLEEP_LABEL = "Asleep (their program is closed; opening one wakes it with its conversation)";
-
-const STOPPED_LABEL = "Stopped by themselves (the agent ended outside Patchbay; opening one continues its conversation)";
+const STOPPED_LABEL = "Stopped by themselves (the agent ended outside Patchbay; opening one, or patchbay-wake, continues its conversation)";
 const two = (n) => String(n).padStart(2, "0");
 
 function localTime(ms) {
@@ -82,7 +81,7 @@ function localTime(ms) {
   return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
 }
 
-const stoppedName = (c) => `    "${cutName(c.name, 60)}" stopped at ${localTime(c.stopped.at)}${c.stopped.cut ? ", in the middle of its work" : ""}`;
+const stoppedName = (c) => `    "${cutName(c.name, 60)}" stopped at ${localTime(c.stopped.at)}${c.stopped.cut ? ", in the middle of its work" : ""}; ${restedWords(c)}`;
 const stoppedLines = (cards) => [`  ${STOPPED_LABEL} ${cards.length}:`, ...cards.map(stoppedName)];
 
 const cardName = (c) => `${c.key} ${cutName(c.title, 80)}`;
@@ -134,7 +133,7 @@ function projectBlock(project, ctx, cut) {
   const lines = [`Project "${nameOf(project)}" (id ${project.id}): ${live.length} live${stoppedCount}${asleepCount}, ${closed.length} closed`];
   for (const c of live) lines.push(...sessionLines(c, { project, now, you: c === asker.card, cards }));
   if (stopped.length) lines.push(...stoppedLines(stopped));
-  if (asleep.length) lines.push(namesLine(ASLEEP_LABEL, asleep, cut));
+  if (asleep.length) lines.push(...asleepLines(asleep, { now, cut }));
   if (closed.length) lines.push(namesLine("Closed", closed, cut));
   lines.push(...taskLinesOf(tasks, worldId, project.id, cut));
   const projectIdeas = (ideas ?? []).filter((i) => i.projectId === project.id).sort((a, b) => (b.at ?? 0) - (a.at ?? 0));

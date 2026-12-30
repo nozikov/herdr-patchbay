@@ -537,6 +537,13 @@ sessions is refused as ambiguous. It runs the same steps as the menu's «Уда�
 kill the terminal, wait for it to go, `finishPlan` with `force: false`; uncommitted changes refuse it and leave
 the session open, a session without a worktree just closes.
 
+`patchbay-wake` (`kind: "wake"`, `roles/agent-wake.js`, words in `lib/session-wake.js`) wakes a sleeping session for an agent
+through the same queue and the same waking as an owner's answer (`wakeFor`, `isUp`, `boxShown`): its entry carries `wake` with
+the name of the answer file instead of `ask`, goes alone and never in a bundle, and lifts no block. The answer is written when the
+message is typed, or when it is certain that it will not be: after `WAKE_GIVE_UP_MS` (90 s) the entry is dropped, so nothing
+arrives later. The message begins with `[Patchbay] Woken by `, which `ownerWrote` never takes for the owner's words, whatever
+the text says.
+
 A block («Заблокировать», `parkedAt` and `parkedReason` in the record) stops a session for everyone but the owner:
 - Lifting (`liftParked`): only the owner's own message in its chat newer than the block (`ownChatAt`), an answer from the
   list given after it, or the menu. Work alone lifts nothing, since

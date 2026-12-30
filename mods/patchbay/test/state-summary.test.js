@@ -77,10 +77,10 @@ test("the summary of a world reads as agreed", () => {
 });
 
 test("a sleeping session is listed as asleep, not as closed: it comes back with its conversation", () => {
-  const slept = card({ id: "s5", name: "Уснувшая сессия", projectId: "backend", state: "idle", closed: true, slept: true, resumable: true, since: NOW - DAY });
+  const slept = card({ id: "s5", name: "Уснувшая сессия", projectId: "backend", state: "idle", closed: true, slept: true, resumable: true, since: NOW - DAY, sleptAt: NOW - 5 * 3600000, branch: "dev/x", dir: "/w/x", said: "Готово.\nЖду  ревью" });
   const r = stateSummary({ config: CFG, cards: [...goldenCards, slept], tasks: goldenTasks, ideas: goldenIdeas, asker: coordinator, now: NOW, project: "backend" });
   assert.match(r.text, /Project "backend" \(id backend\): 2 live, 1 asleep, 1 closed/);
-  assert.match(r.text, /\n {2}Asleep \(their program is closed; opening one wakes it with its conversation\) 1: "Уснувшая сессия"\n {2}Closed 1: "Старая сессия"/);
+  assert.match(r.text, /\n {2}Asleep \(.*patchbay-wake <name or id>.*\) 1:\n {4}"Уснувшая сессия" asleep for 5 h, id s5, branch dev\/x, folder \/w\/x: Готово\. Жду ревью\n {2}Closed 1: "Старая сессия"/);
 });
 
 test("a session whose agent stopped by itself says so, when, and whether its work was cut; a coordinator and one outside projects too", () => {
@@ -89,9 +89,9 @@ test("a session whose agent stopped by itself says so, when, and whether its wor
   const cards = [...goldenCards.filter((c) => c.coordinates == null), stopped("s6", "Перенос", true), stopped("s7", "Обзор", false), stopped("s8", "Координатор", true, { projectId: null, coordinates: "fw" }), stopped("s9", "Без места", false, { projectId: null })];
   const { text } = stateSummary({ config: CFG, cards, tasks: goldenTasks, ideas: goldenIdeas, asker: { terminal: null, cwd: "/h/.herdr/coordinators/fw" }, now: NOW });
   assert.match(text, /2 live, 2 stopped by themselves, 1 closed/);
-  assert.match(text, /\n {4}"Перенос" stopped at 2026-12-23 11:19, in the middle of its work\n {4}"Обзор" stopped at 2026-12-23 11:19\n/);
+  assert.match(text, /\n {4}"Перенос" stopped at 2026-12-23 11:19, in the middle of its work; id s6.*\n {4}"Обзор" stopped at 2026-12-23 11:19; id s7.*\n/);
   assert.match(text, /Coordinator\n.*\n {4}"Координатор" stopped at 2026-12-23 11:19, in the middle/);
-  assert.match(text, /Not in a project\n.*\n {4}"Без места" stopped at 2026-12-23 11:19\n/);
+  assert.match(text, /Not in a project\n.*\n {4}"Без места" stopped at 2026-12-23 11:19; id s9.*\n/);
 });
 
 test("another world never shows up", () => {

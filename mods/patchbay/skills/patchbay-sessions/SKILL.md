@@ -1,12 +1,12 @@
 ---
 name: patchbay-sessions
 description: >-
-  Start, run and close Patchbay sessions and open agents beside them, from inside
+  Start, wake, run and close Patchbay sessions and open agents beside them, from inside
   Herdr. Use in a Herdr terminal (HC_TERMINAL_ID is set) whenever asked to start,
-  open, launch or run other sessions or agents, in parallel or not, split work
+  open, wake, launch or run other sessions or agents, in parallel or not, split work
   across sessions, hand work off, get reports back, close sessions, or open an
   agent beside. There these are done only with Patchbay's commands (patchbay-state,
-  patchbay-start, patchbay-report, patchbay-close, patchbay-unblock, patchbay-beside), never with
+  patchbay-start, patchbay-wake, patchbay-report, patchbay-close, patchbay-unblock, patchbay-beside), never with
   Orca, raw Herdr/hc tab commands, or subagents standing in for sessions.
 ---
 
@@ -20,9 +20,23 @@ You are inside a Herdr terminal. Start other sessions through Patchbay so they s
 patchbay-state [--project <id>] [--tasks]
 ```
 
-`patchbay-state` lists the live sessions of your world with their terminal addresses, the closed sessions, tasks and ideas. `--project <id>` shows one project in full; `--tasks` lists every task of the world.
+`patchbay-state` lists the live sessions of your world with their terminal addresses, the sleeping ones with their id, branch, folder and last words, the closed sessions, tasks and ideas. `--project <id>` shows one project in full; `--tasks` lists every task of the world.
 
 Read this first: the limit counts every started session of the world together, and the addresses it lists are what you close and read later.
+
+## Wake a sleeping one first
+
+```
+patchbay-wake <name or id> ["<message>" | --brief <file>]
+```
+
+Patchbay puts sessions to sleep after a while: the program is closed, the conversation is kept. Before you start a session, look in `patchbay-state` for a sleeping one that knows the matter already, and wake it with what is to be done next. Start a new one when the matter is different, or when the old conversation is nearly full.
+
+- It comes back in its own folder with its conversation, mode, model and effort, never with wider rights, and without taking the focus. The message arrives once, when the agent is ready; the reply says so and names the address. Without a message it is only woken. The command may take up to two minutes: give your tool that much time.
+- The message is marked as yours, not the owner's, and lifts no block.
+- A coordinator wakes any session of its world; another session only those it started. A session the owner blocked or leads is refused, and so is one whose folder is gone. It counts towards the world's limit of working sessions.
+- A session that is awake already gets nothing: use `hc send <address> "<text>"`. When two have the same name, the reply lists their ids.
+- When the reply says that the agent asks something on its screen (trust, sign-in, a permission), the message was not sent: tell the owner.
 
 ## Start sessions
 
@@ -65,7 +79,7 @@ The owner lifts the block. When the owner asks for it directly, the coordinator 
 patchbay-unblock <address>
 ```
 
-A sleeping session has no address: use its name or id.
+A sleeping session has no address: use its name or id. The lifted block does not wake it.
 
 ## Open an agent beside you
 

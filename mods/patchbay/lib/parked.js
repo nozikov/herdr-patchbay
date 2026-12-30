@@ -114,7 +114,8 @@ export function closedCards(store, liveIds, config, t = (key) => key) {
 const sleptCard = (card) => ({ ...card, tab: null, closed: true, slept: true, resumable: true, gone: false });
 
 function sleptCards(asleep, config, t) {
-  return sessionCards(asleep.filter((s) => !s.parked), config, t).map(sleptCard);
+  const sleptAt = new Map(asleep.map((s) => [s.id, s.asleep?.at ?? null]));
+  return sessionCards(asleep.filter((s) => !s.parked), config, t).map((card) => ({ ...sleptCard(card), sleptAt: sleptAt.get(card.id) }));
 }
 
 export function boardCards(store, sessions, config, t = (key) => key, asleep = []) {

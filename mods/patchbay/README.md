@@ -48,11 +48,12 @@ It is one part of the layout; see the repository's [recipe](../../RECIPE.md) and
 | `patchbay-start` | starts a new agent session with a brief, if Settings → Starting sessions allows it (4 working per world unless changed) |
 | `patchbay-report` | sends a message to the session that started this one, or to the coordinator |
 | `patchbay-close` | closes a session, as Delete does; refused for a worktree with uncommitted changes |
+| `patchbay-wake` | wakes a sleeping session with its conversation and gives it a message |
 | `patchbay-unblock` | lifts your block; coordinator only, and only when you ask it |
 | `patchbay-ask` | coordinators and their topics: puts a question on your list |
 | `patchbay-beside` | opens Codex or OpenCode beside the current agent |
 
-The limits on who may close or unblock are rules of these commands, not a security boundary: an agent with full access can do anything your user account can.
+The limits on who may wake, close or unblock are rules of these commands, not a security boundary: an agent with full access can do anything your user account can.
 
 **Secrets program.** `patchbay-secret` is separate and optional ([docs/secrets.md](../../docs/secrets.md)): it hands a command a secret only after you say yes. It is built from `secrets/` with Swift and installed only by `scripts/install.sh --with-secrets`. Without it, the Secrets and variables page of Settings has nothing to work with.
 
