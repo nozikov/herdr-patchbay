@@ -1,4 +1,5 @@
-import { openOverlay, setShared, settings } from "herdr";
+import { openOverlay, setShared, settings, shared } from "herdr";
+import { goesToSession, isAbout } from "../lib/owner-asks.js";
 import { terminals, agents, run } from "./now.js";
 import { toReplace } from "./coordinator.js";
 import { chosenCoordinatorAgent } from "../lib/agent-pick.js";
@@ -15,7 +16,7 @@ import { isDark } from "../lib/tokens.js";
 import { subagentLog } from "../lib/claude-tasks.js";
 import { killTarget, goTarget, taskText } from "../lib/children.js";
 import { placedTerminals } from "./placed.js";
-import { tok, NEW_WIDTH, NEW_REQ, SETTINGS_REQ, TERMINAL_KILL, newerAt } from "./shared.js";
+import { tok, NEW_WIDTH, NEW_REQ, OWNER_ASKS, SETTINGS_REQ, TERMINAL_KILL, newerAt } from "./shared.js";
 import { PARK_ASK_WIDTH } from "../ui/park-ask.js";
 import { SESSION_SETTINGS_WIDTH } from "../ui/session-settings.js";
 import { applySettings } from "../lib/session-settings.js";
@@ -168,9 +169,9 @@ export const sessionMenuMethods = {
     if (!s) return;
     const roots = projectOf(this.config, s.projectId)?.worktreeRoots ?? [];
     const dir = s.dir ?? s.cwd ?? null;
-    const session = finishSession(this, id, s);
+    const session = finishSession(this, id, s), asks = (shared(OWNER_ASKS)?.worlds?.[s.worldId] ?? []).filter((ask) => goesToSession(ask) && isAbout(ask, { ...s, address: session.address })).length;
     openOverlay({ mod: "patchbay", kind: "popup", width: NEW_WIDTH,
-      props: { role: "finish", session, dir: underRoots(dir, roots) ? dir : null, roots, sessions: this.wtSessions(), ...this.wtLook() } });
+      props: { role: "finish", session, dir: underRoots(dir, roots) ? dir : null, roots, sessions: this.wtSessions(), ...(asks ? { asks } : {}), ...this.wtLook() } });
   },
 
   openPark(id) {

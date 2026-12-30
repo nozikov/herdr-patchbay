@@ -9,6 +9,7 @@ import { fileTile } from "./pictures.js";
 import { subStrip } from "./subagents.js";
 import { waitLine, answerNote } from "./question-form.js";
 import { asksStrip } from "./asks.js";
+import { talksStrip } from "./talks.js";
 import { cutLine, glyph, inColumn, inMiddle, mono, onPress, spring, words } from "./blocks.js";
 
 const WORDS_SIZE = 13, FILE_NAME_MAX = 220, MODEL_MAX = 220;
@@ -175,7 +176,7 @@ export const footerMethods = {
   footer(tk, cx) {
     if (NO_BOX_IN.has(this.phase) || !(this.addr || this.awaitsAgent())) return null;
     const s = composerState(this);
-    const above = [subStrip(this, tk), this.waiting(tk), asksStrip(this, tk, cx), answerNote(this, tk), this.questionForm(tk) ?? needsRow(this, tk, s), noteRow(this, tk)];
+    const above = [subStrip(this, tk), this.waiting(tk), talksStrip(this, tk), asksStrip(this, tk, cx), answerNote(this, tk), this.questionForm(tk) ?? needsRow(this, tk, s), noteRow(this, tk)];
     return inColumn(this, [...above, composerBox(this, tk, s), this.infoLine(tk)]).pt(8);
   },
 };

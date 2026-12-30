@@ -2,6 +2,8 @@ import { div, svg } from "gpui-kit";
 import { v_flex, h_flex, Input } from "gpui-base";
 import { say } from "../phrases.js";
 import { askAge, askState } from "../asks.js";
+import { askedState, goesToSession, isWorking } from "../talks.js";
+import { ownAnswerKey } from "../chat/asks.js";
 import { BTN, chevron, rBox, tint } from "./look.js";
 import { led } from "./led.js";
 import { button } from "./question-form.js";
@@ -27,13 +29,13 @@ function head(chat, tk, shown) {
     .child(svg(chevron(!shown.folded)).size(tk.size.icon).flex_none().text_color(c.fg3));
 }
 
-function under(tk, ask, state, now) {
+function under(tk, ask, { state, now, talk }) {
   const c = tk.color, T = tk.text;
   if (state) return div().w_full().truncate().text_size(12).text_color(state.failed ? c.wait : c.fg3).child(state.words);
-  return div().w_full().truncate().text_size(12).text_color(c.fg3).child([ask.session?.name, askAge(T, now - ask.at)].filter(Boolean).join(" · "));
+  return div().w_full().truncate().text_size(12).text_color(c.fg3).child([ask.session?.name, askAge(T, now - ask.at), askedState(T, talk)].filter(Boolean).join(" · "));
 }
 
-function askLine(chat, tk, ask, shown, state) {
+function askLine(chat, tk, ask, { shown, state, talk }) {
   const c = tk.color;
   const open = shown.opened === ask.id;
   return h_flex().id(`pb-ask-${ask.id}`).w_full().px(ITEM_PX).gap(ITEM_PX).cursor_pointer().rounded(tk.size.r).hover((s) => s.opacity(0.88))
@@ -42,21 +44,22 @@ function askLine(chat, tk, ask, shown, state) {
     .on_click((_e, cx) => { cx.stop_propagation(); chat.chooseAsk(ask.id, shown.opened); cx.notify(); })
     .child(v_flex().flex_1().min_w(0).when(open, (el) => el.pt(FIRST_LINE_BESIDE_BUTTON))
       .child(div().w_full().when(!open, (el) => el.truncate()).text_size(13).font_weight(600).text_color(c.fg).child(ask.text))
-      .child(under(tk, ask, state, shown.now)))
-    .when(Boolean(ask.session), (el) => el.child(button(`pb-ask-open-${ask.id}`, tk.text["asks.open"], { kind: "ghost", onClick: () => chat.openAskedSession(ask) }, tk)));
+      .child(under(tk, ask, { state, now: shown.now, talk })))
+    .when(!open && !ask.answer, (el) => el.child(button(`pb-ask-reply-${ask.id}`, tk.text["asks.reply"], { kind: "plain", onClick: () => chat.chooseAsk(ask.id, shown.opened) }, tk)))
+    .when(Boolean(ask.session) && ask.session.address !== chat.addr, (el) => el.child(button(`pb-ask-open-${ask.id}`, tk.text["asks.open"], { kind: "ghost", onClick: () => chat.openAskedSession(ask) }, tk)));
 }
 
 const actsRow = (children) => h_flex().w_full().flex_wrap().gap(ACTS_GAP).items_center().children(children);
 
-const ownField = (tk, input) => h_flex().flex_1().min_w(OWN_MIN_W).h(BTN).px(ITEM_PX).items_center().rounded(tk.size.r).bg(tk.color.raise)
+const ownField = (tk, ask, input) => h_flex().flex_1().min_w(OWN_MIN_W).h(BTN).px(ITEM_PX).items_center().rounded(tk.size.r).bg(tk.color.raise)
   .child(input ? Input.new(input).flex_1().min_w(0).text_size(12).text_color(tk.color.fg)
-    : div().flex_1().min_w(0).truncate().text_size(12).text_color(tk.color.fg3).child(tk.text["asks.own"]));
+    : div().flex_1().min_w(0).truncate().text_size(12).text_color(tk.color.fg3).child(tk.text[ownAnswerKey(ask)]));
 
 function answers(chat, tk, ask, shown) {
   const T = tk.text;
   return actsRow([
     ...ask.options.map((o, i) => button(`pb-ask-${ask.id}-${i}`, o, { kind: i ? "plain" : "primary", onClick: (_e, cx) => chat.answerOwner(ask.id, o, cx) }, tk)),
-    ownField(tk, shown.input),
+    ownField(tk, ask, shown.input),
     button(`pb-ask-drop-${ask.id}`, T.remove, { kind: "ghost", onClick: (_e, cx) => chat.tellVerdict("dismiss", ask.id, "", cx) }, tk),
   ]);
 }
@@ -78,9 +81,10 @@ function details(chat, tk, ask, shown, state) {
 }
 
 function item(chat, tk, ask, shown) {
-  const state = askState(tk.text, ask, shown.posted(ask), chat.busy() === "working");
+  const talk = chat.talkAsked(ask), itsTurn = goesToSession(ask) ? Boolean(talk && isWorking(talk)) : chat.busy() === "working";
+  const state = askState(tk.text, ask, shown.posted(ask), { busy: itsTurn, asleep: talk?.asleep });
   return v_flex().flex_none().mx(ITEM_GAP).mb(ITEM_GAP).rounded(tk.size.r).bg(tk.color.panel)
-    .child(askLine(chat, tk, ask, shown, state))
+    .child(askLine(chat, tk, ask, { shown, state, talk }))
     .when(shown.opened === ask.id, (el) => el.child(details(chat, tk, ask, shown, state)));
 }
 

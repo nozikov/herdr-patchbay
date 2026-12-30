@@ -25,7 +25,7 @@ function queueLetter(m) {
 }
 
 export function belowSig(chat) {
-  return `${chat.status()}|${chat.busy()}|${chat.subSig()}|${chat.conv?.waiting ? 1 : 0}|${(chat.queues.get(chat.addr) ?? []).map(queueLetter).join("")}|${chat.files.length}|${chat.boxKey}|${chat.note ? 1 : 0}|${chat.suggestions().length}|${chat.asksSig()}`;
+  return `${chat.status()}|${chat.busy()}|${chat.subSig()}|${chat.conv?.waiting ? 1 : 0}|${(chat.queues.get(chat.addr) ?? []).map(queueLetter).join("")}|${chat.files.length}|${chat.boxKey}|${chat.note ? 1 : 0}|${chat.suggestions().length}|${chat.asksSig()}|${chat.talksSig()}`;
 }
 
 const drawable = (height) => (Number.isFinite(height) && height > 0 ? Math.min(height, MAX_ROW_H) : UNSIZED_ROW_H);

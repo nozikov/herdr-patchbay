@@ -1,7 +1,7 @@
 import { currentActivity, steady } from "./activity.js";
 import { stampTime } from "./log-time.js";
 import { blocks, textOf, endsWithThinking, askQuestion, toolSummary, toolActivity, createdPaths, humanText, CREATED_KEEP } from "./claude-tools.js";
-import { noteOwner } from "./owner-words.js";
+import { noteOwner, ownChatFact } from "./owner-words.js";
 import { launchBook } from "./claude-tasks.js";
 import { nothingRun, runningAfter } from "./claude-running.js";
 
@@ -177,7 +177,7 @@ const newestOrNull = (map) => { let v = null; for (const x of map.values()) v = 
 function factsOf(s, sessionId, partial, settle, book) {
   if (!s.turns && !(partial && (s.records || s.title))) return null;
   return { id: sessionId, agent: "claude", cwd: s.cwd, branch: s.branch, title: s.title, firstAt: s.firstAt, lastAt: s.lastAt,
-    lastAssistantText: s.lastAssistantText, lastAssistantAt: s.lastAssistantAt, lastUserAt: s.lastUserAt, ownerAt: s.ownerAt, pendingAsk: s.ask.size > 0, turns: s.turns, turnState: s.turnState,
+    lastAssistantText: s.lastAssistantText, lastAssistantAt: s.lastAssistantAt, lastUserAt: s.lastUserAt, ownerAt: s.ownerAt, ...ownChatFact(s), pendingAsk: s.ask.size > 0, turns: s.turns, turnState: s.turnState,
     askText: lastNonEmpty(s.ask), pendingTool: newestOrNull(s.tools), createdFiles: s.createdFiles, activity: currentActivity(s.open, s.lastKind, settle), tasks: book.tasks(),
     context: s.context, inputs: s.inputs, running: s.running };
 }

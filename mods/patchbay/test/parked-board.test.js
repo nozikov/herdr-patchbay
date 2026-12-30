@@ -35,7 +35,7 @@ test("a blocked session with news from the trackers stands above the others; new
   const b = board([s("a", { parked: { at: 10, reason: "" } }), s("b", { parked: { at: 30, reason: "" }, news: "2 comments" }), s("c", { news: "x" })]);
   assert.deepEqual(ids(col(b, "others")), ["b", "a"]);
   assert.equal(col(b, "others").cards[0].news, "2 comments");
-  assert.equal(col(b, "idle").cards[0].news, null);
+  assert.equal(col(b, "idle").cards[0].news, undefined);
 });
 
 test("idle is laid out by days like Free in Status: today open, other days folded unless toggled; sleeping ones stay out of the days and are counted", () => {

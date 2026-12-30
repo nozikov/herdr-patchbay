@@ -42,13 +42,13 @@ It asks Patchbay through `agent-asks` and waits up to 120 seconds (`PATCHBAY_ASK
 
 ## patchbay-ask
 
-A world's coordinator keeps the owner's open questions with it; any other session is refused.
+A world's coordinator keeps the owner's open questions with it, and a topic it started (`patchbay-start --talk`) puts its own; any other session is refused.
 
-- `patchbay-ask "<question>" [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id>]` puts a question last on the list and prints its number. At most 30 open questions, 5 ready answers each. The same question about the same session is not put twice; one the owner dismissed in the last 7 days is not put again.
+- `patchbay-ask "<question>" [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id>]` puts a question last on the list and prints its number. With `--session` the answer goes straight to that session; a topic's question is always about itself. At most 30 open questions, 5 ready answers each. The same question about the same session is not put twice; one the owner dismissed in the last 7 days is not put again.
 - `patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <…>]` changes what is named; options given replace all the old ones.
 - `patchbay-ask --done <id>` takes a settled question off.
 
-It asks Patchbay through `agent-asks`, as `patchbay-state` does. The answer arrives in the coordinator's terminal as a message (`docs/architecture.md`, Questions to the owner).
+It asks Patchbay through `agent-asks`, as `patchbay-state` does. The answer arrives as a message in the terminal of the coordinator, or of the session the question is for (`docs/architecture.md`, Questions to the owner).
 
 ## scripts/uninstall.sh
 

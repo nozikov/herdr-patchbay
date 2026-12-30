@@ -3,12 +3,15 @@ import { ageWords, oneLine } from "./state-lines.js";
 export const ASKS_MAX = 30;
 export const DISMISSED_SHOWN_MS = 7 * 24 * 3600 * 1000;
 const DISMISSED_KEPT = 20;
+const ANSWERED_KEPT = 20;
+export const TO_SESSION = "session";
 
 const isObject = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
 const isAsk = (a) => isObject(a) && typeof a.id === "string" && typeof a.text === "string" && Number.isFinite(a.at);
 const asksIn = (list) => (Array.isArray(list) ? list.filter(isAsk) : []);
 const NO_WORLD = Object.freeze({ next: 1, open: [], dismissed: [] });
-const worldIn = (w) => ({ next: Number.isInteger(w.next) ? w.next : 1, open: asksIn(w.open), dismissed: asksIn(w.dismissed) });
+const answeredIn = (w) => (asksIn(w.answered).length ? { answered: asksIn(w.answered) } : {});
+const worldIn = (w) => ({ next: Number.isInteger(w.next) ? w.next : 1, open: asksIn(w.open), dismissed: asksIn(w.dismissed), ...answeredIn(w) });
 
 export function parseAsks(text) {
   let doc = null;
@@ -24,7 +27,15 @@ const withWorld = (doc, id, change) => ({ ...doc, worlds: { ...doc.worlds, [id]:
 export const openAsks = (doc, worldId) => worldOf(doc, worldId).open;
 const askOf = (doc, worldId, id) => openAsks(doc, worldId).find((a) => a.id === id) ?? null;
 
-export const dismissedAsks = (doc, worldId, now) => worldOf(doc, worldId).dismissed.filter((a) => now - a.dismissedAt <= DISMISSED_SHOWN_MS);
+export const dismissedAsks = (doc, worldId, now) => worldOf(doc, worldId).dismissed.filter((a) => shownDays(a.dismissedAt, now));
+
+const shownDays = (at, now) => now - at <= DISMISSED_SHOWN_MS;
+export const answeredAsks = (doc, worldId, now) => (worldOf(doc, worldId).answered ?? []).filter((a) => shownDays(a.answeredAt, now));
+
+export const goesToSession = (ask) => ask?.to === TO_SESSION && Boolean(ask.session);
+export const isAbout = (ask, card) => Boolean(ask?.session && card) && (ask.session.id === card.id
+  || Boolean(ask.session.address && ask.session.address === card.address && ask.session.name === card.name));
+export const asksAbout = (doc, worldId, card) => openAsks(doc, worldId).filter((ask) => isAbout(ask, card));
 
 const plain = (text) => text.toLowerCase().replace(/[\s\p{P}]+/gu, " ").trim();
 const sameSession = (a, b) => (a && b ? a.id === b.id || Boolean(a.address && a.address === b.address) : !a && !b);
@@ -48,7 +59,7 @@ const without = (doc, worldId, id) => openAsks(doc, worldId).filter((a) => a.id 
 export function changeAsk(doc, worldId, id, change) {
   const ask = askOf(doc, worldId, id);
   if (!ask) return noAsk(id);
-  if (ask.answer) return { error: `The owner has answered ${id} already; the answer is on its way to you.` };
+  if (ask.answer) return { error: `The owner has answered ${id} already; the answer is on its way.` };
   return { id, doc: replaced(doc, worldId, id, (a) => ({ ...a, ...change })) };
 }
 
@@ -75,7 +86,7 @@ export function takeBack(doc, worldId, id) {
 
 export function answersToSend(doc) {
   return Object.entries(doc.worlds).flatMap(([worldId, w]) => w.open.filter((open) => open.answer && !open.answer.failed)
-    .map((open) => ({ worldId, open, ask: { id: open.id, at: open.answer.at } }))).sort((a, b) => a.ask.at - b.ask.at);
+    .map((open) => ({ worldId, open, ask: { id: open.id, at: open.answer.at }, ...(goesToSession(open) ? { to: open.session } : {}) }))).sort((a, b) => a.ask.at - b.ask.at);
 }
 
 export function answerFailed(doc, worldId, id, { reason, answeredAt }) {
@@ -83,7 +94,27 @@ export function answerFailed(doc, worldId, id, { reason, answeredAt }) {
 }
 
 export function answerDelivered(doc, worldId, id, answeredAt) {
-  return askOf(doc, worldId, id)?.answer?.at === answeredAt ? withWorld(doc, worldId, { open: without(doc, worldId, id) }) : doc;
+  const ask = askOf(doc, worldId, id);
+  if (ask?.answer?.at !== answeredAt) return doc;
+  const { answered = [] } = worldOf(doc, worldId);
+  return withWorld(doc, worldId, { open: without(doc, worldId, id), ...(goesToSession(ask) ? { answered: [...answered, { ...ask, answeredAt }].slice(-ANSWERED_KEPT) } : {}) });
+}
+
+const isSettledInItsChat = (ask, wroteAt) => goesToSession(ask) && wroteAt > (ask.answer?.at ?? ask.at) && (!ask.answer || Boolean(ask.answer.failed));
+
+export function settledInChat(doc, ownerWroteAt) {
+  const worlds = Object.entries(doc.worlds).map(([id, w]) => [id, w, w.open.filter((ask) => !isSettledInItsChat(ask, ownerWroteAt(id, ask)))]);
+  return worlds.every(([, w, open]) => open.length === w.open.length) ? doc
+    : { ...doc, worlds: Object.fromEntries(worlds.map(([id, w, open]) => [id, open.length === w.open.length ? w : { ...w, open }])) };
+}
+
+export const hasSessionAsks = (doc) => Object.values(doc.worlds).some((w) => w.open.some(goesToSession));
+
+export function withoutSessions(doc, { ids, at }) {
+  const gone = new Set(ids), left = (w) => w.open.filter((ask) => !(goesToSession(ask) && ask.at < at && gone.has(ask.session.id)));
+  const worlds = Object.entries(doc.worlds);
+  return worlds.every(([, w]) => left(w).length === w.open.length) ? doc
+    : { ...doc, worlds: Object.fromEntries(worlds.map(([id, w]) => [id, { ...w, open: left(w) }])) };
 }
 
 export const sharedAsks = (doc) => Object.fromEntries(Object.entries(doc.worlds).filter(([, w]) => w.open.length).map(([id, w]) => [id, w.open]));
@@ -91,12 +122,16 @@ export const sharedAsks = (doc) => Object.fromEntries(Object.entries(doc.worlds)
 export const answerText = (ask) => `[Owner's answer to ${ask.id}${ask.session ? ` / ${ask.session.name}` : ""}] ${ask.text}\n${ask.answer.text}`;
 
 const aboutWords = (ask) => (ask.session ? ` about "${oneLine(ask.session.name, 60)}"${ask.session.address ? ` (${ask.session.address})` : ""}` : "");
-const askLine = (ask, now) => `- ${ask.id} "${oneLine(ask.text, 200)}"${aboutWords(ask)}, ${ageWords(ask.at, now)}${ask.answer ? ", answered, the answer is on its way to you" : ""}`;
+const answerGoes = (ask) => (goesToSession(ask) ? "to that session" : "to you");
+const askLine = (ask, now) => `- ${ask.id} "${oneLine(ask.text, 200)}"${aboutWords(ask)}, ${ageWords(ask.at, now)}${ask.answer ? `, answered, the answer is on its way ${answerGoes(ask)}` : ""}${goesToSession(ask) && !ask.answer ? ", the answer goes straight to that session" : ""}`;
+const answeredLine = (ask) => `- ${ask.id} "${oneLine(ask.text, 200)}"${aboutWords(ask)}: "${oneLine(ask.answer.text, 200)}"`;
 
 export function askLines(doc, worldId, now) {
   const open = openAsks(doc, worldId), dismissed = dismissedAsks(doc, worldId, now);
-  if (!open.length && !dismissed.length) return null;
+  const answered = answeredAsks(doc, worldId, now);
+  if (!open.length && !dismissed.length && !answered.length) return null;
   return [...(open.length ? [`Questions waiting for the owner ${open.length} (patchbay-ask --done <id> takes one off)`, ...open.map((a) => askLine(a, now))] : []),
+    ...(answered.length ? [`Answered by the owner straight to the session (nothing for you to pass on) ${answered.length}`, ...answered.map(answeredLine)] : []),
     ...(dismissed.length ? [`Dismissed by the owner without an answer (do not ask these again) ${dismissed.length}`,
       ...dismissed.map((a) => `- ${a.id} "${oneLine(a.text, 200)}"${aboutWords(a)}`)] : [])];
 }

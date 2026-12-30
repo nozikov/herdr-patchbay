@@ -40,8 +40,8 @@ export function limitError(world, busy) {
 
 export function startInput(args, config, worldName, parent) {
   const projectId = args.project;
-  const where = args.where === "folder" ? "project" : args.where ?? defaultWhere(config, projectId);
-  const starts = config.sessionStarts;
+  const where = args.where === "folder" ? "project" : args.where ?? (args.talk === true ? "project" : defaultWhere(config, projectId));
+  const starts = config.sessionStarts, talk = args.talk === true;
   return {
     name: args.name,
     projectId,
@@ -49,7 +49,8 @@ export function startInput(args, config, worldName, parent) {
     task: args.task ?? null,
     branch: args.branch ?? null,
     agent: args.agent ?? (starts.agent === OWN ? null : starts.agent),
-    firstMessage: briefWithTail(args.brief, worldName, parent),
+    firstMessage: briefWithTail(args.brief, worldName, talk ? { ...parent, talk } : parent),
+    ...(talk ? { talk } : {}),
     launch: { perm: starts.perm, model: null, effort: null },
   };
 }

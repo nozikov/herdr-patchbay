@@ -50,6 +50,7 @@ function starterWords(card, cards) {
   return `started by "${oneLine(parent.name, 80) ?? ""}"${parent.address ? ` (${parent.address})` : ""}`;
 }
 
+const TALK_WORDS = "a topic: it talks a matter over with the owner, asks through the owner's list and gets the answers itself";
 const LED_BY_OWNER = "the owner leads this session: no report will come from it; do not type into it, close it or continue its work unless the owner asks";
 
 function taskLine(card, project, cards) {
@@ -81,6 +82,7 @@ export function sessionLines(card, { project, now, you, cards = [] }) {
   if (rest) head += `: ${rest}`;
   const lines = [head];
   if (card.star) lines.push(`  ${LED_BY_OWNER}`);
+  if (card.talk) lines.push(`  ${TALK_WORDS}`);
   const task = taskLine(card, project, cards);
   if (task) lines.push(`  ${task}`);
   const said = saidLine(card);

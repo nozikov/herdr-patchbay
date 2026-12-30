@@ -15,8 +15,10 @@ function noteSeen(view, terms) {
 function endDead(view, terms, tabs) {
   const all = view.sideBranches();
   const dead = new Set(deadBranches(all, terms, tabs).filter((tab) => view.sideSeen.has(all[tab]?.addr) || !stillStarting(view, all[tab])));
-  for (const tab of dead) if (view.sideDying?.has(tab)) { dead.delete(tab); view.hideSide(tab); }
+  const twiceDead = [...dead].filter((tab) => view.sideDying?.has(tab));
+  for (const tab of twiceDead) { dead.delete(tab); view.hideSide(tab); }
   view.sideDying = dead;
+  return twiceDead.length ? view.sideBranches() : all;
 }
 
 const ranAsSide = (b, argv) => sideAgent(b?.agent ?? "claude")?.ours(argv) === true;
@@ -65,9 +67,8 @@ export const sideTickMethods = {
     const terms = terminals();
     const tabs = spaces().length ? new Set(spaces().flatMap((s) => (s.tabs ?? []).map((x) => x.id))) : null;
     noteSeen(this, terms);
-    endDead(this, terms, tabs);
+    const branches = endDead(this, terms, tabs);
     this.sideKilled ??= new Set();
-    const branches = this.sideBranches();
     noteRan(this, branches, terms);
     for (const tab of this.sideOpening?.keys() ?? []) if (!this.sideStarting?.has(tab)) this.sideOpening.delete(tab);
     this.sideCandidates = this.sideStarting?.size ? new Set() : killLeftovers(this, branches, terms);

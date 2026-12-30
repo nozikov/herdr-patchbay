@@ -3,7 +3,7 @@ import { taskFromBranch } from "./task.js";
 import { isAfter } from "./compare.js";
 import { isAgentTerm, spaceMatches } from "./live.js";
 import { nameFlags } from "./models.js";
-import { launchFlags } from "./launch.js";
+import { launchFlags, talkFlags } from "./launch.js";
 import { goodRef } from "./config.js";
 import { HISTORY_AGENTS, resumeOf } from "./history-agents.js";
 import { markOf } from "./world-mark.js";
@@ -101,7 +101,7 @@ function agentPlan(input, config, ex) {
   const key = trim(input.agent) || defaultAgentFor(config, ex.programs);
   const program = installedProgram(ex.programs, key);
   if (!program) return { error: anyAgentInstalled(ex.programs) ? "no-agent" : "no-agents" };
-  const agentArgv = [...program.run, ...launchFlags(key, input.launch, config?.chat), ...nameFlags(key, input.name)];
+  const agentArgv = [...program.run, ...launchFlags(key, input.launch, config?.chat), ...(input.talk === true ? talkFlags(key, input.launch) : []), ...nameFlags(key, input.name)];
   return { agent: key, agentArgv, firstMessage: trim(input.firstMessage) || null };
 }
 
@@ -112,6 +112,7 @@ function recordOf(input, name, branch, project, worktree) {
   if (review && worktree) record.review = review;
   const idea = trim(input.idea);
   if (idea) record.idea = idea;
+  if (input.talk === true) record.talk = true;
   return record;
 }
 

@@ -42,6 +42,10 @@ export function subsCount(running, done, text, lang) {
   return running > 0 ? say(text, `subs.running.${pluralForm(running, lang)}`, { n: running }) : say(text, "subs.done", { n: done });
 }
 
+export function talksCount(running, resting, text, lang) {
+  return running > 0 ? say(text, `subs.running.${pluralForm(running, lang)}`, { n: running }) : say(text, "talks.resting", { n: resting });
+}
+
 export const commandsLeftWords = (n, text, lang) => say(text, `left.${pluralForm(n, lang)}`, { n });
 
 export const letterCount = (n, text, lang) => say(text, `reports.${pluralForm(n, lang)}`, { n });

@@ -80,6 +80,8 @@ export function commandRuns(psText, pid, agent) {
 
 const BOX_READERS = { claude: claudeBox, codex: codexBox, opencode: opencodeBox, antigravity: antigravityBox };
 
+export const readsBox = (agent) => Object.hasOwn(BOX_READERS, agent ?? "");
+
 export function boxWords(agent, screen) {
   const read = BOX_READERS[agent];
   return read && typeof screen === "string" ? read(screen) : null;

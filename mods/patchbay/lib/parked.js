@@ -7,7 +7,7 @@ import { resumeOf } from "./history-agents.js";
 import { agentProgram } from "./asleep.js";
 import { isAsleepRecord, stoppedMark } from "./asleep-store.js";
 import { freeDays } from "./status-days.js";
-import { starOf } from "./record-base.js";
+import { starOf, talkOf } from "./record-base.js";
 
 export const COLUMNS = ["idle", "working", "others", "mine", "done"];
 export const SESSIONS_TAB = "sessions";
@@ -41,12 +41,13 @@ const wordsFor = (s, t) => (s.parked && s.state !== "waiting" ? null : wordsOf(s
 
 const stateFields = (s) => ({ projectId: s.projectId ?? null, ...(s.coordinates != null ? { coordinates: s.coordinates } : {}),
   startedBy: s.startedBy ?? null, startedFrom: s.startedFrom ?? null,
-  waitingFor: s.waitingFor ?? null, command: s.command ?? null, address: s.address ?? null, dir: s.dir ?? s.cwd ?? null, ...(s.star ? { star: true } : {}) });
+  waitingFor: s.waitingFor ?? null, command: s.command ?? null, address: s.address ?? null, dir: s.dir ?? s.cwd ?? null, ...(s.star ? { star: true } : {}),
+  ...(s.talk ? { talk: true, ...(s.talkDoneAt ? { talkDoneAt: s.talkDoneAt } : {}) } : {}) });
 
 function cardOf(s, place, t) {
   const parked = s.parked ?? null;
   return { id: s.id, tab: s.tab ?? null, column: columnOf(s), name: s.name, ...place(s), worldId: s.worldId ?? OTHER_WORLD, task: s.task ?? null,
-    state: s.state, program: s.program ?? null, parked, news: parked ? s.news ?? null : null, words: wordsFor(s, t), since: sinceOf(s),
+    state: s.state, program: s.program ?? null, parked, ...(parked ? { news: s.news ?? null } : {}), words: wordsFor(s, t), since: sinceOf(s),
     asleep: !parked && ASLEEP.has(s.state), seenAt: s.seenAt ?? 0, branch: s.branch ?? null, said: cutSaid(s.said), notes: s.notes ?? [], closed: false,
     ...(s.rests ? { rests: true } : {}), ...(s.asleep?.stopped ? { stopped: { at: s.asleep.at, cut: s.asleep.cut } } : {}), ...stateFields(s) };
 }
@@ -61,7 +62,7 @@ function closedSession(id, record, config) {
   const led = coordinatedWorld(config, record, snap.cwd);
   const place = led ? { worldId: led, projectId: null, coordinates: led } : placeOf(config, { projectId: snap.projectId }, snap.cwd);
   return { id, name: snap.name || record.name || UNTITLED, ...place, task: snap.task, state: "closed", program: agentProgram(snap.agent),
-    startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null, ...starOf(record),
+    startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null, ...starOf(record), ...talkOf(record),
     branch: snap.branch, said: snap.said, parked: { at: record.parkedAt, reason: record.parkedReason ?? "" }, notes: record.notes ?? [], seenAt: record.seenAt ?? 0 };
 }
 

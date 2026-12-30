@@ -1,4 +1,4 @@
-import { starOf } from "./record-base.js";
+import { starOf, talkOf } from "./record-base.js";
 import { isAsleepRecord, stoppedMark } from "./asleep-store.js";
 import { isParkedRecord } from "./parked-store.js";
 import { sessionPlace, sessionProgram, UNTITLED } from "./session-merge.js";
@@ -15,6 +15,7 @@ const lookOf = (record) => ({
   parked: isParkedRecord(record) ? { at: record.parkedAt, reason: record.parkedReason ?? "" } : null,
   notes: record.notes ?? [], startedBy: record.startedBy ?? null, startedFrom: record.startedFrom ?? null,
   ...starOf(record),
+  ...talkOf(record),
   ...(record.noTask === true ? { noTask: true } : {}),
 });
 

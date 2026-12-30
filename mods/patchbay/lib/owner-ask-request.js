@@ -56,6 +56,9 @@ export const listedText = (id, n) => `${id} is on the owner's list (${n} open).`
 export const alreadyText = (id) => `This question is on the owner's list already as ${id}; nothing was added. patchbay-ask --change ${id} changes it.`;
 export const dismissedText = (id) => `The owner dismissed this question (${id}) without an answer; it was not added again. Ask anew only when something has changed, and say what.`;
 export const ASKS_ITSELF = " That session is asking the owner in its own tab too: if it is the same thing, take yours off with --done.";
-export const ASK_COORDINATOR_ERROR = "Only a world's coordinator keeps the owner's list. Ask the owner in your own tab, or tell the coordinator with patchbay-report.";
+export const ASK_COORDINATOR_ERROR = "Only a world's coordinator and the topics it started (patchbay-start --talk) put questions on the owner's list. Ask the owner in your own tab, or tell the coordinator with patchbay-report.";
+export const ASK_STARRED_ERROR = "The owner leads this session: ask in your own chat, in plain words, not on the list.";
+export const TALK_ASKED = " The answer comes to you as a message; end your turn and wait for it. If the owner writes in your own chat instead, the question leaves the list: put it again if it is still open.";
+export const notYours = (id) => `Question "${id}" is not yours; a topic changes and takes off only its own.`;
 export const ASKS_NOT_READ = "Questions waiting for the owner: the list is not read yet; run patchbay-state again in a few seconds before you ask anything.";
 export const ASK_UNSAVED_ERROR = "Patchbay could not write the owner's list; try again.";

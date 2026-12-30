@@ -1,5 +1,6 @@
 import { isCoordinator } from "./session-blocks.js";
 import { t } from "./i18n.js";
+import { oneLine } from "./state-lines.js";
 import { lossesOf } from "./worktrees.js";
 
 const coordinatesWorld = (asker, card) => isCoordinator(asker) && !isCoordinator(card) && card.worldId === asker.worldId;
@@ -15,6 +16,8 @@ export function closeTarget(cards, asker, ref) {
   if (!startedByAsker(asker, card) && !coordinatesWorld(asker, card)) return { error: `"${card.name}" was not started by you; only its starter or the world's coordinator can close it.` };
   return { card };
 }
+
+export const askedRefusal = (name, asks) => `"${name}" is not closed: the owner has not answered ${asks.map((ask) => `${ask.id} "${oneLine(ask.text, 120)}"`).join(", ")}. Wait for the answer, or take the question off first if it is settled: ${asks.map((ask) => `patchbay-ask --done ${ask.id}`).join(", ")}.`;
 
 const lossLine = (lang, fact) => (fact.kind === "unknown"
   ? `${t(lang, `wt.fact.unknown.${fact.check}`)} ${t(lang, `wt.close.unknown.${fact.check}`)}`

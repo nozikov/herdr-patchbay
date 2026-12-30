@@ -32,6 +32,7 @@ finish("risky", { session: TX.limits, worktree: WT7,
   facts: [{ kind: "dirty", n: 3 }, { kind: "unpushed", n: 2 }, { kind: "unmerged", into: DEVELOP }], branch: { name: AO2050, on: false, locked: true } }, 290);
 finish("busy", { session: TX.limits, worktree: WT7, facts: [{ kind: "clean" }, { kind: "busy", name: TX.review }], branch: null }, 230);
 finish("plain", { session: TX.imports, worktree: null, facts: [], branch: null }, 170);
+finish("asks", { session: TX.imports, worktree: null, facts: [], branch: null, asks: 2 }, 210);
 finish("git-error", { session: SESSION, worktree: WT, facts: CLEAN, branch: bugfixBranch(), failed: true,
   error: `${tr("wt.error.git")}\nfatal: '${HOME}/.herdr/worktrees/Eastley-backend/452-bugfix' contains modified or untracked files, use --force to delete it` }, 300);
 finish("no-session", { session: null, worktree: { name: "AB-2017", path: "~/.herdr/worktrees/patrons-OPC/AB-2017" },

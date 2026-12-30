@@ -12,7 +12,7 @@ const LOOKUP_HELD_MS = 60000;
 export const PARK_RESUME = "resume";
 
 export const parkedResumeMethods = {
-  async parkResume(id) {
+  async parkResume(id, { quiet = false } = {}) {
     const now = Date.now();
     const marks = (this.resuming ??= new Map());
     for (const [markId, at] of marks) if (now - at >= RESUME_HOLD_MS) marks.delete(markId);
@@ -25,7 +25,7 @@ export const parkedResumeMethods = {
       notify({ title: t(this.config.language, "history.noFolder"), level: "warning" });
       return;
     }
-    setShared(HISTORY_START, { at: Date.now(), ...req });
+    setShared(HISTORY_START, { at: Date.now(), ...req, ...(quiet ? { quiet: true } : {}) });
   },
 
   lookupParkedConv(id) {

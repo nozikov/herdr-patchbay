@@ -156,11 +156,13 @@ test("coordinator role: the limit, starting off and typing off change only their
   const contractOff = "Change it there first, then tell the owner which sessions must know.";
   const typingOn = '- Type into another session (`hc send <address> "<text>"`) only to pass on something it must know, such as a\n  changed contract; never to do its work for it, and never to answer its permission question (no `--force`,\n  no `hc keys`).';
   const typingOff = "- Never type into another session (no hc send, no hc keys): tell the owner what it must know.";
+  const relayOn = "- When the owner answers a topic's question here, pass the words on to it exactly as written\n  (`hc send <address> \"<the owner's words>\"`), say so in one line, and take the question off: `patchbay-ask --done <id>`.";
+  const relayOff = "- When the owner answers a topic's question here, ask them to answer on its card: you may not type into sessions.";
   const typingDisabled = coordinatorRole("Eastley", { typeInto: false });
-  assert.equal(typingDisabled, normal.replace(contractOn, contractOff).replace(typingOn, typingOff));
+  assert.equal(typingDisabled, normal.replace(contractOn, contractOff).replace(relayOn, relayOff).replace(typingOn, typingOff));
   assert.equal(typingDisabled.includes("hc send <address>"), false);
   assert.equal(coordinatorFiles("Eastley", { typeInto: false }, { on: false })["AGENTS.md"],
-    startDisabled.replace(contractOn, contractOff).replace(typingOn, typingOff));
+    startDisabled.replace(contractOn, contractOff).replace(relayOn, relayOff).replace(typingOn, typingOff));
 });
 
 test("the role sends a decision to the owner's list and keeps news and a session's own question off it", () => {

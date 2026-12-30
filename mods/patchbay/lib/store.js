@@ -27,6 +27,7 @@ function ownTexts(r, out) {
   if (typeof r.startedFrom === "string" && r.startedFrom) out.startedFrom = r.startedFrom;
   if (typeof r.slateTried === "string" && r.slateTried) out.slateTried = r.slateTried;
   if (r.noTask === true) out.noTask = true;
+  if (r.talk === true) out.talk = true;
   if (Array.isArray(r.seatFlags)) out.seatFlags = strings(r.seatFlags);
 }
 
@@ -42,7 +43,7 @@ function normRecord(r) {
   if (goodIdea(r.idea)) out.idea = r.idea;
   if (typeof r.ideaAt === "number" && Number.isFinite(r.ideaAt)) out.ideaAt = r.ideaAt;
   if (VIEWS.includes(r.view)) out.view = r.view;
-  for (const k of ["firstSeenAt", "movedAt", "liveAt", "shownAt", "pinnedAt", "starredAt", "archivedAt", "statusAt", "unreadAt", "finishedAt", "slateTries", "slateTriedAt"]) if (typeof r[k] === "number" && Number.isFinite(r[k])) out[k] = r[k];
+  for (const k of ["firstSeenAt", "movedAt", "liveAt", "shownAt", "pinnedAt", "starredAt", "archivedAt", "statusAt", "unreadAt", "finishedAt", "slateTries", "slateTriedAt", "talkDoneAt"]) if (typeof r[k] === "number" && Number.isFinite(r[k])) out[k] = r[k];
   normParked(r, out);
   normAsleep(r, out);
   return out;
@@ -168,6 +169,7 @@ export function claimRecord(store, id, choice, now) {
   for (const key of ["name", "task", "coordinates", "startedBy", "startedFrom"]) {
     if (typeof choice?.[key] === "string" && choice[key]) change[key] = choice[key];
   }
+  if (choice?.talk === true) change.talk = true;
   if (typeof projectId === "string" && projectId) { change.projectId = projectId; change.movedAt = now; }
   return withRecord(store, id, change);
 }

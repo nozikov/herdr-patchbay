@@ -34,7 +34,7 @@ async function resumeInPlace(view, req) {
   if (!programs) return;
   const plan = resumePlan(req, config, programs);
   if (plan.error === "no-agent") warn(lang, "newnow.noAgent", { agent: HISTORY_AGENTS[req.agent].name });
-  if (!plan.error) launchPlan(view, plan);
+  if (!plan.error) launchPlan(view, plan, { quiet: req.quiet === true });
 }
 
 function resumeInWorktree(view, req) {
@@ -94,6 +94,7 @@ export const historyStartMethods = {
     const start = START_OF_KIND.get(req.kind);
     if (!start || !resumeOf(req)) return;
     const running = runningAddress(this, req.id);
+    if (running && req.quiet) return;
     if (running) goToRunning(running);
     else start(this, startRequest(req), cx);
   },

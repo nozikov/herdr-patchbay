@@ -5,6 +5,7 @@ import { agents, sessionRows } from "../live.js";
 import { BINDINGS } from "../binding.js";
 import { adapterFor } from "../agents/index.js";
 import { sideHead } from "./side-head.js";
+import { wayBack } from "./talks.js";
 import { standsAlone } from "../alone.js";
 
 const HEAD = 36;
@@ -35,11 +36,11 @@ export const headerMethods = {
   header(tk) {
     if (this.side) return this.branch ? sideHead(this, tk) : null;
     const c = tk.color, V = tk.view;
-    const name = sessionName(this);
+    const name = sessionName(this), way = wayBack(this, tk);
     const opt = (v, label, on) => viewOption.call(this, c, null, v, label, on);
     return h_flex().id("pb-chat-head").flex_none().h(HEAD).px(12).gap(8).items_center()
       .border_b(1).border_color(c.line)
-      .child(div().flex_1().min_w(0).truncate().text_size(13).font_weight(600).text_color(c.fg).child(name))
+      .children([way?.back, div().flex_1().min_w(0).truncate().text_size(13).font_weight(600).text_color(c.fg).child(name), way?.from].filter(Boolean))
       .when(Boolean(adapterFor(this.kind)?.bindsConversations) && (Boolean(shared(BINDINGS)?.[this.addr]?.manual) || noLogYetWithChoices(this)), (el) => el.child(
         div().id("chat-change-conversation").text_size(12).text_color(c.fg3).cursor_pointer()
           .on_click((_e, cx) => this.changeConversation(cx)).child(tk.text.linkChange)))

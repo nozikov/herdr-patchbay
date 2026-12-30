@@ -14,8 +14,11 @@ const PROGRAM_TAG = /^<[A-Za-z]/;
 const typedByPatchbay = (text) => [PATCHBAY_MARK, CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST].some((start) => text.startsWith(start))
   || SESSION_REPORT.test(text) || (text.includes(START_TAIL) && text.endsWith(NO_WAIT));
 
+const withoutWrap = (raw) => String(raw ?? "").replace(PASTE_TAG, "").trim();
+export const isAnswerFromList = (raw) => ANSWER_FROM_LIST.test(withoutWrap(raw));
+
 export function ownerWrote(raw) {
-  const sent = String(raw ?? "").replace(PASTE_TAG, "").trim();
+  const sent = withoutWrap(raw);
   if (SENDER_LINE.test(sent) || SENT_BY_OTHER.test(sent)) return false;
   const text = sent.replace(NOTE_LINE, "").replace(NOTE, "").trim();
   if (ANSWER_FROM_LIST.test(text)) return true;
@@ -23,6 +26,10 @@ export function ownerWrote(raw) {
   return text.startsWith(SKILL_COMMAND) || !PROGRAM_TAG.test(text);
 }
 
+export const ownChatFact = ({ ownChatAt }) => (ownChatAt ? { ownChatAt } : {});
+
 export function noteOwner(state, raw, at) {
-  if (Number.isFinite(at) && ownerWrote(raw)) state.ownerAt = at;
+  if (!Number.isFinite(at) || !ownerWrote(raw)) return;
+  state.ownerAt = at;
+  if (!isAnswerFromList(raw)) state.ownChatAt = at;
 }
