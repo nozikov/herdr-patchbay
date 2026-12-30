@@ -57,8 +57,10 @@ The brief is the child's first message; give it on stdin, or in a file with `--b
 The world has a limit of working sessions. Past it the answer says `"<name>" is 2nd in the queue`. That is a success, not a refusal: the brief is kept, even if Patchbay restarts.
 
 - Do not run the start again and do not wait in a loop. Patchbay starts it by itself when a place frees, the owner's answers first, then by importance, then by time, and sends you a message that begins with `[Patchbay]` when it started or when it could not. Go on with other work or end your turn.
-- The same start under the same name starts nothing twice. With a new `--priority` it changes the importance of the one that waits: do so only when the owner says so.
+- The same start (name and brief) starts nothing twice; another task needs another name, else it is refused. With a new `--priority` it changes the importance of the one that waits: do so only when the owner says so.
 - `patchbay-state` shows the queue, and the ones that could not start with the reason. Put the cause right and start it again under the same name: it takes the place of the failed one.
+- To take your own waiting start back: `patchbay-start --project <id> --name "<name>" --cancel` (a waiting wake: `patchbay-wake <name or id> --cancel`).
+- A message that a session has not taken its brief yet means it asks for trust or a sign-in: tell the owner. The brief goes by itself afterwards; do not start it again or send the brief by hand.
 - When the owner takes one out of the queue, its brief comes back to you. Do not start it again unless the owner asks.
 
 ## Wait for reports

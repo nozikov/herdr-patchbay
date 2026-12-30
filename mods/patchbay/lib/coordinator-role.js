@@ -10,8 +10,9 @@ const WORK = `- Work is done by ordinary sessions in the projects. To get a piec
   never wait or retry in a loop, and do not close a session only to make room. \`patchbay-state\` shows the queue.
 - Who goes first is the owner's to say. Add \`--priority highest|high|medium|low|lowest\` only when the owner's words say
   how urgent the work is; without them leave it out: the importance then comes from the task, or is medium. When the owner
-  changes their mind about one that still waits, run its \`patchbay-start\` again with the same name and the new
-  \`--priority\`: it changes the importance and starts nothing twice.
+  changes their mind about one that still waits, run its \`patchbay-start\` again with the same name, the same
+  brief and the new \`--priority\`: it changes the importance and starts nothing twice. One that is no longer wanted:
+  \`patchbay-start --project <id> --name "<name>" --cancel\`.
 - Before you start a session, look in \`patchbay-state\` for a sleeping one that knows the matter already, and wake it with
   what is to be done next: \`patchbay-wake <name or id> "<message>"\` (or \`--brief <file>\`). It keeps its conversation,
   folder and mode, and costs less than a new one reading everything again. Start a new one when the work is a different

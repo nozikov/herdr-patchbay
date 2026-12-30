@@ -1,13 +1,15 @@
 import { shared } from "herdr";
 import { askerOf } from "../lib/state-summary.js";
-import { PHASES, newItem, sameWake, waitingIn } from "../lib/start-queue.js";
-import { QUEUE_NOT_READ, QUEUE_NOT_SAVED, alreadyQueued, alreadyStarting, otherWakeQueued, queuedText } from "../lib/queue-texts.js";
+import { PHASES, newItem, sameWake, startingNow, waitingIn } from "../lib/start-queue.js";
+import { QUEUE_NOT_READ, QUEUE_NOT_SAVED, alreadyQueued, alreadyStarting, notInLine, otherWakeQueued, queuedText } from "../lib/queue-texts.js";
 import { WAKE_ANSWER_BY_MS, WAKE_GIVE_UP_MS, WAKE_OFF_ERROR, WAKE_SESSION_ERROR, alreadyAwake, closedAnswer, dialogAnswer, heldBack, noFolderError, tooLateAnswer, unsureAnswer,
   wakeTarget, wakeText, wokenAnswer } from "../lib/session-wake.js";
 import { staleBoot } from "../lib/jump.js";
 import { folderExists, writeAnswer } from "../io.js";
 import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
 import { IN_A_DIALOG, answersAhead, giveTimeToStart, isLive, isUp, sessionCard, statusOf, takenPlaces, wakeFor } from "./answer-wake.js";
+import { nextAskedAt } from "./start-queue.js";
+import { cancelQueued } from "./agent-start.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
 const hasText = (entry) => Boolean(entry.text);
@@ -81,16 +83,17 @@ function wakeAlready(view, same, text) {
   return same.text === text ? { ok: true, text: alreadyQueued(same, place, false) } : { ok: false, error: otherWakeQueued(same, place) };
 }
 
+const parentOf = ({ card, coordinator }) => ({ id: card.id, address: card.address, name: card.name, coordinator });
+
 async function lineUpWake(view, { who, card, cards }, text) {
-  const same = sameWake(view.queue, card.id), at = Math.max(Date.now(), (view.queuedAt ?? 0) + 1), { worldId } = who;
+  const same = sameWake(view.queue, card.id), at = nextAskedAt(view), { worldId } = who;
   if (same && same.phase !== PHASES.failed) return wakeAlready(view, same, text);
-  view.queuedAt = at;
   const item = newItem({ id: `q${at}`, at, kind: "wake", worldId, projectId: card.projectId ?? null, name: card.name, args: {}, priority: card.priority,
-    parent: { id: who.card.id, name: who.card.name, coordinator: who.coordinator }, session: { id: card.id, name: card.name }, text });
+    parent: parentOf(who), session: { id: card.id, name: card.name }, text });
   const saved = await view.editQueue((doc) => ({ ...doc, items: [...doc.items.filter((x) => x !== same), item] }));
   if (!saved) return { ok: false, error: QUEUE_NOT_SAVED };
-  const place = waitingIn(view.queue, worldId, Date.now()).findIndex((x) => x.id === item.id) + 1;
-  return { ok: true, text: queuedText(item, { place, taken: takenPlaces(view, cards, worldId) }) };
+  const place = waitingIn(view.queue, worldId, Date.now()).findIndex((x) => x.id === item.id) + 1, taken = takenPlaces(view, cards, worldId);
+  return { ok: true, text: queuedText(item, { place, taken, starting: startingNow(view.queue), hasRoom: false }) };
 }
 
 async function refusedWake(view, { card }) {
@@ -105,6 +108,7 @@ export const agentWakeMethods = {
     if (request.error) return { ok: false, error: request.error };
     const { who, card } = request, world = this.config.worlds.find((item) => item.id === who.worldId);
     const text = wakeText(who, world.name || world.id, ask.args?.text);
+    if (ask.args?.cancel === true) return this.cancelWake(request, cx);
     if (isLive(card)) return alreadyAwake(card, Boolean(text));
     const error = await refusedWake(this, request);
     if (error) return { ok: false, error };
@@ -115,9 +119,15 @@ export const agentWakeMethods = {
       return answer;
     }
     const at = Date.now();
-    this.reportsWaiting.push({ worldId: who.worldId, to: { id: card.id, name: card.name }, wake: { name, at }, text, until: at + WAKE_GIVE_UP_MS });
+    this.reportsWaiting.push({ worldId: who.worldId, to: { id: card.id, name: card.name }, wake: { name, at }, granted: true, text, until: at + WAKE_GIVE_UP_MS });
     this.reportsTick(cx);
     return null;
+  },
+
+  async cancelWake({ who, card }, cx) {
+    if (!await this.queueInTime(cx)) return { ok: false, error: QUEUE_NOT_READ };
+    const same = sameWake(this.queue, card.id);
+    return same ? cancelQueued(this, same, parentOf(who)) : { ok: false, error: notInLine(card.name) };
   },
 
   wakeAnswer(ask, cx, name) {

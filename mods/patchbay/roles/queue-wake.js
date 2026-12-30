@@ -1,9 +1,10 @@
 import { shared } from "herdr";
 import { PHASES, RUN_HELD_MS, itemOf } from "../lib/start-queue.js";
-import { startedNews } from "../lib/queue-texts.js";
+import { failedNews, startedNews } from "../lib/queue-texts.js";
 import { WAKE_GIVE_UP_MS, noFolderError, unsureAnswer } from "../lib/session-wake.js";
 import { folderExists } from "../io.js";
-import { isLive, sessionCard } from "./answer-wake.js";
+import { isLive, isOpening, sessionCard } from "./answer-wake.js";
+import { canTell } from "./queue-lease.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
 const gone = (item) => ({ text: `"${item.name}" is no longer among the sessions, awake or asleep.`, key: "queue.failed.gone" });
@@ -19,11 +20,12 @@ export const queueWakeMethods = {
   },
 
   followWake(item, cards) {
-    if (this.reportsWaiting.some((entry) => entry.wake?.item === item.id)) return null;
+    if (this.reportsWaiting.some((entry) => entry.wake?.item === item.id) || !canTell(this)) return null;
     const card = sessionCard(cards, item.session);
+    if (card && !isLive(card) && isOpening(card)) return null;
     if (!isLive(card)) return { phase: PHASES.waiting, since: Date.now() };
     const reason = { text: unsureAnswer(card).error, key: "queue.failed.unsure" };
-    return { phase: PHASES.failed, since: Date.now(), reason, news: reason.text };
+    return { phase: PHASES.failed, since: Date.now(), reason, news: failedNews(item, reason.text) };
   },
 
   wakeOver(id, answer) {

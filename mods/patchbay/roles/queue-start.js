@@ -1,6 +1,6 @@
 import { shared, home, knownAgents } from "herdr";
 import { spaces, terminals } from "./now.js";
-import { CHECKOUT_HELD_MS, PHASES, RUN_HELD_MS, itemOf, openedTab } from "../lib/start-queue.js";
+import { CHECKOUT_HELD_MS, PHASES, RUN_HELD_MS, askerNow, itemOf, openedTab } from "../lib/start-queue.js";
 import { PROJECT_GONE, failedNews, startedNews } from "../lib/queue-texts.js";
 import { startInput, startedText } from "../lib/coordinator-start.js";
 import { cannotStart, cannotMakeWorktree } from "../lib/coordinator-texts.js";
@@ -14,7 +14,8 @@ import { defaultAgentFor } from "../lib/agent-pick.js";
 import { t } from "../lib/i18n.js";
 import { addWorktree, folderExists, gitInfo, worktreeIsWhole, writeAnswer } from "../io.js";
 import { openTab, pushPending, queueFirst } from "./new-create.js";
-import { allTabs, isRunner, isRunning } from "./start-queue.js";
+import { allTabs, isRunning } from "./start-queue.js";
+import { isRunner } from "./queue-lease.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
 const TERMINAL_POLL_MS = 250;
@@ -63,7 +64,7 @@ function openedNow(view, item, plan) {
   const { where, known } = openTab(place.command, place.args);
   const at = Math.max(Date.now(), (view.lastStartAt ?? 0) + 1);
   view.lastStartAt = at;
-  const entry = { at, cwd: plan.cwd, ...plan.record, startedBy: item.worldId, startedFrom: item.parent.id, ...where };
+  const entry = { at, cwd: plan.cwd, ...plan.record, startedBy: item.worldId, startedFrom: (askerNow(boardNow(), item.parent) ?? item.parent).id, ...where };
   pushPending(entry);
   queueFirst(plan, entry, known);
   return { where: { ...where, known }, entry };
@@ -96,7 +97,7 @@ async function openPlanned(view, item, plan, run) {
 
 async function runStart(view, item, cx) {
   const run = `${Date.now()}-${Math.random()}`;
-  if (!await view.setQueueItem(item.id, { phase: PHASES.starting, since: Date.now(), run })) return;
+  if (!await view.setQueueItem(item.id, { phase: PHASES.starting, since: Date.now(), run, held: false })) return;
   const plan = await planOf(view, item).catch((error) => ({ error: errorOf(error) }));
   const error = plan.error ?? await makeFolder(view, item, plan).catch(errorOf);
   if (!holdsRun(view, item, run)) return;

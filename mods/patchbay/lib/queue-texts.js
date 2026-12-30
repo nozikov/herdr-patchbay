@@ -16,8 +16,14 @@ export const PROJECT_GONE = "its project is no longer in Patchbay";
 
 const WAIT_FOR_IT = "Do not start it again: Patchbay does it by itself when a place frees and sends you a message then, or when it cannot.";
 
-export const queuedText = (item, { place, taken }) =>
-  `${named(item)} is ${placeWords(place)}, importance ${item.priority}: ${taken.length} sessions of this world are at work and there is no free place. ${WAIT_FOR_IT}`;
+const whyWaits = ({ taken, starting, hasRoom }) => (hasRoom ? `${starting} others are just being started and it goes after them`
+  : `${taken.length} sessions of this world are at work and there is no free place`);
+export const queuedText = (item, { place, ...now }) => `${named(item)} is ${placeWords(place)}, importance ${item.priority}: ${whyWaits(now)}. ${WAIT_FOR_IT}`;
+
+export const nameTaken = (item, isOthers) => `${named(item)} is in the queue already, ${isOthers ? "asked for by another session" : "with another task"}. Nothing was changed and this task was not taken: ask for it under another name.`;
+export const notInLine = (name) => `No ${named({ name })} waits in the queue of this project.`;
+export const NOT_YOURS_TO_CANCEL = "It was asked for by another session; only that one or the world's coordinator can take it out.";
+export const cancelled = (item) => `${named(item)} is out of the queue and was not ${startWord(item)}.`;
 
 export const alreadyQueued = (item, place, changed) => `${named(item)} is already ${placeWords(place)}${changed ? `; its importance is now ${item.priority}` : ""}. ${WAIT_FOR_IT}`;
 export const alreadyStarting = (item) => `${named(item)} is being started already; nothing was started twice.`;
@@ -33,4 +39,8 @@ function returnedTask(item) {
   const words = item.kind === "wake" ? item.text : item.args.brief;
   return words ? ` ${item.kind === "wake" ? "The message" : "The brief"} it was to get:\n${words}` : "";
 }
-export const returnedNews = (item) => `${PATCHBAY_MARK} The owner took ${named(item)} out of the queue, so it was not ${startWord(item)}. Do not start it again unless the owner asks.${returnedTask(item)}`;
+const openAt = (item, address) => `${named(item)}${address ? ` at ${address}` : ""}`;
+export const heldNews = (item, address) => `${PATCHBAY_MARK} ${named(item)} is open${address ? ` at ${address}` : ""} but has not taken its brief yet: it may be asking for trust or a sign-in, and only the owner answers that. The brief is kept and goes by itself once the agent is ready. Do not start it again.`;
+export const unsureNews = (item, address) => `${PATCHBAY_MARK} Patchbay could not confirm that ${openAt(item, address)} got its brief, and does not send it twice.${address ? ` See hc read ${address}.` : ""}`;
+export const CLOSED_EARLY = "it was closed before it took its brief.";
+export const returnedNews = (item, by = "The owner") => `${PATCHBAY_MARK} ${by} took ${named(item)} out of the queue, so it was not ${startWord(item)}. Do not start it again unless the owner asks.${returnedTask(item)}`;

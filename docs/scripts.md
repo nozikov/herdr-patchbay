@@ -46,13 +46,17 @@ It asks Patchbay through `agent-asks` and waits up to 120 seconds (`PATCHBAY_ASK
 
 - With no free place it is put in the queue and the command succeeds: `"<name>" is 2nd in the queue`. Patchbay starts it by itself and sends the one who asked a message when it started or could not. The queue is kept on the disk.
 - `--priority highest|high|medium|low|lowest` says who goes first; without it the importance comes from the Jira task, else it is medium.
-- Asking again under the same name starts nothing twice; with another `--priority` it changes the importance of the one that waits.
+- Asking again with the same name and brief starts nothing twice; with another `--priority` it changes the importance of the one that waits. The same name with another brief, or from another session, is refused.
+- `patchbay-start --project <id> --name "<name>" --cancel` takes your own waiting start out of the queue; the coordinator can take out any of its world. One that has begun is not stopped.
+- The importance of a Jira task is known only for tasks in the owner's list in Patchbay; for any other it is medium.
+- An agent that asks for trust or a sign-in keeps its brief until it is ready; you get a message that says so.
 
 ## patchbay-wake
 
 `patchbay-wake <name or id> ["<message>" | --brief <file>]` wakes a sleeping session (or one that stopped by itself) with its conversation, folder, mode, model and effort, waits until its agent is ready, and types the message once; at most 20000 characters. Without a message it only wakes. The focus stays where it is.
 
 - A coordinator wakes any session of its world, another session only those it started. Refused with the reason: a session the owner blocked or leads with the star, a missing folder, sessions being off in Settings, two sessions of one name (the reply lists their ids).
+- `patchbay-wake <name or id> --cancel` takes your own waiting wake out of the queue.
 - With no free place (those waking up count too) it waits in the queue; the reply names its place, and a message comes when it is awake.
 - A session that is awake already gets nothing; the reply names its address for `hc send`.
 - Not ready in 90 seconds, or asking something on its screen (trust, sign-in, a permission): the message is not sent, and the reply says so. The command itself waits up to 115 seconds.

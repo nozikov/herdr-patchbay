@@ -16,8 +16,10 @@ const IN_FLIGHT = new Set([PHASES.starting, PHASES.opening, PHASES.opened]);
 const LISTED = new Set([PHASES.waiting, PHASES.failed]);
 
 const text = (value) => typeof value === "string" && value !== "";
+const isOpening = (opening) => isObj(opening) && text(opening.name) && Array.isArray(opening.before) && isObj(opening.record);
+const isWhole = (item) => (item.kind === "wake" ? text(item.session?.id) : text(item.args.brief)) && (item.phase !== PHASES.opening || isOpening(item.opening));
 const isItem = (item) => isObj(item) && text(item.id) && text(item.worldId) && text(item.name) && KINDS.has(item.kind)
-  && KNOWN_PHASES.has(item.phase) && num(item.at) > 0 && isObj(item.args) && isObj(item.parent);
+  && KNOWN_PHASES.has(item.phase) && num(item.at) > 0 && isObj(item.args) && text(item.parent?.id) && isWhole(item);
 
 export const emptyQueue = () => ({ version: 1, items: [] });
 
@@ -26,6 +28,12 @@ export function parseQueue(raw) {
   try { doc = JSON.parse(raw); } catch {}
   if (!isObj(doc) || !Array.isArray(doc.items)) return emptyQueue();
   return { version: 1, items: doc.items.filter(isItem).map((item) => ({ ...item, priority: levelOf(item.priority) })) };
+}
+
+export function spoiledIn(raw, doc) {
+  let items = null;
+  try { ({ items } = JSON.parse(raw)); } catch {}
+  return Array.isArray(items) ? items.length - doc.items.length : 0;
 }
 
 export const serializeQueue = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
@@ -68,6 +76,13 @@ export function sameRequest(doc, wanted) {
   return tasked ? { item: tasked, by: "task" } : null;
 }
 
+const askedWith = ({ priority: _level, cancel: _cancel, project: _project, ...args }) =>
+  JSON.stringify(Object.entries(args).filter(([, value]) => value != null && value !== false).sort(([a], [b]) => (a < b ? -1 : 1)));
+export const isSameTask = (item, args) => askedWith(item.args) === askedWith(args);
+export const isSameAsker = (item, parent) => item.parent.id === parent.id || Boolean(item.parent.coordinator && parent.coordinator) || Boolean(parent.address && item.parent.address === parent.address);
+export const askerNow = (cards, parent) => (cards ?? []).find((card) => !card.closed && card.address && card.id === parent.id)
+  ?? (parent.address ? (cards ?? []).find((card) => !card.closed && card.address === parent.address) : null) ?? null;
+
 export const sameWake = (doc, sessionId) => (doc?.items ?? []).find((item) => item.kind === "wake" && item.session?.id === sessionId && (isInFlight(item) || isListed(item))) ?? null;
 
 export const newItem = ({ id, at, kind, worldId, projectId, name, args, parent, priority = USUAL, ...rest }) =>
@@ -76,8 +91,10 @@ export const newItem = ({ id, at, kind, worldId, projectId, name, args, parent, 
 export const claimsOf = (doc) => (doc?.items ?? []).filter((item) => item.kind === "start" && isInFlight(item))
   .map(({ worldId, name, tab, since }) => ({ worldId, name, tab: tab ?? null, at: since }));
 
+export const startingNow = (doc) => (doc?.items ?? []).filter((item) => isInFlight(item) && !item.held).length;
+
 export function nextToStart(doc, { roomIn, isOn, isFreeOfRoom, now }) {
-  const flying = (doc?.items ?? []).filter(isInFlight).length;
+  const flying = startingNow(doc);
   const out = [];
   for (const worldId of new Set((doc?.items ?? []).filter(isWaiting).map((item) => item.worldId))) {
     let room = roomIn(worldId);

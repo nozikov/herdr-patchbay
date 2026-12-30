@@ -6,6 +6,7 @@ const crypto = process.getBuiltinModule("node:crypto");
 const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
 
 const USAGE = `usage: patchbay-wake <name or id> ["<message>" | --brief <file>]
+       patchbay-wake <name or id> --cancel   (take your own waiting wake out of the queue)
   Wake a sleeping session of your world with its conversation, mode and model, wait until it is ready and give it the message once.
   Without a message it is only woken. A coordinator wakes any session of its world, another session only those it started.
   A session that is awake already gets nothing: the reply names its address for hc send. The focus stays where it is.
@@ -103,6 +104,7 @@ async function messageOf(text, brief) {
 }
 
 async function wakeRun(argv) {
+  if (argv.length === 2 && argv[1] === "--cancel" && !argv[0].startsWith("-")) return { session: argv[0].trim(), cancel: true };
   const { words: [session, text, ...more], brief } = parseArgs(argv);
   if (!session?.trim() || session.startsWith("-") || more.length) return { error: "give the name or id of one session, then the message as one quoted argument" };
   if (brief !== null && text !== undefined) return { error: "give the message or --brief, not both" };

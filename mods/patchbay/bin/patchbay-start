@@ -7,9 +7,11 @@ const crypto = process.getBuiltinModule("node:crypto");
 const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
 
 const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--priority <level>] [--brief <file>] [--talk]
+       patchbay-start --project <id> --name "<name>" --cancel
   Start a session in a project of your world with the brief as its first message (stdin when there is no --brief).
   Any live Patchbay session can do it while Settings → Starting sessions allows it; all sessions started in a world share its limit of working sessions (4 unless changed).
   With no free place it waits in the queue: the answer names its place, Patchbay starts it by itself and sends you a message. Do not start it again.
+  --cancel  take your own waiting start out of the queue; one that has begun is not stopped
   --priority  highest, high, medium, low or lowest: who goes first in the queue (without it, that of the Jira task, else medium)
   --talk  a topic to talk over with the owner: it asks the owner itself, the answers go straight to it, and it opens in the project's folder unless --worktree is given (coordinators only)
 `;
@@ -97,7 +99,7 @@ async function cliMain(kind, prefix, defaultWait, parseRun) {
 }
 
 function parseArgs(argv) {
-  const args = { project: null, name: null, task: null, branch: null, where: null, agent: null, briefFile: null, priority: null, talk: false };
+  const args = { project: null, name: null, task: null, branch: null, where: null, agent: null, briefFile: null, priority: null, talk: false, cancel: false };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     if (Object.hasOwn(FLAG_KEYS, flag)) {
@@ -107,6 +109,8 @@ function parseArgs(argv) {
       i += 1;
     } else if (flag === "--talk") {
       args.talk = true;
+    } else if (flag === "--cancel") {
+      args.cancel = true;
     } else if (flag === "--folder" || flag === "--worktree") {
       const where = flag.slice(2);
       if (args.where && args.where !== where) return { error: "--folder and --worktree cannot be used together" };
@@ -135,6 +139,7 @@ async function startRun(argv) {
   if (!args.project) return { error: "--project is missing" };
   if (!args.name) return { error: "--name is missing" };
   if (args.priority && !LEVELS.includes(args.priority)) return { error: `--priority is one of ${LEVELS.join(", ")}` };
+  if (args.cancel) return { project: args.project, name: args.name, cancel: true };
   const brief = await readBrief(args);
   if (brief === null) return { error: `cannot read the brief file ${args.briefFile}` };
   if (!brief.trim()) return { error: "the brief is empty" };

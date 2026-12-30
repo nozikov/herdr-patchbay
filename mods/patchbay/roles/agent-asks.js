@@ -8,6 +8,7 @@ import { neverFetched } from "../lib/tasks-store.js";
 import { buildBoard, repoIndex, COLUMNS } from "../lib/tasks.js";
 import { epicSessions } from "../lib/epics-share.js";
 import { SESSIONS_BOARD, ROWS } from "./shared.js";
+import { mayRun } from "./queue-lease.js";
 import { missedFor } from "./reports-missed.js";
 import { REPORT_RETRY_MS } from "../lib/coordinator-report.js";
 
@@ -26,9 +27,13 @@ function taskBoard(view, snap, now) {
   return buildBoard(snap, { config, index: repoIndex(config, snap.remotes.map), sessions, now, world: null, expanded: new Set(COLUMNS) });
 }
 
+const NEEDS_THE_QUEUE = new Set(["start", "wake", "state"]);
+const isForOther = (view, ask) => NEEDS_THE_QUEUE.has(ask?.kind) && ask.until >= Date.now() && !mayRun(view);
+
 async function answerFiles(view, cx) {
   for (const name of await askNames()) {
     const ask = await readAsk(name);
+    if (isForOther(view, ask)) continue;
     if (!await removeAsk(name)) continue;
     if (!ask || !Number.isFinite(ask.until) || ask.until < Date.now()) continue;
     const answer = await view.agentAnswer(ask, cx, name);
