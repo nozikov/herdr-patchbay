@@ -126,11 +126,10 @@ const retryDue = (view, e, now) => e?.id && !e.saved && e.pending && str(e.conv)
 
 export function retrySaves(view, cx) {
   drainSoon(view, cx);
-  if (!view.sideDoc || view.sideEdits?.length) return;
-  const now = Date.now();
-  for (const [tab, e] of Object.entries(view.sideBranches())) {
-    if (retryDue(view, e, now)) saveEntry(view, tab, e, { ...e.pending, conv: e.conv }, cx);
-  }
+  if (!view.sideDoc || view.sideEdits?.length) return null;
+  const now = Date.now(), branches = view.sideBranches(), due = Object.entries(branches).filter(([, e]) => retryDue(view, e, now));
+  for (const [tab, e] of due) saveEntry(view, tab, e, { ...e.pending, conv: e.conv }, cx);
+  return due.length ? null : branches;
 }
 
 function saidAct(view, a, cx) {
