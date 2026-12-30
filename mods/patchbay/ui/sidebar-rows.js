@@ -52,7 +52,7 @@ export function slot(v, child) {
   const el = div().size(v.tk.size.icon).flex_none().flex().items_center().justify_center();
   return child ? el.child(child) : el;
 }
-export const none = (v) => line(v, "pb-none").text_color(v.c.fg3).child(slot(v)).child(v.tr("sidebar.none"));
+export const none = (v, key = "sidebar.none") => line(v, "pb-none").text_color(v.c.fg3).child(slot(v)).child(v.tr(key));
 export function countsText(v, counts) {
   const s = summary(counts);
   return s ? v.tr(SUMMARY[s.state], { n: s.n }) : null;

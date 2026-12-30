@@ -4,6 +4,7 @@ export const FIRST_SCENE_CARDS = {
   StatusLead: ["status-lead_waiting", "status-lead_working"],
   StatusLeadRests: ["status-lead_unread", "status-lead_asleep"],
   StatusLeadMore: ["status-lead_no-picture", "status-lead_none", "status-lead_starting", "status-lead_looking"],
+  StatusLeadStill: ["status-lead_blocked", "status-lead_alone"],
   StatusLeadPlaces: ["status-lead_by-project", "status-lead_rail"],
   OwnSessions: ["own-sessions_status", "own-sessions_open", "own-sessions_worlds", "own-sessions_hover", "own-sessions_lit"],
 };

@@ -106,6 +106,12 @@ export function closedCards(store, liveIds, config, t = (key) => key) {
   return cards;
 }
 
+export function blockedCoordinator(store, liveIds, config, worldId) {
+  const own = closedCards(store, liveIds, config).filter((card) => card.coordinates === worldId && card.resumable && !card.sleeping);
+  const [card] = own.sort((a, b) => b.since - a.since);
+  return card ? { ...card, state: "idle", lastAt: card.since, asleep: null, children: [] } : null;
+}
+
 const sleptCard = (card) => ({ ...card, tab: null, closed: true, slept: true, resumable: true, gone: false });
 
 function sleptCards(asleep, config, t) {

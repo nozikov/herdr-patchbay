@@ -1,6 +1,6 @@
 import { ALL_WORLDS, NO_WORLD } from "./world-filter.js";
 import { coordinatorsOf } from "./coordinator.js";
-import { buildStatus, groupOf } from "./status-tree.js";
+import { FOLDED, buildStatus, groupOf } from "./status-tree.js";
 
 export const LEAD_SETTLE_MS = 15000;
 
@@ -17,7 +17,7 @@ export function splitLead(sessions, picked) {
   return { worldId: picked, session, rest: session ? sessions.filter((s) => s !== session) : sessions };
 }
 
-const quietly = (s) => (groupOf(s) === null ? { ...s, state: "idle" } : s);
+const quietly = (s) => (FOLDED.has(s.state) || groupOf(s) === null ? { ...s, state: "idle" } : s);
 
 export function leadRow(session, config, options) {
   const [group] = buildStatus([quietly(session)], config, { ...options, by: "state" }).groups;

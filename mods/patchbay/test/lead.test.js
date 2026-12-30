@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { state, reset, resetHost, H } from "./stubs/ui.mjs";
 import { ALL_WORLDS, NO_WORLD, worldFilter } from "../lib/world-filter.js";
 import { LEAD_SETTLE_MS } from "../lib/lead.js";
+import { UNCLAIMED_PENDING_MS } from "../lib/new-session.js";
 import { tk, tr, cx, has, CFG, S, handlers, draw } from "./sidebar-kit.mjs";
 
 const { default: Patchbay } = await import("../main.js");
@@ -176,4 +177,86 @@ test("the narrow panel has the coordinator's tile first and none among the rest;
   assert.ok(state.ids.includes("pb-rail-s-k"));
   assert.deepEqual(railLead({ kind: "none" }, tk, handlers()), []);
   assert.deepEqual(railLead(null, tk, handlers()), []);
+});
+
+test("a start whose tab is long without an id is still «starting» until the wait for it ends, and a second press starts nothing", () => {
+  const v = sidebar(WORK);
+  let starts = 0;
+  v.startCoordinator = async () => { starts += 1; return true; };
+  H.shared[PENDING] = [{ at: clock, coordinates: "fw", before: ["old"], tabName: "Lead" }];
+  for (const later of [46000, 61000, UNCLAIMED_PENDING_MS - 1]) {
+    clock = NOW + later;
+    assert.equal(leadOf(v).kind, "starting", later);
+    v.coordinator("fw", { notify() {}, spawn: (f) => f() });
+  }
+  assert.equal(starts, 0);
+  H.spaces = [{ id: "sp", tabs: [{ id: "old", name: "Lead", named: true }, { id: "t7", name: "Lead", named: true }] }];
+  assert.equal(leadOf(v).hasTab, true, "the tab is found by its name");
+  v.coordinator("fw", { notify() {}, spawn: (f) => f() });
+  assert.deepEqual([starts, JSON.stringify(H.runs.at(-1)).includes('"t7"')], [0, true]);
+  H.spaces = [];
+  clock = NOW + UNCLAIMED_PENDING_MS + 1;
+  assert.equal(leadOf(v).kind, "none");
+});
+
+test("two starts of one coordinator that overlap open one tab: only the latest goes on", async () => {
+  const v = sidebar(WORK), waits = [];
+  v.config = { ...CFG, access: "full" };
+  H.appHome = "/tmp/none"; H.home = "/tmp/pb-lead-none";
+  H.programs = [{ key: "claude", run: ["claude"], installed: true }];
+  H.exec = () => new Promise((done) => { waits.push(() => done({ code: 0, stdout: "", stderr: "" })); });
+  const world = CFG.worlds.find((w) => w.id === "fw");
+  const both = [v.startCoordinator(world), v.startCoordinator(world)];
+  for (let i = 0; i < 60; i += 1) { await new Promise((done) => setImmediate(done)); waits.splice(0).forEach((go) => go()); }
+  const [first, second] = await Promise.all(both);
+  assert.deepEqual([first, second], [false, true]);
+  assert.equal(H.runs.length, 1);
+});
+
+test("the row of a start whose tab is there opens it at a click", () => {
+  const { world } = worldFilter(WORK, CFG, "fw"), log = [];
+  draw({ tab: "status", by: "state", waiting: 1, world, worlds: [], lead: { kind: "starting", worldId: "fw", hasTab: true }, status: { groups: [], sleeping: 0 } }, {}, handlers(log));
+  state.clicks["pb-lead-missing"]({}, cx);
+  assert.deepEqual(log, [["coordinator", "fw"]]);
+});
+
+const BLOCKED = { position: "tab", archived: false, seenAt: 0, dismissedAt: 0, coordinates: "fw", parkedAt: 7, parkedReason: "Later",
+  parkedSnap: { name: "Lead", agent: "claude", cwd: "/h/.herdr/coordinators/fw", conv: "0a1b2c3d-2222-4222-8333-444455556667", projectId: null, task: null } };
+
+test("a closed coordinator the owner blocked is shown on top, and a press opens its own conversation instead of a new one", () => {
+  const v = sidebar(WORK), opened = [];
+  let starts = 0;
+  v.startCoordinator = async () => { starts += 1; };
+  v.parkResume = (id) => { opened.push(id); };
+  v.store.records.shut = BLOCKED;
+  const m = v.model().sidebar;
+  assert.deepEqual([m.lead.kind, m.lead.row.sessionId, m.lead.row.parked.reason], ["row", "shut", "Later"]);
+  const act = { notify() {}, spawn: (f) => f() };
+  v.open({ id: "shut", tab: null, state: "idle" }, act);
+  v.coordinator("fw", act);
+  assert.deepEqual([opened, starts], [["shut", "shut"], 0]);
+  v.store.records.shut = { ...BLOCKED, parkedSnap: { ...BLOCKED.parkedSnap, conv: null } };
+  assert.equal(leadOf(v).kind, "none", "a conversation that cannot be opened again is no coordinator");
+  v.store.records.shut = BLOCKED;
+  v.boot = NOW;
+  assert.equal(leadOf(v).kind, "looking", "it may be running: not said before the list has settled");
+  const live = sidebar([lead("k", "idle", 9)]);
+  live.store.records.shut = BLOCKED;
+  assert.equal(leadOf(live).row.sessionId, "k");
+});
+
+test("alone in its world, the coordinator has «No other sessions» under it, not «No sessions»", () => {
+  const { world } = worldFilter([], CFG, "fw"), v = sidebar([lead("k", "idle", 9)]);
+  draw(v.model().sidebar);
+  assert.ok(has("child", tr("status.lead.alone")));
+  assert.ok(!has("child", tr("sidebar.none")));
+  draw({ tab: "status", by: "state", waiting: 0, world, worlds: [], lead: { kind: "none", worldId: "fw" }, status: { groups: [], sleeping: 0 } });
+  assert.ok(has("child", tr("sidebar.none")));
+});
+
+test("a coordinator in any folded state, with questions on the list or without, is drawn", () => {
+  for (const turn of ["sleeping", "lost"]) {for (const asks of [undefined, { n: 2, at: 5, text: "Which one?" }]) {
+    const row = leadOf(sidebar([lead("k", turn, 9, asks ? { asks } : {}), ...WORK]));
+    assert.equal(row.kind, "row", turn);
+  }}
 });

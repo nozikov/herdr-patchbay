@@ -9,7 +9,7 @@ import { HISTORY_AGENTS, resumeOf } from "./history-agents.js";
 import { markOf } from "./world-mark.js";
 
 const WORKTREES_UNDER_HOME = ".herdr/worktrees";
-const UNCLAIMED_PENDING_MS = 10 * 60000;
+export const UNCLAIMED_PENDING_MS = 10 * 60000;
 
 const basename = (p) => String(p ?? "").replace(/\/+$/, "").split("/").pop();
 const trim = (v) => (typeof v === "string" ? v.trim() : "");
