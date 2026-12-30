@@ -5,11 +5,11 @@ import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
 import { parkItem } from "../lib/menu.js";
 import { park, isParkedRecord, snapParked } from "../lib/parked-store.js";
-import { closedCards } from "../lib/parked.js";
+import { closedCards, resumeRequestOf } from "../lib/parked.js";
 
 const { default: Patchbay } = await import("../main.js");
 const { PARK_ASK_WIDTH } = await import("../ui/park-ask.js");
-const { PARK_REQ } = await import("../roles/shared.js");
+const { OWNER_ASKS, PARK_REQ } = await import("../roles/shared.js");
 
 const NOW = Date.UTC(2026, 10, 18, 12);
 mock.timers.enable({ apis: ["Date"], now: NOW });
@@ -152,4 +152,23 @@ test("sidebar: a park request already in shared state when the panel starts is n
   assert.deepEqual(v.store.records, {});
   v.parkRequest({ at: start + 20, id: "s1", kind: "park", reason: "Жду ответ" }, cx);
   assert.equal(v.store.records.s1.parkedReason, "Жду ответ");
+});
+
+test("a closed session with an open question to it is left asleep when its block is lifted: the held answer has where to go", () => {
+  const CONV = "0a1b2c3d-3333-4222-8333-444455556663", session = { id: CONV, name: "Topic", agent: "claude", cwd: "/h/a", projectId: "a", worldId: "w" };
+  const FLAGS = ["--permission-mode", "plan"];
+  const blocked = snapParked(park({ version: 1, records: { [CONV]: { talk: true } } }, CONV, "Wait", NOW), [session], new Map([[CONV, CONV]]), NOW, { flagsOf: () => FLAGS });
+  const lifted = (ask, sessions = []) => {
+    H.shared[OWNER_ASKS] = { worlds: { w: [ask] } };
+    const { v, cx } = owner(blocked, sessions);
+    mock.timers.tick(1);
+    v.parkRequest({ at: Date.now(), id: CONV, kind: "unpark" }, cx);
+    return v.store.records[CONV];
+  };
+  const own = { id: "q1", text: "A?", to: "session", session: { id: CONV, name: "Topic", address: "t5" } };
+  const record = lifted(own), req = resumeRequestOf(CONV, record);
+  assert.equal(isParkedRecord(record), false);
+  assert.deepEqual([req.id, req.cwd, req.name, req.flags], [CONV, "/h/a", "Topic", FLAGS]);
+  assert.equal(resumeRequestOf(CONV, lifted({ ...own, to: undefined })), null, "the coordinator gets that answer");
+  assert.equal(resumeRequestOf(CONV, lifted(own, [session])), null, "a live one stays live");
 });
