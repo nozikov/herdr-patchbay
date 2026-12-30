@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -33,7 +34,7 @@ beforeEach((t) => {
   t.mock.method(Date, "now", () => now);
   resetHost({ terminals: [], hcResult: SENT });
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: T0 });
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
 });
 
 const BLOCKED = blockedText(card(), "Думаем", "app");
@@ -139,7 +140,7 @@ test("quiet passes write no shared state", () => {
 
 test("a second window's copy tells nothing twice", async () => {
   const twin = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: T0 });
-  twin.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  twin.initAgentAsks({ spawn() {}, timer: { every() {} } }); twin.queue = emptyQueue();
   await pass(5000, [COORD, card({ parked: parked(T0) })]);
   twin.reportsTick(cx);
   await flush();

@@ -103,7 +103,7 @@ export const secretAsksMethods = {
   async readAsks() {
     const asks = await listAsks();
     const present = new Set(asks.map((a) => a.id));
-    const closed = shared(SECRET_ASK_CLOSED)?.asks ?? [];
+    const closed = this.secretOpen.size ? shared(SECRET_ASK_CLOSED)?.asks ?? [] : [];
     for (const [id, overlay] of this.secretOpen) {
       if (closed.some((d) => d.id === id && d.at >= (this.secretOpenedAt.get(id) ?? 0))) this.secretDismissed.add(id);
       if (present.has(id) && !this.secretDismissed.has(id)) continue;

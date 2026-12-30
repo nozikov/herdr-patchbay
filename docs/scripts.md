@@ -40,11 +40,20 @@ It asks Patchbay through `agent-asks` and waits up to 120 seconds (`PATCHBAY_ASK
 
 `patchbay-unblock <session>` lifts the owner's block from a session of the caller's world, identified by terminal address, id or exact name (a sleeping session has no address). Only the world's coordinator may run it, and its role allows it only when the owner asks. It asks Patchbay through `agent-asks`, waits up to 15 seconds and succeeds only once the block is really gone.
 
+## patchbay-start
+
+`patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--priority <level>] [--brief <file>] [--talk]` starts a session with the brief as its first message.
+
+- With no free place it is put in the queue and the command succeeds: `"<name>" is 2nd in the queue`. Patchbay starts it by itself and sends the one who asked a message when it started or could not. The queue is kept on the disk.
+- `--priority highest|high|medium|low|lowest` says who goes first; without it the importance comes from the Jira task, else it is medium.
+- Asking again under the same name starts nothing twice; with another `--priority` it changes the importance of the one that waits.
+
 ## patchbay-wake
 
 `patchbay-wake <name or id> ["<message>" | --brief <file>]` wakes a sleeping session (or one that stopped by itself) with its conversation, folder, mode, model and effort, waits until its agent is ready, and types the message once; at most 20000 characters. Without a message it only wakes. The focus stays where it is.
 
-- A coordinator wakes any session of its world, another session only those it started. Refused with the reason: a session the owner blocked or leads with the star, a missing folder, the limit of working sessions reached (those waking up count too, also for `patchbay-start`), sessions being off in Settings, two sessions of one name (the reply lists their ids).
+- A coordinator wakes any session of its world, another session only those it started. Refused with the reason: a session the owner blocked or leads with the star, a missing folder, sessions being off in Settings, two sessions of one name (the reply lists their ids).
+- With no free place (those waking up count too) it waits in the queue; the reply names its place, and a message comes when it is awake.
 - A session that is awake already gets nothing; the reply names its address for `hc send`.
 - Not ready in 90 seconds, or asking something on its screen (trust, sign-in, a permission): the message is not sent, and the reply says so. The command itself waits up to 115 seconds.
 

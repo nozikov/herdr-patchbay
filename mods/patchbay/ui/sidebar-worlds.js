@@ -6,6 +6,7 @@ import { unreadDot, waitDot } from "./unread.js";
 import { priorityMarks } from "./priority.js";
 import { icon } from "./icons.js";
 import { worldMark } from "./kit.js";
+import { queuedInProject } from "./queue.js";
 import { finishedUnread, foldedDot } from "../lib/unread.js";
 import {
   MONO, PLACE_W, line, paint, starName, meta, slot, none, countsText, chevron, editingRow, escRename, draggable,
@@ -212,6 +213,7 @@ function projectRows(v, w, p, ch) {
   if (!isOther) out.push(projectHead(v, p, w.key, w.id));
   if (!isOther && !p.open) return out;
   for (const item of p.items) out.push(...itemRows(v, item, ch, p.key));
+  if (!isOther) out.push(...queuedInProject(v, p.id));
   if (isOther && p.sleeping > 0) out.push(otherSleepingRow(v, w, p));
   return out;
 }

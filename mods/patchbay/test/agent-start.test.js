@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach, afterEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile, readFile, readdir } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -59,6 +60,8 @@ async function runAsk(over = {}) {
   return answerOf(name);
 }
 
+const named = (name) => ({ args: { project: "backend", name, brief: `Do ${name}.` } });
+
 function assertNothingOpened() {
   assert.deepEqual(H.runs, []);
   assert.equal(H.shared[PENDING], undefined);
@@ -81,9 +84,9 @@ beforeEach(async () => {
   H.onRun = (command, args) => {
     const tab = `new${H.runs.length}`;
     const space = command === "space.new" ? `space${H.runs.length}` : args.space;
-    const named = { id: tab, name: args.tab ?? args.name, named: true };
-    if (command === "space.new") H.spaces.push({ id: space, name: args.name, tabs: [named] });
-    else H.spaces.find((s) => s.id === space).tabs.push(named);
+    const opened = { id: tab, name: args.tab ?? args.name, named: true };
+    if (command === "space.new") H.spaces.push({ id: space, name: args.name, tabs: [opened] });
+    else H.spaces.find((s) => s.id === space).tabs.push(opened);
     if (showTerminal) {
       H.terminals.push({ address: `tnew${H.runs.length}`, state: "live", labels: { "herdr.tab": tab, "herdr.space": space } });
     }
@@ -91,7 +94,7 @@ beforeEach(async () => {
   board([COORD, API]);
   await makeAskFolders();
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
 });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
@@ -109,7 +112,7 @@ test("a coordinator's start opens a tab and queues its brief", async () => {
   assert.equal(H.shared[FIRST][0].name, "Build API");
   assert.equal(answer.ok, true);
   assert.equal(answer.text, 'Started "Build API" in project backend, folder /w/backend. Terminal tnew1; it gets your brief as its first message.');
-  assert.equal(v.startsInFlight[0].tab, "new1");
+  assert.deepEqual(v.queue.items.map((x) => [x.phase, x.tab, x.ask]), [["opened", "new1", null]]);
 });
 
 test("the new tab does not take focus and its pending entry carries the mark", async () => {
@@ -135,7 +138,7 @@ test("start: starting off refuses with the settings' reason and reserves nothing
   v.config = { ...CFG, sessionStarts: { ...CFG.sessionStarts, on: false } };
   const answer = await runAsk();
   assert.deepEqual(answer, { ok: false, error: START_OFF_ERROR });
-  assert.deepEqual(v.startsInFlight, []);
+  assert.deepEqual(v.queue.items, []);
   assertNothingOpened();
 });
 
@@ -146,10 +149,11 @@ test("start: the limit comes from the settings", async () => {
   await putAsk(low);
   await v.answerAgentAsks(taskCx());
   await drain();
-  const refused = await answerOf(low);
-  assert.equal(refused.ok, false);
-  assert.match(refused.error, /^2 sessions started in "Eastley" are working/);
+  const queued = await answerOf(low);
+  assert.equal(queued.ok, true);
+  assert.match(queued.text, /^"Build API" is 1st in the queue, importance medium: 2 sessions of this world are at work/);
   assertNothingOpened();
+  v.queue = emptyQueue();
 
   board([COORD, ...working(4)]);
   v.config = { ...CFG, sessionStarts: { ...CFG.sessionStarts, limit: 6 } };
@@ -159,11 +163,11 @@ test("start: the limit comes from the settings", async () => {
   assert.equal((await answerOf(high)).ok, true);
 });
 
-test("the fifth start is refused and nothing opens", async () => {
+test("the fifth start waits in the queue and nothing opens", async () => {
   board([COORD, ...working(4)]);
   const answer = await runAsk();
-  assert.equal(answer.ok, false);
-  assert.match(answer.error, /4 sessions.*"Busy 0", "Busy 1", "Busy 2", "Busy 3"/);
+  assert.equal(answer.ok, true);
+  assert.match(answer.text, /1st in the queue.*Do not start it again/);
   assertNothingOpened();
 });
 
@@ -183,7 +187,7 @@ test("a failed worktree removes its reservation and opens nothing", async () => 
   assert.deepEqual(await runAsk({ args: { project: "product", name: "Build API", brief: "Do X." } }),
     { ok: false, error: "Cannot make the worktree: disk full" });
   assertNothingOpened();
-  assert.deepEqual(v.startsInFlight, []);
+  assert.deepEqual(v.queue.items, []);
 });
 
 test("an ask is executed once", async () => {
@@ -198,7 +202,7 @@ test("an ask is executed once", async () => {
   assert.equal(H.runs.length, 1);
   assert.deepEqual(await answerOf(name), answer);
   assert.deepEqual(await readdir(asksDir()), []);
-  assert.equal(H.execs.filter(([cmd]) => cmd === "mv").length, 1);
+  assert.equal(H.execs.filter(([cmd, args]) => cmd === "mv" && args[1].includes("agent-answers")).length, 1);
 });
 
 test("a start does not hold up the next ask", async () => {
@@ -209,19 +213,18 @@ test("a start does not hold up the next ask", async () => {
   await v.answerAgentAsks(taskCx());
   assert.equal((await answerOf(state)).ok, true);
   assert.deepEqual(await readdir(answersDir()), [`${state}.json`]);
-  assert.equal(v.startsInFlight.length, 1);
+  assert.deepEqual(v.queueClaims().map((x) => x.name), ["Build API"]);
 });
 
-test("two quick starts with three working are refused at the second", async () => {
+test("two quick starts with three working: the second waits", async () => {
   board([COORD, ...working(3)]);
   const at = Date.now(), first = nameOf(1, at), second = nameOf(2, at);
   await putAsk(first);
-  await putAsk(second);
+  await putAsk(second, named("Second"));
   await v.answerAgentAsks(taskCx());
   await drain();
-  assert.equal((await answerOf(first)).ok, true);
-  assert.equal((await answerOf(second)).ok, false);
-  assert.match((await answerOf(second)).error, /"Build API \(starting\)"/);
+  assert.match((await answerOf(first)).text, /^Started/);
+  assert.match((await answerOf(second)).text, /^"Second" is 1st in the queue/);
   assert.equal(H.runs.length, 1);
 });
 
@@ -230,16 +233,13 @@ test("different parents share working children and in-flight claims in one world
   v.config = { ...CFG, sessionStarts: { ...CFG.sessionStarts, limit: 2 } };
   const at = Date.now(), first = nameOf(1, at), second = nameOf(2, at), third = nameOf(3, at);
   await putAsk(first, { terminal: "t12" });
-  await putAsk(second);
-  await putAsk(third, { terminal: "t12" });
+  await putAsk(second, named("Second"));
+  await putAsk(third, { terminal: "t12", ...named("Third") });
   await v.answerAgentAsks(taskCx());
   await drain();
   assert.equal((await answerOf(first)).ok, true);
-  for (const name of [second, third]) {
-    const answer = await answerOf(name);
-    assert.equal(answer.ok, false);
-    assert.match(answer.error, /^2 sessions started in "Eastley" are working: "Busy 0", "Build API \(starting\)"/);
-  }
+  assert.match((await answerOf(second)).text, /^"Second" is 1st in the queue/);
+  assert.match((await answerOf(third)).text, /^"Third" is 2nd in the queue/);
   assert.equal(H.runs.length, 1);
 });
 
@@ -303,10 +303,10 @@ test("a planning failure releases the reservation and answers in English", async
   assert.match(answer.error, /^Cannot start: /);
   assert.doesNotMatch(answer.error, /[а-яА-Я]/);
   assertNothingOpened();
-  assert.deepEqual(v.startsInFlight, []);
+  assert.deepEqual(v.queue.items, []);
 });
 
-test("a start that outlives its ask opens nothing", async (t) => {
+test("a start that outlives its ask still opens, once, and the asker is told by a message instead", async (t) => {
   const now = Date.now();
   t.mock.method(Date, "now", () => now);
   const name = nameOf();
@@ -314,9 +314,9 @@ test("a start that outlives its ask opens nothing", async (t) => {
   await v.answerAgentAsks(taskCx());
   t.mock.method(Date, "now", () => now + 200);
   await drain();
-  assert.deepEqual(await answerOf(name), { ok: false, error: "Cannot start: it took longer than the command waits; nothing was opened" });
-  assertNothingOpened();
-  assert.deepEqual(v.startsInFlight, []);
+  await assert.rejects(answerOf(name));
+  assert.equal(H.runs.length, 1);
+  assert.match(v.reportsWaiting.map((x) => x.text).join(), /"Build API" left the queue and is started at tnew1/);
 });
 
 test("an error after the tab is open still answers the started session", async () => {
@@ -325,7 +325,7 @@ test("an error after the tab is open still answers the started session", async (
   assert.equal(answer.ok, true);
   assert.match(answer.text, /^Started "Build API".*Its terminal is not known yet; patchbay-state will show it\.$/);
   assert.equal(H.shared[PENDING].length, 1);
-  assert.equal(v.startsInFlight.length, 1);
+  assert.equal(v.queueClaims().length, 1);
 });
 
 test("two starts in one millisecond get their own first messages", async (t) => {
@@ -333,7 +333,7 @@ test("two starts in one millisecond get their own first messages", async (t) => 
   t.mock.method(Date, "now", () => now);
   const at = now, first = nameOf(1, at), second = nameOf(2, at);
   await putAsk(first);
-  await putAsk(second);
+  await putAsk(second, named("Second"));
   await v.answerAgentAsks(taskCx());
   await drain();
   assert.equal((await answerOf(first)).ok, true);

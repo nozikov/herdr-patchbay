@@ -4,10 +4,10 @@ import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
 import { TO_SESSION, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, dismissAsk, answerAsk, takeBack, isOf, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
 import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, answerGoesTo, takenOffText, notYours, ASKS_NOT_READ, ASK_LIMITS } from "../lib/owner-ask-request.js";
+import { saveInTurn } from "./save-in-turn.js";
 import { SESSIONS_BOARD, OWNER_ASKS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
-const WRITE_ABANDONED_MS = 10000;
 const LOAD_WAIT_MS = 1000;
 const refused = (error) => ({ ok: false, error });
 
@@ -63,15 +63,7 @@ async function done(view, { worldId }, { id }) {
   return r.error ? refused(r.error) : { ok: true, text: takenOffText(id, openAsks(view.ownerAsks, worldId).length, r.lost) };
 }
 
-async function saveLatest(view) {
-  while (view.asksWriting && Date.now() - view.asksWritingAt < WRITE_ABANDONED_MS) await view.asksWriting;
-  view.asksWritingAt = Date.now();
-  const writing = writeOwnerAsks(serializeAsks(view.ownerAsks));
-  view.asksWriting = writing;
-  const saved = await writing;
-  if (view.asksWriting === writing) view.asksWriting = null;
-  return saved;
-}
+const saveLatest = (view) => saveInTurn(view, "asksWriting", () => writeOwnerAsks(serializeAsks(view.ownerAsks)));
 
 const ACTIONS = { put, change, done };
 

@@ -1,0 +1,97 @@
+import { isObj, num } from "./record-base.js";
+import { LEVELS, USUAL, isLevel, levelOf } from "./priority.js";
+import { bareKey } from "./session-blocks.js";
+
+export const RAISE_EVERY_MS = 7200000;
+export const RUN_HELD_MS = 180000;
+export const CHECKOUT_HELD_MS = 900000;
+export const AT_ONCE = 6;
+export const NEWS_KEEP_MS = 86400000;
+const RAISED_TO = LEVELS.indexOf("high");
+export const PHASES = Object.freeze({ waiting: "waiting", starting: "starting", opening: "opening", opened: "opened", failed: "failed", returned: "returned", over: "over" });
+const KNOWN_PHASES = new Set(Object.values(PHASES));
+const KINDS = new Set(["start", "wake"]);
+const IN_FLIGHT = new Set([PHASES.starting, PHASES.opening, PHASES.opened]);
+const LISTED = new Set([PHASES.waiting, PHASES.failed]);
+
+const text = (value) => typeof value === "string" && value !== "";
+const isItem = (item) => isObj(item) && text(item.id) && text(item.worldId) && text(item.name) && KINDS.has(item.kind)
+  && KNOWN_PHASES.has(item.phase) && num(item.at) > 0 && isObj(item.args) && isObj(item.parent);
+
+export const emptyQueue = () => ({ version: 1, items: [] });
+
+export function parseQueue(raw) {
+  let doc = null;
+  try { doc = JSON.parse(raw); } catch {}
+  if (!isObj(doc) || !Array.isArray(doc.items)) return emptyQueue();
+  return { version: 1, items: doc.items.filter(isItem).map((item) => ({ ...item, priority: levelOf(item.priority) })) };
+}
+
+export const serializeQueue = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
+
+export const itemOf = (doc, id) => doc?.items.find((item) => item.id === id) ?? null;
+export const isInFlight = (item) => IN_FLIGHT.has(item.phase);
+export const isWaiting = (item) => item.phase === PHASES.waiting;
+export const isListed = (item) => LISTED.has(item.phase);
+
+export function changeItem(doc, id, change) {
+  if (!itemOf(doc, id)) return doc;
+  return { ...doc, items: doc.items.map((item) => (item.id === id ? { ...item, ...change } : item)) };
+}
+
+export const dropItem = (doc, id) => (itemOf(doc, id) ? { ...doc, items: doc.items.filter((item) => item.id !== id) } : doc);
+
+export function effectiveLevel({ priority, at }, now) {
+  const own = LEVELS.indexOf(levelOf(priority));
+  if (own <= RAISED_TO) return LEVELS[own];
+  return LEVELS[Math.max(RAISED_TO, own - Math.floor(Math.max(0, now - at) / RAISE_EVERY_MS))];
+}
+
+export const isRaised = (item, now) => effectiveLevel(item, now) !== levelOf(item.priority);
+
+export function inOrder(items, now) {
+  const rank = (item) => LEVELS.indexOf(effectiveLevel(item, now));
+  return [...items].sort((a, b) => Number(b.force === true) - Number(a.force === true) || rank(a) - rank(b) || a.at - b.at);
+}
+
+export const waitingIn = (doc, worldId, now) => inOrder((doc?.items ?? []).filter((item) => item.worldId === worldId && isWaiting(item)), now);
+
+const sameName = (item, { name, projectId }) => item.name === name && item.projectId === projectId;
+const sameTask = (item, { task, args }) => Boolean(bareKey(task)) && bareKey(item.args.task) === bareKey(task) && (item.args.agent ?? null) === (args?.agent ?? null);
+
+export function sameRequest(doc, wanted) {
+  const near = (doc?.items ?? []).filter((item) => item.kind === "start" && item.worldId === wanted.worldId && (isInFlight(item) || isListed(item)));
+  const named = near.find((item) => sameName(item, wanted));
+  if (named) return { item: named, by: "name" };
+  const tasked = near.find((item) => item.phase !== PHASES.failed && item.projectId === wanted.projectId && sameTask(item, wanted));
+  return tasked ? { item: tasked, by: "task" } : null;
+}
+
+export const sameWake = (doc, sessionId) => (doc?.items ?? []).find((item) => item.kind === "wake" && item.session?.id === sessionId && (isInFlight(item) || isListed(item))) ?? null;
+
+export const newItem = ({ id, at, kind, worldId, projectId, name, args, parent, priority = USUAL, ...rest }) =>
+  ({ id, kind, worldId, projectId, name, args, parent, priority: isLevel(priority) ? priority : USUAL, at, phase: PHASES.waiting, since: at, ...rest });
+
+export const claimsOf = (doc) => (doc?.items ?? []).filter((item) => item.kind === "start" && isInFlight(item))
+  .map(({ worldId, name, tab, since }) => ({ worldId, name, tab: tab ?? null, at: since }));
+
+export function nextToStart(doc, { roomIn, isOn, isFreeOfRoom, now }) {
+  const flying = (doc?.items ?? []).filter(isInFlight).length;
+  const out = [];
+  for (const worldId of new Set((doc?.items ?? []).filter(isWaiting).map((item) => item.worldId))) {
+    let room = roomIn(worldId);
+    for (const item of waitingIn(doc, worldId, now)) {
+      if (flying + out.length >= AT_ONCE) return out;
+      if (item.force || isFreeOfRoom(item)) { out.push(item); continue; }
+      if (!isOn || room <= 0) continue;
+      room -= 1;
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+export function openedTab(tabs, { name, before }) {
+  const fresh = (tabs ?? []).filter((tab) => tab.named && tab.name === name && !before.includes(tab.id));
+  return fresh.length === 1 ? fresh[0] : null;
+}

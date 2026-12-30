@@ -57,12 +57,13 @@ export const agentAsksMethods = {
     this.agentAsksRun = null;
     this.agentAsksRunAt = 0;
     this.agentAsksAgain = false;
-    this.startsInFlight = [];
+    this.initQueue();
     this.lastStartAt = 0;
     this.initReports();
     cx.timer.every(REPORT_RETRY_MS, (cx) => this.reportsTick(cx));
     cx.spawn(async (cx) => {
       await makeAskFolders();
+      await this.loadQueue();
       await this.answerAgentAsks(cx);
       for (;;) {
         try { await watchFolder(asksDir()); } catch { pollAsks(this, cx, ASK_POLL_MS); return; }
@@ -99,10 +100,10 @@ export const agentAsksMethods = {
   async stateAnswer(ask, cx) {
     const board = shared(SESSIONS_BOARD);
     if (!this.config || !Array.isArray(board?.cards) || staleBoot(board, this.keysStart)) return { ok: false, error: NOT_LISTED };
-    const [snap, doc] = await Promise.all([readTasks(), readIdeas(), this.ownerAsksInTime(cx)]);
+    const [snap, doc] = await Promise.all([readTasks(), readIdeas(), this.ownerAsksInTime(cx), this.queue ? null : this.loadQueue()]);
     const now = Date.now();
     return stateSummary({ config: this.config, cards: board.cards, tasks: taskBoard(this, snap, now), ideas: doc.ideas,
       asker: { terminal: ask.terminal ?? null, cwd: ask.cwd ?? null }, project: ask.args?.project ?? null,
-      allTasks: ask.args?.tasks === true, asksOf: (worldId) => this.ownerAskLines(worldId, now), missedOf: missedFor, now });
+      allTasks: ask.args?.tasks === true, asksOf: (worldId) => this.ownerAskLines(worldId, now), missedOf: missedFor, queueOf: (worldId) => this.queueRows(worldId, board.cards, now), now });
   },
 };

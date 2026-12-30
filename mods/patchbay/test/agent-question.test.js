@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,7 +23,7 @@ let v, file;
 
 async function start() {
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ ...cx, spawn() {} });
+  v.initAgentAsks({ ...cx, spawn() {} }); v.queue = emptyQueue();
   await v.loadOwnerAsks();
 }
 const send = (kind, args, terminal = "t3") => v.agentAnswer({ kind, terminal, cwd: "/x", args }, cx);
@@ -91,7 +92,7 @@ test("a question is changed and taken off by its number", async () => {
 });
 
 test("a question that could not be written is not shown as put", async () => {
-  H.failWrites = 100;
+  H.exec = async () => ({ code: 1, stdout: "", stderr: "" });
   const r = await put();
   assert.equal(r.ok, false);
   assert.deepEqual(listed(), []);
@@ -132,7 +133,7 @@ test("a list that did not load at the start of Herdr is loaded by the queue's ti
   await put();
   H.shared[OWNER_ASKS] = null;
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ ...cx, spawn() {} });
+  v.initAgentAsks({ ...cx, spawn() {} }); v.queue = emptyQueue();
   const loads = [];
   v.reportsTick({ ...cx, spawn: (f) => loads.push(f(cx)) });
   await Promise.all(loads);
@@ -141,7 +142,7 @@ test("a list that did not load at the start of Herdr is loaded by the queue's ti
 
 test("a command loads the list itself when nothing has yet", async () => {
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ ...cx, spawn() {} });
+  v.initAgentAsks({ ...cx, spawn() {} }); v.queue = emptyQueue();
   assert.equal((await put()).ok, true);
 });
 
@@ -150,7 +151,7 @@ test("a list that is on the disk but cannot be read now is never taken for an em
   const kept = readFileSync(file, "utf8");
   chmodSync(file, 0o000);
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ ...cx, spawn() {} });
+  v.initAgentAsks({ ...cx, spawn() {} }); v.queue = emptyQueue();
   assert.equal((await put({ text: "Another?" })).ok, false);
   chmodSync(file, 0o600);
   assert.equal(readFileSync(file, "utf8"), kept);
@@ -160,7 +161,7 @@ test("a list that is on the disk but cannot be read now is never taken for an em
 
 test("a read of the list that never comes back holds neither patchbay-state nor a question: both answer in time and say so", async () => {
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ ...cx, spawn() {} });
+  v.initAgentAsks({ ...cx, spawn() {} }); v.queue = emptyQueue();
   v.loadOwnerAsks = () => new Promise(() => {});
   const waits = [], soon = { ...cx, sleep: async (ms) => { waits.push(ms); } };
   const state = await v.agentAnswer({ kind: "state", terminal: "t3", cwd: "/x", args: {} }, soon);

@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -24,7 +25,7 @@ const board = (list) => { H.shared[SESSIONS_BOARD] = { boot: Date.now(), cards: 
 const report = (terminal, text) => v.agentAnswer({ kind: "report", terminal, cwd: "/w/backend", args: { text } }, cx);
 const texts = () => H.hcs.map((args) => args[4]);
 async function tick() { v.reportsTick(cx); await flush(); await flush(); }
-const start = () => v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+const start = () => { v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue(); };
 const asks = () => openAsks(v.ownerAsks, "fw");
 
 function answered(...words) {

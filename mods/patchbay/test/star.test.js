@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -32,7 +33,7 @@ const report = () => v.agentAnswer({ kind: "report", terminal: "t12", cwd: "/w/b
 beforeEach(() => {
   resetHost({ terminals: [{ address: "t12", state: "live" }, { address: "t3", state: "live" }], hcResult: SENT });
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
 });
 
 test("a press lights the star, the next one puts it out, and it is saved", () => {

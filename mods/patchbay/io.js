@@ -8,7 +8,7 @@ export { sideRecordsFile, readSideRecords, saveSideRecords } from "./io/side-rec
 export { rightsOfProcess } from "./io/antigravity-rights.js";
 export { herdrPs, findLog, fileSize, fileWrittenAt, readRange, readFromByte, readFirstLine, pidSessions } from "./io/logs.js";
 export { sessionIdLookup, sessionIdSure } from "./io/session-id.js";
-export { isFolder, makeFolder, gitInfo, addWorktree } from "./io/git.js";
+export { isFolder, makeFolder, gitInfo, addWorktree, worktreeIsWhole } from "./io/git.js";
 export { readToken, writeToken } from "./io/keychain.js";
 export { fetchTrackers, lookupTask, repoRemotes, openUrl } from "./io/trackers.js";
 export { fetchEpics, fetchEpicList } from "./io/epics.js";
@@ -24,5 +24,6 @@ export { repoRoot, readLog, readRefs, readAuthors, readPaths, commitDetail, file
 export { asksDir, answersDir, ASK_NAME, ANSWER_KEEP_MS, makeAskFolders, askNames, readAsk, removeAsk, writeAnswer, removeOldAnswers, askingTerminal } from "./io/agent-asks.js";
 export { pictureFromSite, pictureFromFile, dropPicture, pickPicture, withWholePictures } from "./io/world-pictures.js";
 export { readOwnerAsks, writeOwnerAsks } from "./io/owner-asks.js";
+export { readStartQueue, writeStartQueue } from "./io/start-queue.js";
 export { writeReportCard } from "./io/report-cards.js";
 export { installedBrowsers } from "./io/browsers.js";

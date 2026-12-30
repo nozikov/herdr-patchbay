@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -21,7 +22,7 @@ const settled = async () => { for (let i = 0; i < 200; i++) await new Promise((r
 const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => new Promise((resolve) => setImmediate(resolve)) };
 const report = (text) => v.agentAnswer({ kind: "report", terminal: "t12", cwd: "/w/backend", args: { text } }, cx);
 const sent = () => H.hcs.filter((args) => args[0] === "send").map((args) => args[4]);
-const start = () => v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+const start = () => { v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue(); };
 async function tick() { v.reportsTick(cx); await settled(); }
 let v, log, box, onSend, logOpens, logDenied;
 

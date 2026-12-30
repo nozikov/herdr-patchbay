@@ -3,6 +3,8 @@ import { goesToSession, isAbout } from "../lib/owner-asks.js";
 import { terminals, agents, run } from "./now.js";
 import { toReplace } from "./coordinator.js";
 import { chosenCoordinatorAgent } from "../lib/agent-pick.js";
+import { postQueueAct } from "./start-queue.js";
+import { queueMenu, queuedRow } from "../lib/queue-view.js";
 import { showRuns } from "./open-tab.js";
 import { underRoots } from "../lib/tree.js";
 import { shellClose } from "../lib/live.js";
@@ -17,7 +19,7 @@ import { isDark } from "../lib/tokens.js";
 import { subagentLog } from "../lib/claude-tasks.js";
 import { killTarget, goTarget, taskText } from "../lib/children.js";
 import { placedTerminals } from "./placed.js";
-import { tok, NEW_WIDTH, NEW_REQ, OWNER_ASKS, SETTINGS_REQ, TERMINAL_KILL, newerAt } from "./shared.js";
+import { tok, NEW_WIDTH, NEW_REQ, OWNER_ASKS, START_QUEUE, SETTINGS_REQ, TERMINAL_KILL, newerAt } from "./shared.js";
 import { PARK_ASK_WIDTH } from "../ui/park-ask.js";
 import { SESSION_SETTINGS_WIDTH } from "../ui/session-settings.js";
 import { applySettings } from "../lib/session-settings.js";
@@ -50,8 +52,11 @@ function worldGroups(view, worldId) {
   return [[...first, restartItem(coordinator, chosenCoordinatorAgent(view.config))], ...rest];
 }
 
+const queuedNow = (id) => queuedRow(shared(START_QUEUE), id);
+
 function menuGroups(view, s, kind, rows, copyId) {
   if (kind === "world") return worldGroups(view, s.id);
+  if (kind === "queued") return queueMenu(queuedNow(s.id));
   return GROUPS_OF_KIND.get(kind) ?? sessionGroups(view, s, rows, copyId);
 }
 
@@ -119,7 +124,9 @@ const MENU_ACTS = new Map([
   ["settingsWorld", settingsAct],
   ["settingsProject", settingsAct],
   ["move", moveAct],
-  ["priority", (view, a, cx) => { view.store = setPriority(view.store, a.id, a.level); commit(view, cx); }],
+  ["startNow", (_view, a) => postQueueAct("now", a.id)],
+  ["unqueue", (_view, a) => postQueueAct("remove", a.id)],
+  ["priority", (view, a, cx) => { if (a.kind === "queued") { postQueueAct("priority", a.id, { level: a.level }); return; } view.store = setPriority(view.store, a.id, a.level); commit(view, cx); }],
 ]);
 
 function projectOf(config, id) {
@@ -155,7 +162,7 @@ export const sessionMenuMethods = {
     const items = menuItems(menuGroups(this, s, kind, rows, copyId));
     if (!items.length) return null;
     openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: menuHeight(items, tok(false, this.config.density).size.row), at: "pointer",
-      props: { role: "menu", view: "menu", kind, id: s.id, ...(kind === "child" ? { sessionId: s.sessionId } : {}), ...(copyId ? { copyId } : {}), rows, items, ...(items.includes("priority") ? { level: levelOf(this.store?.records?.[s.id]?.priority) } : {}),
+      props: { role: "menu", view: "menu", kind, id: s.id, ...(kind === "child" ? { sessionId: s.sessionId } : {}), ...(copyId ? { copyId } : {}), rows, items, ...(items.includes("priority") ? { level: levelOf(kind === "queued" ? queuedNow(s.id)?.priority : this.store?.records?.[s.id]?.priority) } : {}),
         lang: this.config.language, dark: isDark(this.config.theme, settings()?.dark), density: this.config.density } });
     return null;
   },

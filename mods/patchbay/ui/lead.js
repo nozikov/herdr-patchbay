@@ -3,7 +3,8 @@ import { h_flex, v_flex } from "gpui-base";
 import { tile, glyphOf } from "./signal.js";
 import { listBlock } from "./kit.js";
 import { button } from "./controls.js";
-import { statusRow, lineFrom, quiet } from "./sidebar-status.js";
+import { statusRow } from "./sidebar-status.js";
+import { lineFrom, quiet } from "./status-parts.js";
 import { railTile } from "./rail.js";
 import { railSession } from "../lib/rail.js";
 

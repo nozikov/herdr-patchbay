@@ -55,7 +55,6 @@ export function alreadyAwake(card, hasText) {
 }
 
 export const noFolderError = (card) => `${named(card.name)} was not woken: its folder ${card.dir ?? ""} is gone, and it is never opened anywhere else.`;
-export const noRoomError = (busy) => `${busy} Nothing was woken.`;
 
 export const wokenAnswer = (card, hasText) => ({ ok: true, text: `Woke ${named(card.name)} (${card.address})${hasText ? "; the message is delivered" : ""}.` });
 

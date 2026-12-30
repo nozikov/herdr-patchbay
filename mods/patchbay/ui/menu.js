@@ -8,7 +8,7 @@ import { icon } from "./icons.js";
 import { worldMark } from "./kit.js";
 
 const ROW_ICON = { pin: "pin", unpin: "pin", park: "lock", unpark: "lock", sleep: "moon", wake: "moon", markUnread: "ring", markRead: "check", rename: "pencil", copyId: "copy", sessionSettings: "gear", move: "folder", new: "plus", newProject: "plus", coordinator: "coordinator", cleanSlate: "refresh", restartCoordinator: "refresh", settingsWorld: "gear", settingsProject: "gear",
-  closeChild: "x", closeShell: "x", showChild: "external", finish: "trash", worktrees: "branch" };
+  closeChild: "x", closeShell: "x", showChild: "external", finish: "trash", startNow: "play", unqueue: "x", worktrees: "branch" };
 
 function item(id, on, tk, over) {
   const c = tk.color;

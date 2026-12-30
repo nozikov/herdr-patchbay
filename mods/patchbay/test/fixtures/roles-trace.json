@@ -152,6 +152,7 @@
       "patchbay.sessions.board"
      ],
      [
+      "spawn",
       "spawn"
      ]
     ],
@@ -259,6 +260,14 @@
     "openingAt",
     "pids",
     "published",
+    "queue",
+    "queueActsAt",
+    "queueRuns",
+    "queueSeen",
+    "queueShownOnce",
+    "queueShownRows",
+    "queueStart",
+    "queueToken",
     "reportsKept",
     "reportsSending",
     "reportsWaiting",
@@ -276,7 +285,6 @@
     "sideActsAt",
     "sideDoc",
     "sideEdits",
-    "startsInFlight",
     "store",
     "storeReadAt",
     "tasks",

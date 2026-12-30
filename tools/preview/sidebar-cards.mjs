@@ -6,5 +6,10 @@ export const FIRST_SCENE_CARDS = {
   StatusLeadMore: ["status-lead_no-picture", "status-lead_none", "status-lead_starting", "status-lead_looking"],
   StatusLeadStill: ["status-lead_blocked", "status-lead_alone"],
   StatusLeadPlaces: ["status-lead_by-project", "status-lead_rail"],
+  SessionPriority: ["session-priority_status", "session-priority_worlds"],
+  SessionPriorityMenus: ["session-priority_menu", "session-priority_levels", "session-priority_new", "session-priority_newOpen"],
+  SessionQueue: ["session-priority_queue", "session-priority_many"],
+  SessionQueueMore: ["session-priority_allWorlds", "session-priority_failed", "session-priority_by-project"],
+  SessionQueuePointer: ["session-priority_pointer", "session-priority_queueMenu", "session-priority_card"],
   OwnSessions: ["own-sessions_status", "own-sessions_open", "own-sessions_worlds", "own-sessions_hover", "own-sessions_lit"],
 };

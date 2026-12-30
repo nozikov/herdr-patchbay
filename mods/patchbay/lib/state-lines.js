@@ -1,5 +1,6 @@
 import { finishedUnread } from "./unread.js";
 import { sessionWorktree } from "./jump.js";
+import { USUAL } from "./priority.js";
 
 const MIN = 60000;
 const HOUR = 60 * MIN;
@@ -56,6 +57,7 @@ const LED_BY_OWNER = "the owner leads this session: no report will come from it;
 function taskLine(card, project, cards) {
   const parts = [];
   if (card.task) parts.push(`task ${card.task}`);
+  if (card.priority && card.priority !== USUAL) parts.push(`importance ${card.priority}`);
   if (card.branch) parts.push(`branch ${card.branch}`);
   const worktree = sessionWorktree(project, card);
   if (worktree) parts.push(`worktree ${worktree}`);

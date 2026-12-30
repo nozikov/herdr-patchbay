@@ -8,7 +8,7 @@ const nameWords = (card) => `"${oneLine(card.name, 80) ?? ""}"`;
 export const refOf = (card) => card.address ?? nameWords(card);
 
 const REPO_BEFORE_NUMBER = /^.*#/;
-const bareKey = (key) => String(key ?? "").trim().replace(REPO_BEFORE_NUMBER, "").toLowerCase();
+export const bareKey = (key) => String(key ?? "").trim().replace(REPO_BEFORE_NUMBER, "").toLowerCase();
 const comesBack = (card) => !card.closed || card.sleeping === true || Boolean(card.stopped);
 
 export function blockedOnTask(cards, { worldId, projectId, key }) {
