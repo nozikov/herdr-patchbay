@@ -1,4 +1,5 @@
 import { daysWithOwn } from "./status-days.js";
+import { priorityOf } from "./priority.js";
 import { remembered } from "./memo.js";
 import { markOf } from "./world-mark.js";
 import { asksRest } from "./owner-asks-count.js";
@@ -91,7 +92,7 @@ const asksField = (s) => (s.asks ? { asks: s.asks.n } : {});
 
 function baseRow(s, place) {
   return { ...(s.program ? { program: s.program } : {}), sessionId: s.id, tab: s.tab ?? null, state: s.state, name: s.name, ...place(s), projectId: s.projectId ?? null,
-    worldId: s.worldId ?? null, ...(s.coordinates != null ? { coordinates: s.coordinates } : {}), shown: s.shown === true, since: asksRest(s) ? s.asks.at : s.lastAt, dismissable: s.state === "done", ...asksField(s), ...(s.parked ? { parked: s.parked } : {}), ...(s.asleep ? { asleep: s.asleep } : {}), ...(s.star ? { star: true } : {}) };
+    worldId: s.worldId ?? null, ...(s.coordinates != null ? { coordinates: s.coordinates } : {}), shown: s.shown === true, since: asksRest(s) ? s.asks.at : s.lastAt, dismissable: s.state === "done", ...asksField(s), ...(s.parked ? { parked: s.parked } : {}), ...(s.asleep ? { asleep: s.asleep } : {}), ...(s.star ? { star: true } : {}), ...priorityOf(s) };
 }
 
 

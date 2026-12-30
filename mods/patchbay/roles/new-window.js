@@ -5,6 +5,7 @@ import { t } from "../lib/i18n.js";
 import { planSession, defaultWhere, agentCwds, repoOf, canWorktree } from "../lib/new-session.js";
 import { cleanPrefill, lookupKey, branchFor, collapse } from "../lib/tasks-start.js";
 import { loadConfig, gitInfo, lookupTask, codexDefaults, knownClaudeModels } from "../io.js";
+import { USUAL } from "../lib/priority.js";
 import { freshPick } from "../lib/launch.js";
 import { CMD_TICK } from "./shared.js";
 import { CREATE_INPUTS } from "./new-project.js";
@@ -15,7 +16,7 @@ const LOOKUP_PAUSE_MS = 400;
 const CODEX = "codex";
 
 const ON_CHANGE = new Map([
-  ["task", (view, s) => { view.ns.lookup = lookupKey(s.value()) ? { text: s.value(), at: Date.now() } : null; }],
+  ["task", (view, s) => { forgetOtherTask(view.ns, s.value()); view.ns.lookup = lookupKey(s.value()) ? { text: s.value(), at: Date.now() } : null; }],
   ["pname", (view) => view.followName()],
   ["folder", (view) => view.folderChanged()],
 ]);
@@ -73,6 +74,17 @@ export function loadNewConfig(view, raw) {
   };
 }
 
+const chosenLevel = ({ prefill, level: { level } }) => (prefill?.resume || level === USUAL ? {} : { priority: level });
+
+function forgetOtherTask(ns, text) {
+  const { task } = ns.level;
+  if (task && text.trim().toUpperCase() !== task.toUpperCase()) ns.level = { level: USUAL, task: null };
+}
+
+function levelFromTask(ns, level, task) {
+  if (level && !ns.level.picked) ns.level = { level, task };
+}
+
 export const newWindowMethods = {
   initNew(cx) {
     const p = props() ?? {};
@@ -81,7 +93,7 @@ export const newWindowMethods = {
     this.ns = {
       lang, dark: p.dark !== false, density: p.density, config: null, programs: null, git: new Map(), projectId: p.projectId ?? null,
       where: "project", agent: null, advanced: Boolean(raw), list: null, busy: false, gitError: null, focus: raw ? null : "name",
-      inputs: {}, prefill: null, launch: freshPick(), codex: null, claude: null, lookup: null, lookupSeq: 0, create: null, createError: null, listScroll: VirtualListScrollHandle.new(),
+      inputs: {}, prefill: null, launch: freshPick(), codex: null, claude: null, lookup: null, lookupSeq: 0, create: null, createError: null, listScroll: VirtualListScrollHandle.new(), level: { level: USUAL, task: null },
     };
     this.createAsked = p.create && typeof p.create === "object" ? p.create : null;
     this.ns.inputs = newInputs(this, lang);
@@ -98,6 +110,7 @@ export const newWindowMethods = {
     ns.focus = pf.projectId ? "name" : "project";
     ns.inputs.name.set_value(pf.name);
     ns.inputs.task.set_value(pf.task);
+    levelFromTask(ns, pf.priority, pf.task);
     ns.inputs.branch.set_value(pf.branch ?? "");
     ns.inputs.first.set_value(collapse(pf.message));
     ns.lookup = null;
@@ -130,6 +143,7 @@ export const newWindowMethods = {
       try { hit = await lookupTask(look, { config: ns.config, projectId, sleep: (ms) => cx.sleep(ms) }); } catch {}
       if (!hit || seq !== ns.lookupSeq || ns.inputs.task.value() !== text || ns.projectId !== projectId) return;
       const title = hit.title.slice(0, 200);
+      levelFromTask(ns, hit.priority, look.key);
       if (!ns.inputs.name.value().trim()) ns.inputs.name.set_value(title);
       if (!ns.inputs.branch.value().trim()) ns.inputs.branch.set_value(branchFor(look.kind === "jira" ? look.key : `#${look.n}`, title));
       cx.notify();
@@ -164,7 +178,7 @@ export const newWindowMethods = {
     return { name: v("name"), projectId: this.ns.projectId, where: this.ns.where, task: v("task"), branch: v("branch"),
       from: v("from"), agent: this.ns.agent, firstMessage: first, repo: pf?.repo ?? null,
       existing: Boolean(pf?.existing && (pf.review || v("branch").trim() === pf.branch)), review: pf?.review ?? null, idea: pf?.idea ?? null,
-      resume: pf?.resume ?? null, launch: this.ns.launch };
+      resume: pf?.resume ?? null, launch: this.ns.launch, ...chosenLevel(this.ns) };
   },
 
   nsPlan() {

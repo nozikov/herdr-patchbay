@@ -26,7 +26,7 @@ test("parseJira maps fields and builds the browse url", () => {
   assert.equal(b.parent, null); assert.equal(b.type, "Epic");
   assert.deepEqual(T.parseJira({}, "x"), []);
   const req = T.jiraRequest({ url: "https://jira.x.com/" });
-  assert.equal(req.url, "https://jira.x.com/rest/api/2/search?jql=assignee%3DcurrentUser()%20AND%20resolution%3DUnresolved&fields=summary,status,issuetype,parent,updated,created&maxResults=100");
+  assert.equal(req.url, "https://jira.x.com/rest/api/2/search?jql=assignee%3DcurrentUser()%20AND%20resolution%3DUnresolved&fields=summary,status,issuetype,parent,updated,created,priority&maxResults=100");
   assert.equal(req.headers("tok").Authorization, "Bearer tok");
 });
 

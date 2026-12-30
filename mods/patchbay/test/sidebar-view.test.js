@@ -289,7 +289,7 @@ test("main: the session menu has Rename from Worlds and from Status; Move to pro
   const { menuHeight } = await import("../lib/menu.js");
   const row = tokens(false).size.row;
   const cfg = parseConfig(JSON.stringify({ worlds: [{ id: "sh", name: "Ashdown", projects: [{ id: "shop", name: "patrons", folder: "/x" }] }] }), "/h");
-  for (const [tab, items, n] of [["worlds", ["pin", "markUnread", "park", "-", "sessionSettings", "rename", "move", "copyId", "-", "finish"], 8], ["status", ["pin", "markUnread", "park", "-", "sessionSettings", "rename", "move", "copyId", "-", "finish"], 8]]) {
+  for (const [tab, items, n] of [["worlds", ["pin", "markUnread", "priority", "park", "-", "sessionSettings", "rename", "move", "copyId", "-", "finish"], 9], ["status", ["pin", "markUnread", "priority", "park", "-", "sessionSettings", "rename", "move", "copyId", "-", "finish"], 9]]) {
     const v = copy(tab);
     v.config = cfg;
     const before = H.opened.length;
@@ -303,10 +303,10 @@ test("main: the session menu has Rename from Worlds and from Status; Move to pro
   v.config = parseConfig(JSON.stringify({ worlds: [] }), "/h");
   const before = H.opened.length;
   v.menu({ id: "s1", projectId: null });
-  assert.deepEqual(H.opened.at(-1).props.items, ["pin", "markUnread", "park", "-", "sessionSettings", "rename", "copyId", "-", "finish"], "nothing to move to: no Move row");
+  assert.deepEqual(H.opened.at(-1).props.items, ["pin", "markUnread", "priority", "park", "-", "sessionSettings", "rename", "copyId", "-", "finish"], "nothing to move to: no Move row");
   v.store.records.s1 = { pinnedAt: 5 };
   v.menu({ id: "s1", projectId: null });
-  assert.deepEqual(H.opened.at(-1).props.items, ["unpin", "markUnread", "park", "-", "sessionSettings", "rename", "copyId", "-", "finish"], "a pinned one: Unpin");
+  assert.deepEqual(H.opened.at(-1).props.items, ["unpin", "markUnread", "priority", "park", "-", "sessionSettings", "rename", "copyId", "-", "finish"], "a pinned one: Unpin");
   delete v.store.records.s1;
   v.menu({ id: "s1", projectId: null });
   assert.equal(H.opened.length, before + 3);

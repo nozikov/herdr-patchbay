@@ -60,7 +60,7 @@ test("lookupTask: a Jira key asks the issue with the stored token", async () => 
   globalThis.fetch = async (url, init) => { fetched.push([url, init]); return ok({ fields: { summary: "Fix the thing" } }); };
   assert.deepEqual(await jira(), { title: "Fix the thing", url: `${BASE}/browse/AB-7` });
   assert.equal(fetched.length, 1);
-  assert.equal(fetched[0][0], `${BASE}/rest/api/2/issue/AB-7?fields=summary`);
+  assert.equal(fetched[0][0], `${BASE}/rest/api/2/issue/AB-7?fields=summary,priority`);
   assert.equal(fetched[0][1].method, "GET");
   assert.equal(fetched[0][1].headers.Authorization, "Bearer tok-1");
   assert.deepEqual(calls("security").map(([, a]) => a), [["find-generic-password", "-s", "patchbay", "-a", "jira", "-w"]]);

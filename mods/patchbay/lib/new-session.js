@@ -6,6 +6,7 @@ import { nameFlags } from "./models.js";
 import { launchFlags, talkFlags } from "./launch.js";
 import { goodRef } from "./config.js";
 import { HISTORY_AGENTS, resumeOf } from "./history-agents.js";
+import { isLevel } from "./priority.js";
 import { markOf } from "./world-mark.js";
 
 const WORKTREES_UNDER_HOME = ".herdr/worktrees";
@@ -113,6 +114,7 @@ function recordOf(input, name, branch, project, worktree) {
   const idea = trim(input.idea);
   if (idea) record.idea = idea;
   if (input.talk === true) record.talk = true;
+  if (isLevel(input.priority)) record.priority = input.priority;
   return record;
 }
 

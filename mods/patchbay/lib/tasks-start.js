@@ -2,6 +2,7 @@ import { t } from "./i18n.js";
 import { MESSAGES, fillMessage } from "./trackers.js";
 import { stripKey, taskKeyOf } from "./board-base.js";
 import { defaultWhere, goodRef, slug, projectFolders } from "./new-session.js";
+import { isLevel, priorityOf } from "./priority.js";
 import { resumeOf } from "./history-agents.js";
 
 export const LIMITS = { name: 200, message: 4000, branch: 200, task: 64, review: 200, title: 500 };
@@ -88,7 +89,7 @@ function startFields(f, card, { config, tplOf }) {
   const branch = mrBranch ?? branchFor(task, f.name);
   const vars = { key: f.taskKey ?? f.key, title: f.title, url: f.url, branch };
   const where = defaultWhere(config, f.projectId);
-  return { name: f.name.slice(0, LIMITS.name), where, task, branch, existing: Boolean(mrBranch), message: fillMessage(tplOf("start"), vars) };
+  return { name: f.name.slice(0, LIMITS.name), where, task, branch, existing: Boolean(mrBranch), message: fillMessage(tplOf("start"), vars), ...(isLevel(card.priority) ? { priority: card.priority } : {}) };
 }
 
 const PREFILLS = new Map([["start", startFields], ["review", reviewFields], ["estimate", estimateFields]]);
@@ -111,6 +112,7 @@ export function cleanPrefill(p, config) {
     dropIdea: shortId(p.dropIdea, 64),
     ...(shortId(p.agent, 64) ? { agent: p.agent } : {}),
     ...(resume ? { resume } : {}),
+    ...(isLevel(p.priority) ? { priority: p.priority } : {}),
   };
 }
 
@@ -136,7 +138,7 @@ export function findTask(snap, look, repo) {
   const found = (title, url) => (typeof title === "string" && title ? { title, url: typeof url === "string" ? url : "" } : null);
   if (look?.kind === "jira") {
     const i = issues.find((x) => String(x?.key ?? "").toUpperCase() === look.key);
-    if (i) return found(i.title, i.url);
+    if (i) return { ...found(i.title, i.url), ...priorityOf(i) };
     const m = mrs.find((x) => taskKeyOf(x) === look.key);
     return m ? found(stripKey(m.title, look.key), m.url) : null;
   }

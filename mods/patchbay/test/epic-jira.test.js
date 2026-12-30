@@ -34,9 +34,9 @@ test("url builders: base without a trailing slash, JQL encoded", () => {
   assert.equal(jiraMyselfUrl(CFG), "https://jira.example.com/rest/api/2/myself");
   const { epic, stories: st } = jiraEpicUrls(CFG, "AB-1", "customfield_10014");
   assert.equal(epic, "https://jira.example.com/rest/api/2/issue/AB-1?fields=summary,status");
-  assert.equal(st, `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("cf[10014]=AB-1")}&fields=summary,status,issuetype,assignee,updated,issuelinks&maxResults=100`);
+  assert.equal(st, `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("cf[10014]=AB-1")}&fields=summary,status,issuetype,assignee,updated,issuelinks,priority&maxResults=100`);
   for (const none of [null, "epic_link"]) {
-    assert.equal(jiraEpicUrls(CFG, "AB-1", none).stories, `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent('"Epic Link"=AB-1')}&fields=summary,status,issuetype,assignee,updated,issuelinks&maxResults=100`);
+    assert.equal(jiraEpicUrls(CFG, "AB-1", none).stories, `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent('"Epic Link"=AB-1')}&fields=summary,status,issuetype,assignee,updated,issuelinks,priority&maxResults=100`);
   }
   assert.equal(jiraSubtasksUrl(CFG, ["AB-2", "AB-3"]), `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("parent in (AB-2,AB-3)")}&fields=summary,status,issuetype,assignee,updated,issuelinks,parent&maxResults=200`);
   assert.equal(jiraSubtasksUrl(CFG, []), null);

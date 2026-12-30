@@ -97,7 +97,7 @@ function planWarn(view, plan) {
   return t(lang, `new.warn.${plan.warn}`, { current: (folder && view.ns.git.get(folder)?.current) || t(lang, "new.warn.unknown") });
 }
 
-const ADVANCED_LISTS = new Set(["agent", "perm", "model", "effort"]);
+const ADVANCED_LISTS = new Set(["level", "agent", "perm", "model", "effort"]);
 const launchContext = (ns) => ({ chat: ns.config?.chat, codex: ns.codex, claude: ns.claude });
 
 export function newHandlers(view, config) {
@@ -121,6 +121,7 @@ export function newHandlers(view, config) {
       view.loadGit(cx);
       cx.notify();
     },
+    pickLevel: (level, cx) => { ns.level = { level, task: null, picked: true }; ns.list = null; cx.notify(); },
     pickAgent: (key, cx) => { ns.agent = key; ns.agentPicked = true; ns.list = null; ns.launch = freshPick(config.access); cx.notify(); },
     pickPerm: (perm, cx) => { ns.launch = { ...ns.launch, perm }; ns.list = null; cx.notify(); },
     pickModel: (model, cx) => { ns.launch = fitPick(ns.agent, { ...ns.launch, model }, launchContext(ns)); ns.list = null; cx.notify(); },
@@ -140,6 +141,8 @@ function fromDefaultOf(view, config) {
   if (!config || ns.where !== "worktree") return null;
   return defaultFrom(config, ns.projectId, view.nsRepo() ? ns.git.get(view.nsRepo()) : null);
 }
+
+const shownLevel = (ns) => (ns.prefill?.resume ? null : ns.level);
 
 function errorBlock(ns) {
   if (ns.createError != null) return [t(ns.lang, "new.error.create"), ns.createError].filter(Boolean).join("\n");
@@ -216,7 +219,7 @@ export const newCreateMethods = {
     const { hint, warn, canCreate } = newHint(this, agent);
     return newSessionView({
       width: NEW_WIDTH, bodyMax: bodyMaxOf(globalThis.window?.viewport_size?.()?.height, settings()?.zoom, tk.size.row), listScroll: ns.listScroll, loading: !config, choices: filterChoices(choices, ns.inputs.find.value()), project: pr ? { id: pr.id, name: pr.name, world: w.world, ...markOf(w) } : null,
-      where: ns.where, advanced: ns.advanced, resume: Boolean(ns.prefill?.resume), list: ns.list, agents: choicesOfAgents, agent, inputs: ns.inputs, focus: ns.focus,
+      where: ns.where, advanced: ns.advanced, resume: Boolean(ns.prefill?.resume), priority: shownLevel(ns), list: ns.list, agents: choicesOfAgents, agent, inputs: ns.inputs, focus: ns.focus,
       noProject: choices.length ? t(lang, "new.project.pick") : t(lang, "new.project.none"),
       hint, warn, gitError: errorBlock(ns), canCreate,
       fromDefault: fromDefaultOf(this, config), launch: config && ns.programs ? launchView(ns.agent, ns.launch, launchContext(ns)) : null, noGit: !canWorktree(this.nsGit()), create: ns.create ? createModel(this) : null,

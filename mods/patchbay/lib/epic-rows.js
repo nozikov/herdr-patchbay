@@ -1,4 +1,5 @@
 import { boardContext, placeOf } from "./board-cards.js";
+import { priorityOf } from "./priority.js";
 import { lookup, inList, prefixOf, taskKeyOf } from "./board-base.js";
 import { TRACKER_DEFAULTS } from "./tasks.js";
 import { tabName } from "./epic-ref.js";
@@ -117,7 +118,7 @@ function cardOf(C, item, found) {
   const worldId = C.gh ? loc?.worldId ?? null : C.B.prefixWorld.get(prefixOf(item.key)) ?? null;
   return C.B.base({
     id: `issue:${item.key}`, kind: "issue", ...placeOf(C.B, { ...loc, worldId }),
-    key: C.gh ? C.B.shortOf(item.key) : item.key, title: item.title, url: item.url, taskKey: item.key,
+    key: C.gh ? C.B.shortOf(item.key) : item.key, title: item.title, url: item.url, taskKey: item.key, ...priorityOf(item),
     meta: C.gh ? { repo: item.repo } : { status: item.status }, state: found.state, session: found.session, program: found.program,
   });
 }

@@ -1,7 +1,8 @@
 import { props, setShared, openOverlay, closeOverlay } from "herdr";
-import { MENU, stepItem, menuHeight, rowsHeight, menuOrigin } from "../lib/menu.js";
-import { sessionMenuView, moveMenuView } from "../ui/menu.js";
+import { LISTS, MENU, isChoice, levelRows, stepItem, menuHeight, rowsHeight, menuOrigin } from "../lib/menu.js";
+import { levelMenuView, sessionMenuView, moveMenuView } from "../ui/menu.js";
 import { tok, MENU_ACT } from "./shared.js";
+import { levelOf } from "../lib/priority.js";
 import { knownId } from "../lib/session-id.js";
 
 const BEFORE_FIRST_ROW = -1;
@@ -15,8 +16,8 @@ function menuViewKey(view, e, cx) {
   if (e.key === "down") m.at = stepItem(m.items, m.at, 1);
   else if (e.key === "up") m.at = stepItem(m.items, Math.max(m.at, 0), -1);
   else if (e.key === "enter" && !name) return KEY_NOT_OURS;
-  else if (e.key === "enter" && name !== "move") view.menuChoose(name, {}, cx);
-  else if ((e.key === "enter" || e.key === "right") && name === "move") { m.press = null; view.openMove(); }
+  else if (e.key === "enter" && !LISTS.has(name)) view.menuChoose(name, {}, cx);
+  else if ((e.key === "enter" || e.key === "right") && LISTS.has(name)) { m.press = null; view.openList(name); }
   else return KEY_NOT_OURS;
   return KEY_HANDLED;
 }
@@ -35,12 +36,13 @@ function moveViewKey(view, e, cx) {
 export const menuCopyMethods = {
   initMenu(cx) {
     const p = props() ?? {};
-    const rows = Array.isArray(p.rows) ? p.rows : [];
+    const level = levelOf(p.level), given = Array.isArray(p.rows) ? p.rows : [];
+    const rows = p.view === "priority" ? levelRows(level) : given;
     const items = Array.isArray(p.items) ? p.items : [];
-    this.mn = { view: p.view === "move" ? "move" : "menu", kind: p.kind ?? "session", id: p.id ?? null, rows, items, lang: p.lang ?? "en",
+    this.mn = { view: LISTS.has(p.view) ? p.view : "menu", level, given, kind: p.kind ?? "session", id: p.id ?? null, rows, items, lang: p.lang ?? "en",
       sessionId: typeof p.sessionId === "string" ? p.sessionId : null, copyId: knownId(p.copyId),
       dark: p.dark !== false, density: p.density, handle: cx.focus_handle(),
-      at: p.view === "move" ? this.moveAt(rows, rows.findIndex((r) => r.checked), 0) : items.indexOf(p.lit), press: null,
+      at: LISTS.has(p.view) ? this.moveAt(rows, rows.findIndex((r) => r.checked), 0) : items.indexOf(p.lit), press: null,
       origin: p.origin ?? "pointer" };
     this.mn.handle.focus();
     cx.timer.after(0, () => this.mn.handle.focus());
@@ -51,7 +53,7 @@ export const menuCopyMethods = {
     if (!n) return -1;
     for (let k = 0; k < n; k++) {
       const j = ((Math.max(i, 0) + k * (step || 1)) % n + n) % n;
-      if (rows[j].kind === "project") return j;
+      if (isChoice(rows[j])) return j;
     }
     return -1;
   },
@@ -67,15 +69,15 @@ export const menuCopyMethods = {
     closeOverlay(props().overlay);
   },
 
-  openMove() {
-    const m = this.mn;
+  openList(name) {
+    const m = this.mn, rows = name === "priority" ? levelRows(m.level) : m.rows;
     const own = props().overlay;
     const e = m.press;
     const rowH = tok(false, m.density).size.row;
     const row = e?.position ? { x: e.position.x - (e.local_position?.x ?? 0), y: e.position.y - (e.local_position?.y ?? 0) } : null;
-    const origin = menuOrigin(row, m.items, "move", rowH);
-    openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: rowsHeight(m.rows, rowH), at: origin,
-      props: { role: "menu", view: "move", kind: m.kind, id: m.id, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.rows, items: m.items, origin, lang: m.lang, dark: m.dark, density: m.density } });
+    const origin = menuOrigin(row, m.items, name, rowH);
+    openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: rowsHeight(rows, rowH), at: origin,
+      props: { role: "menu", view: name, kind: m.kind, id: m.id, level: m.level, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.rows, items: m.items, origin, lang: m.lang, dark: m.dark, density: m.density } });
     closeOverlay(own);
   },
 
@@ -83,14 +85,14 @@ export const menuCopyMethods = {
     const m = this.mn;
     const own = props().overlay;
     openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: menuHeight(m.items, tok(false, m.density).size.row), at: m.origin,
-      props: { role: "menu", view: "menu", kind: m.kind, id: m.id, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.rows, items: m.items, lit: "move", lang: m.lang, dark: m.dark, density: m.density } });
+      props: { role: "menu", view: "menu", kind: m.kind, id: m.id, level: m.level, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.given, items: m.items, lit: m.view, lang: m.lang, dark: m.dark, density: m.density } });
     closeOverlay(own);
   },
 
   pickMove(r) {
-    if (!r || r.kind !== "project") return;
+    if (!isChoice(r)) return;
     if (r.checked) { closeOverlay(props().overlay); return; }
-    this.menuChoose("move", { projectId: r.id });
+    this.menuChoose(this.mn.view, r.kind === "level" ? { level: r.id } : { projectId: r.id });
   },
 
   menuKeys(e, cx) {
@@ -109,12 +111,12 @@ export const menuCopyMethods = {
     const ui = { handle: m.handle, at: m.at };
     const onKeys = (e, cx) => this.menuKeys(e, cx);
     const pointerLights = (i, cx) => { if (m.at !== i) { m.at = i; cx.notify(); } };
-    if (m.view === "move") return moveMenuView(m.rows, ui, tk, m.lang, { over: pointerLights, back: () => this.backToMenu(), pick: (r) => this.pickMove(r), keys: onKeys });
-    return sessionMenuView({ handle: m.handle, items: m.items, at: m.items[m.at] }, tk, m.lang, {
+    if (LISTS.has(m.view)) return (m.view === "move" ? moveMenuView : levelMenuView)(m.rows, ui, tk, m.lang, { over: pointerLights, back: () => this.backToMenu(), pick: (r) => this.pickMove(r), keys: onKeys });
+    return sessionMenuView({ handle: m.handle, items: m.items, at: m.items[m.at], level: m.level }, tk, m.lang, {
       over: (name, cx) => pointerLights(m.items.indexOf(name), cx),
       pick: (name, cx) => this.menuChoose(name, {}, cx),
       press: (e) => { m.press = e; },
-      move: () => this.openMove(),
+      list: (name) => this.openList(name),
       keys: onKeys,
     });
   },

@@ -1,3 +1,4 @@
+import { trackerPriority } from "../lib/priority.js";
 import { exec } from "herdr";
 import * as T from "../lib/trackers.js";
 import * as GL from "../lib/trackers-gitlab.js";
@@ -164,9 +165,9 @@ async function jiraLookup(look, config, sleep) {
   if (!token) return null;
   const req = T.jiraRequest(cfg);
   const base = String(cfg.url).replace(/\/+$/, "");
-  const json = await cutAfter(getJson(`${base}/rest/api/2/issue/${look.key}?fields=summary`, req.headers(token), token), TASK_LOOKUP_CUT_MS, sleep);
+  const json = await cutAfter(getJson(`${base}/rest/api/2/issue/${look.key}?fields=summary,priority`, req.headers(token), token), TASK_LOOKUP_CUT_MS, sleep);
   const title = typeof json?.fields?.summary === "string" ? json.fields.summary : "";
-  return title ? { title, url: `${base}/browse/${look.key}` } : null;
+  return title ? { title, url: `${base}/browse/${look.key}`, ...trackerPriority(json.fields.priority) } : null;
 }
 
 async function githubLookup(look, repo, sleep) {

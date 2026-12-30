@@ -2,6 +2,7 @@ import { div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { tile, glyphOf } from "./signal.js";
 import { unreadDot } from "./unread.js";
+import { priorityMarks } from "./priority.js";
 import { icon } from "./icons.js";
 import { groupHead, listBlock, worldMark, smallPic } from "./kit.js";
 import {
@@ -97,7 +98,7 @@ function rightPart(v, r, ed) {
   const crossed = r.dismissable && (v.ui.hovered === r.sessionId || pointed);
   if (pointed && !ed) return [...(crossed ? [statusCross(v, r)] : []), more(v, `st-${r.sessionId}`, { id: r.sessionId, projectId: r.projectId })];
   if (crossed) return [statusCross(v, r)];
-  return [r.parked && parkedMark(v, r.parked, `st-${r.sessionId}`, quiet(v)), r.asleep && asleepMark(v, r.asleep, `st-${r.sessionId}`, quiet(v)), ageText(v, r), finishedUnread(r) && unreadDot(v.tk)].filter(Boolean);
+  return [...priorityMarks(r.priority, v.tk), r.parked && parkedMark(v, r.parked, `st-${r.sessionId}`, quiet(v)), r.asleep && asleepMark(v, r.asleep, `st-${r.sessionId}`, quiet(v)), ageText(v, r), finishedUnread(r) && unreadDot(v.tk)].filter(Boolean);
 }
 
 const asksPart = (v, r, ed) => (r.asks && !ed ? [asksPress(v, r.coordinates, r.asks, `st-${r.sessionId}`)] : []);
