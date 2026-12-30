@@ -133,3 +133,17 @@ test("an old stack window closing after its replacement opened leaves the replac
   assert.notEqual(state.shared[LIVE].stack, null);
 });
 
+
+test("one question of a session is told once, however many turns end while it is open, also after its card was closed", () => {
+  host({ agents: [{ ...AGENTS[0], status: "done" }] });
+  const ended = () => copy({ ...TOAST, title: "Claude finished", overlay: "o1" });
+  const asks = (key) => { state.shared["patchbay.tabs"] = { tabs: { tab1: { name: "Topic", asked: { key, text: "CSV?" } } } }; };
+  const list = () => state.shared[LIVE].list.map((n) => [n.kind, n.count]);
+  asks("fw/q1/5"); ended(); ended();
+  assert.deepEqual(list(), [["waiting", 1]]);
+  state.shared[LIVE] = { ...state.shared[LIVE], list: [] };
+  ended();
+  assert.deepEqual(list(), []);
+  asks("fw/q2/9"); ended();
+  assert.deepEqual(list(), [["waiting", 1]]);
+});

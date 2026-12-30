@@ -2,8 +2,8 @@ import { shared } from "herdr";
 import { readOwnerAsks, writeOwnerAsks } from "../io.js";
 import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
-import { TO_SESSION, asksAbout, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, dismissAsk, answerAsk, takeBack, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
-import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, notYours, ASKS_NOT_READ, ASK_LIMITS } from "../lib/owner-ask-request.js";
+import { TO_SESSION, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, dismissAsk, answerAsk, takeBack, isOf, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
+import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, answerGoesTo, takenOffText, notYours, ASKS_NOT_READ, ASK_LIMITS } from "../lib/owner-ask-request.js";
 import { SESSIONS_BOARD, OWNER_ASKS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
@@ -19,6 +19,7 @@ function asking(view, ask) {
 }
 
 const refOf = ({ id, name, address }) => ({ id, name, address: address ?? null });
+const askNow = (view, worldId, id) => openAsks(view.ownerAsks, worldId).find((ask) => ask.id === id);
 
 function questionAsker(view, ask) {
   const who = asking(view, ask);
@@ -28,34 +29,38 @@ function questionAsker(view, ask) {
 }
 
 function mayTouch(view, { worldId, own }, id) {
-  return !own || asksAbout(view.ownerAsks, worldId, own).some((ask) => ask.id === id);
+  return !own || openAsks(view.ownerAsks, worldId).some((ask) => ask.id === id && ask.own === true && isOf(ask.session, own));
 }
 
 function verdictGiver(view, ask) {
   const who = asking(view, ask);
-  if (who.error || who.coordinator) return who;
-  return who.card && mayTouch(view, { worldId: who.worldId, own: refOf(who.card) }, ask.args?.id) ? who : { error: ASK_COORDINATOR_ERROR };
+  return who.error || who.coordinator ? who : { error: ASK_COORDINATOR_ERROR };
 }
 
-const aimed = (session, card) => ({ session: session ?? null, ...(session && card?.coordinates == null ? { to: TO_SESSION } : {}) });
+function aimed({ session, card, own }, direct) {
+  if (own) return { session, to: TO_SESSION, own: true };
+  return { session: session ?? null, ...(direct && card?.coordinates == null ? { to: TO_SESSION } : {}) };
+}
 
-async function put(view, { worldId, card, session, own }, { ask }) {
-  const r = await view.editOwnerAsks((doc) => putAsk(doc, worldId, { ...ask, ...aimed(session, card) }, Date.now()));
+async function put(view, about, { ask, direct }) {
+  const { worldId, card, own } = about;
+  const r = await view.editOwnerAsks((doc) => putAsk(doc, worldId, { ...ask, ...aimed(about, direct) }, Date.now()));
   if (r.error) return refused(r.error);
   if (r.dismissedAt) return { ok: true, text: dismissedText(r.id) };
   const text = r.already ? alreadyText(r.id) : listedText(r.id, openAsks(view.ownerAsks, worldId).length);
   if (own) return { ok: true, text: `${text}${TALK_ASKED}` };
-  return { ok: true, text: `${text}${card?.state === "waiting" ? ASKS_ITSELF : ""}` };
+  return { ok: true, text: `${text}${answerGoesTo(askNow(view, worldId, r.id))}${card?.state === "waiting" ? ASKS_ITSELF : ""}` };
 }
 
-async function change(view, { worldId, card, session }, { id, change: fields }) {
-  const r = await view.editOwnerAsks((doc) => changeAsk(doc, worldId, id, { ...fields, ...(session ? aimed(session, card) : {}) }));
-  return r.error ? refused(r.error) : { ok: true, text: `${id} is changed.` };
+async function change(view, about, { id, change: fields, direct }) {
+  const { worldId, session } = about;
+  const r = await view.editOwnerAsks((doc) => changeAsk(doc, worldId, id, { ...fields, ...(session ? aimed(about, direct) : {}) }));
+  return r.error ? refused(r.error) : { ok: true, text: `${id} is changed.${answerGoesTo(askNow(view, worldId, id))}` };
 }
 
 async function done(view, { worldId }, { id }) {
   const r = await view.editOwnerAsks((doc) => withdrawAsk(doc, worldId, id));
-  return r.error ? refused(r.error) : { ok: true, text: `${id} is off the owner's list (${openAsks(view.ownerAsks, worldId).length} open).` };
+  return r.error ? refused(r.error) : { ok: true, text: takenOffText(id, openAsks(view.ownerAsks, worldId).length, r.lost) };
 }
 
 async function saveLatest(view) {

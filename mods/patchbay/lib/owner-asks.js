@@ -33,13 +33,13 @@ const shownDays = (at, now) => now - at <= DISMISSED_SHOWN_MS;
 export const answeredAsks = (doc, worldId, now) => (worldOf(doc, worldId).answered ?? []).filter((a) => shownDays(a.answeredAt, now));
 
 export const goesToSession = (ask) => ask?.to === TO_SESSION && Boolean(ask.session);
-export const isAbout = (ask, card) => Boolean(ask?.session && card) && (ask.session.id === card.id
-  || Boolean(ask.session.address && ask.session.address === card.address && ask.session.name === card.name));
+export const isOf = (session, card) => Boolean(session && card) && (session.id === card.id || (card.formerIds ?? []).includes(session.id));
+export const isAbout = (ask, card) => isOf(ask?.session, card);
 export const asksAbout = (doc, worldId, card) => openAsks(doc, worldId).filter((ask) => isAbout(ask, card));
 
 const plain = (text) => text.toLowerCase().replace(/[\s\p{P}]+/gu, " ").trim();
 const sameSession = (a, b) => (a && b ? a.id === b.id || Boolean(a.address && a.address === b.address) : !a && !b);
-const sameAsk = (a, b) => plain(a.text) === plain(b.text) && sameSession(a.session, b.session);
+const sameAsk = (a, b) => plain(a.text) === plain(b.text) && sameSession(a.session, b.session) && a.to === b.to;
 
 export function putAsk(doc, worldId, ask, at) {
   const world = worldOf(doc, worldId);
@@ -52,6 +52,8 @@ export function putAsk(doc, worldId, ask, at) {
   return { id, doc: withWorld(doc, worldId, { next: world.next + 1, open: [...world.open, { id, ...ask, at }] }) };
 }
 
+export const isOnItsWay = (ask) => Boolean(ask.answer) && !ask.answer.failed;
+const ANSWERED_ERROR = (id) => `The owner has answered ${id} already; the answer is on its way.`;
 const noAsk = (id) => ({ error: `No open question "${id}"; patchbay-state lists them.` });
 const replaced = (doc, worldId, id, make) => withWorld(doc, worldId, { open: openAsks(doc, worldId).map((a) => (a.id === id ? make(a) : a)) });
 const without = (doc, worldId, id) => openAsks(doc, worldId).filter((a) => a.id !== id);
@@ -59,12 +61,16 @@ const without = (doc, worldId, id) => openAsks(doc, worldId).filter((a) => a.id 
 export function changeAsk(doc, worldId, id, change) {
   const ask = askOf(doc, worldId, id);
   if (!ask) return noAsk(id);
-  if (ask.answer) return { error: `The owner has answered ${id} already; the answer is on its way.` };
-  return { id, doc: replaced(doc, worldId, id, (a) => ({ ...a, ...change })) };
+  if (ask.answer) return { error: ANSWERED_ERROR(id) };
+  const { to: _aim, ...unaimed } = ask;
+  return { id, doc: replaced(doc, worldId, id, () => ({ ...(change.session ? unaimed : ask), ...change })) };
 }
 
 export function withdrawAsk(doc, worldId, id) {
-  return askOf(doc, worldId, id) ? { id, doc: withWorld(doc, worldId, { open: without(doc, worldId, id) }) } : noAsk(id);
+  const ask = askOf(doc, worldId, id);
+  if (!ask) return noAsk(id);
+  if (isOnItsWay(ask)) return { error: ANSWERED_ERROR(id) };
+  return { id, lost: ask.answer?.text ?? null, doc: withWorld(doc, worldId, { open: without(doc, worldId, id) }) };
 }
 
 export function dismissAsk(doc, worldId, id, at) {
@@ -108,6 +114,18 @@ export function settledInChat(doc, ownerWroteAt) {
     : { ...doc, worlds: Object.fromEntries(worlds.map(([id, w, open]) => [id, open.length === w.open.length ? w : { ...w, open }])) };
 }
 
+const nowOf = (ask, card) => ({ ...ask, session: { ...ask.session, id: card.id, address: card.address ?? ask.session.address ?? null } });
+const hasMoved = (session, card) => Boolean(card) && (card.id !== session.id || Boolean(card.address && card.address !== session.address));
+
+export function followSessions(doc, cards) {
+  const cardOf = (ask) => (ask.session ? (cards ?? []).find((card) => isAbout(ask, card)) : null);
+  const moved = (w) => w.open.some((ask) => ask.session && hasMoved(ask.session, cardOf(ask)));
+  if (!Object.values(doc.worlds).some(moved)) return doc;
+  const followed = (ask) => (ask.session && hasMoved(ask.session, cardOf(ask)) ? nowOf(ask, cardOf(ask)) : ask);
+  return { ...doc, worlds: Object.fromEntries(Object.entries(doc.worlds).map(([id, w]) => [id, { ...w, open: w.open.map(followed) }])) };
+}
+
+export const namesSessions = (doc) => Object.values(doc.worlds).some((w) => w.open.some((ask) => ask.session));
 export const hasSessionAsks = (doc) => Object.values(doc.worlds).some((w) => w.open.some(goesToSession));
 
 export function withoutSessions(doc, { ids, at }) {

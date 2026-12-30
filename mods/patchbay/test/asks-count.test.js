@@ -96,3 +96,25 @@ test("the narrow panel shows the number on the coordinator's tile also when it r
   state.clicks["pb-rail-s-lead"]({}, cx);
   assert.deepEqual(log, [["asks", "fw"]]);
 });
+
+const TOPIC = { fw: [{ id: "q1", text: "CSV or JSON?", at: 5, to: "session", session: { id: "k1", name: "Export" } }] };
+const topic = (sessionState, over = {}) => S("k1", sessionState, 3, { worldId: "fw", projectId: "be", ...over });
+const answered = { fw: [{ ...TOPIC.fw[0], answer: { text: "CSV", at: 6 } }] };
+
+test("a topic whose question is open waits for the owner, once: not «finished», and not counted at the coordinator again", () => {
+  for (const st of ["done", "idle", "seen"]) {
+    const s = buildStatus(withAsks([lead(), topic(st)], TOPIC), CFG, { t: tr });
+    assert.deepEqual(group(s, "waiting").map((r) => [r.sessionId, r.line]), [["k1", "CSV or JSON?"]], st);
+    assert.deepEqual([s.count, group(s, "done").length], [1, 0]);
+  }
+  const project = buildSidebar(withAsks([lead(), topic("done")], TOPIC), CFG, null, [], { asks: TOPIC }).find((w) => w.id === "fw").projects.find((p) => p.counts.waiting);
+  assert.deepEqual([project.counts.waiting, project.counts.done], [1, 0]);
+});
+
+test("a topic at work or already answered is shown as it is; one the owner blocked or that is gone leaves its question to the coordinator", () => {
+  const states = (session, asks = TOPIC) => withAsks([lead(), session], asks).map((s) => [s.state, s.asks?.n]);
+  assert.deepEqual(states(topic("working")), [["idle", undefined], ["working", undefined]]);
+  assert.deepEqual(states(topic("done"), answered)[1], ["done", undefined]);
+  assert.deepEqual(states(topic("done", { parked: { at: 1 } })), [["idle", 1], ["done", undefined]]);
+  assert.deepEqual(withAsks([lead()], TOPIC).map((s) => s.asks?.n), [1]);
+});

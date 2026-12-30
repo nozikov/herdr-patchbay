@@ -28,5 +28,6 @@ export const ASKS_WORDS = Object.freeze({
   "talks.said": "Wrote in its chat, no question",
   "talks.wakes": "asleep, the answer wakes it",
   "talks.unblocks": "blocked by you, the answer unblocks it",
-  "talks.waking": "Waking the session, then sending: {text}",
+  "talks.waking": "Goes once the session is awake: {text}",
+  "talks.held": "Held: you blocked the session after answering",
 });

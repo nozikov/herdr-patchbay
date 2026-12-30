@@ -30,7 +30,7 @@ export const InputState = { new: () => {
 } };
 export const Scrollbar = { vertical: chainable }, VirtualListScrollHandle = { new: chainable }, TextView = { markdown: chainable }, v_virtual_list = chainable;
 export const focused = () => state.focused ?? null, hc = async (args) => (state.hc ? state.hc(args) : {}), exec = async (...a) => (state.exec ? state.exec(...a) : {}), shared = (k) => state.shared?.[k] ?? null, setShared = (k, v) => { (state.sets ??= []).push([k, v]); if (state.shared) state.shared[k] = v; };
-export const watchFolder = async (dir) => (state.watchFolder ? state.watchFolder(dir) : undefined), nextCommand = async () => {}, appHome = () => state.appHome ?? "/nowhere", layout = () => state.layout ?? null;
+export const watchFolder = async (dir) => (state.watchFolder ? state.watchFolder(dir) : undefined), nextCommand = async () => {}, appHome = () => state.appHome ?? "/nowhere", home = () => state.home ?? "/h", layout = () => state.layout ?? null;
 export const writeTextFile = async (...a) => (state.writeTextFile ? state.writeTextFile(...a) : null);
 export const settings = () => state.settings ?? {};
 export const pickFiles = async (o) => (state.pickFiles ? state.pickFiles(o) : null);

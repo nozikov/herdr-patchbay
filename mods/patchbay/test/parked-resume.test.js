@@ -3,7 +3,7 @@ import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
-import { relink } from "../lib/store.js";
+import { parseStore, relink, serializeStore } from "../lib/store.js";
 import { park, addNote, snapParked, liftParked, moveParked, isParkedRecord } from "../lib/parked-store.js";
 import { closedCards, boardCards } from "../lib/parked.js";
 import { t } from "../lib/i18n.js";
@@ -232,4 +232,12 @@ test("a working session's snapshot fills its empty fields at once, but keeps its
   const snap = store.records[CONV].parkedSnap;
   assert.deepEqual([snap.conv, snap.cwd, snap.said, snap.name], [CONV, "/h/p1", "был ответ", "Отчёт"]);
   assert.equal(closedCards(store, [], CONFIG)[0].resumable, true);
+});
+
+test("every id a session had is kept with it, so what was meant for the old one finds the new one", () => {
+  const view = { store: claimed(closedStore(), BARE), addressIds: new Map([["t9", { id: BARE, agent: "claude" }]]), dirty: false, flush() {} };
+  Patchbay.prototype.followIds.call(view, [{ address: "t9", id: OTHER, agent: "claude" }]);
+  const saved = parseStore(serializeStore(view.store)).records[OTHER];
+  assert.ok(saved.formerIds.includes(CONV) && saved.formerIds.includes(BARE));
+  assert.ok(claimed(closedStore(), OTHER).records[OTHER].formerIds.includes(CONV));
 });

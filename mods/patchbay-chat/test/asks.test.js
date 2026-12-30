@@ -9,7 +9,7 @@ import { chat } from "./rows-snapshot.mjs";
 
 const ASK_NAME = /^\d{13}-\d+-[0-9a-f]{8}$/;
 const { asksStrip } = await import("../ui/asks.js");
-const { OWNER_ASKS, PREFS, SESSIONS, MENU_ACT } = await import("../chat/shared.js");
+const { OWNER_ASKS, PREFS, SESSIONS, MENU_ACT, TALKS } = await import("../chat/shared.js");
 const MIN = 60000;
 const VIDEO = { id: "s1", name: "484 Year video", address: "t9" };
 const ask = (id, over = {}) => ({ id, text: `Question ${id}?`, why: `Why ${id}`, options: ["Yes", "No"], session: VIDEO, at: Date.now() - 40 * MIN, ...over });
@@ -220,4 +220,14 @@ test("an opened question is as tall as its words, with «Open session» level wi
   const opened = rows.slice(0, second), folded = rows.slice(second);
   assert.ok(has(opened, "min_h", c.tk.size.row2) && has(opened, "items_start") && !has(opened, "h", c.tk.size.row2));
   assert.ok(has(folded, "h", c.tk.size.row2) && has(folded, "items_center") && !has(folded, "min_h", c.tk.size.row2));
+});
+
+test("the topic's own chat gives the owner's word from the coordinator's folder, never as the topic itself", async () => {
+  const session = { id: "k1", name: "Export", address: "t2" };
+  state.shared[TALKS] = { worlds: { fw: [{ ...session, state: "done", talk: true }] } };
+  publish([ask("q1", { to: "session", session })]);
+  c.addr = "t2";
+  c.answerOwner("q1", "Yes", cx);
+  await Promise.all(waits);
+  assert.deepEqual(verdicts().map((v) => [v.terminal, v.cwd]), [[null, "/h/.herdr/coordinators/fw"]]);
 });

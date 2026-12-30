@@ -59,3 +59,9 @@ test("a session that is gone is explained in words, nothing opens", () => {
   assert.match(H.notified[0].body, /History: .*Gone/);
   assert.equal(H.notified[0].level, "info");
 });
+
+test("the world's number opens the coordinator's list also when every question in it is a topic's", () => {
+  H.shared[OWNER_ASKS] = { worlds: { fw: [{ id: "q1", text: "CSV?", at: 5, to: "session", session: { id: "video", name: "484 Year video" } }] } };
+  v.openAsks("fw", cx);
+  assert.deepEqual([H.shared[VIEW_ACT].id, H.shared[VIEW_ACT].view], ["lead", "chat"]);
+});

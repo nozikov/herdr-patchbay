@@ -150,3 +150,8 @@ test("what the agent asked (waiting) or told (otherwise) rides along as one plai
   assert.equal(tabsShare([S("c", "t3", "waiting", { command: "rm -rf build" })], CFG, ch).t3.ask, "rm -rf build");
   assert.equal(tabsShare([S("d", "t4", "done", { outcome: "x".repeat(500) })], CFG, ch).t4.told.length, 240);
 });
+
+test("a tab whose session has a question on the owner's list says which one, also while the session still works", () => {
+  const out = tabsShare([S("a", "t1", "working", { asked: { key: "fw/q1/5", text: "CSV or JSON?" } })], CFG, ch);
+  assert.deepEqual(out.t1.asked, { key: "fw/q1/5", text: "CSV or JSON?" });
+});

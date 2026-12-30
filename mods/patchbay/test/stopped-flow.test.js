@@ -340,3 +340,23 @@ test("a conversation left by a clean slate did not stop: the agent runs on in it
   await pass(v, LEFT_FOR_MS);
   assert.deepEqual(stoppedRows(v).map((s) => s.id), [OTHER]);
 });
+
+async function flagsOfBlockedAndClosed(mode) {
+  const v = sidebar({ [ID]: { position: "tab", archived: false, seenAt: 1, dismissedAt: 0, agent: "claude", name: "Topic", talk: true, parkedAt: START, parkedReason: "Later" } });
+  const flags = ["--dangerously-skip-permissions", "--model", "haiku", "--allowedTools", "Bash(patchbay-ask *)", "Bash(patchbay-report *)"];
+  H.terminals = [running("t1", ID, { foreground: { pid: 200, argv: ["claude", ...flags], cwd: FOLDER } })];
+  await pass(v);
+  v.sessions = () => [{ id: ID, agent: "claude", name: "Topic", cwd: FOLDER, state: "idle", projectId: "p1" }];
+  v.logs.set(ID, { read: true, facts: { running: { mode } } });
+  await v.keepRecords();
+  H.terminals = [];
+  const record = parseStore(serializeStore(v.store), null).records[ID];
+  return resumePlan(resumeRequestOf(ID, record), CONFIG, PROGRAMS).agentArgv;
+}
+
+test("a blocked session whose tab was closed comes back with its mode, model and allowed commands, never with wider rights", async () => {
+  const REST = ["--model", "haiku", "--allowedTools", "Bash(patchbay-ask *)", "Bash(patchbay-report *)", "--resume", ID];
+  assert.deepEqual(await flagsOfBlockedAndClosed("bypassPermissions"), ["claude", "--dangerously-skip-permissions", ...REST]);
+  assert.deepEqual(await flagsOfBlockedAndClosed("plan"), ["claude", "--permission-mode", "plan", ...REST]);
+  assert.deepEqual(await flagsOfBlockedAndClosed(undefined), ["claude", "--permission-mode", "manual", ...REST]);
+});

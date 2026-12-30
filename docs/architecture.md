@@ -502,19 +502,31 @@ one that did not go in `ANSWER_TRY_MS` (30 s, not counting the coordinator's tur
 (`answer.failed`) until the owner sends it again or takes it back. Answers not yet delivered are queued again from the
 file after a reload or a restart.
 
-Who gets the answer is written on the question: `to: "session"` for a topic's question and for one put with `--session`,
-otherwise, and for every question from before that field, the coordinator. An answer to a session:
+Who gets the answer is written on the question: `to: "session"` for a topic's question and for one put with `--session`
+and `--direct`, otherwise the coordinator. `--session` alone keeps its old meaning, what the question is about, because
+coordinators already at work know it so; the command's reply names who gets the answer. A topic's own question carries
+`own: true`: a topic changes and takes off only those. The owner's word is taken only from the coordinator's terminal or
+folder, and a topic's chat gives it from the folder. The session is found by its id alone, or by one it had before
+(`formerIds` in the record, kept when a resumed conversation gets a new id), and the question then follows it
+(`followSessions`). An answer to a session:
 - is not held by the coordinator's clean slate and costs it no turn; `patchbay-state` shows the last ones for 7 days;
 - waits for that session's turn to end, not the coordinator's;
 - wakes a sleeping session (`roles/answer-wake.js`): the panel opens its conversation without taking the focus, sessions
-  are woken `WAKES_APART_MS` (3 s) apart, a tab that is opening already is not opened twice, and the words go when the
-  agent is idle and its box is on the screen. Not up in `WAKE_KEEP_MS` (2 minutes), the question stays with the reason;
-- lifts the owner's block of that session (`ownerWrote` takes it for the owner's words, and a delivered answer says so
-  itself for an agent whose log we do not read); the card warns of it beforehand.
+  are woken `WAKES_APART_MS` (3 s) apart, a tab that is opening already is not opened twice, no more are up at
+  once than the limit of working sessions allows, and a second answer to the same session joins the first. Not up in `WAKE_KEEP_MS` (2 minutes), the question stays with the reason;
+- is typed only when the agent is idle and its message box is on the screen, whoever opened the session (`isUp`,
+  `boxShown`);
+- lifts the owner's block of that session when the block is older than the answer; the card warns of it beforehand. A
+  block put after the answer holds it, and the card says so.
+
+While a question to a session is open, that session «waits for you» in the panel and on its tab instead of «finished»
+(`withAsks`), and the coordinator's number counts only the rest, so each question stands once. The notice of the end of
+its turn becomes «waits for you» too (`asked` in `patchbay.tabs`), once for each question, and stays until the answer.
 
 Words the owner writes in a topic's own chat after the question take it off the list (`ownChatAt` in the log facts: like
 `ownerAt`, but without answers from the list, or the answer to one question would take off another). An answer already on
-its way is not taken off. `patchbay-close` refuses a session with an open question and names it; the owner's «Delete»
+its way is taken off neither so nor by `--done`. `patchbay-close` refuses a session with an open question or an answer on
+its way, says which of the two it is, and refuses too while the list is not read yet; the owner's «Delete»
 window warns, and its questions leave the list with it. A dismissed question costs the coordinator no turn: `patchbay-state` shows it.
 `patchbay-close <session>` (`kind: "close"`) closes a session the asker started: the answer refuses unless the
 asker's card id equals the target's `startedFrom`, or the asker is the coordinator of the target's world. The
@@ -526,7 +538,8 @@ kill the terminal, wait for it to go, `finishPlan` with `force: false`; uncommit
 the session open, a session without a worktree just closes.
 
 A block («Заблокировать», `parkedAt` and `parkedReason` in the record) stops a session for everyone but the owner:
-- Lifting (`liftParked`): only the owner's own message newer than the block, or the menu. Work alone lifts nothing, since
+- Lifting (`liftParked`): only the owner's own message in its chat newer than the block (`ownChatAt`), an answer from the
+  list given after it, or the menu. Work alone lifts nothing, since
   another session's message may have caused it. `ownerAt` in the log facts is the time of the last message `ownerWrote`
   (`lib/owner-words.js`) takes for the owner's; `lastUserAt` stays the time of any message. `hc send` from another terminal
   wraps the words in `<hc from="…">…</hc>`, a slash command too, for Claude, Codex, Pi, OpenCode and Antigravity alike; a mod's `hc send`, the chat's included, adds no tag. So a tagged message

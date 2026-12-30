@@ -5,14 +5,16 @@ const path = process.getBuiltinModule("node:path");
 const crypto = process.getBuiltinModule("node:crypto");
 const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
 
-const USAGE = `usage: patchbay-ask "<question>" [--why "<what the owner must know>"] [--option "<ready answer>"]... [--session <address, name or id>]
-       patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id>]
+const USAGE = `usage: patchbay-ask "<question>" [--why "<what the owner must know>"] [--option "<ready answer>"]... [--session <address, name or id> [--direct]]
+       patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id> [--direct]]
        patchbay-ask --done <id>
   Put a question for the owner on the list "Waits for you" of your world; it stays there until the owner answers or you take it off.
-  The answer comes to you as a message with the question. With --session the answer goes straight to that session, not to you.
+  The answer comes to you as a message with the question; the reply to this command names who gets it.
   A coordinator and the topics it started (patchbay-start --talk) have the list; a topic's question is always about itself. patchbay-state shows it.
+  --session <s>  the session the question is about; the answer still comes to you
+  --direct       with --session: the answer goes straight to that session, not to you
   --change <id>  change a question on the list; its place stays
-  --done <id>    take off a question that settled itself
+  --done <id>    take off a question that settled itself; refused while the owner's answer is on its way
 `;
 const DEFAULT_WAIT_MS = 10000;
 const VALUE_FLAGS = new Map([["--why", "why"], ["--session", "session"], ["--change", "change"], ["--done", "done"]]);
@@ -107,7 +109,8 @@ function parseArgs(argv) {
   const args = { text: null, why: null, options: null, session: null, change: null, done: null };
   for (let i = 0; i < argv.length; i += 1) {
     const word = argv[i];
-    if (word === "--option" || VALUE_FLAGS.has(word)) {
+    if (word === "--direct") args.direct = true;
+    else if (word === "--option" || VALUE_FLAGS.has(word)) {
       i += 1;
       const error = takeFlag(args, word, argv[i]);
       if (error) return { error };

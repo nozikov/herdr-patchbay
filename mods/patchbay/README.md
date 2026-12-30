@@ -49,7 +49,7 @@ It is one part of the layout; see the repository's [recipe](../../RECIPE.md) and
 | `patchbay-report` | sends a message to the session that started this one, or to the coordinator |
 | `patchbay-close` | closes a session, as Delete does; refused for a worktree with uncommitted changes |
 | `patchbay-unblock` | lifts your block; coordinator only, and only when you ask it |
-| `patchbay-ask` | coordinator only: puts a question on your list |
+| `patchbay-ask` | coordinators and their topics: puts a question on your list |
 | `patchbay-beside` | opens Codex or OpenCode beside the current agent |
 
 The limits on who may close or unblock are rules of these commands, not a security boundary: an agent with full access can do anything your user account can.

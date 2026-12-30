@@ -107,7 +107,7 @@ test("a woken session that is there already is not brought to the front", () => 
 
 test("a delivered answer lifts only a block set before it", async () => {
   const { v, act } = sidebar({ version: 1, records: { a: { parkedAt: NOW - 5 }, b: { parkedAt: NOW + 50 } } });
-  postAct("unpark", "a"); postAct("unpark", "b");
+  postAct("unpark", "a", { upTo: NOW }); postAct("unpark", "b", { upTo: NOW });
   await act();
   assert.deepEqual([v.store.records.a.parkedAt, v.store.records.b.parkedAt], [0, NOW + 50]);
 });

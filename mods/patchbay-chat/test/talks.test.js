@@ -97,7 +97,7 @@ test("an answer on its way waits for the topic's turn, not the coordinator's, an
   publish([{ ...a, state: "working" }], [ask("q1", a, { answer })]);
   assert.ok(list().texts.includes("After this turn: Yes"));
   publish([{ ...a, asleep: true }], [ask("q1", a, { answer })]);
-  assert.ok(list().texts.some((x) => x.startsWith("Waking the session")));
+  assert.ok(list().texts.some((x) => x.startsWith("Goes once the session is awake")));
 });
 
 test("in the topic's own chat only its question stands over the box, without a door to itself", () => {
@@ -116,4 +116,17 @@ test("the way back leads from a topic to its coordinator; other chats have none"
   assert.ok(ids.includes("pb-chat-back"));
   clicks[0]({}, cx);
   assert.deepEqual([state.shared[MENU_ACT].name, state.shared[MENU_ACT].id], ["openAsked", "c1"]);
+});
+
+test("an answer held by a block put after it says so and can be sent all the same; one put before is lifted by it", () => {
+  const T = c.tk.text, at = Date.now();
+  const shown = (parked) => { const b = talk("k2", { parked, state: "idle" }); publish([b], [ask("q1", b, { answer: { text: "Yes", at } })]); c.askChosen.set("fw", "q1"); return list().texts; };
+  assert.ok(shown(at + 5).includes(T["talks.held"]) && shown(at + 5).includes(T.sendNow));
+  assert.ok(!shown(at - 5).includes(T["talks.held"]));
+});
+
+test("a question belongs to a session by its id alone: another one with the same name and address is not it", () => {
+  const b = talk("k2");
+  publish([{ ...b, id: "k9" }], [ask("q1", b)]);
+  assert.deepEqual(strip().ids.filter((id) => id.startsWith("pb-talk-k")), ["pb-talk-k9"]);
 });
