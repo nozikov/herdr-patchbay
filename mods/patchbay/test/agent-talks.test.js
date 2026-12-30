@@ -143,6 +143,15 @@ test("a tab that is opening already is not opened a second time after a reload o
   assert.deepEqual(wakes(), []);
 });
 
+test("an answer to a session that did not open on the new version waits for it instead of running out", async (c) => {
+  await ask({ text: "A?" });
+  asleepTalk();
+  H.shared[SESSIONS_BOARD].slates = [{ id: "k1", phase: "unopened", until: Number.MAX_SAFE_INTEGER }];
+  await answer("q1");
+  for (let passed = 0; passed <= WAKE_KEEP_MS; passed += 5000) { pass(c, 5000); await tick(); }
+  assert.deepEqual([open()[0].answer.failed ?? null, wakes()], [null, []]);
+});
+
 test("a topic that does not wake keeps the question with the owner's words and the reason", async (c) => {
   await ask({ text: "A?" });
   asleepTalk();

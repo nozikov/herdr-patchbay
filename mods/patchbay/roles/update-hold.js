@@ -1,12 +1,17 @@
 import { setShared, shared } from "herdr";
+import { UNOPENED } from "../lib/update-left.js";
 import { HeldSet } from "../lib/hold.js";
 import { UPDATE_HOLD_MS, UPDATE_PHASE, isUpdating } from "../lib/update-rules.js";
-import { CHAT_RESTARTS, SLATES } from "./shared.js";
+import { CHAT_RESTARTS, REPORTS_SENDING, SEND_LOST_MS, SESSIONS_BOARD, SLATES } from "./shared.js";
 import { endSlate, shareSlates } from "./clean-slate-share.js";
 
 const showsAgain = ({ address, tab }, until) => setShared(CHAT_RESTARTS, { addr: address, tab, until });
 
 export const isMoving = (id) => isUpdating(shared(SLATES), id, Date.now());
+
+export const isUnopened = (id) => Boolean(id) && (shared(SESSIONS_BOARD)?.slates ?? []).some((slate) => slate.phase === UNOPENED && slate.id === id);
+
+export const isSentTo = (address) => Date.now() - (shared(REPORTS_SENDING)?.[address] ?? 0) < SEND_LOST_MS;
 
 export function holdSession(view, run) {
   const now = Date.now(), until = now + UPDATE_HOLD_MS;

@@ -7,7 +7,7 @@ import { endProgram, screenOf, programsOfThisRun } from "../io.js";
 import { stillOurs } from "./update-hold.js";
 
 const POLL_MS = 500;
-const SHELL_WAIT_MS = 5000;
+const SHELL_WAIT_MS = 10000;
 const PROMPT_WAIT_MS = 3000;
 const BACK_WAIT_MS = 60000;
 const SHELL_AGAIN_MS = 5000;
@@ -16,7 +16,9 @@ const UP_STATES = new Set(["idle", "done", "blocked"]);
 
 export async function terminalAt(address) {
   try {
-    const terminal = JSON.parse((await hc(["get", address, "--json"])).stdout);
+    const { stdout, stderr } = await hc(["get", address, "--json"]);
+    if (!stdout && JSON.parse(stderr).error.kind === "not_found") return { ended: true };
+    const terminal = JSON.parse(stdout);
     return terminal.state === "live" ? terminal : { ended: true };
   } catch { return null; }
 }
@@ -33,13 +35,14 @@ async function until(cx, waitMs, look) {
 }
 
 export async function endAgent(run, cx) {
-  await endProgram(run.pid);
+  const isGone = await endProgram(run.pid);
   const end = await until(cx, SHELL_WAIT_MS, async () => {
     const terminal = await terminalAt(run.address);
     if (terminal?.ended) return "ended";
     return shellInFront(terminal) ? "shell" : null;
   });
-  return end ?? "alive";
+  if (end) return end;
+  return !isGone && (await terminalAt(run.address))?.foreground?.pid === run.pid ? "alive" : "lost";
 }
 
 export async function startLine(view, run, request) {

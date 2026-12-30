@@ -49,6 +49,17 @@ test("the queue is not given up as gone while the agent is away", () => {
   assert.equal(c.queueOf(ADDR).length, 1);
 });
 
+test("the owner who opens another session meanwhile gets that one, and words meant for it do not go to the one that is away", () => {
+  const c = chat(), followed = [];
+  c.follow_to = (addr) => { followed.push(addr); };
+  state.terminals = [{ address: ADDR, labels: { "herdr.tab": "a" } }, { address: "t2", labels: { "herdr.tab": "b" } }];
+  c.target = () => "t2";
+  state.focused = { tab: "a", terminal: ADDR };
+  assert.equal(c.retargetNow(), false);
+  state.focused = { tab: "b", terminal: "t2" };
+  assert.deepEqual([c.retargetNow(), followed], [true, ["t2"]]);
+});
+
 test("once it is back the chat follows the terminal again", () => {
   state.shared[SLATES] = [];
   assert.equal(isAway(ADDR), false);
