@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach, afterEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile, readFile, readdir, access, mkdir } from "node:fs/promises";
 import { readFileSync } from "node:fs";
@@ -25,7 +26,7 @@ const CFG = parseConfig(JSON.stringify({ version: 1, worlds: [
 ] }), "/h");
 let dir;
 const nameOf = (n = 1, at = Date.now()) => `${at}-123-${n.toString(16).padStart(8, "0")}`;
-const made = () => Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now(), ownerAsks: { version: 1, worlds: {} } });
+const made = () => Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now(), ownerAsks: { version: 1, worlds: {} }, queue: emptyQueue() });
 const exists = async (path) => { try { await access(path); return true; } catch { return false; } };
 const answerOf = async (name) => JSON.parse(await readFile(join(answersDir(), `${name}.json`), "utf8"));
 const putAsk = async (name, over = {}) => writeFile(join(asksDir(), `${name}.json`), JSON.stringify({
@@ -252,6 +253,7 @@ test("a run started by the timer uses the cx of its own task", async () => {
     async sleep() {},
   };
   v.initAgentAsks(cx);
+  v.queue = emptyQueue();
   const poll = every.find(([ms]) => ms === ASK_POLL_WATCHED_MS)[1];
   for (const [index, kind] of ["start", "report"].entries()) {
     const name = nameOf(index + 1);

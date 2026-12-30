@@ -1,133 +1,98 @@
-import { shared, home, knownAgents } from "herdr";
-import { spaces, terminals } from "./now.js";
-import { starter, limitError, startInput, startedText, START_CLAIM_MS, START_LATE_MS } from "../lib/coordinator-start.js";
-import { START_NAME_ERROR, START_BRIEF_ERROR, START_OFF_ERROR, TALK_COORDINATOR_ERROR, cannotStart, cannotMakeWorktree } from "../lib/coordinator-texts.js";
+import { shared } from "herdr";
+import { starter } from "../lib/coordinator-start.js";
+import { START_NAME_ERROR, START_BRIEF_ERROR, START_OFF_ERROR, TALK_COORDINATOR_ERROR } from "../lib/coordinator-texts.js";
+import { PRIORITY_ERROR, QUEUE_NOT_READ, QUEUE_NOT_SAVED, alreadyQueued, alreadyRuns, alreadyStarting, queuedText, taskQueued } from "../lib/queue-texts.js";
+import { PHASES, changeItem, isInFlight, isWaiting, itemOf, newItem, sameRequest, waitingIn } from "../lib/start-queue.js";
 import { projectInWorld, noProjectError } from "../lib/state-summary.js";
-import { blockedOnTask, blockedTaskError, isCoordinator } from "../lib/session-blocks.js";
-import { taskFromBranch } from "../lib/task.js";
-import { oneLine } from "../lib/state-lines.js";
+import { isCoordinator } from "../lib/session-blocks.js";
+import { USUAL, isLevel } from "../lib/priority.js";
+import { findTask, lookupKey } from "../lib/tasks-start.js";
 import { staleBoot } from "../lib/jump.js";
-import { planSession, placeTab, repoOf, ownNewTab } from "../lib/new-session.js";
-import { tabOfTerm } from "../lib/term-place.js";
-import { t } from "../lib/i18n.js";
-import { gitInfo, addWorktree, writeAnswer } from "../io.js";
+import { readTasks, writeAnswer } from "../io.js";
 import { SESSIONS_BOARD } from "./shared.js";
 import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
-import { openTab, pushPending, queueFirst } from "./new-create.js";
-import { defaultAgentFor } from "../lib/agent-pick.js";
 import { takenPlaces } from "./answer-wake.js";
+import { isRunning, startsNow } from "./start-queue.js";
 
-const TERMINAL_POLL_MS = 250;
-const TERMINAL_WAIT_MS = 5000;
 const nonempty = (value) => typeof value === "string" && value.trim();
+const refused = (error) => ({ ok: false, error });
+
+function wrongArgs(args, card) {
+  if (args.talk === true && !isCoordinator(card)) return TALK_COORDINATOR_ERROR;
+  if (!nonempty(args.name)) return START_NAME_ERROR;
+  if (!nonempty(args.brief)) return START_BRIEF_ERROR;
+  return args.priority == null || isLevel(args.priority) ? null : PRIORITY_ERROR;
+}
 
 function startRequest(view, ask) {
   const board = shared(SESSIONS_BOARD), config = view.config;
   if (!config || !Array.isArray(board?.cards) || staleBoot(board, view.keysStart)) return { error: NOT_LISTED };
   const who = starter(config, board.cards, ask);
   if (who.error) return who;
-  const args = ask.args ?? {}, world = who.world;
+  const args = ask.args ?? {}, { world, card } = who;
   const project = projectInWorld(world, args.project);
   if (!project) return { error: noProjectError(world, args.project) };
-  if (args.talk === true && !isCoordinator(who.card)) return { error: TALK_COORDINATOR_ERROR };
-  if (!nonempty(args.name)) return { error: START_NAME_ERROR };
-  if (!nonempty(args.brief)) return { error: START_BRIEF_ERROR };
-  return { config, cards: board.cards, world, parent: who.card, project, args: { ...args, project: project.id }, until: ask.until };
+  const error = wrongArgs(args, card);
+  if (error) return { error };
+  if (!config.sessionStarts.on) return { error: START_OFF_ERROR };
+  return { cards: board.cards, worldId: world.id, projectId: project.id, name: args.name.trim(), task: args.task ?? null, args: { ...args, project: project.id },
+    parent: { id: card.id, name: card.name, coordinator: isCoordinator(card) } };
 }
 
-function planError(plan, input) {
-  const key = `new.error.${plan.error}`;
-  const text = t("en", key, { agent: input.agent, base: plan.base ?? "" });
-  return cannotStart(text === key ? plan.error : text);
+async function taskLevel({ task, args }) {
+  const look = args.priority ? null : lookupKey(task);
+  if (look?.kind !== "jira") return args.priority ?? USUAL;
+  try { return findTask(await readTasks(), look, null)?.priority ?? USUAL; } catch { return USUAL; }
 }
 
-const taskOfStart = (plan, args) => plan.record.task || taskFromBranch(args.branch ?? plan.createWorktree?.branch);
+const placeOf = (view, item) => waitingIn(view.queue, item.worldId, Date.now()).findIndex((other) => other.id === item.id) + 1;
 
-async function startPlan(request) {
-  const { args, config, world, cards, parent } = request;
-  const input = startInput(args, config, world.name || world.id,
-    { name: parent.name, coordinator: parent.coordinates != null || parent.program?.coordinator === true });
-  const ex = { home: home(), ...await gitInfo(repoOf(config, args.project, input.repo)),
-    sessions: cards.map((card) => ({ cwd: card.dir, branch: card.branch })), programs: await knownAgents() };
-  const plan = planSession(input, config, ex);
-  if (plan.error) return { error: planError(plan, { ...input, agent: input.agent || defaultAgentFor(config, ex.programs) }) };
-  const blocked = blockedOnTask(cards, { worldId: world.id, projectId: args.project, key: taskOfStart(plan, args) });
-  if (blocked) return { error: blockedTaskError(blocked) };
-  if (plan.createWorktree) {
-    const result = await addWorktree(plan.createWorktree);
-    if (!result.ok) return { error: cannotMakeWorktree(result.reason || result.error || result.code) };
-  }
-  return plan;
+async function answerSame(view, { item, by }, request) {
+  if (by === "task") return refused(taskQueued(item, request.task));
+  if (isInFlight(item) || isRunning(view, item.id)) return { ok: true, text: alreadyStarting(item) };
+  const level = request.args.priority, changed = Boolean(level) && level !== item.priority;
+  if (changed && !await view.setQueueItem(item.id, { priority: level })) return refused(QUEUE_NOT_SAVED);
+  return { ok: true, text: alreadyQueued(itemOf(view.queue, item.id) ?? item, placeOf(view, item), changed) };
 }
 
-function placeStarted(view, request, plan, claim) {
-  const place = placeTab(spaces(), request.config, request.project.id,
-    { folder: plan.cwd, argv: plan.agentArgv, name: plan.record.name, focus: false });
-  const { where, known } = openTab(place.command, place.args);
-  const at = Math.max(Date.now(), (view.lastStartAt ?? 0) + 1);
-  view.lastStartAt = at;
-  const entry = { at, cwd: plan.cwd, ...plan.record, startedBy: request.world.id, startedFrom: request.parent.id, ...where };
-  pushPending(entry);
-  queueFirst(plan, entry, known);
-  claim.tab = where.tab ?? null;
-  return { ...where, known };
+const runningTwin = ({ cards, worldId, projectId, name }) => cards.find((card) => !card.closed && card.address && card.startedBy === worldId && card.projectId === projectId && card.name === name);
+
+function putInLine(view, request, { ask, name, priority }) {
+  const { cards, worldId, projectId, args, parent } = request, at = Math.max(Date.now(), (view.queuedAt ?? 0) + 1);
+  view.queuedAt = at;
+  const fresh = newItem({ id: `q${at}`, at, kind: "start", worldId, projectId, name: request.name, args, parent, priority });
+  const saved = view.editQueue((doc) => {
+    const same = sameRequest(doc, request)?.item, kept = same ? changeItem(doc, same.id, { phase: PHASES.over, news: null }) : doc;
+    const item = same?.worktree ? { ...fresh, worktree: same.worktree } : fresh;
+    const next = { ...kept, items: [...kept.items, item] };
+    const begins = startsNow(view, next, cards).some((x) => x.id === item.id);
+    return begins ? changeItem(next, item.id, { ask: { name, until: ask.until } }) : next;
+  });
+  return { id: fresh.id, saved };
 }
 
-const tabOf = (where) => where.tab ?? ownNewTab(spaces().flatMap((s) => s.tabs ?? []), where.known, where.tabName)?.id ?? null;
-
-async function terminalFor(where, claim, cx) {
-  for (let waited = 0; waited <= TERMINAL_WAIT_MS; waited += TERMINAL_POLL_MS) {
-    const tab = tabOf(where);
-    if (tab) claim.tab = tab;
-    const term = tab ? terminals().find((candidate) => (!candidate.state || candidate.state === "live") && tabOfTerm(candidate) === tab) : null;
-    if (term) return term.address;
-    if (waited < TERMINAL_WAIT_MS) await cx.sleep(TERMINAL_POLL_MS);
-  }
-  return null;
-}
-
-const failStart = (error) => ({ ok: false, error: cannotStart(oneLine(String(error?.message ?? error))) });
-
-async function runStart(view, request, claim, cx) {
-  let plan;
-  try {
-    plan = await startPlan(request);
-    if (plan.error) return { ok: false, error: plan.error };
-    if (Date.now() > request.until - START_LATE_MS) {
-      const left = plan.createWorktree ? `; the worktree ${plan.cwd} is left in place` : "";
-      console.log(`patchbay: start for world "${request.world.id}" outlived its ask; nothing was opened${left}`);
-      return { ok: false, error: cannotStart("it took longer than the command waits; nothing was opened") };
-    }
-  } catch (error) {
-    return failStart(error);
-  }
-  let where;
-  try {
-    where = placeStarted(view, request, plan, claim);
-  } catch (error) {
-    return failStart(error);
-  }
-  let address = null;
-  try { address = await terminalFor(where, claim, cx); } catch {}
-  return { ok: true, text: startedText({ name: plan.record.name, projectId: request.project.id, plan, address }) };
+async function lineUp(view, request, asked, cx) {
+  const same = sameRequest(view.queue, request);
+  if (same && same.item.phase !== PHASES.failed) return answerSame(view, same, request);
+  const twin = runningTwin(request);
+  if (twin) return refused(alreadyRuns(twin));
+  const { id, saved } = putInLine(view, request, asked);
+  if (!await saved) return refused(QUEUE_NOT_SAVED);
+  view.reportsTick(cx);
+  const item = itemOf(view.queue, id);
+  if (!item || !isWaiting(item) || isRunning(view, id)) return null;
+  if (item.ask) await view.setQueueItem(id, { ask: null });
+  return { ok: true, text: queuedText(item, { place: placeOf(view, item), taken: takenPlaces(view, request.cards, request.worldId) }) };
 }
 
 export const agentStartMethods = {
-  startAnswer(ask, cx, name) {
+  async startAnswer(ask, cx, name) {
     const request = startRequest(this, ask);
-    if (request.error) return { ok: false, error: request.error };
-    if (!request.config.sessionStarts.on) return { ok: false, error: START_OFF_ERROR };
-    const now = Date.now(), worldId = request.world.id;
-    this.startsInFlight = (this.startsInFlight ?? []).filter((entry) => now - entry.at < START_CLAIM_MS);
-    const busy = takenPlaces(this, request.cards, worldId, now);
-    if (busy.length >= request.config.sessionStarts.limit) return { ok: false, error: limitError(request.world, busy) };
-    const claim = { worldId, tab: null, name: request.args.name.trim(), at: now };
-    this.startsInFlight.push(claim);
-    cx.spawn(async (cx) => {
-      const answer = await runStart(this, request, claim, cx);
-      if (!answer.ok) this.startsInFlight = this.startsInFlight.filter((entry) => entry !== claim);
-      await writeAnswer(name, answer);
-    });
+    if (request.error) return refused(request.error);
+    if (!await this.queueInTime(cx)) return refused(QUEUE_NOT_READ);
+    const priority = await taskLevel(request);
+    const answer = await lineUp(this, request, { ask, name, priority }, cx);
+    if (answer) await writeAnswer(name, answer);
     return ANSWER_LATER;
   },
 };

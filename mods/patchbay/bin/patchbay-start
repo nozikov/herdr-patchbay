@@ -6,14 +6,17 @@ const path = process.getBuiltinModule("node:path");
 const crypto = process.getBuiltinModule("node:crypto");
 const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
 
-const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--brief <file>] [--talk]
+const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--priority <level>] [--brief <file>] [--talk]
   Start a session in a project of your world with the brief as its first message (stdin when there is no --brief).
   Any live Patchbay session can do it while Settings → Starting sessions allows it; all sessions started in a world share its limit of working sessions (4 unless changed).
+  With no free place it waits in the queue: the answer names its place, Patchbay starts it by itself and sends you a message. Do not start it again.
+  --priority  highest, high, medium, low or lowest: who goes first in the queue (without it, that of the Jira task, else medium)
   --talk  a topic to talk over with the owner: it asks the owner itself, the answers go straight to it, and it opens in the project's folder unless --worktree is given (coordinators only)
 `;
 const DEFAULT_WAIT_MS = 90000;
 const START_BRIEF_MAX = 20000;
-const FLAG_KEYS = { "--project": "project", "--name": "name", "--task": "task", "--branch": "branch", "--agent": "agent", "--brief": "briefFile" };
+const FLAG_KEYS = { "--project": "project", "--name": "name", "--task": "task", "--branch": "branch", "--agent": "agent", "--brief": "briefFile", "--priority": "priority" };
+const LEVELS = ["highest", "high", "medium", "low", "lowest"];
 
 const POLL_MS = 100;
 
@@ -94,7 +97,7 @@ async function cliMain(kind, prefix, defaultWait, parseRun) {
 }
 
 function parseArgs(argv) {
-  const args = { project: null, name: null, task: null, branch: null, where: null, agent: null, briefFile: null, talk: false };
+  const args = { project: null, name: null, task: null, branch: null, where: null, agent: null, briefFile: null, priority: null, talk: false };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     if (Object.hasOwn(FLAG_KEYS, flag)) {
@@ -131,12 +134,13 @@ async function startRun(argv) {
   const args = parsed.args;
   if (!args.project) return { error: "--project is missing" };
   if (!args.name) return { error: "--name is missing" };
+  if (args.priority && !LEVELS.includes(args.priority)) return { error: `--priority is one of ${LEVELS.join(", ")}` };
   const brief = await readBrief(args);
   if (brief === null) return { error: `cannot read the brief file ${args.briefFile}` };
   if (!brief.trim()) return { error: "the brief is empty" };
   if (brief.length > START_BRIEF_MAX) return { error: `the brief has ${brief.length} characters; at most ${START_BRIEF_MAX}` };
   return { project: args.project, name: args.name, brief, task: args.task, branch: args.branch,
-    where: args.where, agent: args.agent, ...(args.talk ? { talk: true } : {}) };
+    where: args.where, agent: args.agent, ...(args.priority ? { priority: args.priority } : {}), ...(args.talk ? { talk: true } : {}) };
 }
 
 async function main() {

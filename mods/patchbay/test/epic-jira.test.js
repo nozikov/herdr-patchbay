@@ -38,7 +38,7 @@ test("url builders: base without a trailing slash, JQL encoded", () => {
   for (const none of [null, "epic_link"]) {
     assert.equal(jiraEpicUrls(CFG, "AB-1", none).stories, `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent('"Epic Link"=AB-1')}&fields=summary,status,issuetype,assignee,updated,issuelinks,priority&maxResults=100`);
   }
-  assert.equal(jiraSubtasksUrl(CFG, ["AB-2", "AB-3"]), `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("parent in (AB-2,AB-3)")}&fields=summary,status,issuetype,assignee,updated,issuelinks,parent&maxResults=200`);
+  assert.equal(jiraSubtasksUrl(CFG, ["AB-2", "AB-3"]), `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("parent in (AB-2,AB-3)")}&fields=summary,status,issuetype,assignee,updated,issuelinks,priority,parent&maxResults=200`);
   assert.equal(jiraSubtasksUrl(CFG, []), null);
   assert.equal(jiraMyEpicsUrl(CFG, "customfield_10014"), `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("assignee=currentUser() AND resolution=Unresolved AND cf[10014] is not EMPTY")}&fields=customfield_10014&maxResults=100`);
   assert.equal(jiraEpicTitlesUrl(CFG, ["AB-1", "AB-20"]), `https://jira.example.com/rest/api/2/search?jql=${encodeURIComponent("key in (AB-1,AB-20)")}&fields=summary&maxResults=100`);

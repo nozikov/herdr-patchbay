@@ -34,7 +34,10 @@ async function appeared(view, worldId, known, cx) {
   return false;
 }
 
-const pendingOf = (worldId) => (Array.isArray(shared(PENDING)) ? shared(PENDING) : []).filter((e) => e?.coordinates === worldId && Date.now() - e.at < UNCLAIMED_PENDING_MS);
+function pendingOf(worldId) {
+  const pending = shared(PENDING);
+  return (Array.isArray(pending) ? pending : []).filter((e) => e?.coordinates === worldId && Date.now() - e.at < UNCLAIMED_PENDING_MS);
+}
 const tabsNow = () => spaces().flatMap((s) => s.tabs ?? []);
 
 function tabOfStart(entry) {
@@ -42,19 +45,19 @@ function tabOfStart(entry) {
   return entry.tab ? tabs.find((tab) => tab.id === entry.tab) : ownNewTab(tabs, new Set(entry.before ?? []), entry.tabName);
 }
 
-function pendingStart(worldId) {
-  for (const entry of pendingOf(worldId)) {
+function pendingStart(worldId, entries = pendingOf(worldId)) {
+  for (const entry of entries) {
     const tab = tabOfStart(entry);
     if (tab) return { ...entry, tab: tab.id };
   }
   return null;
 }
 
-const isBeingOpened = (worldId) => pendingOf(worldId).some((entry) => !entry.tab);
+const isBeingOpened = (worldId, entries = pendingOf(worldId)) => entries.some((entry) => !entry.tab);
 
 export function startingLead(view, worldId) {
-  const hasTab = Boolean(pendingStart(worldId));
-  return { starting: hasTab || startingOf(view).has(worldId) || isBeingOpened(worldId), hasTab };
+  const entries = pendingOf(worldId), hasTab = Boolean(pendingStart(worldId, entries));
+  return { starting: hasTab || startingOf(view).has(worldId) || isBeingOpened(worldId, entries), hasTab };
 }
 
 function latestStart(view, worldId) {

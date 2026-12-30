@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -51,6 +52,7 @@ beforeEach(() => {
   board([COORD, OTHER, API]);
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
   v.initAgentAsks({ spawn() {}, timer: { every(ms, f) { timers.push({ ms, f }); } } });
+  v.queue = emptyQueue();
 });
 
 test("a report goes only to its own world's coordinator", async () => {

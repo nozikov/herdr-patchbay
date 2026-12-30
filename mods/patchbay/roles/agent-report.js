@@ -72,6 +72,8 @@ function removeReports(view, entries) {
 
 function giveUp(view, entry, target) {
   removeReports(view, [entry]);
+  if (entry.queued && !entry.doubt) return;
+  if (entry.queued) view.queueTold(entry);
   if (entry.ask) view.answerExpired(entry, target);
   else noteMissed(entry, target);
 }
@@ -101,6 +103,10 @@ function liftBlock(target, entries) {
   if (target.parked && Number.isFinite(answeredAt)) postAct("unpark", target.id, { upTo: answeredAt });
 }
 
+async function tellQueue(view, entries) {
+  for (const entry of entries) if (entry.queued) await view.queueTold(entry);
+}
+
 async function deliverBundle(view, run, target, cx) {
   const { entries } = run;
   const before = entries[0].out ?? null, out = before ?? { at: Date.now(), typed: bundleText(entries) };
@@ -118,6 +124,7 @@ async function deliverBundle(view, run, target, cx) {
     await view.answersSent(entries);
     liftBlock(target, entries);
     for (const entry of entries) if (entry.wake) endWoken(view, entry, target, cx);
+    await tellQueue(view, entries);
   } else keepWaiting(view, true);
   return sent;
 }
@@ -137,7 +144,7 @@ function placeOfEntry(entry, cards) {
     return { card, target: isLive(card) ? card : null };
   }
   if (entry.ask || entry.blockOf) return { card: null, target: coordinatorFor(cards, entry.worldId) };
-  const card = (cards ?? []).find((item) => item.id === entry.cardId);
+  const card = entry.queued ? { startedFrom: entry.parentId } : (cards ?? []).find((item) => item.id === entry.cardId);
   return { card, target: reportTarget(cards, card, entry.worldId) };
 }
 
@@ -230,6 +237,7 @@ export const agentReportMethods = {
     }
     for (const { target, entries } of ready.values()) sendBundle(this, entries, target, cx);
     keepWaiting(this);
+    this.queueTick(cards, cx);
     this.tellOfRoom();
   },
 };

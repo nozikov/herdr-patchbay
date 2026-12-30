@@ -10,6 +10,8 @@ import { unfoldBeside } from "../lib/children.js";
 import { withAsks } from "../lib/owner-asks-count.js";
 import { railModel } from "../lib/rail.js";
 import { worldFilter } from "../lib/world-filter.js";
+import { QUEUE_KEY, queueView } from "../lib/queue-view.js";
+import { glyphOf } from "../lib/glyph.js";
 import { t } from "../lib/i18n.js";
 import { sidebarView } from "../ui/sidebar.js";
 import { railView } from "../ui/rail.js";
@@ -18,9 +20,11 @@ import { railLead } from "../ui/lead.js";
 import { sidebarRoot, loadingRoot, railList } from "../ui/sidebar-root.js";
 import { readTasks } from "../io.js";
 import { placedTerminals } from "./placed.js";
-import { tok, NEW_REQ, TASKS_STATE, OWNER_ASKS, isRail } from "./shared.js";
+import { tok, NEW_REQ, TASKS_STATE, OWNER_ASKS, START_QUEUE, isRail } from "./shared.js";
+import { postQueueAct } from "./start-queue.js";
 import { ringMail } from "./pulse.js";
 
+const isPeeked = (key) => key.startsWith("s:") || key.startsWith(QUEUE_KEY);
 const asksShown = () => shared(OWNER_ASKS)?.worlds ?? {};
 
 function sidebarHandlers(view) {
@@ -31,11 +35,12 @@ function sidebarHandlers(view) {
     dismiss: (id, cx) => view.dismiss(id, cx),
     hover: (id, on, cx) => view.hover(id, on, cx),
     hoverProject: (key, on, cx) => view.hover(key, on, cx, "hoveredProject"),
-    over: (key, on, cx) => { if (!on && key.startsWith("s:")) view.peekLeave(key.slice(2), cx, true); view.hover(key, on, cx, "over"); },
+    over: (key, on, cx) => { if (!on && isPeeked(key)) view.peekLeave(key.startsWith(QUEUE_KEY) ? key : key.slice(2), cx, true); view.hover(key, on, cx, "over"); },
     peek: (row, e, cx) => view.peekMove(row, e, cx),
     peekOut: (cx) => { if (view.peek) view.peekLeave(view.peek.id, cx); },
     add: (projectId) => setShared(NEW_REQ, { projectId: projectId ?? null, at: Date.now() }),
-    menu: (s) => { view.peekMute(s?.id); view.menu(s); },
+    menu: (s) => { view.peekMute(s?.kind === "queued" ? `${QUEUE_KEY}${s.id}` : s?.id); view.menu(s); },
+    startNow: (id) => { view.peekMute(`${QUEUE_KEY}${id}`); postQueueAct("now", id); },
     coordinator: (worldId, cx) => view.coordinator(worldId, cx),
     asks: (worldId, cx) => view.openAsks(worldId, cx),
     cancelRename: (cx) => view.endRename(cx),
@@ -98,9 +103,15 @@ export const sidebarRenderMethods = {
         lead,
         pinned: pinnedSessions(sessions, config),
         worlds: buildSidebar(withAsks(withEpicGroups(sessions, this.epicSnap, config), asks), config, project, liveShells(placedTerminals(), spaces(), this.knownKeys), { ...view, asks }),
+        queue: this.queueShown(world.picked),
         status: tab === "status" ? all : undefined,
       },
     };
+  },
+
+  queueShown(picked) {
+    const lang = this.config.language, queue = queueView(shared(START_QUEUE), this.config, { picked, unfolded: this.unfolded, t: (key, params) => t(lang, key, params) });
+    return { ...queue, starts: queue.starts.map((row) => ({ ...row, glyph: glyphOf({ key: row.agent ?? this.config.defaultAgent }) })) };
   },
 
   followEpics(cx) {
@@ -132,7 +143,7 @@ export const sidebarRenderMethods = {
       if (width !== this.width) { this.width = width; cx.notify(); }
     });
     if (isRail(this.width)) return sized.children(railWorld(sidebar.world, tk, (key, params) => t(lang, key, params), handlers)).children(railLead(sidebar.lead, tk, handlers)).child(railList(railView(railModel(railStatus()), tk, lang, handlers, this.railFreeOpen === true)));
-    return sized.children(sidebarView(sidebar, { now, project, hoveredProject: this.hoveredProject, over: this.over,
+    return sized.children(sidebarView(sidebar, { now, project, width: this.width, hoveredProject: this.hoveredProject, over: this.over,
       openChildren: [...(this.openChildren ?? [])],
       hovered: this.hovered, editing: this.editing, worldsOpen: this.worldsOpen === true,
       drag: this.drag?.on ? { kind: this.drag.kind, id: this.drag.id, over: this.drag.over } : null }, tk, lang, handlers));

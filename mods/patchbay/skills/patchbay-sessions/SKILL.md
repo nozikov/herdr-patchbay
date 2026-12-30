@@ -20,7 +20,7 @@ You are inside a Herdr terminal. Start other sessions through Patchbay so they s
 patchbay-state [--project <id>] [--tasks]
 ```
 
-`patchbay-state` lists the live sessions of your world with their terminal addresses, the sleeping ones with their id, branch, folder and last words, the closed sessions, tasks and ideas. `--project <id>` shows one project in full; `--tasks` lists every task of the world.
+`patchbay-state` lists the live sessions of your world with their terminal addresses, the sleeping ones with their id, branch, folder and last words, the closed sessions, the queue of starts, tasks and ideas. `--project <id>` shows one project in full; `--tasks` lists every task of the world.
 
 Read this first: the limit counts every started session of the world together, and the addresses it lists are what you close and read later.
 
@@ -34,14 +34,14 @@ Patchbay puts sessions to sleep after a while: the program is closed, the conver
 
 - It comes back in its own folder with its conversation, mode, model and effort, never with wider rights, and without taking the focus. The message arrives once, when the agent is ready; the reply says so and names the address. Without a message it is only woken. The command may take up to two minutes: give your tool that much time.
 - The message is marked as yours, not the owner's, and lifts no block.
-- A coordinator wakes any session of its world; another session only those it started. A session the owner blocked or leads is refused, and so is one whose folder is gone. It counts towards the world's limit of working sessions.
+- A coordinator wakes any session of its world; another session only those it started. A session the owner blocked or leads is refused, and so is one whose folder is gone. It counts towards the world's limit of working sessions: with no free place it waits in the queue, and the reply names its place.
 - A session that is awake already gets nothing: use `hc send <address> "<text>"`. When two have the same name, the reply lists their ids.
 - When the reply says that the agent asks something on its screen (trust, sign-in, a permission), the message was not sent: tell the owner.
 
 ## Start sessions
 
 ```
-patchbay-start --project <id> --name "<name>" [--worktree|--folder] [--agent <key>] [--task <key>] [--branch <name>] [--brief <file>]
+patchbay-start --project <id> --name "<name>" [--worktree|--folder] [--agent <key>] [--task <key>] [--branch <name>] [--priority <level>] [--brief <file>]
 ```
 
 The brief is the child's first message; give it on stdin, or in a file with `--brief`. Write the brief so it says the task, that questions for the owner are asked in the child's own tab, and what the child must report when it finishes. How to report (`patchbay-report --done` or `--stuck`, the first line in plain words for the owner) Patchbay adds to the brief itself.
@@ -49,9 +49,17 @@ The brief is the child's first message; give it on stdin, or in a file with `--b
 - `--worktree` gives the child its own worktree; `--folder` opens it in the project folder.
 - `--agent <key>` names the agent; the world's starting rule is the default.
 - `--task <key>` ties the child to a task, `--branch <name>` to a branch.
+- `--priority highest|high|medium|low|lowest` says who goes first when places are short. Give it only when the owner's words say how urgent the work is; without it the importance comes from the Jira task, else it is medium.
 - The answer names the child's terminal address and says it got the brief as its first message.
 
-A refusal that names the working sessions means the world's limit is reached: wait for one of them to report, then start the next one. Do not retry in a loop.
+### When there is no free place
+
+The world has a limit of working sessions. Past it the answer says `"<name>" is 2nd in the queue`. That is a success, not a refusal: the brief is kept, even if Patchbay restarts.
+
+- Do not run the start again and do not wait in a loop. Patchbay starts it by itself when a place frees, the owner's answers first, then by importance, then by time, and sends you a message that begins with `[Patchbay]` when it started or when it could not. Go on with other work or end your turn.
+- The same start under the same name starts nothing twice. With a new `--priority` it changes the importance of the one that waits: do so only when the owner says so.
+- `patchbay-state` shows the queue, and the ones that could not start with the reason. Put the cause right and start it again under the same name: it takes the place of the failed one.
+- When the owner takes one out of the queue, its brief comes back to you. Do not start it again unless the owner asks.
 
 ## Wait for reports
 

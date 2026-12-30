@@ -1,21 +1,24 @@
 import { shared } from "herdr";
 import { askerOf } from "../lib/state-summary.js";
-import { limitError } from "../lib/coordinator-start.js";
-import { WAKE_ANSWER_BY_MS, WAKE_GIVE_UP_MS, WAKE_OFF_ERROR, WAKE_SESSION_ERROR, alreadyAwake, closedAnswer, dialogAnswer, heldBack, noFolderError, noRoomError, tooLateAnswer, unsureAnswer,
+import { PHASES, newItem, sameWake, waitingIn } from "../lib/start-queue.js";
+import { QUEUE_NOT_READ, QUEUE_NOT_SAVED, alreadyQueued, alreadyStarting, otherWakeQueued, queuedText } from "../lib/queue-texts.js";
+import { WAKE_ANSWER_BY_MS, WAKE_GIVE_UP_MS, WAKE_OFF_ERROR, WAKE_SESSION_ERROR, alreadyAwake, closedAnswer, dialogAnswer, heldBack, noFolderError, tooLateAnswer, unsureAnswer,
   wakeTarget, wakeText, wokenAnswer } from "../lib/session-wake.js";
 import { staleBoot } from "../lib/jump.js";
 import { folderExists, writeAnswer } from "../io.js";
 import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
-import { IN_A_DIALOG, giveTimeToStart, isLive, isUp, sessionCard, statusOf, takenPlaces, wakeFor } from "./answer-wake.js";
+import { IN_A_DIALOG, answersAhead, giveTimeToStart, isLive, isUp, sessionCard, statusOf, takenPlaces, wakeFor } from "./answer-wake.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
 const hasText = (entry) => Boolean(entry.text);
+
+const tellWaker = (view, { wake }, answer, cx) => cx.spawn(async () => { await (wake.item ? view.wakeOver(wake.item, answer) : writeAnswer(wake.name, answer)); });
 
 export function endWake(view, entry, answer, cx) {
   view.reportsWaiting = view.reportsWaiting.filter((item) => item !== entry);
   if (entry.told) return;
   entry.told = true;
-  cx.spawn(async () => { await writeAnswer(entry.wake.name, answer); });
+  tellWaker(view, entry, answer, cx);
 }
 
 export const endWoken = (view, entry, target, cx) => endWake(view, entry, wokenAnswer(target, hasText(entry)), cx);
@@ -26,7 +29,7 @@ export function tellLateWakes(view, cards, cx) {
     if (!entry.wake || !entry.sending || entry.told || Date.now() < entry.wake.at + WAKE_ANSWER_BY_MS) continue;
     const card = sessionCard(cards, entry.to);
     entry.told = true;
-    cx.spawn(async () => { await writeAnswer(entry.wake.name, unsureAnswer(card ?? entry.to)); });
+    tellWaker(view, entry, unsureAnswer(card ?? entry.to), cx);
   }
 }
 
@@ -67,16 +70,33 @@ function requestOf(view, ask) {
   return error ? { error } : { who, card, cards };
 }
 
-function noRoom(view, cards, worldId) {
-  const taken = takenPlaces(view, cards, worldId);
-  if (taken.length < view.config.sessionStarts.limit) return null;
-  return noRoomError(limitError(view.config.worlds.find((item) => item.id === worldId), taken));
+function hasRoomNow(view, cards, worldId) {
+  const ahead = waitingIn(view.queue, worldId, Date.now()).length + answersAhead(view, cards, worldId);
+  return takenPlaces(view, cards, worldId).length + ahead < view.config.sessionStarts.limit;
 }
 
-async function refusedWake(view, { who, card, cards }) {
+function wakeAlready(view, same, text) {
+  const place = waitingIn(view.queue, same.worldId, Date.now()).findIndex((item) => item.id === same.id) + 1;
+  if (same.phase !== PHASES.waiting) return { ok: true, text: alreadyStarting(same) };
+  return same.text === text ? { ok: true, text: alreadyQueued(same, place, false) } : { ok: false, error: otherWakeQueued(same, place) };
+}
+
+async function lineUpWake(view, { who, card, cards }, text) {
+  const same = sameWake(view.queue, card.id), at = Math.max(Date.now(), (view.queuedAt ?? 0) + 1), { worldId } = who;
+  if (same && same.phase !== PHASES.failed) return wakeAlready(view, same, text);
+  view.queuedAt = at;
+  const item = newItem({ id: `q${at}`, at, kind: "wake", worldId, projectId: card.projectId ?? null, name: card.name, args: {}, priority: card.priority,
+    parent: { id: who.card.id, name: who.card.name, coordinator: who.coordinator }, session: { id: card.id, name: card.name }, text });
+  const saved = await view.editQueue((doc) => ({ ...doc, items: [...doc.items.filter((x) => x !== same), item] }));
+  if (!saved) return { ok: false, error: QUEUE_NOT_SAVED };
+  const place = waitingIn(view.queue, worldId, Date.now()).findIndex((x) => x.id === item.id) + 1;
+  return { ok: true, text: queuedText(item, { place, taken: takenPlaces(view, cards, worldId) }) };
+}
+
+async function refusedWake(view, { card }) {
   if (!view.config.sessionStarts.on) return WAKE_OFF_ERROR;
   if (!card.dir || !await folderExists(card.dir)) return noFolderError(card);
-  return noRoom(view, cards, who.worldId);
+  return null;
 }
 
 export const agentWakeMethods = {
@@ -88,6 +108,12 @@ export const agentWakeMethods = {
     if (isLive(card)) return alreadyAwake(card, Boolean(text));
     const error = await refusedWake(this, request);
     if (error) return { ok: false, error };
+    if (!await this.queueInTime(cx)) return { ok: false, error: QUEUE_NOT_READ };
+    if (sameWake(this.queue, card.id) || !hasRoomNow(this, request.cards, who.worldId)) {
+      const answer = await lineUpWake(this, request, text);
+      this.reportsTick(cx);
+      return answer;
+    }
     const at = Date.now();
     this.reportsWaiting.push({ worldId: who.worldId, to: { id: card.id, name: card.name }, wake: { name, at }, text, until: at + WAKE_GIVE_UP_MS });
     this.reportsTick(cx);

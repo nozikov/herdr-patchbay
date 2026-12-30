@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach, afterEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -34,7 +35,7 @@ beforeEach(() => {
   resetHost({ appHome: home, exec: moves, terminals: ["t12", "t3"].map((address) => ({ address, state: "live" })), hcResult: { code: 0, stdout: "{}", stderr: "" } });
   H.shared[SESSIONS_BOARD] = { boot: Date.now(), cards: boardCards({ records: {} }, [COORD, API], CFG) };
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() });
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
 });
 
 test("a report says in a word whether the session finished or is stuck, and nothing when it did not say", () => {

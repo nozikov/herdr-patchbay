@@ -1,0 +1,275 @@
+import "./stubs/hooks.mjs";
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, rmSync, readFileSync, renameSync, existsSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { H, resetHost } from "./stubs/ui.mjs";
+import { parseConfig } from "../lib/config.js";
+import { boardCards } from "../lib/parked.js";
+import { FIRST } from "../lib/first-message.js";
+import { RAISE_EVERY_MS, effectiveLevel, waitingIn } from "../lib/start-queue.js";
+const { PENDING, SESSIONS_BOARD, SESSION_ACTS, START_QUEUE } = await import("../roles/shared.js");
+const { queueLines } = await import("../lib/queue-lines.js");
+const { postQueueAct } = await import("../roles/start-queue.js");
+const { default: Patchbay } = await import("../main.js");
+
+const HOUR = 3600000;
+const CFG = parseConfig(JSON.stringify({ version: 1, defaultAgent: "claude", language: "en", worlds: [{ id: "fw", name: "Eastley", projects: [
+  { id: "api", name: "API", folder: "/w/api" }, { id: "site", name: "Site", folder: "/w/site", type: "code-product" }] }] }), "/h");
+const config = (starts = {}) => ({ ...CFG, sessionStarts: { ...CFG.sessionStarts, limit: 1, ...starts } });
+const COORD = { id: "c1", name: "Coordinator", worldId: "fw", coordinates: "fw", projectId: null, address: "t3", state: "idle", lastAt: 1 };
+const BUSY = { id: "b1", name: "Busy", worldId: "fw", projectId: "api", address: "t9", tab: "tb9", state: "working", startedBy: "fw", startedFrom: "c1" };
+const ASLEEP = { id: "z1", name: "Sleeper", worldId: "fw", projectId: "api", address: null, dir: "/w/api", state: "idle", startedBy: "fw", startedFrom: "c1", asleep: { at: 1 } };
+const NEVER = () => new Promise(() => {});
+const SETTLE_TURNS = 5000, CUT_TURNS = 15;
+const turn = () => new Promise((done) => { setTimeout(done, 1); });
+async function settle() {
+  let left = SETTLE_TURNS;
+  do {
+    await turn();
+    left = isCut ? Math.min(left, CUT_TURNS) - 1 : left - 1;
+  } while (jobs.size > 0 && left > 0);
+}
+let home, v, clock, live, asleep, branches, trees, cut, asked, tabs, jobs, isCut;
+const cx = { spawn(f) { const mine = jobs, job = Promise.resolve().then(() => f(cx)); mine.add(job); job.finally(() => mine.delete(job)); }, async sleep() {}, timer: { every() {} } };
+const answers = () => H.execs.filter(([cmd, args]) => cmd === "mv" && args[1].includes("agent-answers")).map(([, args]) => JSON.parse(readFileSync(args[1], "utf8")));
+const lastAnswer = () => answers().at(-1);
+const onDisk = () => JSON.parse(readFileSync(join(home, "data", "patchbay", "start-queue.json"), "utf8"));
+const board = () => { H.shared[SESSIONS_BOARD] = { boot: clock, cards: boardCards({ records: {} }, live, config(), undefined, asleep) }; };
+const news = () => H.hcs.filter((args) => args[0] === "send").map((args) => args[4]);
+const names = () => waitingIn(v.queue, "fw", clock).map((item) => item.name);
+
+function host(command, args) {
+  if (command === "mv") { renameSync(args[0], args[1]); return { code: 0, stdout: "", stderr: "" }; }
+  if (command === "test") return { code: args[1] === "/w/api" || trees.has(args[1]) ? 0 : 1, stdout: "", stderr: "" };
+  if (command !== "git") return { code: 1, stdout: "", stderr: "" };
+  if (args.includes("worktree")) {
+    const isNew = args.includes("-b"), branch = isNew ? args[args.indexOf("-b") + 1] : args.at(-1), path = args.at(-2);
+    if (isNew ? branches.has(branch) : trees.has(path)) return { code: 128, stdout: "", stderr: "is there already" };
+    branches.add(branch); trees.set(path, branch);
+    return { code: 0, stdout: "", stderr: "" };
+  }
+  if (args.includes("branch")) return { code: 0, stdout: [...branches].join("\n"), stderr: "" };
+  if (args.includes("symbolic-ref")) return { code: 0, stdout: trees.get(args[1]) ?? "main", stderr: "" };
+  return { code: 0, stdout: "", stderr: "" };
+}
+
+function exec(command, args) {
+  const isCounted = command === "mv" ? args[1].includes("start-queue") : args.includes("worktree");
+  if (!isCounted || !cut) return host(command, args);
+  cut.left -= 1;
+  if (cut.left > 0) return host(command, args);
+  isCut = true;
+  if (cut.left < 0) return NEVER();
+  if (cut.after) host(command, args);
+  return NEVER();
+}
+
+function openView() {
+  jobs = new Set(); isCut = false;
+  v = Object.assign(Object.create(Patchbay.prototype), { config: config(), keysStart: clock });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.publishOwnerAsks = () => {};
+  v.ownerAsks = { version: 1, worlds: {} };
+  return v.loadQueue();
+}
+
+beforeEach(async (c) => {
+  clock = 1_800_000_000_000;
+  c.mock.timers.enable({ apis: ["Date"], now: clock });
+  home = mkdtempSync(join(tmpdir(), "pb-queue-"));
+  c.after(() => rmSync(home, { recursive: true, force: true }));
+  mkdirSync(join(home, "data", "patchbay", "agent-answers"), { recursive: true });
+  branches = new Set(["main"]); trees = new Map(); cut = null; asked = 0; tabs = 0; live = [COORD, BUSY]; asleep = [];
+  resetHost({ appHome: home, home: "/h", programs: [{ key: "claude", run: ["claude"], installed: true }], hcResult: { code: 0, stdout: "{}", stderr: "" },
+    terminals: ["t3", "t9"].map((address) => ({ address, state: "live" })), agents: [{ address: "t3", status: "idle" }],
+    spaces: [{ id: "sp1", name: "api", tabs: [{ id: "tb9", name: "Busy", named: true }] }] });
+  H.exec = async (command, args) => exec(command, args);
+  H.onRun = (command, args) => {
+    const id = `new${tabs += 1}`, name = args.tab ?? args.name;
+    H.spaces[0].tabs.push({ id, name, named: true });
+    H.terminals.push({ address: `a-${id}`, state: "live", labels: { "herdr.tab": id, "herdr.space": "sp1" } });
+  };
+  board();
+  await openView();
+});
+
+const pass = (c, ms) => { clock += ms; c.mock.timers.setTime(clock); board(); };
+async function tick(c, ms = 5000) { pass(c, ms); v.reportsTick(cx); await settle(); }
+async function start(args, over = {}) {
+  cx.spawn(() => v.startAnswer({ terminal: "t3", cwd: "/x", until: clock + 90000, args: { project: "api", brief: `Brief of ${args.name}`, ...args }, ...over }, cx,
+    `${clock}-1-${String(asked += 1).padStart(8, "0")}`));
+  await settle();
+}
+const freeThePlace = () => { live = [COORD, { ...BUSY, state: "idle" }]; board(); };
+
+test("the order: importance first, then who asked earlier; an unknown level is refused", async (c) => {
+  for (const [name, priority] of [["Usual", null], ["Low", "low"], ["High", "high"], ["Usual 2", "medium"], ["Top", "highest"]]) { await start({ name, priority }); pass(c, 1000); }
+  assert.deepEqual(names(), ["Top", "High", "Usual", "Usual 2", "Low"]);
+  assert.match(lastAnswer().text, /^"Top" is 1st in the queue, importance highest/);
+  await start({ name: "Odd", priority: "urgent" });
+  assert.equal(names().length, 5);
+  assert.deepEqual(H.runs, []);
+});
+
+test("every two hours of waiting lift one level, never above High, and the owner's mark stays", async (c) => {
+  await start({ name: "Lowest", priority: "lowest" });
+  const { at } = v.queue.items[0], level = (hours) => effectiveLevel({ priority: "lowest", at }, at + hours * HOUR);
+  assert.equal(RAISE_EVERY_MS, 2 * HOUR);
+  assert.deepEqual([0, 1.9, 2, 4, 6, 60].map(level), ["lowest", "lowest", "low", "medium", "high", "high"]);
+  assert.equal(effectiveLevel({ priority: "highest", at }, at + 9 * HOUR), "highest");
+  pass(c, 7 * HOUR);
+  await start({ name: "High", priority: "high" });
+  await start({ name: "Top", priority: "highest" });
+  assert.deepEqual(names(), ["Top", "Lowest", "High"]);
+  await tick(c);
+  const row = H.shared[START_QUEUE].worlds.fw.rows.find((x) => x.name === "Lowest");
+  assert.deepEqual([row.priority, row.raised], ["lowest", "high"]);
+});
+
+test("a free place starts the first in line, tells the one who asked, and the rest go on waiting", async (c) => {
+  await start({ name: "Second" });
+  await start({ name: "First", priority: "high" });
+  await tick(c);
+  assert.deepEqual(H.runs, []);
+  freeThePlace();
+  await tick(c); await tick(c);
+  assert.deepEqual(H.runs.map(([, args]) => args.name), ["First"]);
+  assert.equal(H.shared[PENDING][0].priority, "high");
+  assert.equal(news().length, 1);
+  assert.match(news()[0], /^\[Patchbay\] "First" left the queue and is started at a-new1/);
+  assert.deepEqual(names(), ["Second"]);
+});
+
+test("a repeated command starts nothing twice: in the queue, while it starts and when it is there already", async (c) => {
+  await start({ name: "One" });
+  await start({ name: "One" });
+  assert.match(lastAnswer().text, /^"One" is already 1st in the queue/);
+  await start({ name: "One", priority: "highest" });
+  assert.match(lastAnswer().text, /its importance is now highest/);
+  await start({ name: "Other", task: "AB-7" });
+  await start({ name: "Third", task: "AB-7" });
+  assert.match(lastAnswer().error, /Task AB-7 is already asked for as "Other"/);
+  assert.equal(v.queue.items.length, 2);
+  freeThePlace(); await tick(c);
+  await start({ name: "One" });
+  assert.match(lastAnswer().text, /is being started already/);
+  live = [...live, { ...BUSY, id: "n1", name: "One", tab: "new1", address: "a-new1" }]; H.shared[FIRST] = [];
+  await tick(c); await tick(c); await tick(c);
+  await start({ name: "One" });
+  assert.match(lastAnswer().error, /is there already at a-new1/);
+  assert.equal(H.runs.length, 1);
+});
+
+test("the conditions are looked at again at the start: a failure keeps the row with its reason, and asking again under the same name replaces it", async (c) => {
+  await start({ name: "Blocked", task: "AB-9" });
+  live = [COORD, { ...BUSY, state: "idle" }, { ...BUSY, id: "p1", name: "Held", address: "t10", state: "idle", task: "AB-9", parked: { at: 5, reason: "Later" } }];
+  await tick(c); await tick(c);
+  assert.deepEqual(H.runs, []);
+  assert.equal(v.queue.items[0].phase, "failed");
+  assert.equal(H.shared[START_QUEUE].worlds.fw.rows[0].failed.key, "queue.failed.blocked");
+  assert.match(news()[0], /"Blocked" could not be started: The owner blocked the session "Held"/);
+  await tick(c); await tick(c);
+  assert.deepEqual([H.runs.length, news().length], [0, 1]);
+  live = live.slice(0, 2); board();
+  await start({ name: "Blocked", task: "AB-9" });
+  await tick(c);
+  assert.deepEqual([H.runs.length, onDisk().items.filter((x) => x.phase === "failed").length], [1, 0]);
+});
+
+test("start now goes over the limit; take out gives the whole brief back to the one who asked; the importance moves the row", async (c) => {
+  await start({ name: "Now" }); await start({ name: "Out", brief: "Line one.\nLine two." }); await start({ name: "Up" });
+  const id = (name) => v.queue.items.find((item) => item.name === name).id;
+  postQueueAct("priority", id("Up"), { level: "highest" }); await tick(c);
+  assert.deepEqual(names(), ["Up", "Now", "Out"]);
+  postQueueAct("now", id("Now")); postQueueAct("remove", id("Out"));
+  await tick(c); await tick(c);
+  assert.deepEqual(H.runs.map(([, args]) => args.name), ["Now"]);
+  assert.ok(news().some((text) => /took "Out" out of the queue/.test(text) && text.includes("Line one.\nLine two.")));
+  assert.deepEqual(names(), ["Up"]);
+  await tick(c);
+  assert.equal(onDisk().items.some((item) => item.name === "Out"), false);
+});
+
+test("a task taken out while nobody is there to get it waits for the coordinator", async (c) => {
+  await start({ name: "Out" });
+  postQueueAct("remove", v.queue.items[0].id);
+  live = [BUSY];
+  for (let i = 0; i < 150; i += 1) { pass(c, 10000); v.reportsTick(cx); }
+  await settle(); assert.deepEqual(news(), []);
+  await openView();
+  live = [COORD, BUSY];
+  await tick(c); await tick(c);
+  assert.equal(news().length, 1);
+  assert.match(news()[0], /Brief of Out/);
+});
+
+test("patchbay-wake waits in the same line and wakes once; the owner's answer goes before them all", async (c) => {
+  asleep = [ASLEEP]; board();
+  await start({ name: "New", priority: "highest" });
+  v.wakeAnswer({ terminal: "t3", cwd: "/x", args: { session: "Sleeper", text: "Go on." } }, cx, `${clock}-1-0000abcd`); await settle();
+  assert.match(lastAnswer().text, /^"Sleeper" is 2nd in the queue/);
+  v.reportsWaiting.push({ worldId: "fw", to: { id: "z1", name: "Sleeper" }, ask: { id: "q1", at: clock }, text: "yes", until: clock + 30000 });
+  v.queueAnswers = () => {};
+  await tick(c);
+  assert.deepEqual(H.shared[START_QUEUE].worlds.fw.rows.map((row) => [row.kind, row.name]), [["answer", "Sleeper"], ["start", "New"], ["wake", "Sleeper"]]);
+  freeThePlace(); await tick(c);
+  assert.deepEqual([H.runs.length, H.shared[SESSION_ACTS].map((act) => act.id)], [0, ["z1"]]);
+});
+
+test("with starting switched off the line stands still, and start now still works", async (c) => {
+  await start({ name: "Held" });
+  v.config = config({ on: false }); freeThePlace();
+  await tick(c); await tick(c);
+  assert.equal(H.runs.length, 0);
+  postQueueAct("now", v.queue.items[0].id); await tick(c);
+  assert.equal(H.runs.length, 1);
+});
+
+test("a queue that is on the disk but cannot be read starts nothing", async () => {
+  writeFileSync(join(home, "data", "patchbay", "start-queue.json"), "{broken");
+  await openView();
+  assert.deepEqual(v.queue.items, []);
+  assert.equal(existsSync(join(home, "data", "patchbay", "start-queue.json.bad")), true);
+});
+
+const briefs = () => (H.shared[FIRST] ?? []).filter((entry) => entry.text.startsWith("Brief of Cut"));
+for (const project of ["api", "site"]) {
+  for (const isLost of [false, true]) {
+    test(`the window restarted at any moment of a start opens it once and keeps the brief (${project}${isLost ? ", shared memory lost" : ""})`, async (c) => {
+      const cuts = [1, 2, 3, 4, 5, 6, 7].flatMap((left) => [{ left, after: false }, { left, after: true }]);
+      for (const { left, after } of cuts) {
+        const at = `cut ${left} ${after ? "after" : "before"}`, name = `Cut ${project} ${left} ${after}`;
+        cut = null; H.runs.length = 0; H.shared[FIRST] = []; H.shared[PENDING] = []; live = [COORD, BUSY]; board();
+        await start({ name, project });
+        assert.equal(names().includes(name), true, at);
+        freeThePlace(); cut = { left, after };
+        await tick(c); await tick(c, 1000);
+        cut = null;
+        if (isLost) { H.shared[FIRST] = []; H.shared[PENDING] = []; }
+        await openView();
+        for (let i = 0; i < 9; i += 1) await tick(c);
+        assert.deepEqual([H.runs.length, briefs().length, H.shared[PENDING].filter((entry) => entry.name === name).length], [1, 1, 1], at);
+        assert.equal(names().includes(name), false, at);
+        v.queue = { version: 1, items: [] }; await v.editQueue((doc) => ({ ...doc }));
+      }
+    });
+  }
+}
+
+test("patchbay-state shows the line: place, importance, the raise, the owner's answer first, the failed one with its reason", () => {
+  const now = 10 * 3600000, row = (over) => ({ kind: "start", projectId: "api", priority: "medium", at: now - 600000, task: null, from: "Coordinator", ...over });
+  const queue = { rows: [row({ kind: "answer", name: "Talk", from: undefined }), row({ name: "Screen", priority: "high", task: "AB-7" }), row({ name: "Old", projectId: "site", priority: "low", raised: "medium", at: now - 3 * 3600000 }),
+    row({ name: "Nap", kind: "wake" }), row({ name: "Broken", failed: { text: "The branch is taken." } })] };
+  const lines = queueLines(queue, { now });
+  assert.match(lines[0], /^In the queue for a free place 4 .*never start them again/);
+  assert.deepEqual(lines.slice(1), ["  1. the owner's answer for \"Talk\", waiting 10 min: it is woken before anything else",
+    '  2. "Screen", project api, task AB-7, importance high, waiting 10 min, asked for by "Coordinator"',
+    '  3. "Old", project site, importance low (raised to medium by waiting), waiting 3 h, asked for by "Coordinator"',
+    '  4. "Nap", to be woken, project api, importance medium, waiting 10 min, asked for by "Coordinator"',
+    '  "Broken" could not be started: The branch is taken. It does not start by itself.']);
+  assert.deepEqual(queueLines(queue, { projectId: "site", now }).slice(1).length, 1, "the place stays that of the whole line");
+  assert.equal(queueLines(null, { now }), null);
+  assert.match(queueLines(undefined, { now })[0], /not read yet/);
+});

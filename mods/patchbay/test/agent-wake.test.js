@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -58,7 +59,7 @@ beforeEach((c) => {
   board([COORD, PARENT], [slept(API), slept(OTHER)]);
   v = Object.assign(Object.create(Patchbay.prototype), { config: config(), keysStart: clock - 1000 });
   v.publishOwnerAsks = () => {};
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
   v.ownerAsks = parseAsks(null);
 });
 
@@ -118,7 +119,7 @@ test("the limit of working sessions holds, and with starting off nothing is woke
   v.config = config(1);
   board([COORD, { ...PARENT, state: "working" }], [slept(API)]);
   await wake({ session: "API" });
-  assert.match(answers()[0].error, /1 sessions started in "Eastley" are working: "Parent".*Nothing was woken/);
+  assert.match(answers()[0].text, /^"API" is 1st in the queue.*1 sessions of this world are at work/);
   v.config = config(3, false);
   await wake({ session: "API" });
   assert.match(answers()[1].error, /Starting sessions is off/);
@@ -168,7 +169,7 @@ test("a reload of Patchbay in the middle keeps the message, and it goes once", a
   await wake({ session: "API", text: "Go on" });
   const next = Object.assign(Object.create(Patchbay.prototype), { config: config(), keysStart: clock - 1000 });
   next.publishOwnerAsks = () => {};
-  next.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  next.initAgentAsks({ spawn() {}, timer: { every() {} } }); next.queue = emptyQueue();
   next.ownerAsks = parseAsks(null);
   v = next;
   board([COORD, API]);
@@ -225,11 +226,12 @@ test("closed by the owner after it had opened: it is not opened again", async (c
   assert.match(answers()[0].error, /"API" was closed while it was starting\. The message was not sent/);
 });
 
-test("the limit names the sessions that are waking up, and patchbay-start counts them too", async () => {
+test("a session that is waking up holds its place for patchbay-wake and patchbay-start alike", async () => {
   v.config = config(1);
   await wake({ session: "API" });
   await wake({ session: "Menu" });
-  assert.match(answers()[0].error, /1 sessions started in "Eastley" are working: "API \(waking up\)"/);
-  const start = v.startAnswer({ terminal: "t3", cwd: "/w", args: { project: "backend", name: "New", brief: "Do it." }, until: clock + 60000 }, cx, `${clock}-1-0000000f`);
-  assert.match(start.error, /are working: "API \(waking up\)"/);
+  assert.match(answers()[0].text, /^"Menu" is 1st in the queue/);
+  await v.startAnswer({ terminal: "t3", cwd: "/w", args: { project: "backend", name: "New", brief: "Do it." }, until: clock + 60000 }, cx, `${clock}-1-0000000f`);
+  await settled();
+  assert.match(answers()[1].text, /^"New" is 2nd in the queue/);
 });

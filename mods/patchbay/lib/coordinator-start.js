@@ -4,7 +4,6 @@ import { OWN } from "./coordinator-settings.js";
 import { briefWithTail } from "./coordinator-texts.js";
 
 export const START_CLAIM_MS = 120000;
-export const START_LATE_MS = 10000;
 
 const worldById = (config, id) => (config?.worlds ?? []).find((w) => w.id === id);
 
@@ -30,12 +29,6 @@ export function busyStarts({ cards, inFlight, worldId, now }) {
     names.push(`${entry.name} (starting)`);
   }
   return names;
-}
-
-export function limitError(world, busy) {
-  const name = world?.name || world?.id || "";
-  const names = (busy ?? []).map((n) => `"${n}"`).join(", ");
-  return `${(busy ?? []).length} sessions started in "${name}" are working: ${names}. Start this one when one of them finishes.`;
 }
 
 export function startInput(args, config, worldName, parent) {

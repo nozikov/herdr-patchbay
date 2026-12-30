@@ -1,6 +1,8 @@
 import { props, openOverlay, closeOverlay, settings, shared, setShared, home } from "herdr";
 import { peekView, PEEK_MARGIN } from "../ui/peek.js";
 import { peekModel, peekRow } from "../lib/peek.js";
+import { queuePeek } from "../lib/queue-view.js";
+import { glyphOf } from "../lib/glyph.js";
 import { startedOf } from "../lib/coordinator.js";
 import { t } from "../lib/i18n.js";
 import { tok } from "./shared.js";
@@ -55,15 +57,20 @@ export const peekMethods = {
   },
 
   peekOpen(ticket) {
-    const { row, rect } = ticket;
+    const { row } = ticket;
     const look = this.wtLook();
     const sessions = this.listed();
+    if (row.queued) { this.peekShow(ticket, queuePeek(row.queued, this.queueShown(row.queued.worldId).lists[0]?.all ?? [], glyphOf({ key: row.queued.agent ?? this.config.defaultAgent }), (k, p) => t(look.lang, k, p)), look); return; }
     const session = sessions.find((s) => s.id === row.sessionId) ?? null;
     const tr = (k, p) => t(look.lang, k, p);
     const full = session ? { ...row, ...peekRow(session, this.config, tr) } : row;
     const led = session?.coordinates != null ? { ...session, started: startedOf(sessions, session.coordinates) } : session;
     const model = peekModel(led, full, tr, home() ?? "", { lang: look.lang });
-    const zoom = zoomOf();
+    this.peekShow(ticket, model, look);
+  },
+
+  peekShow(ticket, model, look) {
+    const { row, rect } = ticket, zoom = zoomOf();
     ticket.overlay = openOverlay({ mod: "patchbay", kind: "window", frame: "none", key: "pb-peek", width: PEEK_W,
       at: { x: Math.round(rect.x + rect.w + (ROW_TO_EDGE + PEEK_GAP - PEEK_MARGIN) * zoom), y: Math.round(rect.y - PEEK_MARGIN * zoom) },
       props: { role: "peek", id: row.sessionId, model, ...look } });

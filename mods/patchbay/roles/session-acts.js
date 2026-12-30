@@ -1,5 +1,6 @@
 import { shared, setShared } from "herdr";
 import { unpark } from "../lib/parked-store.js";
+import { setPriority } from "../lib/store.js";
 import { withRecord } from "../lib/record-base.js";
 import { commit } from "./records.js";
 import { SESSION_ACTS } from "./shared.js";
@@ -18,6 +19,7 @@ const recordOf = (view, id) => view.store?.records?.[id];
 
 const CHANGES = new Map([
   ["unpark", (view, act) => (recordOf(view, act.id)?.parkedAt <= act.upTo ? unpark(view.store, act.id) : view.store)],
+  ["priority", (view, act) => setPriority(view.store, act.id, act.level)],
   ["talkDone", (view, act) => (recordOf(view, act.id)?.talk ? withRecord(view.store, act.id, { talkDoneAt: act.at }) : view.store)],
 ]);
 

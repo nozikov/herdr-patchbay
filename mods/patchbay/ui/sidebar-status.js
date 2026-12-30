@@ -4,34 +4,20 @@ import { tile, glyphOf } from "./signal.js";
 import { unreadDot } from "./unread.js";
 import { priorityMarks } from "./priority.js";
 import { icon } from "./icons.js";
-import { groupHead, listBlock, worldMark, smallPic } from "./kit.js";
+import { groupHead, listBlock, worldMark } from "./kit.js";
 import {
   MONO, LINE2, CROSS, STAR, line, starName, none, editingRow, escRename, more, over, nameField, parkedMark, asleepMark, asksPress,
 } from "./sidebar-rows.js";
+import { queueGroup } from "./queue.js";
+import { ROW_GAP, ROW_PAD, foldRow, lineFrom, placePart, quiet, slot } from "./status-parts.js";
 import { groupOf } from "../lib/status-tree.js";
 import { finishedUnread } from "../lib/unread.js";
 import { dayWord, OWN } from "../lib/status-days.js";
 
-const PLACE_MAX = 110;
-const PIC_LEFT = 3;
-const PIC_GAP = 4;
-const PIC_ROOM = 14;
-const CHIP_H = 16;
-const CHIP_PX = 6;
-const CHIP_RADIUS = 4;
-const CHIP_TEXT = 11;
-const CHIP_WEIGHT = 500;
 const LINE2_GAP = 6;
-const ROW_PAD = 8;
-const ROW_GAP = 8;
 const LIVE_GAP = 4;
 const LIVE_PX = 8;
 const LIVE_TEXT = 11;
-const slot = (v, child) => {
-  const el = div().w(v.tk.size.tile).h(v.tk.size.icon).flex_none().flex().items_center().justify_center();
-  return child ? el.child(child) : el;
-};
-export const lineFrom = (v) => ROW_PAD + v.tk.size.tile + ROW_GAP;
 const openRow = (v, r) => (_e, cx) => v.handlers.open({ id: r.sessionId, tab: r.tab, state: r.state }, cx);
 const menuRow = (v, r) => (_e, cx) => { cx.stop_propagation(); v.handlers.menu({ id: r.sessionId, projectId: r.projectId }, cx); };
 
@@ -52,22 +38,7 @@ function statusCross(v, r) {
     .on_click((_e, cx) => { cx.stop_propagation(); v.handlers.dismiss(r.sessionId, cx); });
 }
 
-
-function chipLook(v, r) {
-  if (r.hue == null) return { bg: v.c.raise, text: v.c.fg2 };
-  const channel = v.tk.channel(r.hue);
-  return { bg: v.tk.tint?.halo?.(channel) ?? `${channel}33`, text: channel };
-}
-
-function placePart(v, r) {
-  const look = chipLook(v, r);
-  const chip = h_flex().flex_none().h(CHIP_H).max_w(PLACE_MAX).px(CHIP_PX).items_center().rounded(CHIP_RADIUS).bg(look.bg);
-  return (r.pic ? chip.max_w(PLACE_MAX + PIC_ROOM).pl(PIC_LEFT).gap(PIC_GAP).child(smallPic(r.pic)) : chip)
-    .child(div().truncate().text_size(CHIP_TEXT).font_weight(CHIP_WEIGHT).text_color(look.text).child(r.project ?? v.tr("sidebar.other")));
-}
-
 const waits = (r) => groupOf(r) === "waiting";
-export const quiet = (v) => v.tk.color.blockQuiet ?? v.tk.color.fg3;
 
 function secondLine(v, r, text, chip) {
   const words = (el) => el.text_size(12).text_color(waits(r) ? v.c.fg : quiet(v));
@@ -135,17 +106,6 @@ function projectHead(v, g) {
     .child(groupHead(g.project, { count: g.total, meta, metaColor: v.c.wait }, v.tk).flex_1());
 }
 
-function foldRow(v, f) {
-  const { c, tk } = v;
-  return h_flex().id(`pb-fold-${f.key}`).h(tk.size.row).flex_none().px(ROW_PAD).gap(ROW_GAP).items_center().cursor_pointer()
-    .hover((h) => h.bg(c.raise))
-    .on_click((_e, cx) => { cx.stop_propagation(); v.handlers.toggleFold(f.key, cx); })
-    .child(slot(v, icon(f.open ? "chevron-down" : "chevron-right", c.fg3, tk)))
-    .child(h_flex().flex_1().min_w(0).gap(6).items_center().text_size(13).font_weight(500).text_color(c.fg3)
-      .child(div().truncate().child(f.label))
-      .child(div().font_family(MONO).text_size(11).font_weight(600).child(String(f.n))));
-}
-
 const projectFold = (v, g) => ({ key: g.key, label: v.tr("status.free"), n: g.folded.length, open: g.unfolded });
 
 function projectBlock(v, g) {
@@ -180,14 +140,17 @@ function dayBlock(v, d) {
 
 export function statusView(v) {
   const s = v.model.status;
-  if (!s || (!s.groups.length && !s.sleeping)) return [none(v, v.model.lead?.kind === "row" ? "status.lead.alone" : undefined)];
-  const out = [];
-  for (const g of s.groups) {
+  const hasQueue = Boolean(v.model.queue?.lists.length);
+  if (!s || (!s.groups.length && !s.sleeping && !hasQueue)) return [none(v, v.model.lead?.kind === "row" ? "status.lead.alone" : undefined)];
+  const out = [], before = s.groups.findIndex((g) => g.id === "free" || (g.id === "project" && !g.rows.length));
+  for (const [i, g] of s.groups.entries()) {
+    if (i === before) out.push(...queueGroup(v));
     if (g.id === "project") { out.push(...projectBlock(v, g)); continue; }
     out.push(stateHead(v, g));
     if (g.days) { out.push(...g.days.flatMap((d) => dayBlock(v, d))); continue; }
     out.push(listBlock(g.rows.map((r) => statusRow(v, r, g.id)), { fill: g.id === "waiting" ? v.waitTint : null, lineFrom: lineFrom(v) }, v.tk));
   }
+  if (before < 0) out.push(...queueGroup(v));
   if (s.sleeping > 0) out.push(sleepingHead(v, "pb-sth-sleeping", s.sleeping));
   return out;
 }

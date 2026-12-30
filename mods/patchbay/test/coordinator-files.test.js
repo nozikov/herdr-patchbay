@@ -162,7 +162,7 @@ test("coordinator launch: the agent, its flags and the view come from the coordi
 
 test("coordinator role: the limit, starting off and typing off change only their sentences", () => {
   const normal = coordinatorRole("Eastley");
-  assert.ok(normal.includes("Patchbay lets at most 4 of the sessions you started work at once"));
+  assert.ok(normal.includes("Patchbay lets at most 4 of the sessions\n  you started work at once"));
   assert.equal(coordinatorRole("Eastley", undefined, { limit: 2 }), normal.replace("at most 4", "at most 2"));
   const startOn = normal.slice(normal.indexOf("- Work is done"), normal.indexOf("- A session you started"));
   const startOff = "- Work is done by ordinary sessions in the projects, and the owner starts them: starting sessions is off for you. To get a piece of work done, write a brief into the notebook (notes/<topic>.md) and propose the session to the owner: the project, a short name and the brief's path. One session per piece of work. Read any code or log you need to write a good brief.\n";

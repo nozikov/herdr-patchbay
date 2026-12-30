@@ -64,3 +64,4 @@ await import("./scenes/shots-secrets.mjs");
 await import("./scenes/start.mjs");
 await import("./scenes/coordinator-talks.mjs");
 await import("./scenes/status-lead.mjs");
+await import("./scenes/session-priority.mjs");

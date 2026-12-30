@@ -1,5 +1,6 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -41,7 +42,7 @@ const start = () => {
   v = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: clock - 1000 });
   v.publishOwnerAsks = () => {};
   v.editOwnerAsks = async (edit) => { const r = edit(v.ownerAsks), next = r.worlds ? r : r.doc; if (!r.error && next) v.ownerAsks = next; return r; };
-  v.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  v.initAgentAsks({ spawn() {}, timer: { every() {} } }); v.queue = emptyQueue();
 };
 
 beforeEach((c) => {
@@ -385,7 +386,7 @@ test("ten answers to sleeping sessions: as many are up at once as may work, the 
   assert.deepEqual([open().length, sent().length], [0, 10]);
 });
 
-test("with every place taken the answer says so on its card, and after ten minutes comes back with the reason to send again", async (c) => {
+test("with every place taken the answer says so on its card, and it keeps its turn for as long as it takes", async (c) => {
   await ask({ text: "A?" });
   v.config = { ...CFG, sessionStarts: { ...CFG.sessionStarts, limit: 1 } };
   delete v.publishOwnerAsks;
@@ -401,6 +402,6 @@ test("with every place taken the answer says so on its card, and after ten minut
   for (let i = 0; i < 118; i += 1) { pass(c, 5000); await tick(); }
   assert.equal(card().failed, undefined);
   for (let i = 0; i < 4; i += 1) { pass(c, 5000); await tick(); }
-  assert.match(card().failed, /every place for working sessions is taken/);
+  assert.deepEqual([card().failed, card().noRoom], [undefined, true]);
   assert.deepEqual(wakes(), ["k1"]);
 });

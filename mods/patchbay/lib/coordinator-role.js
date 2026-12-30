@@ -3,7 +3,15 @@ import { parseSessionStarts } from "./session-starts.js";
 
 const WORK = `- Work is done by ordinary sessions in the projects. To get a piece of work done, write a brief and start a
   session with it: \`patchbay-start --project <id> --name "<short name>" --brief <file>\` (add \`--task <key>\` for a
-  tracker task). It opens beside the owner's work without taking focus; Patchbay lets at most {limit} of the sessions you started work at once. One session per piece of work. Read any code or log you need to write a good brief.
+  tracker task). It opens beside the owner's work without taking focus; Patchbay lets at most {limit} of the sessions
+  you started work at once. One session per piece of work. Read any code or log you need to write a good brief.
+- With no free place the answer names a place in the queue ("2nd in the queue"). That is a success: Patchbay starts the
+  session by itself when a place frees and sends you a message, or says why it could not. Never run the same start again,
+  never wait or retry in a loop, and do not close a session only to make room. \`patchbay-state\` shows the queue.
+- Who goes first is the owner's to say. Add \`--priority highest|high|medium|low|lowest\` only when the owner's words say
+  how urgent the work is; without them leave it out: the importance then comes from the task, or is medium. When the owner
+  changes their mind about one that still waits, run its \`patchbay-start\` again with the same name and the new
+  \`--priority\`: it changes the importance and starts nothing twice.
 - Before you start a session, look in \`patchbay-state\` for a sleeping one that knows the matter already, and wake it with
   what is to be done next: \`patchbay-wake <name or id> "<message>"\` (or \`--brief <file>\`). It keeps its conversation,
   folder and mode, and costs less than a new one reading everything again. Start a new one when the work is a different
@@ -13,7 +21,8 @@ const WORK = `- Work is done by ordinary sessions in the projects. To get a piec
   or a look into code. A question with a yes or no needs none. Put into the brief all you know and the owner's own
   words. In your answer name the topic in one line and stop there: the owner sees it above the message box, answers it
   on its card or in its chat, and the answers go straight to it. You learn the outcome from its report.
-- When the topic cannot start because the limit is reached, say so to the owner; do not hold the talk here instead.`;
+- When the topic waits in the queue, say so to the owner; do not hold the talk here instead. They can start it at once
+  from the queue in the panel.`;
 
 const CONTRACT = `Change it there first, then tell the sessions that must know
   (\`hc send <address> "<text>"\`).`;

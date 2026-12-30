@@ -4,7 +4,7 @@ import { parseConfig } from "../lib/config.js";
 import { projectInWorld, noProjectError } from "../lib/state-summary.js";
 import { freshPick } from "../lib/launch.js";
 import { REPORT_TAIL, briefWithTail } from "../lib/coordinator-texts.js";
-import { starter, busyStarts, limitError, startInput, terminalOfPid, startedText, START_CLAIM_MS } from "../lib/coordinator-start.js";
+import { starter, busyStarts, startInput, terminalOfPid, startedText, START_CLAIM_MS } from "../lib/coordinator-start.js";
 
 const CFG = parseConfig(JSON.stringify({ version: 1, worlds: [
   { id: "fw", name: "Eastley", projects: [
@@ -50,13 +50,6 @@ test("a project of another world cannot be started in", () => {
 test("four working sessions stop the fifth", () => {
   const busy = busyStarts({ cards: ["a", "b", "c", "d"].map(working), inFlight: [], worldId: "fw", now: NOW });
   assert.deepEqual(busy, ["a", "b", "c", "d"]);
-  assert.equal(limitError(CFG.worlds[0], busy),
-    '4 sessions started in "Eastley" are working: "a", "b", "c", "d". Start this one when one of them finishes.');
-});
-
-test("the limit text says how many sessions", () => {
-  assert.equal(limitError(CFG.worlds[0], ["a", "b", "c", "d", "e"]),
-    '5 sessions started in "Eastley" are working: "a", "b", "c", "d", "e". Start this one when one of them finishes.');
 });
 
 test("waiting, done, free and closed sessions do not count", () => {

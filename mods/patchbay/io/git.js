@@ -40,9 +40,19 @@ const gitIn = (repo) => async (args) => {
   return r.code === 0 ? { ok: true } : { ok: false, error: (r.stderr || r.stdout).trim(), code: r.code };
 };
 
-export async function addWorktree({ repo, path, branch, from, existing }) {
+export async function worktreeIsWhole(path, branch) {
+  try {
+    const head = await exec("git", ["-C", path, SYMREF, "--quiet", "--short", "HEAD"]);
+    if (head.code !== 0 || head.stdout.trim() !== branch) return false;
+    const changed = await exec("git", ["-C", path, "status", "--porcelain", "--untracked-files=no"], { timeout: BIG_REPO_CHECKOUT_MS });
+    return changed.code === 0 && changed.stdout.trim() === "";
+  } catch { return false; }
+}
+
+export async function addWorktree({ repo, path, branch, from, existing, local }) {
   const git = gitIn(repo);
   try {
+    if (local) return await git(["worktree", "add", path, branch]);
     return existing ? await reviewWorktree(repo, { path, branch }, git) : await newWorktree(repo, { path, branch, from }, git);
   } catch (e) { return { ok: false, error: String(e?.message ?? e), code: null }; }
 }

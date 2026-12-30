@@ -40,7 +40,7 @@ function newHint(plan, agent) {
   const hint = { text: tr(plan.createWorktree ? "new.creates" : "new.opens", { path: tilde(plan.cwd, HOME), agent: agent.name }), error: false };
   return { hint, warn: plan.warn ? tr(`new.warn.${plan.warn}`, { current: CURRENT }) : null, canCreate: true };
 }
-function newModel(o = {}) {
+export function newModel(o = {}) {
   const projectId = "projectId" in o ? o.projectId : "patrons";
   const inputs = newInputs(o.inputs);
   const where = o.where ?? defaultWhere(CFG, projectId);
@@ -53,7 +53,7 @@ function newModel(o = {}) {
   return { loading: false, choices, project: pr ? { id: pr.id, name: pr.name, world: w.world, hue: w.hue } : null, where,
     width: NEW_WIDTH, advanced: o.advanced ?? false, list: o.list ?? null, agents, agent, inputs, focus: o.focus ?? "name", hint, warn,
     noProject: tr("new.project.pick"), launch: launchView(agent.key, pick(), agent.key === "codex" ? CODEX_CTX : CLAUDE_CTX),
-    gitError: o.gitError ?? null, canCreate, fromDefault: where === WORKTREE ? defaultFrom(CFG, projectId, GIT_LOCAL_BRANCHES_STALE) : null };
+    gitError: o.gitError ?? null, ...(o.priority ? { priority: o.priority } : {}), canCreate, fromDefault: where === WORKTREE ? defaultFrom(CFG, projectId, GIT_LOCAL_BRANCHES_STALE) : null };
 }
 const newSession = (tk, o) => newSessionView(newModel(o), tk, LANG, handlers());
 const newScene = (name, o) => both(name, NEW_POPUP, (tk) => ({ build: () => newSession(tk, o) }));

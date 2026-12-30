@@ -4,6 +4,7 @@ import { finishedUnread } from "./unread.js";
 import { oneLine, sessionLines } from "./state-lines.js";
 import { asleepLines, restedWords } from "./asleep-lines.js";
 import { blockedBlock } from "./session-blocks.js";
+import { queueLines } from "./queue-lines.js";
 
 export const SUMMARY_LIMIT = 8000;
 const COLUMNS = ["todo", "doing", "mine", "review"];
@@ -193,6 +194,7 @@ function projectSummary(header, project, world, ctx) {
   if (!target) return { ok: false, error: noProjectError(world, project) };
   const lines = [...header];
   append(lines, blockedBlock(ctx.cards, { worldId: world.id, projectId: target.id, now: ctx.now }));
+  append(lines, queueLines(ctx.queue, { projectId: target.id, now: ctx.now }));
   append(lines, projectBlock(target, ctx, false));
   return { ok: true, text: lines.join("\n") };
 }
@@ -204,20 +206,25 @@ function allTasksSummary(header, world, tasks) {
   return { ok: true, text: lines.join("\n") };
 }
 
-export function stateSummary({ config, cards, tasks, ideas, asker, project = null, allTasks = false, asksOf = () => null, missedOf = () => null, now, limit = SUMMARY_LIMIT }) {
+const nothing = () => null;
+const SILENT = { asksOf: nothing, missedOf: nothing, queueOf: nothing };
+
+export function stateSummary({ config, cards, tasks, ideas, asker, project = null, allTasks = false, now, limit = SUMMARY_LIMIT, ...sources }) {
+  const { asksOf, missedOf, queueOf } = { ...SILENT, ...sources };
   const allCards = cards ?? [];
   const who = askerOf(config, allCards, asker ?? {});
   if (who.error) return { ok: false, error: who.error };
   const world = worldById(config, who.worldId);
   if (!world) return { ok: false, error: "This session is in no world of Patchbay." };
   const header = headerBlock(world, who, tasks === null);
-  const ctx = { cards: allCards, tasks, ideas, worldId: world.id, asker: who, now };
+  const ctx = { cards: allCards, tasks, ideas, worldId: world.id, asker: who, now, queue: queueOf(world.id) };
   if (who.coordinator) append(header, asksOf(world.id));
   append(header, missedOf(world.id, who));
   if (project != null) return projectSummary(header, project, world, ctx);
   if (allTasks) return allTasksSummary(header, world, tasks);
   const lines = [...header];
   append(lines, blockedBlock(ctx.cards, { worldId: world.id, now }));
+  append(lines, queueLines(ctx.queue, { now }));
   append(lines, coordinatorBlock(ctx.cards, world.id, ctx.asker, now));
   for (const p of world.projects) append(lines, projectBlock(p, ctx, true));
   append(lines, notInProjectBlock(ctx.cards, world.id, ctx.asker, now));

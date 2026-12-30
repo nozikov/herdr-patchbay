@@ -1,5 +1,9 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
+import { emptyQueue } from "../lib/start-queue.js";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
@@ -13,21 +17,30 @@ const CONV = "0a1b2c3d-2222-4222-8333-444455556667", FOLDER = "/w/product";
 const CFG = parseConfig(JSON.stringify({ version: 1, language: "en", defaultAgent: "claude", worlds: [{ id: "fw", name: "Eastley", projects: [{ id: "product", folder: FOLDER }] }] }), "/h");
 const COORD = { id: "c1", name: "Coordinator", worldId: "fw", coordinates: "fw", projectId: null, address: "t3", state: "idle", agent: "claude", lastAt: 10, children: [], cwd: "/h" };
 const FLAGS = ["--permission-mode", "plan"];
-const settled = async () => { for (let i = 0; i < 60; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
-const cx = { notify() {}, spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => new Promise(() => {}), timer: { every() {} } };
+const HELD_FOR_EVER_MS = 200;
+async function settled() {
+  for (let seen = -1; seen !== jobs.length;) {
+    seen = jobs.length;
+    await Promise.race([Promise.all(jobs), new Promise((resolve) => { setTimeout(resolve, HELD_FOR_EVER_MS); })]);
+  }
+}
+const jobs = [];
+const cx = { notify() {}, spawn(f) { jobs.push(Promise.resolve().then(() => f(cx))); }, sleep: () => new Promise(() => {}), timer: { every() {} } };
 let clock, panel, keys;
 const pass = (c, ms) => c.mock.timers.setTime(clock += ms);
 
 beforeEach((c) => {
   clock = 1_800_000_000_000;
   c.mock.timers.enable({ apis: ["Date"], now: clock });
-  resetHost({ home: "/h", terminals: [{ address: "t3", state: "live" }], programs: [{ key: "claude", name: "Claude", run: ["claude"], installed: true }] });
+  const appHome = mkdtempSync(join(tmpdir(), "pb-wake-"));
+  c.after(() => rmSync(appHome, { recursive: true, force: true }));
+  resetHost({ appHome, home: "/h", terminals: [{ address: "t3", state: "live" }], programs: [{ key: "claude", name: "Claude", run: ["claude"], installed: true }] });
   H.exec = () => ({ code: 0, stdout: "", stderr: "" });
   const store = fallAsleep({ version: 1, records: { [CONV]: { name: "Public repo", projectId: "product", startedBy: "fw", startedFrom: "c1" } } },
     { id: CONV, agent: "claude", projectId: "product", lastAt: clock }, { cwd: FOLDER, flags: FLAGS }, clock);
   panel = Object.assign(Object.create(Patchbay.prototype), { role: "sidebar", loaded: true, config: CFG, boot: clock, store, live: [], logs: new Map(), published: {}, knownKeys: new Set(), sessions: () => [COORD], flush() {} });
   keys = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: clock - 1000, historyStartAt: 0, snapshot: () => [], publishOwnerAsks() {} });
-  keys.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  keys.initAgentAsks({ spawn() {}, timer: { every() {} } }); keys.queue = emptyQueue();
   keys.ownerAsks = parseAsks(null);
 });
 

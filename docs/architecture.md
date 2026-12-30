@@ -394,7 +394,8 @@ coordinator; a terminal that is not a Patchbay session is refused. The session's
 `startedBy: "<world id>"` and gains `startedFrom: "<parent session id>"`, persisted like `startedBy`, so a report
 finds the starter and only that starter can close the child. At most `config.sessionStarts.limit` of the world's
 sessions work at once, all starters together, and none when `sessionStarts.on` is off: a start in flight counts
-until its session works, waits or is done, at most `START_CLAIM_MS` (2 minutes). The rules and the started
+until its session works, waits or is done, at most `START_CLAIM_MS` (2 minutes). Past the limit a start waits in the
+queue (below). The rules and the started
 session's agent and access come from `config.sessionStarts` (`lib/session-starts.js`), read with fallback to the
 old `config.coordinator` start keys.
 What an agent may do without asking is `config.access` (`lib/access.js`: `ask`, the default, or `full`): New session
@@ -550,6 +551,30 @@ arrives later. The message begins with `[Patchbay] Woken by `, which `ownerWrote
 the text says. Cut off by a reload in the middle of typing, the entry is only looked into, never woken or typed again, and
 is told as unsure once the owner blocks or leads the session or the time is over. A session the owner closes while it opens
 stays closed. `takenPlaces` counts the working sessions, the starting ones and those waking up, for `patchbay-start` too.
+
+The queue (`data/patchbay/start-queue.json`; `lib/start-queue.js`, `roles/start-queue.js`) is the one place that hands out free
+places. Every `patchbay-start` goes through it, and a `patchbay-wake` that finds no room. The order in a world: the owner's
+answers to sleeping sessions (they stay in the reports' queue, `answersAhead`), then the importance, then the time of asking.
+- Importance (`priority` in a record, `lib/priority.js`): highest, high, medium, low, lowest; medium is not written. It only
+  decides who takes a free place and never stops a working session. Every 2 hours of waiting count as one level more, up to
+  high (`effectiveLevel`), so the lowest does not wait for ever; what the owner set is not changed. From Jira it is read
+  once, when the session is made; a name that is not one of the five is medium. Nothing is written to Jira.
+- A row goes `waiting` → `starting` → `opening` → `opened` → gone, and every step is on the disk before the next act
+  (`roles/queue-start.js`). The conditions are checked at the start, not when it was asked for: project, block, branch, folder. A
+  failure keeps the row as `failed` with its reason, and it does not start by itself; the same start asked for again under its
+  name takes its place.
+- Nothing starts twice. After a reload (`roles/queue-follow.js`) `starting` goes back to the line: no tab can be open yet, and
+  a worktree it made is known by the path and branch written before `git worktree add`. `opening` looks for a new tab of
+  that name that was not among the tabs written down before; only when the core is ready, the list has settled and there is none
+  does it go back to the line. `opened` makes sure the session's record and its first message were handed over.
+- The same name in the project, or the same task with the same agent, is one request; a live session of that name started in the
+  world refuses it. Repeating it with another `--priority` changes the importance.
+- Only the newest copy of Patchbay runs the queue (`patchbay.queue.runner`), and a run that was cut off lets go by the clock
+  (`RUN_HELD_MS`, `CHECKOUT_HELD_MS`).
+- The one who asked is told by a `[Patchbay]` message through the reports' queue when it started, could not, or was taken out
+  (the brief comes back with it). When there was room at once, the command itself answers, as before the queue.
+- The panel reads `patchbay.start.queue` and asks through `patchbay.queue.acts`: start now (over the limit, or with starting off),
+  another importance, take out (`lib/queue-view.js`, `ui/queue.js`). `patchbay-state` shows the same line (`lib/queue-lines.js`).
 
 What the `keys` copy asks of the panel (`patchbay.session.acts`) is taken at every publishing of the panel, topics or not.
 A blocked session whose tab was closed comes back with its model, effort and other flags, but its mode only when the log
