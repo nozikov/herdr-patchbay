@@ -57,6 +57,7 @@ const STATES = {
   many: { height: 820, said: "many", asks: D.many, opened: "letter", talks: [["floor", 6], ["loans", 11], ["archive", 14]], folded: true },
   special: { height: 820, said: "many", asks: [["poster", 30]], opened: "poster", talks: [["poster", 30, BLOCKED], ["floor", 6], ["poetry", 40, { ...RESTS, star: true }], ["archive", 50, { state: "waiting" }], ["loans", 90, ASLEEP]] },
 };
+const CASES = new Set(["failed", "asleep", "many", "special"]);
 for (const [state, { height = USUAL_HEIGHT, ...sample }] of Object.entries(STATES)) {
-  both(`coordinator-talks_${state}`, { ...CHAT_SIZE, height }, (tk, dark) => ({ about: D.about, note: D.note[state], ...measuredScene((t, d) => talkChat(t, d, sample))(tk, dark) }));
+  both(`${CASES.has(state) ? "CoordinatorTalksCases" : "CoordinatorTalks"}_${state}`, { ...CHAT_SIZE, height }, (tk, dark) => ({ about: D.about, note: D.note[state], ...measuredScene((t, d) => talkChat(t, d, sample))(tk, dark) }));
 }
