@@ -2,7 +2,7 @@ import { say } from "./phrases.js";
 
 export const talksOf = (published, worldId) => (worldId && Array.isArray(published?.worlds?.[worldId]) ? published.worlds[worldId] : []);
 
-const isOf = (session, talk) => session?.id === talk.id;
+const isOf = (session, talk) => session?.id === talk.id || (talk.formerIds ?? []).includes(session?.id);
 export const goesToSession = (ask) => ask?.to === "session" && Boolean(ask.session);
 export const talkOfAsk = (talks, ask) => (goesToSession(ask) ? talks.find((talk) => isOf(ask.session, talk)) ?? null : null);
 

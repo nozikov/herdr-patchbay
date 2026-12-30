@@ -141,7 +141,12 @@ export const answerText = (ask) => `[Owner's answer to ${ask.id}${ask.session ? 
 
 const aboutWords = (ask) => (ask.session ? ` about "${oneLine(ask.session.name, 60)}"${ask.session.address ? ` (${ask.session.address})` : ""}` : "");
 const answerGoes = (ask) => (goesToSession(ask) ? "to that session" : "to you");
-const askLine = (ask, now) => `- ${ask.id} "${oneLine(ask.text, 200)}"${aboutWords(ask)}, ${ageWords(ask.at, now)}${ask.answer ? `, answered, the answer is on its way ${answerGoes(ask)}` : ""}${goesToSession(ask) && !ask.answer ? ", the answer goes straight to that session" : ""}`;
+function answerWords(ask) {
+  if (!ask.answer) return goesToSession(ask) ? ", the answer goes straight to that session" : "";
+  return isOnItsWay(ask) ? `, answered, the answer is on its way ${answerGoes(ask)}` : `, answered, but the answer did not get through ${answerGoes(ask)} (${ask.answer.failed}): "${oneLine(ask.answer.text, 200)}"`;
+}
+
+const askLine = (ask, now) => `- ${ask.id} "${oneLine(ask.text, 200)}"${aboutWords(ask)}, ${ageWords(ask.at, now)}${answerWords(ask)}`;
 const answeredLine = (ask) => `- ${ask.id} "${oneLine(ask.text, 200)}"${aboutWords(ask)}: "${oneLine(ask.answer.text, 200)}"`;
 
 export function askLines(doc, worldId, now) {

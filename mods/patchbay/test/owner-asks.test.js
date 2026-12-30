@@ -119,3 +119,13 @@ test("patchbay-state lists the open questions and the dismissed ones", () => {
   assert.match(text, /q2 "Merge\?"/);
   assert.equal(askLines(EMPTY, "fw", 1), null);
 });
+
+test("patchbay-state does not say that an answer is on its way when it did not get through", () => {
+  const session = { id: "s1", name: "API", address: "t5" };
+  const answered = answerAsk(putAsk(parseAsks(null), "fw", { text: "Port?", session, to: "session" }, 1000).doc, "fw", "q1", "8080", 2000);
+  assert.match(askLines(answered, "fw", 3000).join("\n"), /the answer is on its way to that session/);
+  const failed = answerFailed(answered, "fw", "q1", { reason: "the session is closed", answeredAt: 2000 });
+  const text = askLines(failed, "fw", 3000).join("\n");
+  assert.match(text, /did not get through to that session \(the session is closed\): "8080"/);
+  assert.doesNotMatch(text, /on its way/);
+});
