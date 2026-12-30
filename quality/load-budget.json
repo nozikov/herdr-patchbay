@@ -19,7 +19,7 @@
     "focused": 1.16,
     "layout": 1.65,
     "settings": 2.27,
-    "shared": 43.63,
+    "shared": 43.6,
     "spaces": 2.55,
     "terminals": 2.43,
     "window": 1.35
@@ -29,7 +29,7 @@
   "file operations per minute": 47.2,
   "setShared per minute": 0,
   "shared kilobytes published per minute": {
-    "sessions at work": 1.42
+    "sessions at work": 1.41
   },
   "shared keys written": 14,
   "shared kilobytes": {

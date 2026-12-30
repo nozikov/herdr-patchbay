@@ -14,12 +14,13 @@ import { sessionRows } from "../lib/jump.js";
 import { boardCards } from "../lib/parked.js";
 import { boardShare } from "../lib/board-said.js";
 import { slatesShare } from "../lib/clean-slate.js";
+import { talksShare } from "../lib/talks.js";
 import { ideaWork } from "../lib/ideas.js";
 import { t } from "../lib/i18n.js";
 import { epicsCached, EPICS } from "../lib/epics-share.js";
 import { IDEAS_WORK, claudeDir, codexDir } from "../io.js";
 import { placedTerminals } from "./placed.js";
-import { tok, SAFETY, ROWS, SESSIONS_BOARD, SESSION_SAID, SESSION_SAID_ASK, PENDING, TABS } from "./shared.js";
+import { tok, SAFETY, ROWS, SESSIONS_BOARD, SESSION_SAID, SESSION_SAID_ASK, PENDING, TABS, TALKS, OWNER_ASKS } from "./shared.js";
 
 const CODE_TABS = "patchbay.code.tabs";
 
@@ -27,6 +28,20 @@ function shareFullSaid(view, full) {
   if (full == null && view.published?.[SESSION_SAID] == null) return;
   view.share(SESSION_SAID, full);
   if (full == null) delete view.published[SESSION_SAID];
+}
+
+const TALKS_LEFT_BEHIND_MS = 60000;
+
+function shareTalks(view, cards, cx) {
+  const timesOf = (id) => {
+    const facts = view.logs.get(id)?.facts;
+    return { ownerAt: facts?.ownerAt, ownChatAt: facts?.ownChatAt, turnAt: facts?.lastUserAt };
+  };
+  const worlds = talksShare(cards, shared(OWNER_ASKS)?.worlds, timesOf), now = Date.now();
+  if (Object.keys(worlds).length) view.talksAt = now;
+  else if (now - (view.talksAt ??= now) > TALKS_LEFT_BEHIND_MS) return;
+  if (Object.keys(worlds).length || shared(TALKS)) view.share(TALKS, { worlds });
+  if (cx) view.takeSessionActs(cx);
 }
 
 function stampStore(view) {
@@ -120,7 +135,7 @@ export const liveMethods = {
     if (cx && this.editing?.kind === "session" && !ids.has(this.editing.id)) this.endRename(cx);
     this.watchStopped(cx);
     askPids(this);
-    this.publish(this.live);
+    this.publish(this.live, cx);
   },
 
   dropBare(live) {
@@ -153,7 +168,7 @@ export const liveMethods = {
     setShared(PENDING, keep);
   },
 
-  publish(live) {
+  publish(live, cx = null) {
     if (this.role !== "sidebar" || !this.loaded || !this.config) return;
     const dark = isDark(this.config.theme, settings()?.dark);
     const tk = tok(dark, this.config.density);
@@ -171,6 +186,7 @@ export const liveMethods = {
     const board = boardShare(boardCards(this.store, sessions, this.config, say, asleepSessions(this.store, sessions, this.config)), shared(SESSION_SAID_ASK));
     this.share(SESSIONS_BOARD, { boot: this.boot, cards: board.cards, ...slatesShare(this.cleanSlates) });
     shareFullSaid(this, board.full);
+    shareTalks(this, board.cards, cx);
     this.share(IDEAS_WORK, { boot: this.boot, work: ideaWork(sessions, (k, p) => t(this.config.language, k, p)) });
   },
 };

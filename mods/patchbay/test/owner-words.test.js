@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ownerWrote } from "../lib/owner-words.js";
+import { ownerWrote, noteOwner } from "../lib/owner-words.js";
 import { parseClaudeLog } from "../lib/claude-log.js";
 import { parseCodexLog } from "../lib/codex-log.js";
 import { parsePiLog } from "../lib/pi-log.js";
@@ -87,4 +87,11 @@ test("Codex, Pi, OpenCode and Antigravity tell the owner's words from another te
     assert.equal(read('<hc from="t3">go on</hc>').ownerAt, 0);
     assert.equal(read('<hc from="t3">go on</hc>').lastUserAt, MS);
   }
+});
+
+test("an answer from the list lifts a block and is not taken for words written in the session's own chat", () => {
+  const state = {}, answer = answerText({ id: "q1", text: "Publish?", session: { name: CARD.name }, answer: { text: "Yes" } });
+  noteOwner(state, "earlier words", 5);
+  noteOwner(state, answer, 9);
+  assert.deepEqual([state.ownerAt, state.ownChatAt], [9, 5]);
 });

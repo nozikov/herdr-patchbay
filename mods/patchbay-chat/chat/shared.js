@@ -7,6 +7,7 @@ export const SENDREQ = "patchbay.chat.sendreq", VIEW_ACT = "patchbay.view.act", 
 export const VIEW_SHOWN = "patchbay.view.debug";
 export const SESSIONS = "patchbay.sessions";
 export const OWNER_ASKS = "patchbay.owner.asks";
+export const TALKS = "patchbay.talks";
 export const SLATES = "patchbay.slates", WROTE = "patchbay.chat.wrote";
 export const SEEN = "patchbay.chat.seen";
 export const PREFS = "patchbay.chat.prefs";

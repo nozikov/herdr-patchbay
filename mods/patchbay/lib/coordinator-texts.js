@@ -6,13 +6,20 @@ const reportTail = (starter, decider) => `\n${START_TAIL}${starter}. When you fi
 
 export const REPORT_TAIL = reportTail('the coordinator of the world "{world}"', "the coordinator");
 
+const TALK_TAIL = `\n${START_TAIL}the coordinator of the world "{world}" as a topic: talk this matter over with the owner until it is decided. The owner may never open this chat, so never ask here and never with your own question dialog. Ask with patchbay-ask "<question>" --why "<what the owner must know to decide, in a few plain sentences>" --option "<ready answer>" --option "<another>": one question at a time, clear without this chat, in the language the owner writes in, the answer you would choose first; then end your turn. The answer comes as a message that begins with [Owner's answer to <id>]: these are the owner's own words. When the owner writes to you here instead, the question leaves the list by itself; put it again if it is still open. When the matter is decided, or you are stuck on something the owner cannot settle, tell the coordinator: ${HOW_TO_REPORT} For a decision that line says what was decided. ${NO_WAIT}`;
+
+function tailFor(worldName, parent) {
+  if (parent?.talk) return TALK_TAIL.replace("{world}", () => worldName ?? "");
+  if (parent && !parent.coordinator) return reportTail(`the session "${parent.name}" in the world "${worldName ?? ""}"`, "that session");
+  return REPORT_TAIL.replace("{world}", () => worldName ?? "");
+}
+
 export function briefWithTail(brief, worldName, parent) {
-  const tail = parent && !parent.coordinator
-    ? reportTail(`the session "${parent.name}" in the world "${worldName ?? ""}"`, "that session")
-    : REPORT_TAIL.replace("{world}", () => worldName ?? "");
+  const tail = tailFor(worldName, parent);
   return `${String(brief ?? "").trim()}${tail}`;
 }
 
+export const TALK_COORDINATOR_ERROR = "Only a world's coordinator can start a topic (--talk). Start an ordinary session, or ask the owner in your own tab.";
 export const START_NAME_ERROR = "A session needs a name.";
 export const START_BRIEF_ERROR = "The brief is empty.";
 export const START_OFF_ERROR = "Starting sessions is off in Patchbay settings (Settings \u2192 Starting sessions). Propose the session to the owner instead: project, name and the brief.";

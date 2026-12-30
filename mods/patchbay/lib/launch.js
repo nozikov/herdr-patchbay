@@ -78,6 +78,13 @@ export function launchFlags(agent, pick, chat) {
   return [...permOf(agent, pick.perm).argv, ...choice];
 }
 
+const TALK_COMMANDS = ["patchbay-ask", "patchbay-report"];
+
+export function talkFlags(agent, pick) {
+  if (agent !== "claude" || permOf(agent, pick?.perm).id === FULL) return [];
+  return ["--allowedTools", ...TALK_COMMANDS.map((command) => `Bash(${command} *)`)];
+}
+
 function claudeModelsView(pick, chat, known) {
   const own = text(chat?.defaultModel);
   const effective = pick.model || own;

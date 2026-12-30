@@ -1,5 +1,5 @@
 import * as host from "herdr";
-import { OWNER_ASKS, SESSIONS } from "./chat/shared.js";
+import { OWNER_ASKS, SESSIONS, TALKS } from "./chat/shared.js";
 
 const RENDER_TAKES_AT_MOST_MS = 250;
 let render = null;
@@ -20,6 +20,8 @@ export const terminals = sameThroughARender(() => host.terminals());
 export const spaces = sameThroughARender(() => host.spaces());
 export const sessionRows = sameThroughARender(() => host.shared(SESSIONS)?.rows ?? []);
 export const ownerAsks = sameThroughARender(() => host.shared(OWNER_ASKS));
+
+export const worldTalks = sameThroughARender(() => host.shared(TALKS));
 
 export function inRender(draw) {
   if (drawing()) return draw();

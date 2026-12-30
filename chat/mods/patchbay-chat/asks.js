@@ -35,11 +35,12 @@ function postedState(T, { action, lost, text }) {
   return lost ? { words: T["side.notSent"], failed: true, text } : sending(T, text);
 }
 
-export function askState(T, ask, posted, busy) {
+export function askState(T, ask, posted, { busy, asleep = false }) {
   const mine = posted && postedState(T, posted);
   if (mine) return mine;
   if (!ask.answer) return null;
   const { failed, text } = ask.answer;
   if (failed) return { words: say(T, "asks.failed", { why: failed }), failed: true, text };
+  if (asleep) return { words: say(T, "talks.waking", { text }), text };
   return busy ? { words: say(T, "asks.waits", { text }), text } : sending(T, text);
 }

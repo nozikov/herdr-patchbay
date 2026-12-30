@@ -2,8 +2,8 @@ import { shared } from "herdr";
 import { readOwnerAsks, writeOwnerAsks } from "../io.js";
 import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
-import { parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, dismissAsk, answerAsk, takeBack, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
-import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASKS_NOT_READ, ASK_LIMITS } from "../lib/owner-ask-request.js";
+import { TO_SESSION, asksAbout, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, dismissAsk, answerAsk, takeBack, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
+import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, notYours, ASKS_NOT_READ, ASK_LIMITS } from "../lib/owner-ask-request.js";
 import { SESSIONS_BOARD, OWNER_ASKS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
@@ -11,23 +11,45 @@ const WRITE_ABANDONED_MS = 10000;
 const LOAD_WAIT_MS = 1000;
 const refused = (error) => ({ ok: false, error });
 
-function coordinatorAsking(view, ask) {
+function asking(view, ask) {
   const board = shared(SESSIONS_BOARD);
   if (!view.ownerAsks || !view.config || !Array.isArray(board?.cards) || staleBoot(board, view.keysStart)) return { error: NOT_LISTED };
   const who = askerOf(view.config, board.cards, ask);
-  return who.error || !who.coordinator ? { error: ASK_COORDINATOR_ERROR } : { worldId: who.worldId, cards: board.cards };
+  return who.error ? { error: ASK_COORDINATOR_ERROR } : { ...who, cards: board.cards };
 }
 
-async function put(view, { worldId, card, session }, { ask }) {
-  const r = await view.editOwnerAsks((doc) => putAsk(doc, worldId, { ...ask, session }, Date.now()));
+const refOf = ({ id, name, address }) => ({ id, name, address: address ?? null });
+
+function questionAsker(view, ask) {
+  const who = asking(view, ask);
+  if (who.error || who.coordinator) return who;
+  if (who.card?.talk && who.card.star) return { error: ASK_STARRED_ERROR };
+  return who.card?.talk ? { ...who, own: refOf(who.card) } : { error: ASK_COORDINATOR_ERROR };
+}
+
+function mayTouch(view, { worldId, own }, id) {
+  return !own || asksAbout(view.ownerAsks, worldId, own).some((ask) => ask.id === id);
+}
+
+function verdictGiver(view, ask) {
+  const who = asking(view, ask);
+  if (who.error || who.coordinator) return who;
+  return who.card && mayTouch(view, { worldId: who.worldId, own: refOf(who.card) }, ask.args?.id) ? who : { error: ASK_COORDINATOR_ERROR };
+}
+
+const aimed = (session, card) => ({ session: session ?? null, ...(session && card?.coordinates == null ? { to: TO_SESSION } : {}) });
+
+async function put(view, { worldId, card, session, own }, { ask }) {
+  const r = await view.editOwnerAsks((doc) => putAsk(doc, worldId, { ...ask, ...aimed(session, card) }, Date.now()));
   if (r.error) return refused(r.error);
   if (r.dismissedAt) return { ok: true, text: dismissedText(r.id) };
   const text = r.already ? alreadyText(r.id) : listedText(r.id, openAsks(view.ownerAsks, worldId).length);
+  if (own) return { ok: true, text: `${text}${TALK_ASKED}` };
   return { ok: true, text: `${text}${card?.state === "waiting" ? ASKS_ITSELF : ""}` };
 }
 
-async function change(view, { worldId, session }, { id, change: fields }) {
-  const r = await view.editOwnerAsks((doc) => changeAsk(doc, worldId, id, { ...fields, ...(session ? { session } : {}) }));
+async function change(view, { worldId, card, session }, { id, change: fields }) {
+  const r = await view.editOwnerAsks((doc) => changeAsk(doc, worldId, id, { ...fields, ...(session ? aimed(session, card) : {}) }));
   return r.error ? refused(r.error) : { ok: true, text: `${id} is changed.` };
 }
 
@@ -88,17 +110,18 @@ export const ownerAsksMethods = {
 
   async questionAnswer(ask, cx) {
     await this.ownerAsksInTime(cx);
-    const who = coordinatorAsking(this, ask);
+    const who = questionAsker(this, ask);
     if (who.error) return refused(who.error);
     const request = askRequest(ask.args);
     if (request.error) return refused(request.error);
-    const about = askedSession(who.cards, who.worldId, request.session);
+    if (request.id && !mayTouch(this, who, request.id)) return refused(notYours(request.id));
+    const about = who.own ? { session: who.own } : askedSession(who.cards, who.worldId, request.session);
     return about.error ? refused(about.error) : ACTIONS[request.action](this, { ...who, ...about }, request);
   },
 
   async verdictAnswer(ask, cx) {
     await this.ownerAsksInTime(cx);
-    const who = coordinatorAsking(this, ask);
+    const who = verdictGiver(this, ask);
     const verdict = Object.hasOwn(VERDICTS, ask.args?.action) ? VERDICTS[ask.args.action] : null;
     if (who.error || !verdict) return refused(who.error ?? "Unknown verdict.");
     const r = await this.editOwnerAsks((doc) => verdict(doc, who.worldId, ask.args));

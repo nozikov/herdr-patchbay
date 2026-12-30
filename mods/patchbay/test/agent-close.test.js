@@ -275,3 +275,14 @@ test("two closes in quick succession both reach the sidebar's archive", async ()
   assert.deepEqual(finishDone(first, "b", 1500).ids, ["a", "b"]);
   assert.deepEqual(finishDone(first, "b", 5000).ids, ["b"]);
 });
+
+test("a session with a question on the owner's list is not closed; it says which one and what to do", async () => {
+  const { putAsk, parseAsks, withdrawAsk } = await import("../lib/owner-asks.js");
+  view.ownerAsks = putAsk(parseAsks(null), "fw", { text: "CSV or JSON?", to: "session", session: { id: "child", name: "Child", address: "t2" } }, 1).doc;
+  const refused = await view.closeResult(ask(), spawning);
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /has not answered q1 "CSV or JSON\?"[^]*patchbay-ask --done q1/);
+  assert.equal(H.runs.length, 0);
+  view.ownerAsks = withdrawAsk(view.ownerAsks, "fw", "q1").doc;
+  assert.doesNotMatch((await view.closeResult(ask(), spawning)).error ?? "", /has not answered/);
+});

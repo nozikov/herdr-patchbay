@@ -1,6 +1,6 @@
 import { shared } from "herdr";
 import { askerOf } from "../lib/state-summary.js";
-import { closeRefusal, closeTarget } from "../lib/session-close.js";
+import { askedRefusal, closeRefusal, closeTarget } from "../lib/session-close.js";
 import { staleBoot } from "../lib/jump.js";
 import { underRoots } from "../lib/tree.js";
 import { repoFolders } from "../lib/worktrees.js";
@@ -9,6 +9,7 @@ import { forgetBlock } from "./block-news.js";
 import { NOT_LISTED, ANSWER_LATER } from "./agent-asks.js";
 import { writeAnswer } from "../io.js";
 import { SESSIONS_BOARD } from "./shared.js";
+import { asksAbout } from "../lib/owner-asks.js";
 
 function closeOptions(view, card, cards) {
   const project = view.config.worlds.flatMap((world) => world.projects).find((item) => item.id === card.projectId);
@@ -29,13 +30,15 @@ const refusalText = (fw, result) => (result.reason === "changed"
 
 export const agentCloseMethods = {
   async closeResult(ask, cx) {
+    await this.ownerAsksInTime(cx);
     const board = shared(SESSIONS_BOARD), config = this.config;
     if (!config || !Array.isArray(board?.cards) || staleBoot(board, this.keysStart)) return { ok: false, error: NOT_LISTED };
     const cards = board.cards, who = askerOf(config, cards, ask);
     if (who.error || !who.card) return { ok: false, error: "Only a Patchbay session can close sessions." };
     const target = closeTarget(cards, { ...who.card, worldId: who.worldId }, ask.args?.session);
     if (target.error) return { ok: false, error: target.error };
-    const card = target.card;
+    const card = target.card, open = this.ownerAsks ? asksAbout(this.ownerAsks, who.worldId, card) : [];
+    if (open.length) return { ok: false, error: askedRefusal(card.name, open) };
     const options = closeOptions(this, card, cards);
     const result = await closeAndRemove(options, cx);
     if (!result.ok) return { ok: false, error: refusalText(options, result) };

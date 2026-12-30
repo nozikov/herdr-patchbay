@@ -458,10 +458,27 @@ the heading, a block's reason and place from its sentence, the world only when t
 goes the way of the owner's questions (`openAsked`): by id, by terminal only while a session of that name sits in it,
 by a unique name; a sleeping session wakes, a gone one is explained in words.
 
+### Topics
+
+A topic is an ordinary session a coordinator started with `patchbay-start --talk` to talk a matter over with the owner, so
+that the coordinator stays free. Its record keeps `talk: true` (over a new id, a sleep and a block), it opens in the
+project's folder unless `--worktree` is named, and its brief ends with how to ask (`TALK_TAIL` in
+`lib/coordinator-texts.js`). A topic of Claude Code that starts with the access `ask` gets `--allowedTools` for
+`patchbay-ask` and `patchbay-report` only: a permission question in a tab nobody looks at would stop it at its first
+question. Other agents have no such flag from us.
+
+The panel publishes `patchbay.talks` (`lib/talks.js`: for each world its topics and the sessions a question is about, with
+their state, sleep, block and star) while there is one; the chat draws «Topics» and the way back to the coordinator from
+it. A topic stands in one place: with an open question in «Waits for you», without one in «Topics». `patchbay-report
+--done` marks it decided (`talkDoneAt`), and it leaves the strip until it is given more to do. What the `keys` copy asks
+of the panel's records (`wake`, `unpark`, `talkDone`) goes as a short list, `patchbay.session.acts`
+(`roles/session-acts.js`), so that two requests in one moment do not overwrite each other.
+
 ### Questions to the owner
 
 `bin/patchbay-ask` (`kind: "question"`) puts, changes (`--change <id>`) and takes off (`--done <id>`) a question on the
-owner's list; only a coordinator may, and only in its own world. The list is `data/patchbay/owner-asks.json`, held and
+owner's list; a coordinator may, in its own world, and a topic, only about itself and only its own questions (one the
+owner leads with the star asks in its own chat instead). The list is `data/patchbay/owner-asks.json`, held and
 written by the `keys` copy alone (`roles/owner-asks.js`, `io/owner-asks.js`: a temporary file and a rename, one write at
 a time, an edit that could not be saved is undone), pure rules in `lib/owner-asks.js`. For each world it holds the next
 number, the open questions in the order they came, and the last ones the owner dismissed. The same words about the same
@@ -483,7 +500,22 @@ chat (`chat/asks.js`). An answer is saved on the question first, then queued (`r
 `--force`, and Herdr itself keeps the owner's draft. The question leaves the list only when the message was delivered;
 one that did not go in `ANSWER_TRY_MS` (30 s, not counting the coordinator's turn) stays with the reason
 (`answer.failed`) until the owner sends it again or takes it back. Answers not yet delivered are queued again from the
-file after a reload or a restart. A dismissed question costs the coordinator no turn: `patchbay-state` shows it.
+file after a reload or a restart.
+
+Who gets the answer is written on the question: `to: "session"` for a topic's question and for one put with `--session`,
+otherwise, and for every question from before that field, the coordinator. An answer to a session:
+- is not held by the coordinator's clean slate and costs it no turn; `patchbay-state` shows the last ones for 7 days;
+- waits for that session's turn to end, not the coordinator's;
+- wakes a sleeping session (`roles/answer-wake.js`): the panel opens its conversation without taking the focus, sessions
+  are woken `WAKES_APART_MS` (3 s) apart, a tab that is opening already is not opened twice, and the words go when the
+  agent is idle and its box is on the screen. Not up in `WAKE_KEEP_MS` (2 minutes), the question stays with the reason;
+- lifts the owner's block of that session (`ownerWrote` takes it for the owner's words, and a delivered answer says so
+  itself for an agent whose log we do not read); the card warns of it beforehand.
+
+Words the owner writes in a topic's own chat after the question take it off the list (`ownChatAt` in the log facts: like
+`ownerAt`, but without answers from the list, or the answer to one question would take off another). An answer already on
+its way is not taken off. `patchbay-close` refuses a session with an open question and names it; the owner's «Delete»
+window warns, and its questions leave the list with it. A dismissed question costs the coordinator no turn: `patchbay-state` shows it.
 `patchbay-close <session>` (`kind: "close"`) closes a session the asker started: the answer refuses unless the
 asker's card id equals the target's `startedFrom`, or the asker is the coordinator of the target's world. The
 coordinator closes any live session of its world whatever its `startedBy`/`startedFrom` say (a coordinator restarted

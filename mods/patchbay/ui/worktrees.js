@@ -44,10 +44,12 @@ function finishContext(m, tk, lang, h) {
 
 const factLine = (v, f) => h_flex().gap(8).items_center().child(icon("check", v.c.acc, v.tk))
   .child(div().flex_1().min_w(0).truncate().child(factText(v.lang, f)));
-const lossBlock = (v) => v_flex().p(8).gap(4).rounded(v.tk.size.r).bg(v.tk.tint?.run ?? `${v.c.run}24`).text_size(12).text_color(v.c.fg2)
-  .children(v.losses.map((f) => h_flex().gap(8).items_start()
+const warnBlock = (v, texts) => v_flex().p(8).gap(4).rounded(v.tk.size.r).bg(v.tk.tint?.run ?? `${v.c.run}24`).text_size(12).text_color(v.c.fg2)
+  .children(texts.map((text) => h_flex().gap(8).items_start()
     .child(div().mt(4).size(WARNING_DOT).flex_none().rounded(WARNING_DOT / 2).bg(v.c.run))
-    .child(div().flex_1().min_w(0).whitespace_normal().child(factText(v.lang, f)))));
+    .child(div().flex_1().min_w(0).whitespace_normal().child(text))));
+const lossBlock = (v) => warnBlock(v, v.losses.map((f) => factText(v.lang, f)));
+const asksBlock = (v) => (v.m.asks && !v.m.failed ? [warnBlock(v, [t(v.lang, "wt.asks", { n: v.m.asks })])] : []);
 function branchRow(v) {
   const { m, c, tk, lang } = v;
   return h_flex().min_h(36).gap(12).items_center()
@@ -60,11 +62,12 @@ const pathLine = (v) => div().font_family(v.tk.font?.mono ?? MONO).text_size(12)
 
 function finishBody(v, err) {
   const { m, c, lang } = v;
-  if (!v.wt) return [div().text_color(c.fg2).whitespace_normal().child(t(lang, "wt.plain", { name: m.session })), ...err];
+  if (!v.wt) return [div().text_color(c.fg2).whitespace_normal().child(t(lang, "wt.plain", { name: m.session })), ...asksBlock(v), ...err];
   if (m.checking) return [pathLine(v), quiet(t(lang, "wt.checking"), v.tk)];
   return [pathLine(v),
     ...(v.fine.length ? [v_flex().gap(4).children(v.fine.map((f) => factLine(v, f)))] : []),
     ...(v.losses.length ? [lossBlock(v)] : []),
+    ...asksBlock(v),
     ...(v.busy || !m.branch || m.failed ? [] : [branchRow(v)]),
     ...err];
 }

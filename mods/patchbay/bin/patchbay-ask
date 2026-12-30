@@ -9,7 +9,8 @@ const USAGE = `usage: patchbay-ask "<question>" [--why "<what the owner must kno
        patchbay-ask --change <id> ["<question>"] [--why "<text>"] [--option "<ready answer>"]... [--session <address, name or id>]
        patchbay-ask --done <id>
   Put a question for the owner on the list "Waits for you" of your world; it stays there until the owner answers or you take it off.
-  The answer comes to you as a message with the question. Only the coordinator of a world has the list. patchbay-state shows it.
+  The answer comes to you as a message with the question. With --session the answer goes straight to that session, not to you.
+  A coordinator and the topics it started (patchbay-start --talk) have the list; a topic's question is always about itself. patchbay-state shows it.
   --change <id>  change a question on the list; its place stays
   --done <id>    take off a question that settled itself
 `;

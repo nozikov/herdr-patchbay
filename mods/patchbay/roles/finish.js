@@ -121,6 +121,7 @@ export const finishMethods = {
     const dir = typeof p.dir === "string" && p.dir ? p.dir : null;
     this.fw = { lang: p.lang ?? "en", dark: p.dark !== false, density: p.density, session, dir,
       roots: Array.isArray(p.roots) ? p.roots : [], sessions: Array.isArray(p.sessions) ? p.sessions : [],
+      asks: Number(p.asks) || 0,
       from: typeof p.from === "string" ? p.from : null, info: null, checking: Boolean(dir), working: false,
       error: null, failed: false, closed: false, choice: undefined };
     if (dir) cx.spawn(async (cx) => { await this.fwCheck(); this.fw.checking = false; cx.notify(); });
@@ -166,7 +167,7 @@ export const finishMethods = {
     const tk = tok(fw.dark, fw.density);
     const info = fw.info?.ok ? fw.info : null;
     const worktree = fw.dir ? { name: info ? nameOf(info.entry) : fw.dir.split("/").pop(), path: tilde(info?.path ?? fw.dir, home()) } : null;
-    return finishView({ session: fw.session ? fw.session.name : null, worktree, facts: info?.facts ?? [],
+    return finishView({ asks: fw.asks, session: fw.session ? fw.session.name : null, worktree, facts: info?.facts ?? [],
       branch: info ? branchState(info, fw.choice) : null, checking: fw.checking, working: fw.working, error: fw.error,
       failed: fw.failed, canOnly: Boolean(fw.session && !fw.closed) }, tk, fw.lang, {
       close: () => closeOverlay(props().overlay),

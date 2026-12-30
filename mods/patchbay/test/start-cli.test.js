@@ -8,9 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const cli = join(dirname(fileURLToPath(import.meta.url)), "..", "bin", "patchbay-start");
 const ASK_NAME = /^\d{13}-\d+-[0-9a-f]{8}$/;
-const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--brief <file>]
+const USAGE = `usage: patchbay-start --project <id> --name "<name>" [--task <key>] [--branch <name>] [--folder | --worktree] [--agent <key>] [--brief <file>] [--talk]
   Start a session in a project of your world with the brief as its first message (stdin when there is no --brief).
   Any live Patchbay session can do it while Settings → Starting sessions allows it; all sessions started in a world share its limit of working sessions (4 unless changed).
+  --talk  a topic to talk over with the owner: it asks the owner itself, the answers go straight to it, and it opens in the project's folder unless --worktree is given (coordinators only)
 `;
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 let home, asks, answers;

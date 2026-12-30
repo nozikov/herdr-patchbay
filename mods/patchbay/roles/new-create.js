@@ -42,8 +42,8 @@ export function pushPending(entry) {
   setShared(PENDING, [...list.slice(-(PENDING_MAX - 1)), entry]);
 }
 
-export function placeSession(ns, plan) {
-  const args = { folder: plan.cwd, argv: plan.agentArgv };
+export function placeSession(ns, plan, { quiet = false } = {}) {
+  const args = { folder: plan.cwd, argv: plan.agentArgv, ...(quiet ? { focus: false } : {}) };
   if (focused()?.space) args.space = focused().space;
   if (plan.record.name) args.name = plan.record.name;
   const place = placeTab(spaces(), ns.config, plan.record.projectId, args);
@@ -52,8 +52,8 @@ export function placeSession(ns, plan) {
   return { entry, known };
 }
 
-export function launchPlan(ns, plan) {
-  const placed = placeSession(ns, plan);
+export function launchPlan(ns, plan, how) {
+  const placed = placeSession(ns, plan, how);
   pushPending(placed.entry);
   return placed;
 }

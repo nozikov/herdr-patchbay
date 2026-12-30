@@ -36,6 +36,8 @@ export const park = (store, id, reason, now) =>
 
 export const unpark = (store, id) => withoutPark(store, id);
 
+const talkFields = ({ talkDoneAt }) => ({ talk: true, ...(talkDoneAt ? { talkDoneAt } : {}) });
+
 export function moveParked(store, fromId, toId) {
   const from = store?.records?.[fromId];
   if (fromId === toId || !isParkedRecord(from)) return store;
@@ -44,6 +46,7 @@ export function moveParked(store, fromId, toId) {
   if (from.startedBy) next.records[toId].startedBy = from.startedBy;
   if (from.starredAt > 0) next.records[toId].starredAt = from.starredAt;
   if (from.startedFrom) next.records[toId].startedFrom = from.startedFrom;
+  if (from.talk) Object.assign(next.records[toId], talkFields(from));
   if (from.parkedSnap && !next.records[toId].parkedSnap) next.records[toId].parkedSnap = from.parkedSnap;
   delete next.records[fromId];
   return next;

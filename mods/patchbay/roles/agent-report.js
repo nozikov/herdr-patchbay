@@ -10,6 +10,8 @@ import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
+import { boxShown, isLive, isUp, sessionCard, wakeFor } from "./answer-wake.js";
+import { postAct } from "./session-acts.js";
 import { SESSIONS_BOARD, REPORTS_WAITING } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
@@ -29,11 +31,11 @@ function reportRequest(view, ask) {
   const world = view.config.worlds.find((item) => item.id === who.worldId);
   const worldName = world.name || world.id;
   const target = reportTarget(cards, who.card, world.id);
-  if (ownerLeads(who.card, target)) return { kept: REPORT_OWNER_LEADS };
+  const state = reportState(ask.args?.state);
+  if (ownerLeads(who.card, target)) return { kept: REPORT_OWNER_LEADS, card: who.card, state };
   const held = isHeld(who.card, target, world.id);
   if (!target && !held) return { error: noReportCoordinator(worldName) };
   const project = world.projects.find((item) => item.id === who.card.projectId);
-  const state = reportState(ask.args?.state);
   return { worldId: world.id, worldName, card: who.card, target, held, state, text: reportText(who.card, ask.args?.text, project?.name || project?.id, state) };
 }
 
@@ -86,14 +88,20 @@ function endUnknown(view, entries, target, out) {
   }
 }
 
+const NOT_UP_YET = Object.freeze({ code: null });
+
+async function sendWhole(entries, { target, out, before }, cx) {
+  const { doubt } = entries[0];
+  if (!before && entries.some((entry) => entry.wokenAt) && !await boxShown(target)) return NOT_UP_YET;
+  return doubt && !before ? sendOnceMore(target, out, doubt, cx) : sendSurely(target, out, cx, Boolean(before));
+}
+
 async function deliverBundle(view, run, target, cx) {
   const { entries } = run;
   const before = entries[0].out ?? null, out = before ?? { at: Date.now(), typed: bundleText(entries) };
   for (const entry of entries) entry.out = out;
   keepWaiting(view, true);
-  const { doubt } = entries[0];
-  const sending = doubt && !before ? sendOnceMore(target, out, doubt, cx) : sendSurely(target, out, cx, Boolean(before));
-  const result = await sending.catch(() => ({ code: null, unsure: true }));
+  const result = await sendWhole(entries, { target, out, before }, cx).catch(() => ({ code: null, unsure: true }));
   const sent = result.code === 0, current = view.reportsSending.get(target.address);
   if (current !== run && !sent) return false;
   if (current?.entries[0] === entries[0]) view.reportsSending.delete(target.address);
@@ -103,6 +111,7 @@ async function deliverBundle(view, run, target, cx) {
     removeReports(view, entries);
     keepWaiting(view);
     await view.answersSent(entries);
+    if (target.parked && entries.some((entry) => entry.to)) postAct("unpark", target.id);
   } else keepWaiting(view, true);
   return sent;
 }
@@ -117,6 +126,10 @@ function sendBundle(view, entries, target, cx) {
 }
 
 function placeOfEntry(entry, cards) {
+  if (entry.to) {
+    const card = sessionCard(cards, entry.worldId, entry.to);
+    return { card, target: isLive(card) ? card : null };
+  }
   if (entry.ask || entry.blockOf) return { card: null, target: coordinatorFor(cards, entry.worldId) };
   const card = (cards ?? []).find((item) => item.id === entry.cardId);
   return { card, target: reportTarget(cards, card, entry.worldId) };
@@ -135,7 +148,19 @@ function keptByOwner(entry, cards) {
   return ownerLeads(card, entry.blockOf ? null : reportTarget(cards, card, entry.worldId));
 }
 
+function readySession(view, entry, cards) {
+  const { card, target } = placeOfEntry(entry, cards);
+  if (!target && card?.resumable) wakeFor(view, entry, card);
+  if (turnHolds(entry, target)) {
+    entry.until = Date.now() + ANSWER_TRY_MS;
+    return null;
+  }
+  if (expired(view, entry, target) || !target || view.reportsSending.has(target.address)) return null;
+  return isUp(entry, statusOf(target)) ? target : null;
+}
+
 function readyTarget(view, entry, cards) {
+  if (entry.to) return readySession(view, entry, cards);
   const { card, target } = placeOfEntry(entry, cards);
   if (isHeld(card, target, entry.worldId) || turnHolds(entry, target)) {
     entry.until = Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS);
@@ -162,6 +187,7 @@ export const agentReportMethods = {
   async reportAnswer(ask, cx) {
     const request = reportRequest(this, ask);
     if (request.error) return { ok: false, error: request.error };
+    if (request.card.talk && request.state === "done") postAct("talkDone", request.card.id);
     if (request.kept) return { ok: true, text: request.kept };
     const { worldId, card, text, target, held } = request, cardId = card.id;
     keepCard(cx, { config: this.config, text, card, kind: request.state ?? "report" });

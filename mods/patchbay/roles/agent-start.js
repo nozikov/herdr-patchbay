@@ -1,9 +1,9 @@
 import { shared, home, knownAgents } from "herdr";
 import { spaces, terminals } from "./now.js";
 import { starter, busyStarts, limitError, startInput, startedText, START_CLAIM_MS, START_LATE_MS } from "../lib/coordinator-start.js";
-import { START_NAME_ERROR, START_BRIEF_ERROR, START_OFF_ERROR, cannotStart, cannotMakeWorktree } from "../lib/coordinator-texts.js";
+import { START_NAME_ERROR, START_BRIEF_ERROR, START_OFF_ERROR, TALK_COORDINATOR_ERROR, cannotStart, cannotMakeWorktree } from "../lib/coordinator-texts.js";
 import { projectInWorld, noProjectError } from "../lib/state-summary.js";
-import { blockedOnTask, blockedTaskError } from "../lib/session-blocks.js";
+import { blockedOnTask, blockedTaskError, isCoordinator } from "../lib/session-blocks.js";
 import { taskFromBranch } from "../lib/task.js";
 import { oneLine } from "../lib/state-lines.js";
 import { staleBoot } from "../lib/jump.js";
@@ -28,6 +28,7 @@ function startRequest(view, ask) {
   const args = ask.args ?? {}, world = who.world;
   const project = projectInWorld(world, args.project);
   if (!project) return { error: noProjectError(world, args.project) };
+  if (args.talk === true && !isCoordinator(who.card)) return { error: TALK_COORDINATOR_ERROR };
   if (!nonempty(args.name)) return { error: START_NAME_ERROR };
   if (!nonempty(args.brief)) return { error: START_BRIEF_ERROR };
   return { config, cards: board.cards, world, parent: who.card, project, args: { ...args, project: project.id }, until: ask.until };
