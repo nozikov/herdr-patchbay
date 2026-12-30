@@ -1,10 +1,11 @@
 import { adapterFor } from "../agents/index.js";
 import { say } from "../phrases.js";
 import { restarting } from "./shared.js";
-import { slateHolds, updatingTo } from "./slate-watch.js";
+import { asksAfterUpdate, slateHolds, updatingTo } from "./slate-watch.js";
 
 const NEW_TALK = "slate.clear", UPDATE = "slate.update";
-const WAITED_FOR = new Set(["enter.opening", "enter.starting", NEW_TALK, UPDATE]);
+const ASKS = "slate.asks";
+const WAITED_FOR = new Set([ASKS, "enter.opening", "enter.starting", NEW_TALK, UPDATE]);
 const NO_AGENT = "enter.noAgent";
 const PHASE_KEYS = { finding: "enter.opening", ended: NO_AGENT, unsupported: NO_AGENT };
 
@@ -12,7 +13,7 @@ const newTalkStarts = (chat) => slateHolds(chat.addr) && chat.isLive(chat.addr) 
 
 function reasonOf(chat) {
   const { addr, phase, kind } = chat;
-  if (addr && updatingTo(addr) !== null) return UPDATE;
+  if (addr && updatingTo(addr) !== null) return asksAfterUpdate(addr) ? ASKS : UPDATE;
   if (addr && restarting.has(addr)) return "enter.restarting";
   if (!addr && !chat.awaitsAgent()) return NO_AGENT;
   if (newTalkStarts(chat)) return NEW_TALK;

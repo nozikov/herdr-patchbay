@@ -17,13 +17,13 @@ const WORK = LEAD.sessions.map((row) => S(row));
 const SIDE = { width: 288, height: 270, bg: (tk) => tk.color.side };
 const about = D.about;
 
-function movingLead(failed) {
-  const lead = { ...coordinatorOf(LEAD.states.read), state: "idle", tab: null, asleep: { at: ago(1), update: { to: TO, failed } } };
+function movingLead(failed, asks = false) {
+  const lead = { ...coordinatorOf(LEAD.states.read), state: "idle", tab: null, asleep: { at: ago(1), update: { to: TO, failed, asks } } };
   const { sessions, world } = worldFilter([lead, ...WORK], CFG, LED), { session, rest } = splitLead(sessions, LED);
   return { tab: "status", by: "state", waiting: world.waiting, world, lead: { kind: "row", worldId: LED, ...leadRow(session, CFG, { t: tr }) }, worlds: [], status: buildStatus(rest, CFG, { t: tr }) };
 }
-for (const [name, failed] of [["moving", false], ["failed", true]]) {
-  both(`new-version_lead-${name}`, SIDE, (tk) => ({ about, note: D.note[name], build: () => sidebarHost(tk, movingLead(failed)) }));
+for (const [name, failed, asks] of [["moving", false], ["failed", true], ["asks", false, true]]) {
+  both(`new-version_lead-${name}`, SIDE, (tk) => ({ about, note: D.note[name], build: () => sidebarHost(tk, movingLead(failed, asks)) }));
 }
 
 const FIRST = ["pin", "markUnread", "park", "-", "sessionSettings", "cleanSlate"], LAST = ["copyId", "-", "finish"];
@@ -47,17 +47,18 @@ both("new-version_chat", CHAT, (tk, dark) => ({ about, note: D.note.chat, ...mea
   setShared("patchbay.sessions", { rows: [{ address: c.addr, id: "lead", name: D.name, coordinates: LED, update: UPDATE }] });
   return c;
 })(tk, dark) }));
-both("new-version_chat-moving", CHAT, (tk, dark) => ({ about, note: D.note.chatMoving, ...measuredScene((t, d) => {
+for (const [name, asks] of [["moving", false], ["asks", true]]) {both(`new-version_chat-${name}`, CHAT, (tk, dark) => ({ about, note: asks ? D.note.chatAsks : D.note.chatMoving, ...measuredScene((t, d) => {
   const c = leadChat(t, d, { queue: [{ id: "q1", text: D.queued, files: [] }] });
   c.slateLine = c.addr;
   setShared("patchbay.sessions", { rows: [{ address: c.addr, id: "lead", name: D.name, coordinates: LED }] });
-  setShared("patchbay.slates", [{ id: "lead", address: c.addr, at: Date.now(), until: Date.now() + HOLD_MS, phase: "update", to: TO }]);
+  setShared("patchbay.slates", [{ id: "lead", address: c.addr, at: Date.now(), until: Date.now() + HOLD_MS, phase: "update", to: TO, asks }]);
   return c;
-})(tk, dark) }));
+})(tk, dark) }));}
 
 const notice = (n) => ({ at: ago(1), glyph: null, terminal: null, hue: null, project: null, ...n });
 const toasts = (name, height, list) => both(`new-version_${name}`, { width: 412, height, bg: (tk) => tk.color.canvas },
   (tk) => ({ about, note: D.note[name], build: () => div().p(16).child(toastStack(list.map(notice), tk, LANG, handlers())) }));
 toasts("notice-failed", 130, [{ id: "f", kind: "error", title: tr("update.failed.coordinator", { world: "Eastley" }), body: tr("update.failed.body"), action: { name: "patchbay.update-retry", args: {} } }]);
+toasts("notice-asks", 110, [{ id: "a", kind: "error", title: tr("update.asks.coordinator", { world: "Eastley" }), body: tr("update.asks.body") }]);
 toasts("notice-refused", 270, ["working", "typed", "commands"].map((why) => (
   { id: why, kind: "warning", title: tr(why === "working" ? "update.no.working.coordinator" : `update.no.${why}`), body: tr(`update.no.${why}.body`) })));

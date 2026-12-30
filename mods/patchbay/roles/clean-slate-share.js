@@ -2,12 +2,12 @@ import { shared, setShared } from "herdr";
 import { CLEAN_FIRST_HELD_MS, CLEAN_SETTLE_MS } from "../lib/clean-slate.js";
 import { CHAT_WROTE, SLATES } from "./shared.js";
 
-const shownToChat = ({ id, address, at, until, phase, to }) => ({ address, at, until, phase, ...(to ? { id, to } : {}) });
+const shownToChat = ({ id, address, at, until, phase, to, asks }) => ({ address, at, until, phase, ...(to ? { id, to } : {}), ...(asks ? { asks } : {}) });
 
 export function shareSlates(view) {
   const now = Date.now();
   view.slatesSettling = (view.slatesSettling ?? []).filter((s) => now < s.until && !view.cleanSlates.has(s.address));
-  setShared(SLATES, [...[...view.cleanSlates.values()].map(shownToChat), ...view.slatesSettling]);
+  setShared(SLATES, [...[...view.cleanSlates.values(), ...(view.leftSlates?.values() ?? [])].map(shownToChat), ...view.slatesSettling]);
 }
 
 export function clearSharedSlates() {

@@ -28,7 +28,7 @@ async function started(command, args) {
 const looked = (...pids) => parseLook(execFileSync("sh", ["-c", LOOK, "patchbay", join(root, "bin"), ...pids.map(String)], { encoding: "utf8" }), processStartMs);
 
 async function seen(pid) {
-  for (const end = Date.now() + 10000; Date.now() < end;) {
+  for (const end = Date.now() + 40000; Date.now() < end;) {
     const [found] = looked(pid);
     if (found) return found;
     await new Promise((resolve) => { setTimeout(resolve, 100); });

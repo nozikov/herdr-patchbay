@@ -1,4 +1,4 @@
-import { num } from "./record-base.js";
+import { num, starOf } from "./record-base.js";
 import { isParkedRecord } from "./parked-store.js";
 import { isLocal, lastTouched, readsBox } from "./sleep-rules.js";
 import { historyAgentOf } from "./history-agents.js";
@@ -18,6 +18,7 @@ const helpersAtWork = (s, facts) => (facts?.tasks ?? []).length > 0 || s.command
 
 const SESSION_REFUSALS = [
   ["gone", ({ session }) => !mayUpdate(session)],
+  ["unread", ({ facts }) => !facts],
   ["parked", ({ record }) => isParkedRecord(record)],
   ["working", ({ session }) => session.state === "working"],
   ["asks", ({ session, facts }) => isQuestionOpen(session, facts)],
@@ -47,11 +48,12 @@ export const onlyBoxHolds = (facts) => facts.box === "typed" && placeRefusal({ .
 const ALONE_REFUSALS = [
   ["off", ({ on }) => on !== true],
   ["ordinary", ({ session }) => session?.coordinates == null],
+  ["led", ({ record }) => starOf(record).star === true],
   ["same", ({ versions }) => !isOutdated(versions)],
+  ["tried", ({ record, versions }) => record?.updatedTo === versions.installed],
   ["blind", ({ session }) => !updatesAlone(session.agent)],
   ["today", ({ record, now }) => now - num(record?.updatedAt) < UPDATE_EVERY_MS],
   ["shown", ({ session }) => session.shown === true],
-  ["unknown", ({ facts }) => !facts],
   ["quiet", ({ session, record, now }) => now - lastTouched(session, record) < UPDATE_QUIET_MS],
 ];
 

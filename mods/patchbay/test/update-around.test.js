@@ -3,7 +3,8 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
-import { asleepSessions, inTheirTabs, withoutLeft } from "../lib/asleep.js";
+import { asleepSessions, inTheirTabs, namedBack, withoutLeft } from "../lib/asleep.js";
+import { wakeLive } from "../lib/asleep-store.js";
 import { rowLine } from "../lib/status-tree.js";
 import { sessionRows } from "../lib/jump.js";
 import { parseStore, serializeStore } from "../lib/store.js";
@@ -14,7 +15,7 @@ import { slatesShare } from "../lib/clean-slate.js";
 import { heldByCleanSlate } from "../lib/coordinator-report.js";
 
 const { default: Patchbay } = await import("../main.js");
-const { MENU_ACT } = await import("../roles/shared.js");
+const { HISTORY_START, MENU_ACT } = await import("../roles/shared.js");
 const { askRetry } = await import("../roles/update.js");
 
 const CFG = { ...parseConfig(JSON.stringify({ version: 1, worlds: [{ id: "fw", name: "Eastley", projects: [{ id: "p1", name: "Proj", folder: "/w/p1" }] }] }), "/h"), language: "en" };
@@ -87,12 +88,35 @@ test("the chat learns of the newer version from the session's row", () => {
   assert.equal("update" in sessionRows([live], view.live, CFG)[0], false);
 });
 
-test("reports for one that did not open wait until it opens, however long; closing the session for good lets them go", () => {
+test("reports for one that moves, was cut short or did not open wait until it opens, however long; closing the session for good lets them go", () => {
   const records = { [ID]: asleepRecord(true), other: asleepRecord(false) };
   const [held] = unopened({ records });
-  assert.deepEqual([held.id, held.worldId, unopened({ records }).length], [ID, "fw", 1]);
+  assert.deepEqual([held.id, held.worldId, unopened({ records }).length], [ID, "fw", 2]);
   assert.ok(heldByCleanSlate(slatesShare(new Map(), [held]).slates, { card: { startedFrom: ID }, target: null, worldId: "fw", now: Date.now() + 1e12 }));
   assert.deepEqual(unopened({ records: { [ID]: { ...asleepRecord(true), archived: true } } }), []);
+});
+
+test("an agent on its way back, not named yet, is the session that moves, not a second one beside it", () => {
+  const store = { records: { [ID]: asleepRecord(false) } }, bare = { id: "t-t3-77", address: "t3" }, other = { id: "t-t9-78", address: "t9" };
+  assert.deepEqual(namedBack([bare, other], store), [{ id: ID, address: "t3" }, other]);
+  assert.deepEqual(namedBack([bare, other], { records: { [ID]: asleepRecord(true) } }), [bare, other]);
+});
+
+test("a session on its way back is not taken for a woken one before its box is seen, whatever the mod remembers after a reload", () => {
+  const store = { version: 1, records: { [ID]: asleepRecord(false) } }, back = [{ id: ID, address: "t3" }];
+  assert.equal(wakeLive(store, back, null, 9), store);
+  assert.equal(wakeLive({ version: 1, records: { [ID]: asleepRecord(true) } }, back, null, 9).records[ID].asleepAt, undefined);
+});
+
+test("an ordinary wake does not open a move cut short, or one that asks something, a second time", async () => {
+  for (const asks of [false, true]) {
+    view.store = { version: 1, records: { [ID]: { ...asleepRecord(false), updateLeft: { ...asleepRecord(false).updateLeft, asks } } } };
+    view.sessions = () => [];
+    view.readCx = { spawn: (f) => f({}) };
+    for (const quiet of [true, false]) await view.parkResume(ID, { quiet });
+  }
+  assert.equal(H.shared[HISTORY_START], undefined);
+  assert.equal(rowLine(asleepSessions(parseStore(serializeStore(view.store)), [], CFG)[0], (key, params) => t("en", key, params)).line, t("en", "update.lead.asks"));
 });
 
 test("a wake asked by a waiting report or answer does not try again by itself; the owner's press does", async () => {

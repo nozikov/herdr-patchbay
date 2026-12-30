@@ -11,7 +11,7 @@ import { withAsks } from "../lib/owner-asks-count.js";
 import { railModel } from "../lib/rail.js";
 import { worldFilter } from "../lib/world-filter.js";
 import { glyphOf } from "../lib/glyph.js";
-import { agentProgram, withoutLeft } from "../lib/asleep.js";
+import { agentProgram, namedBack, withoutLeft } from "../lib/asleep.js";
 import { QUEUE_KEY, queueView } from "../lib/queue-view.js";
 import { t } from "../lib/i18n.js";
 import { sidebarView } from "../ui/sidebar.js";
@@ -65,7 +65,7 @@ export const sidebarRenderMethods = {
   sessions(live = this.snapshot()) {
     const facts = {};
     for (const [id, log] of this.logs) if (log.facts) facts[id] = log.facts;
-    const sessions = liveSessions(live, facts, this.store, { config: this.config, exists: () => true, now: Date.now() });
+    const sessions = liveSessions(namedBack(live, this.store), facts, this.store, { config: this.config, exists: () => true, now: Date.now() });
     unfoldBeside(sessions, this.besideSeen ??= new Set(), this.openChildren ??= new Set());
     return sessions;
   },

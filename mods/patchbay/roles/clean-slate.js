@@ -9,6 +9,7 @@ import {
 } from "../lib/clean-slate.js";
 import { isInterruption, triesLeft } from "../lib/clean-slate-auto.js";
 import { handsOff, forgetTry, markLastTry, sessionOf } from "./clean-slate-guard.js";
+import { isMoving } from "./update-hold.js";
 import { deliverFirstNote } from "./clean-slate-first.js";
 import { refreshRole, settleRole } from "./clean-slate-role.js";
 import { noteStep, noteEnd } from "./clean-slate-runs.js";
@@ -208,7 +209,7 @@ export const cleanSlateMethods = {
     if (session?.address && this.cleanSlates.has(session.address)) { refuse(this, "cleanSlate.running"); return; }
     const refusal = cleanSlateRefusal(session);
     if (refusal === "answerFirst") { refuse(this, ANSWER_FIRST); return; }
-    if (refusal === "working" || (refusal === null && ownerWroteSince(session.address, Date.now() - CLEAN_JUST_WROTE_MS))) { refuse(this, "cleanSlate.working"); return; }
+    if (refusal === "working" || (refusal === null && isMoving(session.id)) || (refusal === null && ownerWroteSince(session.address, Date.now() - CLEAN_JUST_WROTE_MS))) { refuse(this, "cleanSlate.working"); return; }
     if (refusal !== null) return;
     spawnCleanSlate(this, session, cx);
   },

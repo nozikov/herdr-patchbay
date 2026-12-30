@@ -9,12 +9,13 @@ import { replyParts } from "./state.js";
 import { isUnread } from "./store.js";
 import { historyAgentOf } from "./history-agents.js";
 import { programOf } from "./live.js";
+import { knownId } from "./session-id.js";
 
 export const agentProgram = (key, icon = null) => (historyAgentOf(key) ? programOf({ key, name: historyAgentOf(key).name, icon }) : null);
 
 function updateOfRow(record) {
   const left = updateLeftOf(record);
-  return left ? { update: { to: left.to, failed: left.failed, address: left.address, tab: left.tab } } : {};
+  return left ? { update: { to: left.to, failed: left.failed, asks: left.asks === true, address: left.address, tab: left.tab } } : {};
 }
 
 const lookOf = (record) => ({
@@ -59,6 +60,15 @@ export const inTheirTabs = (asleep) => asleep.filter((s) => s.asleep.update?.tab
 export function withoutLeft(shells, asleep) {
   const left = new Set(asleep.map((s) => s.asleep?.update?.address).filter(Boolean));
   return left.size ? shells.filter((sh) => !left.has(sh.address)) : shells;
+}
+
+export function namedBack(live, store) {
+  const known = new Set(live.map((a) => a.id)), back = new Map();
+  for (const [id, record] of Object.entries(store?.records ?? {})) {
+    const left = updateLeftOf(record);
+    if (left && !left.failed && !known.has(id)) back.set(left.address, id);
+  }
+  return back.size ? live.map((a) => (!knownId(a.id) && back.has(a.address) ? { ...a, id: back.get(a.address) } : a)) : live;
 }
 
 export const withAsleep = (sessions, store, config) => {

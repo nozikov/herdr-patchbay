@@ -6,7 +6,7 @@ import { isParkedRecord, claimParked, settleParkedFrom } from "../lib/parked-sto
 import { wakeLive, forgetSleep } from "../lib/asleep-store.js";
 import { withFormer } from "../lib/record-base.js";
 import { withAsks } from "../lib/owner-asks-count.js";
-import { asleepSessions, inTheirTabs, withoutLeft } from "../lib/asleep.js";
+import { asleepSessions, inTheirTabs, namedBack, withoutLeft } from "../lib/asleep.js";
 import { BINDINGS, bindingFor } from "../lib/binding.js";
 import { matchPending } from "../lib/new-session.js";
 import { lookDue, rereadEvery } from "../lib/created.js";
@@ -186,7 +186,7 @@ export const liveMethods = {
     this.share(TABS, { boot: this.boot, tabs: tabsShare(withAsks(tabbed, asks), this.config, tk.channel),
       places: tabPlaces(tabbed, [...copyTabs(sessions, this.live), ...shells, ...codeTabs], this.config) });
     this.share("patchbay.ui", tabsUi(tk, dark, this.config.language, this.config));
-    const rows = sessionRows(sessions, this.live, this.config, updatesFor(this, sessions));
+    const rows = sessionRows(sessions, namedBack(this.live, this.store), this.config, updatesFor(this, sessions));
     this.share(ROWS, { boot: this.boot, rows });
     this.share(EPICS, epicsCached(this.epicsCache ??= {}, this.epicSnap, { config: this.config, rows, boot: this.boot }));
     const say = (k, p) => t(this.config.language, k, p);

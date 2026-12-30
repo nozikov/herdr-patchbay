@@ -1,3 +1,4 @@
+import { updateWord } from "./update-word.js";
 import { daysWithOwn } from "./status-days.js";
 import { priorityOf } from "./priority.js";
 import { remembered } from "./memo.js";
@@ -59,7 +60,7 @@ function stoppedLine(s, t) {
   return { kind: "stopped", line: [t("asleep.stopped"), lineOf(s.outcome)].filter(Boolean).join(t("sep")) };
 }
 
-const updateLine = ({ failed, to }, t) => ({ kind: "update", line: t(failed ? "update.lead.failed" : "update.lead.going", { to }) });
+const updateLine = (update, t) => ({ kind: "update", line: t(updateWord(update), { to: update.to }) });
 
 function asleepLine(s, t) {
   if (s.asleep.update) return updateLine(s.asleep.update, t);

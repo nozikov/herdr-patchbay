@@ -5,7 +5,7 @@ import { resumeRequestOf } from "../lib/parked.js";
 import { snapParked, withParkedConv, isParkedRecord } from "../lib/parked-store.js";
 import { knownId } from "../lib/session-id.js";
 import { folderExists, sessionIdSure } from "../io.js";
-import { updateFailed } from "../lib/update-left.js";
+import { updateLeftOf } from "../lib/update-left.js";
 import { isMoving } from "./update-hold.js";
 import { HISTORY_START } from "./shared.js";
 
@@ -15,8 +15,9 @@ export const PARK_RESUME = "resume";
 
 function takenByUpdate(view, id, quiet) {
   if (isMoving(id)) return true;
-  if (!updateFailed(view.store?.records?.[id])) return false;
-  if (!quiet) view.readCx.spawn((cx) => view.updateRetry(id, cx));
+  const left = updateLeftOf(view.store?.records?.[id]);
+  if (!left) return false;
+  if (!quiet && (left.failed || left.asks)) view.readCx.spawn((cx) => view.updateRetry(id, cx));
   return true;
 }
 
