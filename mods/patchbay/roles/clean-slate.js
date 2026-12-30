@@ -10,6 +10,7 @@ import {
 import { isInterruption, triesLeft } from "../lib/clean-slate-auto.js";
 import { handsOff, forgetTry, markLastTry, sessionOf } from "./clean-slate-guard.js";
 import { deliverFirstNote } from "./clean-slate-first.js";
+import { refreshRole, settleRole } from "./clean-slate-role.js";
 import { noteStep, noteEnd } from "./clean-slate-runs.js";
 import { beginNewTalk, endSlate, ownerWroteSince, shareSlates } from "./clean-slate-share.js";
 
@@ -120,7 +121,7 @@ async function sendFirst(view, run, cx) {
   return kind && stopped(kind);
 }
 
-const STEPS = [["note", sendNote], ["turn", waitForTurn], ["notebook", waitForNotebook], ["owner", ownerStillAway], ["clear", startNew],
+const STEPS = [["note", sendNote], ["turn", waitForTurn], ["notebook", waitForNotebook], ["role", refreshRole], ["owner", ownerStillAway], ["clear", startNew],
   ["newId", waitForNewId], ["first", sendFirst]];
 
 async function runSteps(view, run, cx) {
@@ -159,6 +160,7 @@ function release(view, run) {
 function endRun(view, run, stop) {
   if (!release(view, run)) return;
   noteEnd(view, run, stop);
+  settleRole(view, run);
   tellEnd(view, run, stop);
 }
 
