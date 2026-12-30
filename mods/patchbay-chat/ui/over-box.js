@@ -1,14 +1,14 @@
 import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { say, elapsed, commandsLeftWords } from "../phrases.js";
-import { slateWord } from "../chat/slate-watch.js";
+import { slateWord, updatingTo } from "../chat/slate-watch.js";
 import { tint } from "./look.js";
 import { led } from "./led.js";
 import { cutLine, glyph, iconButton, inColumn, mono, onPress } from "./blocks.js";
 import { queueRows } from "./queue-rows.js";
 
 const ENDED_BEFORE_WORK_MS = 2000;
-const NEW_TALK = "slate.clear";
+const AWAY = new Set(["slate.clear", "slate.update"]);
 
 function begunAt({ turns, items }, workingSince) {
   const { start = 0, end = 0 } = turns.at(-1) ?? {};
@@ -25,8 +25,11 @@ function commandsLeftRow(chat, tk) {
   return statusRow(chat, tk, "pb-chat-left", quiet, [glyph(tk, "terminal", quiet), cutLine(commandsLeftWords(left, tk.text, tk.lang), 12, quiet)]);
 }
 
-const newTalkRow = (chat, tk) => statusRow(chat, tk, "pb-chat-status", tk.color.fg2, [
-  led(tk.color.run, true, `slate:${chat.addr}`), cutLine(tk.text[NEW_TALK], 12, tk.color.fg2).id("pb-chat-slate").tooltip(tk.text[NEW_TALK])]);
+function awayRow(chat, tk, slate) {
+  const words = say(tk.text, slate, { to: updatingTo(chat.addr) });
+  return statusRow(chat, tk, "pb-chat-status", tk.color.fg2, [
+    led(tk.color.run, true, `slate:${chat.addr}`), cutLine(words, 12, tk.color.fg2).id("pb-chat-slate").tooltip(words)]);
+}
 
 function doingLine({ doing }, slate, tk) {
   const { text: T } = tk, does = doing ? say(T, doing.key, doing.params) : T["doing.working"];
@@ -57,7 +60,7 @@ function restartLine(chat, tk) {
 export const overBoxMethods = {
   statusRow(tk) {
     const slate = slateWord(this);
-    if (slate === NEW_TALK) return newTalkRow(this, tk);
+    if (AWAY.has(slate)) return awayRow(this, tk, slate);
     if (this.phase !== "ready" || !this.conv) return null;
     return this.busy() === "working" ? workingRow(this, tk, slate) : commandsLeftRow(this, tk);
   },

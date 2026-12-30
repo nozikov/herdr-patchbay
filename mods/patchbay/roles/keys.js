@@ -18,6 +18,7 @@ import {
 import { newRequest } from "./keys-open.js";
 import { openTab } from "./new-create.js";
 import { showTab } from "./open-tab.js";
+import { askRetry } from "./update.js";
 import { sideInit } from "./side-acts.js";
 import { defaultAgentFor, missingAgentKey } from "../lib/agent-pick.js";
 
@@ -38,6 +39,7 @@ const ACT_OF_COMMAND = new Map([
   ["ideas", (view) => view.openIdeas()],
   ["git", (view) => view.openGit(view.focusedProjectId())],
   ["history", (view) => view.openHistory(null, view.focusedProjectId())],
+  ["update-retry", () => askRetry()],
   ["theme", (view, cx) => flipTheme(view, cx)],
 ]);
 

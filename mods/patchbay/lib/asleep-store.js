@@ -30,6 +30,7 @@ function withoutSleep(store, id, change) {
   const next = withRecord(store, id, change);
   delete next.records[id].asleepAt;
   delete next.records[id].asleepSnap;
+  delete next.records[id].updateLeft;
   return next;
 }
 

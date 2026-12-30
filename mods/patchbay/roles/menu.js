@@ -40,7 +40,7 @@ export const menuCopyMethods = {
     const rows = p.view === "priority" ? levelRows(level) : given;
     const items = Array.isArray(p.items) ? p.items : [];
     this.mn = { view: LISTS.has(p.view) ? p.view : "menu", level, given, kind: p.kind ?? "session", id: p.id ?? null, rows, items, lang: p.lang ?? "en",
-      sessionId: typeof p.sessionId === "string" ? p.sessionId : null, copyId: knownId(p.copyId),
+      sessionId: typeof p.sessionId === "string" ? p.sessionId : null, copyId: knownId(p.copyId), update: p.update ?? null,
       dark: p.dark !== false, density: p.density, handle: cx.focus_handle(),
       at: LISTS.has(p.view) ? this.moveAt(rows, rows.findIndex((r) => r.checked), 0) : items.indexOf(p.lit), press: null,
       origin: p.origin ?? "pointer" };
@@ -77,7 +77,7 @@ export const menuCopyMethods = {
     const row = e?.position ? { x: e.position.x - (e.local_position?.x ?? 0), y: e.position.y - (e.local_position?.y ?? 0) } : null;
     const origin = menuOrigin(row, m.items, name, rowH);
     openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: rowsHeight(rows, rowH), at: origin,
-      props: { role: "menu", view: name, kind: m.kind, id: m.id, level: m.level, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.rows, items: m.items, origin, lang: m.lang, dark: m.dark, density: m.density } });
+      props: { role: "menu", view: name, kind: m.kind, id: m.id, level: m.level, ...(m.copyId ? { copyId: m.copyId } : {}), ...(m.update ? { update: m.update } : {}), rows: m.rows, items: m.items, origin, lang: m.lang, dark: m.dark, density: m.density } });
     closeOverlay(own);
   },
 
@@ -85,7 +85,7 @@ export const menuCopyMethods = {
     const m = this.mn;
     const own = props().overlay;
     openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: menuHeight(m.items, tok(false, m.density).size.row), at: m.origin,
-      props: { role: "menu", view: "menu", kind: m.kind, id: m.id, level: m.level, ...(m.copyId ? { copyId: m.copyId } : {}), rows: m.given, items: m.items, lit: m.view, lang: m.lang, dark: m.dark, density: m.density } });
+      props: { role: "menu", view: "menu", kind: m.kind, id: m.id, level: m.level, ...(m.copyId ? { copyId: m.copyId } : {}), ...(m.update ? { update: m.update } : {}), rows: m.given, items: m.items, lit: m.view, lang: m.lang, dark: m.dark, density: m.density } });
     closeOverlay(own);
   },
 
@@ -112,7 +112,7 @@ export const menuCopyMethods = {
     const onKeys = (e, cx) => this.menuKeys(e, cx);
     const pointerLights = (i, cx) => { if (m.at !== i) { m.at = i; cx.notify(); } };
     if (LISTS.has(m.view)) return (m.view === "move" ? moveMenuView : levelMenuView)(m.rows, ui, tk, m.lang, { over: pointerLights, back: () => this.backToMenu(), pick: (r) => this.pickMove(r), keys: onKeys });
-    return sessionMenuView({ handle: m.handle, items: m.items, at: m.items[m.at], level: m.level }, tk, m.lang, {
+    return sessionMenuView({ handle: m.handle, items: m.items, at: m.items[m.at], level: m.level, update: m.update }, tk, m.lang, {
       over: (name, cx) => pointerLights(m.items.indexOf(name), cx),
       pick: (name, cx) => this.menuChoose(name, {}, cx),
       press: (e) => { m.press = e; },

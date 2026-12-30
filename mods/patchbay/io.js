@@ -7,6 +7,7 @@ export { ideasFile, inboxDir, IDEAS, IDEAS_WORK, readIdeas, saveIdeas, makeInbox
 export { sideRecordsFile, readSideRecords, saveSideRecords } from "./io/side-records.js";
 export { rightsOfProcess } from "./io/antigravity-rights.js";
 export { herdrPs, findLog, fileSize, fileWrittenAt, readRange, readFromByte, readFirstLine, pidSessions } from "./io/logs.js";
+export { cliVersions } from "./io/cli-version.js";
 export { sessionIdLookup, sessionIdSure } from "./io/session-id.js";
 export { isFolder, makeFolder, gitInfo, addWorktree, worktreeIsWhole } from "./io/git.js";
 export { readToken, writeToken } from "./io/keychain.js";

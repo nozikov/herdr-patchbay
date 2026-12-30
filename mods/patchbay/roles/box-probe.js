@@ -8,9 +8,9 @@ const NOT_NOW = new Set(["working", "waiting"]);
 
 const press = (address, key) => hc(["keys", address, key, "--json"]).then((r) => r?.code === 0, () => false);
 
-function untouched(view, { id, address }) {
+function untouched(view, { id, address, onScreen }) {
   const s = view.sessions().find((x) => x.id === id);
-  return Boolean(s) && s.address === address && !s.shown && !s.blocking && !NOT_NOW.has(s.state);
+  return Boolean(s) && s.address === address && (onScreen || !s.shown) && !s.blocking && !NOT_NOW.has(s.state);
 }
 
 const touchedAt = (view, id) => lastTouched(view.sessions().find((s) => s.id === id) ?? {}, view.store?.records?.[id]);

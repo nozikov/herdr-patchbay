@@ -7,7 +7,7 @@ import { VIEWS } from "../lib/store.js";
 import { currentRow, isStale, staleBoot } from "../lib/jump.js";
 import { openedTab, OPENING_LATE_MS, OPENED_HOLD_MS } from "../lib/opening.js";
 import { t } from "../lib/i18n.js";
-import { VIEW_ACT, ROWS, SESSIONS_BOARD, OPENING, LATE, LAYOUT_SELECT, newerAt } from "./shared.js";
+import { VIEW_ACT, ROWS, SESSIONS_BOARD, OPENING, LATE, LAYOUT_SELECT, CHAT_RESTARTS, newerAt } from "./shared.js";
 
 const RESEND_UNKEPT_MS = 1500;
 const VIEW_DEBUG = "patchbay.view.debug";
@@ -54,7 +54,7 @@ function chatOrphaned(view, active, memo) {
   const tab = memo.f?.tab;
   return active === childFor("chat") && view.keysReady && view.config && !memo.shown()
     && !hasChatAgent(tab, agents()) && !openedView(view, tab)
-    && !restartHold(shared("patchbay.chat.restarting"), tab, Date.now());
+    && !restartHold(shared(CHAT_RESTARTS), tab, Date.now());
 }
 
 function coordinatorViewReady(row) {

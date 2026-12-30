@@ -9,8 +9,8 @@ import { resumeFolder } from "../lib/sleep-rules.js";
 import { coreStateArgs } from "../lib/worktrees.js";
 import { fileWrittenAt, processList, rightsOfProcess } from "../io.js";
 import { placedTerminals } from "./placed.js";
+import { CHAT_RESTARTS } from "./shared.js";
 
-const CHAT_RESTARTS = "patchbay.chat.restarting";
 const LOOK_AGAIN_MS = 600000;
 const CLOSED_WITHIN_MS = 15000;
 

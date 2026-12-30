@@ -9,6 +9,7 @@ import { logAgentOf } from "../lib/live.js";
 import { goTarget } from "../lib/children.js";
 import { folderExists } from "../io.js";
 import { ROWS, TASKS_SIZE, HISTORY_REQ, HISTORY_CLOSED, HISTORY_START, LATE, newerAt, closeIfOpen } from "./shared.js";
+import { isMoving } from "./update-hold.js";
 import { placedTerminals } from "./placed.js";
 import { launchPlan } from "./new-create.js";
 import { showRuns } from "./open-tab.js";
@@ -93,6 +94,7 @@ export const historyStartMethods = {
     if (Date.now() - req.at > LATE || !this.config) return;
     const start = START_OF_KIND.get(req.kind);
     if (!start || !resumeOf(req)) return;
+    if (isMoving(req.id)) return;
     const running = runningAddress(this, req.id);
     if (running && req.quiet) return;
     if (running) goToRunning(running);

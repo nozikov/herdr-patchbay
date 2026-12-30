@@ -68,8 +68,11 @@ export function noticeSaid(n, tk) {
   return div().truncate().text_size(12).line_height(line).text_color(c.fg2).child(n.said);
 }
 
-const showChip = (n, tk, lang) => div().mt(TOAST.lift).h(TOAST.chipH).flex_none().px(6).flex().items_center().rounded(tk.size.r).bg(tk.color.raise)
-  .text_size(12).text_color(tk.color.fg).child(t(lang, "show"));
+const ACT_WORDS = new Map([["patchbay.update-retry", "retry"]]);
+const actWord = (n) => ACT_WORDS.get(n.action?.name) ?? null;
+
+const chip = (tk, words) => div().h(TOAST.chipH).flex_none().px(6).flex().items_center().rounded(tk.size.r).bg(tk.color.raise)
+  .text_size(12).text_color(tk.color.fg).child(words);
 
 const accentTone = (tk) => tk.tint?.halo?.(tk.color.acc) ?? `${tk.color.acc}33`;
 
@@ -86,8 +89,9 @@ export function toastCard(n, tk, lang, h) {
     .child(div().mt(TOAST.lift).child(noticeSign(n, tk)))
     .child(v_flex().flex_1().min_w(0).gap(2).child(noticeTitle(n, tk, { lang }))
       .child(n.login ? loginLine(n, tk, lang, h) : noticeSub(n, tk, lang))
-      .when(said != null, (x) => x.child(div().mt(TOAST.lift).child(said))))
-    .child(n.icon && n.action ? showChip(n, tk, lang) : div().mt(TOAST.lift).child(clock(n, tk)))
+      .when(said != null, (x) => x.child(div().mt(TOAST.lift).child(said)))
+      .when(actWord(n) !== null, (x) => x.child(h_flex().mt(TOAST.lift * 2).child(chip(tk, t(lang, actWord(n)))))))
+    .child(n.icon && n.action ? div().mt(TOAST.lift).child(chip(tk, t(lang, "show"))) : div().mt(TOAST.lift).child(clock(n, tk)))
     .child(closeX(`pb-notice-x-${n.id}`, tk, lang, (_e, cx) => h.close(n, cx)));
 }
 

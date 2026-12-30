@@ -1,0 +1,26 @@
+import { setShared, shared } from "herdr";
+import { UPDATE_HOLD_MS, UPDATE_PHASE, isUpdating } from "../lib/update-rules.js";
+import { CHAT_RESTARTS, SLATES } from "./shared.js";
+import { endSlate, shareSlates } from "./clean-slate-share.js";
+
+const showsAgain = ({ address, tab }, until) => setShared(CHAT_RESTARTS, { addr: address, tab, until });
+
+export const isMoving = (id) => isUpdating(shared(SLATES), id, Date.now());
+
+export function holdSession(view, run) {
+  const now = Date.now(), until = now + UPDATE_HOLD_MS;
+  run.slate = { id: run.sessionId, address: run.address, worldId: run.worldId, at: now, phase: UPDATE_PHASE, to: run.to, until, run };
+  view.cleanSlates.set(run.address, run.slate);
+  view.closing.add(run.sessionId);
+  shareSlates(view);
+  showsAgain(run, until);
+  view.publish();
+}
+
+export const stillOurs = (view, run) => view.cleanSlates.get(run.address) === run.slate && Date.now() < run.slate.until;
+
+export function letGo(view, run) {
+  view.closing.delete(run.sessionId);
+  if (view.cleanSlates.get(run.address) === run.slate) endSlate(view, run);
+  if (shared(CHAT_RESTARTS)?.addr === run.address) showsAgain(run, 0);
+}

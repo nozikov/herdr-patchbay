@@ -50,6 +50,11 @@ The numbers only go down.
 
   Run the tests that way until the raise is in `main`, and give the reason with the change.
 
+Raises that were meant:
+
+- `shared kilobytes / all keys` 77 to 78: the words of the chat about a newer version of the agent travel in `patchbay.ui`
+  with the chat's other words.
+
 ## Facts about Herdr that decide the load
 
 - Herdr stops a script that runs too long at a stretch, by the wall clock: a render has about 50 ms, a task a few

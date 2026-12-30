@@ -7,7 +7,7 @@ import { priorityIcon } from "./priority.js";
 import { icon } from "./icons.js";
 import { worldMark } from "./kit.js";
 
-const ROW_ICON = { pin: "pin", unpin: "pin", park: "lock", unpark: "lock", sleep: "moon", wake: "moon", markUnread: "ring", markRead: "check", rename: "pencil", copyId: "copy", sessionSettings: "gear", move: "folder", new: "plus", newProject: "plus", coordinator: "coordinator", cleanSlate: "refresh", restartCoordinator: "refresh", settingsWorld: "gear", settingsProject: "gear",
+const ROW_ICON = { pin: "pin", unpin: "pin", park: "lock", unpark: "lock", sleep: "moon", wake: "moon", markUnread: "ring", markRead: "check", rename: "pencil", copyId: "copy", sessionSettings: "gear", move: "folder", new: "plus", newProject: "plus", coordinator: "coordinator", cleanSlate: "refresh", updateNow: "arrow-up", updateRetry: "refresh", restartCoordinator: "refresh", settingsWorld: "gear", settingsProject: "gear",
   closeChild: "x", closeShell: "x", showChild: "external", finish: "trash", startNow: "play", unqueue: "x", worktrees: "branch" };
 
 function item(id, on, tk, over) {
@@ -30,7 +30,7 @@ export function sessionMenuView(ui, tk, lang, handlers) {
     const el = item(`pb-menu-${name}`, ui.at === name, tk, (cx) => handlers.over?.(name, cx))
       .child(name === "priority" ? priorityIcon(ui.level, tk) : icon(ROW_ICON[name] ?? "chevron-right", c.fg2, tk))
       .child(div().flex_1().min_w(0).truncate().child(t(lang, `menu.${name}`)));
-    if (!LISTS.has(name)) return el.on_click((_e, cx) => handlers.pick(name, cx));
+    if (!LISTS.has(name)) return el.on_click((_e, cx) => handlers.pick(name, cx)).children(name === "updateNow" && ui.update ? [quietWords(c, ui.update.to)] : []);
     return el.on_mouse_down("left", (e) => handlers.press(e)).on_click((_e, cx) => handlers.list(name, cx))
       .children(name === "priority" ? [quietWords(c, t(lang, `priority.${ui.level}`))] : [])
       .child(icon("chevron-right", c.fg3, tk));

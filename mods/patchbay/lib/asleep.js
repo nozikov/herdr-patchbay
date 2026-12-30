@@ -1,6 +1,7 @@
 import { formerOf, starOf, talkOf } from "./record-base.js";
 import { priorityOf } from "./priority.js";
 import { isAsleepRecord, stoppedMark } from "./asleep-store.js";
+import { updateLeftOf } from "./update-left.js";
 import { isParkedRecord } from "./parked-store.js";
 import { sessionPlace, sessionProgram, UNTITLED } from "./session-merge.js";
 import { taskOf } from "./task.js";
@@ -10,6 +11,11 @@ import { historyAgentOf } from "./history-agents.js";
 import { programOf } from "./live.js";
 
 export const agentProgram = (key, icon = null) => (historyAgentOf(key) ? programOf({ key, name: historyAgentOf(key).name, icon }) : null);
+
+function updateOfRow(record) {
+  const left = updateLeftOf(record);
+  return left ? { update: { to: left.to, failed: left.failed } } : {};
+}
 
 const lookOf = (record) => ({
   pinnedAt: record.pinnedAt ?? 0, seenAt: record.seenAt ?? 0, shownAt: record.shownAt ?? 0,
@@ -37,7 +43,7 @@ function asleepSession(id, record, config) {
     state: asleepState(record, stopped), blocking: false, waitingFor: null, question: null, command: null, activity: null,
     said: snap.said, outcome: replyParts(snap.said).short || null, lastAt: snap.lastAt, turnAt: 0, archived: false,
     children: [], childBlocked: false, tab: null, space: null, address: null, shown: false, settled: false,
-    asleep: { at: record.asleepAt, ...(stopped ? { stopped: true, cut: stopped.cut } : {}) },
+    asleep: { at: record.asleepAt, ...updateOfRow(record), ...(stopped ? { stopped: true, cut: stopped.cut } : {}) },
   };
 }
 

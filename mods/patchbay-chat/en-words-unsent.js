@@ -1,5 +1,6 @@
 export const UNSENT_WORDS = Object.freeze({
   "slate.notebook": "Updating its notebook before a new conversation. Your message goes right after",
+  "slate.update": "Moving to version {to}. Your message goes right after",
   "slate.clear": "Starting a new conversation. Your message goes right after",
   "sendingBusy": "Sending, the computer is busy",
   "sendingBusyTip": "The chat checks whether it arrived; it never goes twice",

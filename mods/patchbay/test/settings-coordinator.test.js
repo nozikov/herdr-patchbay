@@ -13,7 +13,7 @@ const { coordinator } = await import("../ui/settings-coordinator.js");
 
 const ROW_KEYS = [
   "settings.co.agent", "settings.co.model", "settings.co.effort", "settings.co.view",
-  "settings.co.autoCleanSlate", "settings.co.typeInto",
+  "settings.co.autoCleanSlate", "settings.co.autoUpdate", "settings.co.typeInto",
 ];
 
 function makeCtx(config, over = {}) {

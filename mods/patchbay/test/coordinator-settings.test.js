@@ -4,7 +4,7 @@ import { OWN, LIMIT_MIN, LIMIT_MAX, COORDINATOR_DEFAULTS, clampLimit, parseCoord
 import { fullAccessFlags } from "../lib/launch.js";
 import { parseConfig, DEFAULT_CONFIG } from "../lib/config.js";
 
-const DEFAULTS = { agent: "claude", agentChosen: false, model: "default", effort: "default", view: "chat", typeInto: true, autoCleanSlate: true };
+const DEFAULTS = { agent: "claude", agentChosen: false, model: "default", effort: "default", view: "chat", typeInto: true, autoCleanSlate: true, autoUpdate: true };
 
 test("coordinator settings: defaults, and every bad value falls back to its default", () => {
   assert.deepEqual(parseCoordinator(undefined), DEFAULTS);

@@ -8,7 +8,7 @@ export const OWN = "default";
 export const LIMIT_MIN = 1;
 export const LIMIT_MAX = 20;
 export const COORDINATOR_DEFAULTS = Object.freeze({
-  agent: "claude", agentChosen: false, model: OWN, effort: OWN, view: "chat", typeInto: true, autoCleanSlate: true,
+  agent: "claude", agentChosen: false, model: OWN, effort: OWN, view: "chat", typeInto: true, autoCleanSlate: true, autoUpdate: true,
 });
 
 export const PROGRAM_KEY = /^[a-z0-9][a-z0-9_-]{0,39}$/;
@@ -33,6 +33,7 @@ export function parseCoordinator(raw) {
     view: VIEWS.includes(co.view) ? co.view : d.view,
     typeInto: boolean(co.typeInto, d.typeInto),
     autoCleanSlate: boolean(co.autoCleanSlate, d.autoCleanSlate),
+    autoUpdate: boolean(co.autoUpdate, d.autoUpdate),
   };
 }
 

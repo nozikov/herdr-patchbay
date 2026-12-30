@@ -21,6 +21,7 @@ import { ideaWork } from "../lib/ideas.js";
 import { t } from "../lib/i18n.js";
 import { epicsCached, EPICS } from "../lib/epics-share.js";
 import { IDEAS_WORK, claudeDir, codexDir } from "../io.js";
+import { updatesFor } from "./update-versions.js";
 import { placedTerminals } from "./placed.js";
 import { tok, SAFETY, ROWS, SESSIONS_BOARD, SESSION_SAID, SESSION_SAID_ASK, PENDING, TABS, TALKS, OWNER_ASKS } from "./shared.js";
 
@@ -183,7 +184,7 @@ export const liveMethods = {
     this.share(TABS, { boot: this.boot, tabs: tabsShare(withAsks(sessions, asks), this.config, tk.channel),
       places: tabPlaces(sessions, [...copyTabs(sessions, this.live), ...shells, ...codeTabs], this.config) });
     this.share("patchbay.ui", tabsUi(tk, dark, this.config.language, this.config));
-    const rows = sessionRows(sessions, this.live, this.config);
+    const rows = sessionRows(sessions, this.live, this.config, updatesFor(this, sessions));
     this.share(ROWS, { boot: this.boot, rows });
     this.share(EPICS, epicsCached(this.epicsCache ??= {}, this.epicSnap, { config: this.config, rows, boot: this.boot }));
     const say = (k, p) => t(this.config.language, k, p);

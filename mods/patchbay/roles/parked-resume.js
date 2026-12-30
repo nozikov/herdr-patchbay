@@ -5,14 +5,24 @@ import { resumeRequestOf } from "../lib/parked.js";
 import { snapParked, withParkedConv, isParkedRecord } from "../lib/parked-store.js";
 import { knownId } from "../lib/session-id.js";
 import { folderExists, sessionIdSure } from "../io.js";
+import { updateFailed } from "../lib/update-left.js";
+import { isMoving } from "./update-hold.js";
 import { HISTORY_START } from "./shared.js";
 
 export const RESUME_HOLD_MS = 30000;
 const LOOKUP_HELD_MS = 60000;
 export const PARK_RESUME = "resume";
 
+function takenByUpdate(view, id) {
+  if (isMoving(id)) return true;
+  if (!updateFailed(view.store?.records?.[id])) return false;
+  view.readCx.spawn((cx) => view.updateRetry(id, cx));
+  return true;
+}
+
 export const parkedResumeMethods = {
   async parkResume(id, { quiet = false } = {}) {
+    if (takenByUpdate(this, id)) return;
     const now = Date.now();
     const marks = (this.resuming ??= new Map());
     for (const [markId, at] of marks) if (now - at >= RESUME_HOLD_MS) marks.delete(markId);

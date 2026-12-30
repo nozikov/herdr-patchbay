@@ -137,6 +137,7 @@ function safetyPass(view) {
     view.needPids = true;
     view.pidsTried.clear();
     await view.reloadConfig(cx);
+    view.updateTick();
   };
 }
 
@@ -178,6 +179,7 @@ export const sidebarInitMethods = {
       cx.timer.every(SLEEP_PASS_MS, (cx) => {
         cx.spawn((cx) => this.sleepPass(cx));
         cx.spawn((cx) => this.cleanSlatePass(cx));
+        cx.spawn((cx) => this.updatePass(cx));
       });
     }
     this.readCx = cx;

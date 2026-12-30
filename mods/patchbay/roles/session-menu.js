@@ -27,6 +27,9 @@ import { projectChoices } from "../lib/new-session.js";
 import { commit } from "./records.js";
 import { knownId } from "../lib/session-id.js";
 import { sessionIdLookup } from "../io.js";
+import { updateOf } from "../lib/cli-version.js";
+import { updateFailed, updateLeftOf } from "../lib/update-left.js";
+import { lookBeforeMenu, versionsOf } from "./update-versions.js";
 import { PARK_RESUME } from "./parked-resume.js";
 
 const WORKTREE_LIST_WIDTH = 640;
@@ -38,12 +41,19 @@ const GROUPS_OF_KIND = new Map([
   ["shell", [["closeShell"]]],
 ]);
 
+function wakeItem(sleep, record) {
+  if (updateFailed(record)) return "updateRetry";
+  return sleep === "wake" && !updateLeftOf(record) ? sleep : null;
+}
+
+const updateItem = (view, id) => (updateOf(versionsOf(view, id)) ? "updateNow" : null);
+
 function sessionGroups(view, s, rows, copyId) {
   const record = view.store?.records?.[s.id];
   const session = view.listed().find((x) => x.id === s.id);
   const rename = session?.coordinates != null ? null : "rename";
   const sleep = sleepItem(session);
-  return [[sleep === "wake" && sleep, record?.pinnedAt > 0 ? "unpin" : "pin", unreadItem(session?.state, record), session?.coordinates == null && "priority", parkItem(record), sleep === "sleep" && sleep], ["sessionSettings", rename, ...placeItems(session, rows, !session?.asleep && cleanSlateOffered(session)), restartItem(session, chosenCoordinatorAgent(view.config)), copyId && "copyId"], ["finish"]];
+  return [[wakeItem(sleep, record), record?.pinnedAt > 0 ? "unpin" : "pin", unreadItem(session?.state, record), session?.coordinates == null && "priority", parkItem(record), sleep === "sleep" && sleep], ["sessionSettings", rename, ...placeItems(session, rows, !session?.asleep && cleanSlateOffered(session)), restartItem(session, chosenCoordinatorAgent(view.config)), updateItem(view, s.id), copyId && "copyId"], ["finish"]];
 }
 
 function worldGroups(view, worldId) {
@@ -114,6 +124,8 @@ const MENU_ACTS = new Map([
   ["newProject", (_view, a) => setShared(NEW_REQ, { projectId: null, worldId: a.id, create: true, at: Date.now() })],
   ["coordinator", (view, a, cx) => view.coordinator(a.id, cx)],
   ["cleanSlate", (view, a, cx) => view.cleanSlate(a.id, cx)],
+  ["updateNow", (view, a, cx) => cx.spawn((cx) => view.updateNow(a.id, cx))],
+  ["updateRetry", (view, a, cx) => cx.spawn((cx) => view.updateRetry(a.id, cx))],
   ["restartCoordinator", (view, a, cx) => view.restartCoordinator(a.id, cx)],
   ["openAsked", (view, a, cx) => view.openAsked(a, cx)],
   ["showChild", (view, a) => view.openChild(a.sessionId, a.id)],
@@ -154,15 +166,16 @@ export const sessionMenuMethods = {
     const rows = moveRows(this.config, s.projectId);
     const known = knownId(s.id);
     const lookup = known ? null : sessionIdLookup(this.live.find((x) => x.id === s.id), this.live);
-    if (!lookup) return this.openMenu(s, kind, rows, known);
-    return lookup.then((copyId) => this.openMenu(s, kind, rows, copyId));
+    const look = lookBeforeMenu(this, this.sessions().find((x) => x.id === s.id));
+    if (!lookup && !look) return this.openMenu(s, kind, rows, known);
+    return Promise.all([lookup ?? known, look]).then(([copyId]) => this.openMenu(s, kind, rows, copyId));
   },
 
   openMenu(s, kind, rows, copyId) {
     const items = menuItems(menuGroups(this, s, kind, rows, copyId));
     if (!items.length) return null;
     openOverlay({ mod: "patchbay", kind: "popup", width: MENU.width, height: menuHeight(items, tok(false, this.config.density).size.row), at: "pointer",
-      props: { role: "menu", view: "menu", kind, id: s.id, ...(kind === "child" ? { sessionId: s.sessionId } : {}), ...(copyId ? { copyId } : {}), rows, items, ...(items.includes("priority") ? { level: levelOf(kind === "queued" ? queuedNow(s.id)?.priority : this.store?.records?.[s.id]?.priority) } : {}),
+      props: { role: "menu", view: "menu", kind, id: s.id, ...(kind === "child" ? { sessionId: s.sessionId } : {}), ...(copyId ? { copyId } : {}), ...(items.includes("updateNow") ? { update: updateOf(versionsOf(this, s.id)) } : {}), rows, items, ...(items.includes("priority") ? { level: levelOf(kind === "queued" ? queuedNow(s.id)?.priority : this.store?.records?.[s.id]?.priority) } : {}),
         lang: this.config.language, dark: isDark(this.config.theme, settings()?.dark), density: this.config.density } });
     return null;
   },

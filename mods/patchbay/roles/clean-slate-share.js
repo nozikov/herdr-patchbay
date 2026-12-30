@@ -2,7 +2,7 @@ import { shared, setShared } from "herdr";
 import { CLEAN_FIRST_HELD_MS, CLEAN_SETTLE_MS } from "../lib/clean-slate.js";
 import { CHAT_WROTE, SLATES } from "./shared.js";
 
-const shownToChat = ({ address, at, until, phase }) => ({ address, at, until, phase });
+const shownToChat = ({ id, address, at, until, phase, to }) => ({ address, at, until, phase, ...(to ? { id, to } : {}) });
 
 export function shareSlates(view) {
   const now = Date.now();

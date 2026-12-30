@@ -1,3 +1,4 @@
+import { isMoving } from "./update-hold.js";
 import { shared, setShared } from "herdr";
 import { placedTerminals } from "./placed.js";
 import { isSilentTerm } from "../lib/live.js";
@@ -168,6 +169,7 @@ const isOfOtherWindow = (view, entry) => Boolean(entry.queued) && !entry.sending
 
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(entry, cards);
+  if (isMoving(card?.id)) { holdAnswer(entry); return null; }
   if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
   if (target) entry.noRoomSince = undefined;
   else if (card?.resumable) wakeFor(view, entry, { card, cards });

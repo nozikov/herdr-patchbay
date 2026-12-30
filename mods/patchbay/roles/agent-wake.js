@@ -11,6 +11,7 @@ import { IN_A_DIALOG, answersAhead, giveTimeToStart, isLive, isUp, sessionCard, 
 import { nextAskedAt } from "./start-queue.js";
 import { cancelQueued } from "./agent-start.js";
 import { canTell } from "./queue-lease.js";
+import { isMoving } from "./update-hold.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
 const hasText = (entry) => Boolean(entry.text);
@@ -53,6 +54,7 @@ function cutInTyping(view, entry, { card, target }, cx) {
 export function readyWake(view, entry, cards, cx) {
   if (!cards) return null;
   const card = sessionCard(cards, entry.to), target = isLive(card) ? card : null;
+  if (isMoving(card?.id)) return null;
   if (entry.out) return cutInTyping(view, entry, { card, target }, cx);
   const early = endedEarly(entry, card, target);
   if (early) { endWake(view, entry, early, cx); return null; }

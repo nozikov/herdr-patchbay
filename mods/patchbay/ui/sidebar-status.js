@@ -4,6 +4,7 @@ import { tile, glyphOf } from "./signal.js";
 import { unreadDot } from "./unread.js";
 import { priorityMarks } from "./priority.js";
 import { icon } from "./icons.js";
+import { button } from "./controls.js";
 import { groupHead, listBlock, worldMark } from "./kit.js";
 import {
   MONO, LINE2, CROSS, STAR, line, starName, none, editingRow, escRename, more, over, nameField, parkedMark, asleepMark, asksPress,
@@ -38,6 +39,8 @@ function statusCross(v, r) {
     .on_click((_e, cx) => { cx.stop_propagation(); v.handlers.dismiss(r.sessionId, cx); });
 }
 
+const retryUpdate = (v, r) => (_e, cx) => { cx.stop_propagation(); v.handlers.updateRetry(r.sessionId, cx); };
+
 const waits = (r) => groupOf(r) === "waiting";
 
 function secondLine(v, r, text, chip) {
@@ -60,7 +63,7 @@ function liveLine(v, r) {
 }
 
 function ageText(v, r) {
-  const when = r.state === "working" ? "" : v.age(r.since);
+  const when = r.state === "working" || r.asleep?.update ? "" : v.age(r.since);
   return when && div().flex_none().text_size(11).text_color(waits(r) ? v.c.wait : quiet(v)).child(when);
 }
 
@@ -69,7 +72,7 @@ function rightPart(v, r, ed) {
   const crossed = r.dismissable && (v.ui.hovered === r.sessionId || pointed);
   if (pointed && !ed) return [...(crossed ? [statusCross(v, r)] : []), more(v, `st-${r.sessionId}`, { id: r.sessionId, projectId: r.projectId })];
   if (crossed) return [statusCross(v, r)];
-  return [...priorityMarks(r.priority, v.tk), r.parked && parkedMark(v, r.parked, `st-${r.sessionId}`, quiet(v)), r.asleep && asleepMark(v, r.asleep, `st-${r.sessionId}`, quiet(v)), ageText(v, r), finishedUnread(r) && unreadDot(v.tk)].filter(Boolean);
+  return [...priorityMarks(r.priority, v.tk), r.parked && parkedMark(v, r.parked, `st-${r.sessionId}`, quiet(v)), r.asleep && !r.asleep.update && asleepMark(v, r.asleep, `st-${r.sessionId}`, quiet(v)), ageText(v, r), finishedUnread(r) && unreadDot(v.tk)].filter(Boolean);
 }
 
 const asksPart = (v, r, ed) => (r.asks && !ed ? [asksPress(v, r.coordinates, r.asks, `st-${r.sessionId}`)] : []);
@@ -88,7 +91,7 @@ export function statusRow(v, r, group, chip = true) {
 function statusLine(v, r, chip, ed) {
   const { tk } = v;
   const top = h_flex().h(20).gap(ROW_GAP).items_center()
-    .child(ed ? nameField(v, ed.state) : starName(v, r, { text: r.name, state: r.state, shown: r.shown || r.state === "done", bright: !r.asleep }))
+    .child(ed ? nameField(v, ed.state) : starName(v, r, { text: r.name, state: r.state, shown: r.shown || r.state === "done", bright: !r.asleep || Boolean(r.asleep.update) }))
     .children([...asksPart(v, r, ed), ...rightPart(v, r, ed)]);
   const height = r.live ? tk.size.row2 + tk.size.live + LIVE_GAP : tk.size.row2;
   const el = h_flex().id(`pb-st-${r.sessionId}`).h(height).flex_none().px(ROW_PAD).gap(ROW_GAP).items_center()
@@ -96,6 +99,7 @@ function statusLine(v, r, chip, ed) {
     .child(v_flex().flex_1().min_w(0).justify_center().child(top).child(secondLine(v, r, lineText(v, r), chip))
       .when(Boolean(r.live), (x) => x.child(liveLine(v, r))))
     .on_mouse_down("right", menuRow(v, r));
+  if (r.asleep?.update?.failed && !ed) el.child(button(`pb-update-retry-${r.sessionId}`, v.tr("update.retry"), { onClick: retryUpdate(v, r) }, tk));
   if (ed) return escRename(v, r.shown ? el.bg(v.c.sel) : el);
   return over(v, el, `s:${r.sessionId}`).on_mouse_move((e, cx) => v.handlers.peek?.(r, e, cx)).cursor_pointer().on_click(openRow(v, r));
 }
