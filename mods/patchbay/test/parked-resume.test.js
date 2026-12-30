@@ -67,7 +67,7 @@ test("the sidebar builds the resume request from the snapshot: agent, conversati
   const { ask } = sidebar(closedStore());
   await ask();
   assert.deepEqual(H.shared[HISTORY_START], { at: NOW, kind: "resume", agent: "claude", id: CONV, cwd: "/h/p1",
-    name: "Отчёт", task: "AB-7", projectId: "p1", parkedFrom: CONV });
+    name: "Отчёт", task: "AB-7", projectId: "p1", parkedFrom: CONV, flags: ["--permission-mode", "manual"] });
 });
 
 test("asking to reopen changes no record; the session coming back live keeps the block, reason and notes", async () => {

@@ -1,5 +1,5 @@
 import { goodFlags, isObj, num, withRecord } from "./record-base.js";
-import { cutSaid } from "./parked-store.js";
+import { cutSaid, parkedFlags } from "./parked-store.js";
 
 const SNAP_TEXT = ["name", "projectId", "worldId", "agent", "cwd", "branch", "said", "icon"];
 
@@ -44,7 +44,7 @@ export function wakeLive(store, live, closing, now) {
 export function leftAsleep(store, id, now) {
   const record = store?.records?.[id], snap = record?.parkedSnap;
   if (isAsleepRecord(record) || !snap?.cwd || snap.conv !== id) return store;
-  return fallAsleep(store, { ...snap, id, lastAt: snap.at }, { cwd: snap.cwd, flags: snap.flags ?? record.seatFlags, tabName: snap.name ?? undefined }, now);
+  return fallAsleep(store, { ...snap, id, lastAt: snap.at }, { cwd: snap.cwd, flags: parkedFlags(record), tabName: snap.name ?? undefined }, now);
 }
 
 export function parkedWhileAsleep(store, id, now) {

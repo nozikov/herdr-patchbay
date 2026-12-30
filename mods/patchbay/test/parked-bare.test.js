@@ -57,7 +57,7 @@ test("blocking a bare session applies the block at once and writes its conversat
   const [card] = closedCards(v.store, [], CONFIG);
   assert.equal(card.resumable, true);
   assert.deepEqual(resumeRequestOf(OLD, v.store.records[OLD]), { kind: "resume", agent: "opencode", id: CONV, cwd: "/h/p1", name: "Опрос",
-    task: null, projectId: "p1", parkedFrom: OLD });
+    task: null, projectId: "p1", parkedFrom: OLD, flags: [] });
 });
 
 test("a lookup that finds nothing leaves the card not reopenable; the next refresh at rest tries once more, never twice", async () => {

@@ -1,6 +1,6 @@
 import { shared, home, knownAgents } from "herdr";
 import { spaces, terminals } from "./now.js";
-import { starter, busyStarts, limitError, startInput, startedText, START_CLAIM_MS, START_LATE_MS } from "../lib/coordinator-start.js";
+import { starter, limitError, startInput, startedText, START_CLAIM_MS, START_LATE_MS } from "../lib/coordinator-start.js";
 import { START_NAME_ERROR, START_BRIEF_ERROR, START_OFF_ERROR, TALK_COORDINATOR_ERROR, cannotStart, cannotMakeWorktree } from "../lib/coordinator-texts.js";
 import { projectInWorld, noProjectError } from "../lib/state-summary.js";
 import { blockedOnTask, blockedTaskError, isCoordinator } from "../lib/session-blocks.js";
@@ -15,6 +15,7 @@ import { SESSIONS_BOARD } from "./shared.js";
 import { ANSWER_LATER, NOT_LISTED } from "./agent-asks.js";
 import { openTab, pushPending, queueFirst } from "./new-create.js";
 import { defaultAgentFor } from "../lib/agent-pick.js";
+import { takenPlaces } from "./answer-wake.js";
 
 const TERMINAL_POLL_MS = 250;
 const TERMINAL_WAIT_MS = 5000;
@@ -118,7 +119,7 @@ export const agentStartMethods = {
     if (!request.config.sessionStarts.on) return { ok: false, error: START_OFF_ERROR };
     const now = Date.now(), worldId = request.world.id;
     this.startsInFlight = (this.startsInFlight ?? []).filter((entry) => now - entry.at < START_CLAIM_MS);
-    const busy = busyStarts({ cards: request.cards, inFlight: this.startsInFlight, worldId, now });
+    const busy = takenPlaces(this, request.cards, worldId, now);
     if (busy.length >= request.config.sessionStarts.limit) return { ok: false, error: limitError(request.world, busy) };
     const claim = { worldId, tab: null, name: request.args.name.trim(), at: now };
     this.startsInFlight.push(claim);

@@ -58,7 +58,7 @@ function writtenOver(lateView) {
 
 function flagsToReturnWith(view, s, { seatFlags }) {
   const running = view.logs.get(s.id)?.facts?.running;
-  return seatFlags && running ? flagsAfterStop(s.agent, seatFlags, { ...running, closed: true }, true) : undefined;
+  return seatFlags && running ? flagsAfterStop(s.agent, seatFlags, running, false) : undefined;
 }
 
 export const recordMethods = {

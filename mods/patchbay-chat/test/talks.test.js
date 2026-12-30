@@ -136,3 +136,9 @@ test("while a woken topic still has a temporary id, its question stays its own a
   publish([{ ...a, id: "t-t2-9", formerIds: ["k1"] }], [ask("q1", a)]);
   assert.deepEqual(c.quietTalks(), []);
 });
+
+test("an answer that waits for a free place says so", () => {
+  const a = talk("k1", { state: "idle", asleep: true });
+  publish([a], [ask("q1", a, { answer: { text: "Yes", at: 5, noRoom: true } })]);
+  assert.ok(list().texts.some((x) => x.startsWith(c.tk.text["talks.noRoom"].split("{")[0])));
+});

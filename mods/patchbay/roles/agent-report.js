@@ -157,7 +157,8 @@ function keptByOwner(entry, cards) {
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(entry, cards);
   if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
-  if (!target && card?.resumable) wakeFor(view, entry, { card, cards });
+  if (target) entry.noRoomSince = undefined;
+  else if (card?.resumable) wakeFor(view, entry, { card, cards });
   if (turnHolds(entry, target)) {
     entry.until = Date.now() + ANSWER_TRY_MS;
     return null;
@@ -229,5 +230,6 @@ export const agentReportMethods = {
     }
     for (const { target, entries } of ready.values()) sendBundle(this, entries, target, cx);
     keepWaiting(this);
+    this.tellOfRoom();
   },
 };

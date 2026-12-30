@@ -188,3 +188,48 @@ test("whatever it says, the message is never the owner's word", async () => {
     assert.equal(ownerWrote(`<pasted_content id="1">\n${sent()[0][1]}\n</pasted_content>`), false);
   }
 });
+
+const reloaded = (over) => {
+  v.reportsWaiting = v.reportsWaiting.map((entry) => ({ ...entry, sending: false, out: { at: clock, typed: entry.text }, ...over }));
+  v.reportsSending = new Map();
+};
+
+test("cut off in the middle of typing and closed by the owner: never woken again, and told as unsure", async (c) => {
+  await wake({ session: "API", text: "Go on" });
+  reloaded();
+  board([COORD], [slept(API)]);
+  for (let i = 0; i < 24; i += 1) { pass(c, 5000); await tick(); }
+  assert.deepEqual([wakes(), answers().length, v.reportsWaiting.length], [["s1"], 1, 0]);
+  assert.match(answers()[0].error, /could not confirm that the message arrived/);
+});
+
+test("cut off in the middle of typing: a block or a star of the owner stops it there, no key is pressed", async () => {
+  for (const over of [{ parked: { at: 1, reason: "Wait" } }, { star: true }]) {
+    H.hcs.length = 0;
+    board([COORD, PARENT], [slept(API)]);
+    await wake({ session: "API", text: "Go on" });
+    reloaded();
+    board([COORD, { ...API, ...over }]);
+    await tick();
+    assert.deepEqual([H.hcs.filter(([verb]) => verb === "send" || verb === "keys"), v.reportsWaiting.length], [[], 0]);
+    assert.match(answers().at(-1).error, /could not confirm/);
+  }
+});
+
+test("closed by the owner after it had opened: it is not opened again", async (c) => {
+  await wake({ session: "API", text: "Go on" });
+  statuses({ t12: "running" }); board([COORD, API]); await tick();
+  board([COORD], [slept(API)]);
+  for (let i = 0; i < 12; i += 1) { pass(c, 5000); await tick(); }
+  assert.deepEqual(wakes(), ["s1"]);
+  assert.match(answers()[0].error, /"API" was closed while it was starting\. The message was not sent/);
+});
+
+test("the limit names the sessions that are waking up, and patchbay-start counts them too", async () => {
+  v.config = config(1);
+  await wake({ session: "API" });
+  await wake({ session: "Menu" });
+  assert.match(answers()[0].error, /1 sessions started in "Eastley" are working: "API \(waking up\)"/);
+  const start = v.startAnswer({ terminal: "t3", cwd: "/w", args: { project: "backend", name: "New", brief: "Do it." }, until: clock + 60000 }, cx, `${clock}-1-0000000f`);
+  assert.match(start.error, /are working: "API \(waking up\)"/);
+});

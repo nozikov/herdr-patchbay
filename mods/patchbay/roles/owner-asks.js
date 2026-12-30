@@ -96,7 +96,7 @@ export const ownerAsksMethods = {
   },
 
   publishOwnerAsks() {
-    const worlds = sharedAsks(this.ownerAsks);
+    const worlds = this.asksWithRoom(sharedAsks(this.ownerAsks));
     if (!Object.keys(worlds).length && !shared(OWNER_ASKS)) return;
     (this.published ??= {})[OWNER_ASKS] ??= JSON.stringify(shared(OWNER_ASKS));
     this.share(OWNER_ASKS, { worlds });

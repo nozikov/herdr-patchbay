@@ -88,9 +88,11 @@ function childrenOf(terms, byAddress, liveAddr) {
   return { children, blockedChild };
 }
 
-function conversationIdOf(t, pids, bindings, boot) {
+const boundTo = ({ boundTo: find, bindings, boot }, t) => (find ? find(t) : bindingFor(bindings, t, boot));
+
+function conversationIdOf(t, pids, chat) {
   if (!logAgentOf(t)) return null;
-  return str(t.labels?.["revive.session"]) ?? bindingFor(bindings, t, boot)?.id ?? str(pids?.[t.foreground?.pid]);
+  return str(t.labels?.["revive.session"]) ?? boundTo(chat, t)?.id ?? str(pids?.[t.foreground?.pid]);
 }
 
 export const standsAlone = (t, liveAddr) => Boolean(t) && !(t.parent && liveAddr.has(t.parent)) && !isSide(t);
@@ -150,7 +152,7 @@ export function copyTabs(sessions, live) {
   return (live ?? []).filter((a) => a.tab && byId.has(a.id) && byId.get(a.id).tab !== a.tab).map((a) => ({ ...byId.get(a.id), tab: a.tab }));
 }
 
-export function liveAgents(terms, { agents, spaces, pids, bindings = {}, boot = null, known } = {}) {
+export function liveAgents(terms, { agents, spaces, pids, known, ...chat } = {}) {
   const byAddress = new Map((agents ?? []).map((a) => [a.address, a]));
   const spaceById = new Map((spaces ?? []).map((s) => [s.id, s]));
   const liveAddr = liveAddresses(terms);
@@ -160,7 +162,7 @@ export function liveAgents(terms, { agents, spaces, pids, bindings = {}, boot = 
     if (!standsAlone(t, liveAddr)) continue;
     const agent = isAgentTerm(t, known);
     if (!agent) continue;
-    const realId = conversationIdOf(t, pids, bindings, boot);
+    const realId = conversationIdOf(t, pids, chat);
     if (!realId && !Number.isInteger(t.foreground?.pid)) continue;
     const id = realId ?? bareId(t.address, t.foreground.pid);
     out.push(agentRow(t, byAddress.get(t.address), placeOfTerm(t, spaceById), kids, { agent, id, realId }));

@@ -1,3 +1,4 @@
+import { flagsOfUnknownMode } from "./launch-flags.js";
 import { goodFlags, isObj, num, withRecord } from "./record-base.js";
 
 export const PARK_LIMITS = { reason: 500, note: 2000, notes: 100 };
@@ -22,6 +23,8 @@ export function normParked(r, out) {
   if (Array.isArray(r.notes)) out.notes = r.notes.filter(goodNote).map((n) => ({ at: n.at, text: n.text }));
   if (goodSnap(r.parkedSnap)) out.parkedSnap = snapOf(r.parkedSnap);
 }
+
+export const parkedFlags = ({ parkedSnap: { agent, flags }, seatFlags }) => flags ?? flagsOfUnknownMode(agent, seatFlags) ?? [];
 
 export const isParkedRecord = (record) => num(record?.parkedAt) > 0;
 

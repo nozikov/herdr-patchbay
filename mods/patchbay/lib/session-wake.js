@@ -62,8 +62,12 @@ export const wokenAnswer = (card, hasText) => ({ ok: true, text: `Woke ${named(c
 export const dialogAnswer = (card, hasText) => ({ ok: false,
   error: `${named(card.name)} is open at ${card.address} but asks something on its screen (trust, sign-in or a permission); only the owner answers that.${nothingSent(hasText)} ${lookAt(card.address)}.` });
 
-export const unsureAnswer = (card) => ({ ok: false,
-  error: `${named(card.name)} is awake at ${card.address}, but Patchbay could not confirm that the message arrived. ${lookAt(card.address)} before sending it again.` });
+export const closedAnswer = (card, hasText) => ({ ok: false, error: `${named(card.name)} was closed while it was starting.${nothingSent(hasText)}` });
+
+export function unsureAnswer(card) {
+  const [place, look] = card.address ? [`is awake at ${card.address}`, lookAt(card.address)] : ["was woken and is closed again", "Look at its conversation"];
+  return { ok: false, error: `${named(card.name)} ${place}, but Patchbay could not confirm that the message arrived. ${look} before sending it again.` };
+}
 
 export function tooLateAnswer(name, card, hasText) {
   if (!card?.address) return { ok: false, error: `${named(name)} did not open in ${WAKE_GIVE_UP_MS / 1000} s.${nothingSent(hasText)} Check patchbay-state before trying again.` };

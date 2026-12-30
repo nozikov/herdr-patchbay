@@ -1,6 +1,6 @@
-import { flagsAfterStop, namesItsRights } from "./launch-flags.js";
+import { flagsOfUnknownMode, namesItsRights } from "./launch-flags.js";
 import { rowLine, placer } from "./status-tree.js";
-import { SAID_MAX, cutSaid, isParkedRecord } from "./parked-store.js";
+import { SAID_MAX, cutSaid, isParkedRecord, parkedFlags } from "./parked-store.js";
 import { placeOf, UNTITLED } from "./session-merge.js";
 import { coordinatedWorld } from "./coordinator.js";
 import { resumeOf } from "./history-agents.js";
@@ -71,12 +71,7 @@ const isResumable = (snap) => Boolean(snap?.cwd && resumeOf({ agent: snap.agent,
 const viewKept = (record) => (record.view ? { view: record.view } : {});
 
 const isFromBeforeLastRights = ({ agent, flags, stopped }) => (stopped ? !stopped.lastRights : false) || !namesItsRights(agent, flags);
-const flagsKept = (snap) => (isFromBeforeLastRights(snap) ? flagsAfterStop(snap.agent, snap.flags, null, false) : snap.flags);
-
-function parkedFlags({ parkedSnap: { agent, flags }, seatFlags }) {
-  const kept = flags ?? (seatFlags ? flagsAfterStop(agent, seatFlags, null, false) : null);
-  return kept?.length ? { flags: kept } : {};
-}
+const flagsKept = (snap) => (isFromBeforeLastRights(snap) ? flagsOfUnknownMode(snap.agent, snap.flags) : snap.flags);
 
 function wakeRequestOf(id, record) {
   const { agent, cwd, tabName } = record.asleepSnap, flags = flagsKept(record.asleepSnap);
@@ -90,7 +85,7 @@ export function resumeRequestOf(id, record) {
   const snap = record?.parkedSnap;
   if (!isParkedRecord(record) || record.archived || !isResumable(snap)) return null;
   return { kind: "resume", agent: snap.agent, id: snap.conv, cwd: snap.cwd, name: snap.name ?? record.name ?? null, task: snap.task,
-    projectId: snap.projectId, parkedFrom: id, ...viewKept(record), ...parkedFlags(record) };
+    projectId: snap.projectId, parkedFrom: id, ...viewKept(record), flags: parkedFlags(record) };
 }
 
 export function closedWord(card) {
