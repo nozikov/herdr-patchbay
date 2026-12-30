@@ -584,6 +584,8 @@ answers to sleeping sessions (they stay in the reports' queue, `answersAhead`), 
   `roles/first-send.js`), typed only once Herdr says the agent is idle; the one who asked is told once, and the row takes none of the
   `AT_ONCE` starts. A tab closed before that (`lost: "closed"`), also with Herdr closed in between, turns the row into `failed`
   with its brief. `lost: "unsure"` is told as such and never typed again.
+- A session that has just got its message holds its place for 20 seconds (`keepPlaceAWhile`), until Herdr says it works; an accepted
+  wake holds one from the moment of acceptance (`granted`).
 - News that went are remembered in memory too (`queueNewsTold`), so a file that cannot be written does not repeat them.
 - `--cancel` takes one's own waiting row out; the coordinator may take out anyone's, and the brief goes back to who asked.
 - The files are the owner's only (0600 in a folder 0700, `io/safe-doc.js`; older ones are put right when read). A spoiled file or

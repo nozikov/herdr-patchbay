@@ -10,7 +10,7 @@ import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noR
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
 import { askerNow } from "../lib/start-queue.js";
-import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
+import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, keepPlaceAWhile, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
 import { SESSIONS_BOARD, REPORTS_WAITING } from "./shared.js";
@@ -120,6 +120,7 @@ async function deliverBundle(view, run, target, cx) {
   for (const entry of entries) Object.assign(entry, { sending: false, code: result.code, unsure: result.unsure === true, out: undefined });
   if (result.unsure) endUnknown(view, entries, { target, out, cx });
   if (sent) {
+    for (const entry of entries) keepPlaceAWhile(view, entry);
     removeReports(view, entries);
     keepWaiting(view);
     await view.answersSent(entries);
