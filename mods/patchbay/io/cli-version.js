@@ -12,7 +12,7 @@ const TELLS_ITS_VERSION = new Set(["antigravity"]);
 export const LOOK = `
 launchers=$1
 shift
-changed() { stat -f %c "$1" 2>/dev/null || stat -c %Z "$1"; }
+changed() { stat -c %Z "$1" 2>/dev/null || stat -f %c "$1"; }
 program() {
   exe=$(readlink "/proc/$1/exe" 2>/dev/null) || exe=$(lsof -nP -a -p "$1" -d txt -Fn 2>/dev/null | sed -n 's/^n//p' | sed -n 1p)
   case \${exe##*/} in

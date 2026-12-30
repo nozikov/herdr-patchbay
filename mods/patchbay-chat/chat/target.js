@@ -7,6 +7,16 @@ import { PX, SIDE_PX } from "../ui/look.js";
 import { SIDE, SIDE_SENT, PREFS, VIEW_SHOWN, branchKey } from "./shared.js";
 import { isAway } from "./slate-watch.js";
 
+const tabOf = (addr) => terminals().find((x) => x.address === addr)?.labels?.["herdr.tab"] ?? null;
+
+function ownerWentTo(addr, from) {
+  if (!addr || addr === from) return false;
+  const f = focused();
+  return f?.terminal === addr || f?.tab !== tabOf(from);
+}
+
+const staysWith = (chat, addr) => isAway(chat.addr) && (chat.side || !ownerWentTo(addr, chat.addr));
+
 const OF_THE_ROWS = ["opened", "results", "unfolded", "workOpen", "natural"];
 
 function forgetRows(chat) {
@@ -121,8 +131,8 @@ export const targetMethods = {
   },
 
   retargetNow() {
-    if (isAway(this.addr)) return false;
     const w = this.target();
+    if (staysWith(this, w)) return false;
     if (!this.side) { if (w !== this.addr) this.follow_to(w); return true; }
     this.branchAt = shared(SIDE)?.at ?? null;
     if (w !== undefined) takeEntry(this, w);
@@ -131,7 +141,7 @@ export const targetMethods = {
 
   retarget(cx) {
     if (this.side) { this.retargetSideSoon(cx); return; }
-    const other = this.target() !== this.addr && !isAway(this.addr);
+    const next = this.target(), other = next !== this.addr && !staysWith(this, next);
     if (other) this.retargetNow();
     this.waitForAgent(cx);
     const back = this.backFromTerminal() || this.noAgentNews;

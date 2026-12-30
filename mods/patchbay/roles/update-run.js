@@ -12,7 +12,7 @@ import { boxWithoutSuggestion } from "./box-probe.js";
 import { refreshRole, settleRole } from "./clean-slate-role.js";
 import { ownerWroteSince } from "./clean-slate-share.js";
 import { factsOf, stored } from "./sleep.js";
-import { holdSession, letGo } from "./update-hold.js";
+import { holdSession, isSentTo, letGo } from "./update-hold.js";
 import { endAgent, startLine, terminalAt, typeStart, waitUp } from "./update-steps.js";
 
 const ID_WAIT_MS = 20000;
@@ -35,15 +35,17 @@ export async function placeFacts(view, session, alone, cx) {
   Object.assign(facts, { shell: hasShellBehind(terminal), copies: view.live.filter((a) => a.id === id).length, pid: terminal?.foreground?.pid,
     inDaemon: heldByDaemon(agent, terminal?.foreground?.argv) });
   if (ownerWroteSince(address, Date.now() - CLEAN_JUST_WROTE_MS)) facts.draft = true;
+  facts.words = facts.box === "empty" ? "" : boxWords(agent, await screenOf(address));
   if (onlyBoxHolds(facts)) facts.box = await boxWithoutSuggestion(view, { id, address, agent, onScreen: !alone }, cx);
-  facts.words = boxWords(agent, await screenOf(address));
   return facts;
 }
 
 async function isTouched(run) {
   const terminal = await terminalAt(run.address);
   if (terminal?.foreground?.pid !== run.pid || !RESTS.has(terminal.status?.state ?? "idle")) return true;
-  return boxWords(run.agent, await screenOf(run.address)) !== run.words;
+  const words = boxWords(run.agent, await screenOf(run.address));
+  if (words === null || (words !== "" && words !== run.words)) return true;
+  return isSentTo(run.address) || ownerWroteSince(run.address, Date.now() - CLEAN_JUST_WROTE_MS);
 }
 
 async function talkIsBack(view, run, cx) {

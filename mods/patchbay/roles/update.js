@@ -1,10 +1,10 @@
-import { notify, setShared, shared } from "herdr";
+import { notify, run, setShared, shared } from "herdr";
 import { t } from "../lib/i18n.js";
 import { hold } from "../lib/hold.js";
 import { updateOf } from "../lib/cli-version.js";
 import { UPDATE_HOLD_MS, aloneRefusal, mayUpdate, placeRefusal, sessionRefusal } from "../lib/update-rules.js";
 import { markFailed, updateFailed, updateLeftOf, withoutMark } from "../lib/update-left.js";
-import { isMoving } from "./update-hold.js";
+import { isMoving, isSentTo } from "./update-hold.js";
 import { moveSession, openAgain, placeFacts } from "./update-run.js";
 import { shellInFront, terminalAt } from "./update-steps.js";
 import { readVersions, versionsOf } from "./update-versions.js";
@@ -42,7 +42,7 @@ function tellLost(view, id) {
 function refusalNow(view, id, alone) {
   const input = inputOf(view, id);
   if (view.cleanSlates.has(input.session?.address)) return "slate";
-  if (view.reportsSending?.has(input.session?.address)) return "working";
+  if (isSentTo(input.session?.address)) return "working";
   return alone ? aloneRefusal(input) : sessionRefusal(input);
 }
 
@@ -80,8 +80,14 @@ function failCutShort(view) {
 async function reopen(view, id, cx) {
   const left = updateLeftOf(recordOf(view, id)), session = listedOf(view, id);
   if (!left?.failed || !session) return;
-  if (shellInFront(await terminalAt(left.address))) {
+  const terminal = await terminalAt(left.address);
+  if (shellInFront(terminal)) {
     if ((await openAgain(view, session, left, cx)).kind === "lost") tellLost(view, id);
+    return;
+  }
+  if (!terminal?.ended) {
+    if (left.tab) run("tab.select", { id: left.tab });
+    if (!terminal) tellLost(view, id);
     return;
   }
   view.store = withoutMark(view.store, id);

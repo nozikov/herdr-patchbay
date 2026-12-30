@@ -780,6 +780,11 @@ coordinator alone in it, and a new address would lose its place, the chat's queu
 - The role is written anew (`refreshRole`), then a last look at the process, the box and the state.
 - A Codex started without `--no-daemon` keeps its conversation in a background process of the old version, which lets nobody
   else open it: refused (`heldByDaemon`). Patchbay and Herdr start it with the flag.
+- Right before the signal the box is read again (empty, or the same words as at the check; unreadable counts as touched), and
+  so are the reports being typed (`patchbay.reports.sending`, written by the view that sends them) and the owner's last send.
+- "Try again" opens a second terminal only when the first one is known to have ended; with the agent in front or no answer from
+  Herdr it only shows the tab. Answers to a session that did not open wait as reports do (`isUnopened`).
+- The chat stays on a session that moves only until the owner opens another one.
 - `endProgram` (`io/end-program.js`): `TERM` to the agent's process; within 15 s it must be gone and its shell in front (a
   terminal without a shell behind the agent is refused). Codex leaves on `TERM` without giving the terminal back: the mouse
   stays reported and the wheel types into the shell. So the script sets the terminal's modes to plain ones before the signal,

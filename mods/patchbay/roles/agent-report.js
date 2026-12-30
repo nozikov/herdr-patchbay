@@ -1,4 +1,4 @@
-import { isMoving } from "./update-hold.js";
+import { isMoving, isUnopened } from "./update-hold.js";
 import { shared, setShared } from "herdr";
 import { placedTerminals } from "./placed.js";
 import { isSilentTerm } from "../lib/live.js";
@@ -15,10 +15,9 @@ import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isL
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
 import { isRunner } from "./queue-lease.js";
-import { SESSIONS_BOARD, REPORTS_WAITING } from "./shared.js";
+import { SESSIONS_BOARD, REPORTS_WAITING, REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
-const SEND_LOST_MS = 300000;
 
 function reportCards(view) {
   const board = shared(SESSIONS_BOARD);
@@ -61,10 +60,13 @@ function keepWaiting(view, evenIfSame = false) {
   setShared(REPORTS_WAITING, waiting.map(({ sending: _now, ...entry }) => entry));
 }
 
+const tellSending = (view) => setShared(REPORTS_SENDING, Object.fromEntries([...view.reportsSending].map(([address, { at }]) => [address, at])));
+
 function lettingGoOfLost(view, now) {
   for (const [address, run] of view.reportsSending) {
     if (now - run.at < SEND_LOST_MS) continue;
     view.reportsSending.delete(address);
+    tellSending(view);
     for (const entry of run.entries) Object.assign(entry, { sending: false, until: now + REPORT_KEEP_MS });
   }
 }
@@ -118,7 +120,7 @@ async function deliverBundle(view, run, target, cx) {
   const result = await sendWhole(entries, { target, out, before }, cx).catch(() => ({ code: null, unsure: true }));
   const sent = result.code === 0, current = view.reportsSending.get(target.address);
   if (current !== run && !sent) return false;
-  if (current?.entries[0] === entries[0]) view.reportsSending.delete(target.address);
+  if (current?.entries[0] === entries[0]) { view.reportsSending.delete(target.address); tellSending(view); }
   for (const entry of entries) Object.assign(entry, { sending: false, code: result.code, unsure: result.unsure === true, out: undefined });
   if (result.unsure) endUnknown(view, entries, { target, out, cx });
   if (sent) {
@@ -136,6 +138,7 @@ async function deliverBundle(view, run, target, cx) {
 function sendBundle(view, entries, target, cx) {
   const run = { at: Date.now(), entries };
   view.reportsSending.set(target.address, run);
+  tellSending(view);
   for (const entry of entries) entry.sending = true;
   return new Promise((resolve) => {
     cx.spawn(async (cx) => { resolve(await deliverBundle(view, run, target, cx)); });
@@ -169,7 +172,7 @@ const isOfOtherWindow = (view, entry) => Boolean(entry.queued) && !entry.sending
 
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(entry, cards);
-  if (isMoving(card?.id)) { holdAnswer(entry); return null; }
+  if (isMoving(card?.id) || isUnopened(card?.id)) { holdAnswer(entry); return null; }
   if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
   if (target) entry.noRoomSince = undefined;
   else if (card?.resumable) wakeFor(view, entry, { card, cards });

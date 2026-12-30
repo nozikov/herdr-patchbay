@@ -13,7 +13,7 @@ import { updateFailed, updateLeftOf } from "../lib/update-left.js";
 import { UPDATE_EVERY_MS, UPDATE_HOLD_MS, UPDATE_QUIET_MS } from "../lib/update-rules.js";
 
 const { default: Patchbay } = await import("../main.js");
-const { CHAT_RESTARTS, CHAT_WROTE, HISTORY_START, SLATES } = await import("../roles/shared.js");
+const { CHAT_RESTARTS, CHAT_WROTE, HISTORY_START, REPORTS_SENDING, SLATES } = await import("../roles/shared.js");
 
 const NOW = Date.UTC(2026, 11, 30, 10);
 const LONG_AGO = NOW - UPDATE_QUIET_MS - 60000;
@@ -54,7 +54,8 @@ function execNow(command, args) {
   if (command === "ps") return ok(desk.processes);
   if (isEnd(command, args)) {
     desk.killed.push(args[3]);
-    if (desk.dies) desk.front = desk.dies;
+    if (!desk.dies) return { ...ok(), code: 1 };
+    desk.front = desk.dies;
     return ok();
   }
   if (command === "sh" && args[1].includes("package.json")) {
@@ -144,7 +145,7 @@ const NOT_NOW = {
   "there is a draft in the chat": () => writeFileSync(join(drafts, `${ID}.json`), "{}"),
   "the owner has just written": () => { H.shared[CHAT_WROTE] = { t1: NOW - 1000 }; },
   "a clean slate runs": () => { view.cleanSlates.set("t1", { id: ID, address: "t1", until: NOW + 60000 }); },
-  "a report is being typed in": () => { view.reportsSending = new Map([["t1", {}]]); },
+  "a report is being typed in": () => { H.shared[REPORTS_SENDING] = { t1: NOW - 1000 }; },
   "the conversation is open twice": () => { view.live = [...view.live, { ...view.live[0], address: "t2" }]; },
 };
 
@@ -216,6 +217,37 @@ test("words typed at the last moment keep the old process, and the day is not sp
   view.flush = async () => { desk.box = "wait"; await flush(); };
   await pass();
   assert.deepEqual([desk.killed, isAsleepRecord(record()), record().updatedAt ?? 0], [[], false, 0]);
+});
+
+test("a draft begun while the box was being checked keeps the old process", async () => {
+  let reads = 0;
+  H.hcResult = (args) => { if (args[0] === "read" && ++reads === 2) desk.box = "my draft"; return hcNow(args); };
+  await now();
+  assert.deepEqual([desk.killed, desk.box], [[], "my draft"]);
+});
+
+test("a report that began to be typed after the check keeps the old process", async () => {
+  const flush = view.flush;
+  view.flush = async () => { H.shared[REPORTS_SENDING] = { t1: Date.now() }; await flush(); };
+  await now();
+  assert.deepEqual([desk.killed, isAsleepRecord(record())], [[], false]);
+});
+
+test("closed, but Herdr does not answer: it is told as not opened with one more try, not as still running", async () => {
+  H.hcResult = (args) => { if (args[0] === "get" && desk.killed.length) throw new Error("stopped"); return hcNow(args); };
+  await now();
+  assert.deepEqual([updateFailed(record()), isAsleepRecord(record()), titles()], [true, true, [say("update.failed.coordinator", { world: "Eastley" })]]);
+});
+
+test("one more try while the agent is in front after all, or while Herdr does not answer, opens no second copy", async () => {
+  desk.opens = false;
+  await now();
+  desk.front = "agent";
+  view.sessions = () => [];
+  await runs((cx) => view.updateRetry(ID, cx));
+  H.hcResult = () => { throw new Error("stopped"); };
+  await runs((cx) => view.updateRetry(ID, cx));
+  assert.deepEqual([H.shared[HISTORY_START], updateFailed(record()), desk.typed.length], [undefined, true, 1]);
 });
 
 test("an agent that does not close stays as it was and is not tried again today", async () => {
