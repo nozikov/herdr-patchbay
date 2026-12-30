@@ -125,7 +125,12 @@ Session tabs, the tool stripe and the status line.<br>
 The line above the terminal, with Terminal and Chat.<br>
 <sub><i>part of Patchbay</i></sub>
 </td>
-<td width="50%"></td>
+<td width="50%" valign="top">
+<a href="secrets"><img src="secrets/preview.png" alt="Secrets"></a><br>
+<b><a href="secrets">Secrets</a></b><br>
+A command gets a password only after you allow it.<br>
+<sub><i>a separate program, optional: not installed with the mods</i></sub>
+</td>
 </tr>
 </table>
 
@@ -203,8 +208,8 @@ Mods are programs with your user's rights, so read this before you install.
   your agents' providers for limits, and a site you name to take a project's picture. A picture with a web address
   in a Markdown preview may be fetched from its server. There is no telemetry.
 - **Sleep:** a session nobody used for 4 hours is closed and woken again with a click. It can be turned off.
-- **Secrets**, optional and off by default: a small program that hands secrets to agents after your Touch ID. It is
-  installed only by `scripts/install.sh --with-secrets` and needs Xcode tools. See [docs/secrets.md](docs/secrets.md).
+- **Secrets**, optional and off by default: a small program that gives a command a secret after your Touch ID. It is
+  installed only by `scripts/install.sh --with-secrets` and needs Xcode tools. See [secrets/](secrets).
 
 The page of every mod lists its own programs and files.
 

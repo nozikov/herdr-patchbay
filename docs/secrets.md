@@ -1,5 +1,7 @@
 # Secrets issuer
 
+What it is for, how to install it and what it does not protect from, in short: [secrets/README.md](../secrets/README.md). This page is how it is built.
+
 A command gets a secret only when the owner said yes, only for the time it runs, and only through `patchbay-secret`. No secret sits in an agent's environment, in a settings file or in a log. Beside the secrets the program keeps plain variables (an address, a login, a team id): anyone reads them, a change takes the owner's Touch ID (Variables, below). The commands and the install script: `docs/scripts.md`.
 
 ## Parts
