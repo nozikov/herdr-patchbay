@@ -14,7 +14,7 @@ export const agentProgram = (key, icon = null) => (historyAgentOf(key) ? program
 
 function updateOfRow(record) {
   const left = updateLeftOf(record);
-  return left ? { update: { to: left.to, failed: left.failed } } : {};
+  return left ? { update: { to: left.to, failed: left.failed, address: left.address, tab: left.tab } } : {};
 }
 
 const lookOf = (record) => ({
@@ -52,6 +52,13 @@ export function asleepSessions(store, live, config) {
   const taken = new Set((live ?? []).flatMap((s) => [s.id, records[s.id]?.parkedFrom]));
   return Object.entries(records).filter(([id, r]) => isAsleepRecord(r) && !r.archived && !taken.has(id))
     .map(([id, r]) => asleepSession(id, r, config));
+}
+
+export const inTheirTabs = (asleep) => asleep.filter((s) => s.asleep.update?.tab).map((s) => ({ ...s, tab: s.asleep.update.tab }));
+
+export function withoutLeft(shells, asleep) {
+  const left = new Set(asleep.map((s) => s.asleep?.update?.address).filter(Boolean));
+  return left.size ? shells.filter((sh) => !left.has(sh.address)) : shells;
 }
 
 export const withAsleep = (sessions, store, config) => {

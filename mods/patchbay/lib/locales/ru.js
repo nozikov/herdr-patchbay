@@ -163,6 +163,8 @@ export default {
   "update.no.commands.body": "Попробуйте, когда она закончится",
   "update.no.typed": "Не обновил: в поле ввода есть текст",
   "update.no.typed.body": "Отправьте его или сотрите",
+  "update.no.daemon": "Не обновил: разговор держит фоновый Codex",
+  "update.no.daemon.body": "Он остался бы на старой версии. Так бывает, когда codex запущен вручную, без Patchbay",
   "update.no.unreadable": "Не обновил: не видно поля ввода",
   "update.no.unreadable.body": "В нём может быть ваш текст. Закройте и откройте сессию сами",
   "update.no.slate": "Не обновил: начинается новый разговор",

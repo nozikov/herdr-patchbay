@@ -13,16 +13,16 @@ export const RESUME_HOLD_MS = 30000;
 const LOOKUP_HELD_MS = 60000;
 export const PARK_RESUME = "resume";
 
-function takenByUpdate(view, id) {
+function takenByUpdate(view, id, quiet) {
   if (isMoving(id)) return true;
   if (!updateFailed(view.store?.records?.[id])) return false;
-  view.readCx.spawn((cx) => view.updateRetry(id, cx));
+  if (!quiet) view.readCx.spawn((cx) => view.updateRetry(id, cx));
   return true;
 }
 
 export const parkedResumeMethods = {
   async parkResume(id, { quiet = false } = {}) {
-    if (takenByUpdate(this, id)) return;
+    if (takenByUpdate(this, id, quiet)) return;
     const now = Date.now();
     const marks = (this.resuming ??= new Map());
     for (const [markId, at] of marks) if (now - at >= RESUME_HOLD_MS) marks.delete(markId);

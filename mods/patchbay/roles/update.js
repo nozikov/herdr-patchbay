@@ -89,6 +89,11 @@ async function reopen(view, id, cx) {
   await view.parkResume(id);
 }
 
+function oneOfEach(sessions, seen) {
+  const agents = new Set(seen.map((s) => s.agent));
+  return sessions.filter(({ agent }) => !agents.has(agent) && agents.add(agent));
+}
+
 const failedIds = (view) => Object.entries(view.store?.records ?? {}).filter(([, r]) => updateFailed(r)).map(([id]) => id);
 
 export const updateMethods = {
@@ -111,9 +116,9 @@ export const updateMethods = {
     const passing = hold(this, "update pass", PASS_HELD_MS);
     if (!passing) return;
     try {
-      const leads = this.sessions().filter((s) => s.coordinates != null && mayUpdate(s));
-      if (!leads.length) return;
-      await readVersions(this, leads);
+      const movable = this.sessions().filter(mayUpdate), leads = movable.filter((s) => s.coordinates != null);
+      if (!movable.length) return;
+      await readVersions(this, [...leads, ...oneOfEach(movable, leads)]);
       this.publish();
       for (const { id } of leads) if (refusalNow(this, id, true) === null && await oneRun(this, () => tryUpdate(this, id, true, cx)) === null) return;
     } finally { passing.free(); }

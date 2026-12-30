@@ -296,7 +296,7 @@ const slate = (over = {}) => ({ id: "c1", address: "t3", worldId: "fw", until: D
 const slates = (...list) => { H.shared[SESSIONS_BOARD].slates = list; };
 const STARTED_BY_COORD = { ...API, startedFrom: "c1" };
 
-const HELD = 'The coordinator of "Eastley" is starting a new conversation; your report will reach it right after that, you do not need to wait.';
+const HELD = 'The coordinator of "Eastley" is starting a new conversation or a new version of its program; your report will reach it right after that, you do not need to wait.';
 
 test("a report that came as a clean slate began outlives the longest one", async (t) => {
   const start = Date.now();

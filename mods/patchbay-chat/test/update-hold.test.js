@@ -37,6 +37,10 @@ test("written while the agent moves to a new version: the words stand in the que
   assert.equal(slateWord(c), "slate.update");
 });
 
+test("the line about the new version shows with nothing queued too, once the program has left the terminal", () => {
+  assert.equal(slateWord(chat()), "slate.update");
+});
+
 test("the queue is not given up as gone while the agent is away", () => {
   const c = chat();
   c.send({ text: "release it", files: [] }, cx);

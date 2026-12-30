@@ -4,7 +4,7 @@ import { resumeRequestOf } from "../lib/parked.js";
 import { knownId } from "../lib/session-id.js";
 import { quotesAsPosix } from "../lib/shell-line.js";
 import { boxWords } from "../lib/sleep-rules.js";
-import { onlyBoxHolds } from "../lib/update-rules.js";
+import { heldByDaemon, onlyBoxHolds } from "../lib/update-rules.js";
 import { leaveMark, markFailed, withoutMark } from "../lib/update-left.js";
 import { withRecord } from "../lib/record-base.js";
 import { screenOf } from "../io.js";
@@ -32,7 +32,8 @@ const hasShellBehind = (terminal) => quotesAsPosix(terminal?.argv?.[0]) && termi
 export async function placeFacts(view, session, alone, cx) {
   const { id, address, agent } = session;
   const [facts, terminal] = await Promise.all([factsOf(view, session), terminalAt(address)]);
-  Object.assign(facts, { shell: hasShellBehind(terminal), copies: view.live.filter((a) => a.id === id).length, pid: terminal?.foreground?.pid });
+  Object.assign(facts, { shell: hasShellBehind(terminal), copies: view.live.filter((a) => a.id === id).length, pid: terminal?.foreground?.pid,
+    inDaemon: heldByDaemon(agent, terminal?.foreground?.argv) });
   if (ownerWroteSince(address, Date.now() - CLEAN_JUST_WROTE_MS)) facts.draft = true;
   if (onlyBoxHolds(facts)) facts.box = await boxWithoutSuggestion(view, { id, address, agent, onScreen: !alone }, cx);
   facts.words = boxWords(agent, await screenOf(address));
@@ -74,19 +75,19 @@ async function swapProgram(view, run, cx) {
 function keepOutcome(view, run, { kind, reason }) {
   const { sessionId: id } = run;
   if (kind === "lost") change(view, markFailed(view.store, id));
-  else if (kind === "up") { run.cleared = true; change(view, withoutMark(view.store, id)); }
+  else if (kind === "up") change(view, withoutMark(view.store, id));
   else change(view, withRecord(forgetSleep(view.store, id), id, reason === "alive" ? {} : { updatedAt: run.updatedBefore }));
 }
 
 async function runHeld(view, run, steps, cx) {
-  holdSession(view, run);
   let outcome = LOST;
-  try { outcome = await steps(view, run, cx); } catch (e) {
+  try { holdSession(view, run); outcome = await steps(view, run, cx); } catch (e) {
     console.log(`patchbay: update: ${e?.message ?? e}`);
     if (!run.ending) outcome = kept("failed");
   } finally {
     if (view.store.records[run.sessionId]?.updateLeft) keepOutcome(view, run, outcome);
     letGo(view, run);
+    run.cleared = outcome === UP;
     settleRole(view, run);
     view.tick(cx);
     await view.flush();

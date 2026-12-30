@@ -8,6 +8,7 @@ export { sideRecordsFile, readSideRecords, saveSideRecords } from "./io/side-rec
 export { rightsOfProcess } from "./io/antigravity-rights.js";
 export { herdrPs, findLog, fileSize, fileWrittenAt, readRange, readFromByte, readFirstLine, pidSessions } from "./io/logs.js";
 export { cliVersions } from "./io/cli-version.js";
+export { endProgram } from "./io/end-program.js";
 export { sessionIdLookup, sessionIdSure } from "./io/session-id.js";
 export { isFolder, makeFolder, gitInfo, addWorktree, worktreeIsWhole } from "./io/git.js";
 export { readToken, writeToken } from "./io/keychain.js";

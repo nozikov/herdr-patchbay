@@ -28,9 +28,12 @@ const firstOf = (refusals, input) => refusals.find(([, refuses]) => refuses(inpu
 
 export const sessionRefusal = (input) => firstOf(SESSION_REFUSALS, input);
 
+export const heldByDaemon = (agent, argv) => agent === "codex" && !(argv ?? []).includes("--no-daemon");
+
 const PLACE_REFUSALS = [
   ["folder", ({ cwd }) => !cwd],
   ["shell", ({ shell }) => !shell],
+  ["daemon", ({ inDaemon }) => inDaemon],
   ["copies", ({ copies }) => copies > 1],
   ["typed", ({ draft, box }) => draft || box === "typed"],
   ["commands", ({ commands }) => commands !== false],

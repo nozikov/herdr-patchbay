@@ -39,7 +39,8 @@ function terminalNow() {
 
 function hcNow([verb, , ...rest]) {
   if (verb === "get") return ok(JSON.stringify(terminalNow()));
-  if (verb === "read") return ok(desk.front === "agent" ? ["done", rule, `❯ ${desk.box}`, rule, "  ⏵⏵ bypass permissions on (shift+tab to cycle)"].join("\n") : "~/x\n❯");
+  if (verb === "keys") { desk.keys.push(rest.at(-1)); desk.litter = ""; }
+  if (verb === "read") return ok(desk.front === "agent" ? ["done", rule, `❯ ${desk.box}`, rule, "  ⏵⏵ bypass permissions on (shift+tab to cycle)"].join("\n") : `~/x\n❯${desk.litter}`);
   if (verb === "send") {
     desk.typed.push(rest.at(-1));
     if (desk.opens) Object.assign(desk, { front: "agent", pid: NEW_PID, argv: ["claude", "--resume", ID], state: "idle", statusAt: Date.now() + 1 });
@@ -47,10 +48,12 @@ function hcNow([verb, , ...rest]) {
   return ok();
 }
 
+const isEnd = (command, args) => command === "sh" && args[2] === "patchbay-end";
+
 function execNow(command, args) {
   if (command === "ps") return ok(desk.processes);
-  if (command === "kill") {
-    desk.killed.push(args);
+  if (isEnd(command, args)) {
+    desk.killed.push(args[3]);
     if (desk.dies) desk.front = desk.dies;
     return ok();
   }
@@ -67,7 +70,7 @@ beforeEach(() => {
   rmSync(drafts, { recursive: true, force: true });
   mkdirSync(drafts, { recursive: true });
   clock = hostClock();
-  desk = { front: "agent", pid: OLD_PID, argv: AGENT_ARGV, state: "idle", statusAt: LONG_AGO, box: "", typed: [], killed: [], dies: "shell", opens: true, processes: `${OLD_PID} 5 claude`, installed: "2.1.358" };
+  desk = { front: "agent", pid: OLD_PID, argv: AGENT_ARGV, state: "idle", statusAt: LONG_AGO, box: "", typed: [], keys: [], litter: "", killed: [], dies: "shell", opens: true, processes: `${OLD_PID} 5 claude`, installed: "2.1.358" };
   session = { id: ID, agent: "claude", address: "t1", tab: "tab1", name: "C", state: "seen", coordinates: "fw", worldId: "fw", shown: false, lastAt: LONG_AGO, turnAt: LONG_AGO, cwd: "/h/p1", children: [], program: { key: "claude" } };
   Object.defineProperty(H, "terminals", { configurable: true, get: () => [terminalNow()], set() {} });
   H.hcResult = hcNow;
@@ -81,7 +84,6 @@ beforeEach(() => {
     tick() { view.live = desk.front === "agent" ? [{ id: ID, address: "t1", pid: desk.pid, agent: "claude", cwd: "/h/p1" }] : []; },
   });
   view.tick();
-  view.closing = { has: () => false, add() {}, delete() {} };
 });
 
 const record = () => view.store.records[ID];
@@ -101,7 +103,7 @@ const now = () => runs((cx) => view.updateNow(ID, cx));
 
 test("after an hour of quiet the coordinator moves by itself: the same conversation, model and rights, in the same terminal", async () => {
   await pass();
-  assert.deepEqual(desk.killed, [["-TERM", String(OLD_PID)]]);
+  assert.deepEqual(desk.killed, [String(OLD_PID)]);
   assert.equal(desk.typed.length, 1);
   assert.match(desk.typed[0], /^cd \/h\/p1 && claude /);
   for (const kept of [`--resume ${ID}`, "--dangerously-skip-permissions", "--model opus"]) assert.ok(desk.typed[0].includes(kept), kept);
@@ -175,11 +177,17 @@ test("an ordinary session is never restarted by itself, only when asked", async 
   assert.equal(desk.killed.length, 1);
 });
 
+test("a pass looks at one session of an agent no coordinator runs, so a later replacement of its program is known", async () => {
+  session.coordinates = undefined;
+  await pass();
+  assert.deepEqual(H.execs.filter(([command, args]) => command === "sh" && args[1].includes("package.json")).map(([, args]) => args.slice(4)), [[String(OLD_PID)]]);
+});
+
 test("while it moves, messages and reports are held and nothing opens the conversation a second time", async () => {
   let held = null;
   const swap = H.exec;
   H.exec = (command, args) => {
-    if (command === "kill") {
+    if (isEnd(command, args)) {
       const [slate] = H.shared[SLATES];
       held = { phase: slate.phase, to: slate.to, restart: H.shared[CHAT_RESTARTS].addr, saved: isAsleepRecord(view.saved), slept: isAsleepRecord(record()) };
       view.parkResume(ID);
@@ -190,6 +198,17 @@ test("while it moves, messages and reports are held and nothing opens the conver
   assert.deepEqual(held, { phase: "update", to: "2.1.358", restart: "t1", saved: true, slept: true });
   assert.equal(H.shared[HISTORY_START], undefined);
   assert.deepEqual([view.cleanSlates.size, H.shared[CHAT_RESTARTS].until], [0, 0]);
+});
+
+test("a clean line gets no clearing key", async () => {
+  await now();
+  assert.deepEqual([desk.keys.includes("ctrl+u"), desk.typed.length], [false, 1]);
+});
+
+test("a line littered while the program was closing is cleared before the start is typed", async () => {
+  desk.litter = " M65;54;19M";
+  await now();
+  assert.deepEqual([desk.keys.includes("ctrl+u"), desk.typed.length], [true, 1]);
 });
 
 test("words typed at the last moment keep the old process, and the day is not spent", async () => {

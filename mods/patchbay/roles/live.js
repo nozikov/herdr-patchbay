@@ -6,7 +6,7 @@ import { isParkedRecord, claimParked, settleParkedFrom } from "../lib/parked-sto
 import { wakeLive, forgetSleep } from "../lib/asleep-store.js";
 import { withFormer } from "../lib/record-base.js";
 import { withAsks } from "../lib/owner-asks-count.js";
-import { asleepSessions } from "../lib/asleep.js";
+import { asleepSessions, inTheirTabs, withoutLeft } from "../lib/asleep.js";
 import { BINDINGS, bindingFor } from "../lib/binding.js";
 import { matchPending } from "../lib/new-session.js";
 import { lookDue, rereadEvery } from "../lib/created.js";
@@ -15,6 +15,7 @@ import { tabsShare, tabsUi, tabPlaces } from "../lib/tabs.js";
 import { sessionRows } from "../lib/jump.js";
 import { boardCards } from "../lib/parked.js";
 import { boardShare } from "../lib/board-said.js";
+import { unopened } from "../lib/update-left.js";
 import { slatesShare } from "../lib/clean-slate.js";
 import { talksShare } from "../lib/talks.js";
 import { ideaWork } from "../lib/ideas.js";
@@ -179,18 +180,19 @@ export const liveMethods = {
     const dark = isDark(this.config.theme, settings()?.dark);
     const tk = tok(dark, this.config.density);
     const sessions = this.sessions(live), asks = shared(OWNER_ASKS)?.worlds;
-    const shells = liveShells(placedTerminals(), spaces(), this.knownKeys).map((sh) => ({ ...sh, ...placeForSpace(this.config, sh.spaceName, sh.cwd) }));
+    const asleep = asleepSessions(this.store, sessions, this.config), tabbed = [...sessions, ...inTheirTabs(asleep)];
+    const shells = withoutLeft(liveShells(placedTerminals(), spaces(), this.knownKeys), asleep).map((sh) => ({ ...sh, ...placeForSpace(this.config, sh.spaceName, sh.cwd) }));
     const codeTabs = Object.values(shared(CODE_TABS) ?? {}).map((e) => ({ tab: e?.tab, cwd: e?.root, ...placeForSpace(this.config, null, e?.root) }));
-    this.share(TABS, { boot: this.boot, tabs: tabsShare(withAsks(sessions, asks), this.config, tk.channel),
-      places: tabPlaces(sessions, [...copyTabs(sessions, this.live), ...shells, ...codeTabs], this.config) });
+    this.share(TABS, { boot: this.boot, tabs: tabsShare(withAsks(tabbed, asks), this.config, tk.channel),
+      places: tabPlaces(tabbed, [...copyTabs(sessions, this.live), ...shells, ...codeTabs], this.config) });
     this.share("patchbay.ui", tabsUi(tk, dark, this.config.language, this.config));
     const rows = sessionRows(sessions, this.live, this.config, updatesFor(this, sessions));
     this.share(ROWS, { boot: this.boot, rows });
     this.share(EPICS, epicsCached(this.epicsCache ??= {}, this.epicSnap, { config: this.config, rows, boot: this.boot }));
     const say = (k, p) => t(this.config.language, k, p);
     this.forgetResumed(sessions.map((s) => s.id));
-    const board = boardShare(boardCards(this.store, sessions, this.config, say, asleepSessions(this.store, sessions, this.config)), shared(SESSION_SAID_ASK));
-    this.share(SESSIONS_BOARD, { boot: this.boot, cards: board.cards, ...slatesShare(this.cleanSlates) });
+    const board = boardShare(boardCards(this.store, sessions, this.config, say, asleep), shared(SESSION_SAID_ASK));
+    this.share(SESSIONS_BOARD, { boot: this.boot, cards: board.cards, ...slatesShare(this.cleanSlates, unopened(this.store)) });
     shareFullSaid(this, board.full);
     shareTalks(this, board.cards, asks);
     this.share(IDEAS_WORK, { boot: this.boot, work: ideaWork(sessions, (k, p) => t(this.config.language, k, p)) });

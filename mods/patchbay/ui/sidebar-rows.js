@@ -63,8 +63,11 @@ function asleepTip(asleep) {
   if (!asleep.stopped) return "asleep.tip";
   return asleep.cut ? "asleep.tip.cut" : "asleep.tip.stopped";
 }
-export const asleepMark = (v, asleep, key, color = v.c.fg3) => div().id(`pb-asleep-${key}`).flex().flex_none()
+const updateMark = (v, { to, failed }, key, color) => div().id(`pb-update-${key}`).flex().flex_none()
+  .tooltip(v.tr(failed ? "update.lead.failed" : "update.lead.going", { to })).child(icon(failed ? "refresh" : "arrow-up", failed ? v.c.wait : color, v.tk));
+const moonMark = (v, asleep, key, color) => div().id(`pb-asleep-${key}`).flex().flex_none()
   .tooltip(v.tr(asleepTip(asleep), { age: v.age(asleep.at) })).child(icon("moon", asleep.cut ? v.c.wait : color, v.tk));
+export const asleepMark = (v, asleep, key, color = v.c.fg3) => (asleep.update ? updateMark(v, asleep.update, key, color) : moonMark(v, asleep, key, color));
 export const chevron = (v, open) => icon(open ? "chevron-down" : "chevron-right", v.c.fg3, v.tk);
 
 export const editingRow = (v, kind, id) => (v.ui.editing && (v.ui.editing.kind ?? "session") === kind && v.ui.editing.id === id ? v.ui.editing : null);
