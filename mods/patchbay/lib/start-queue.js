@@ -1,6 +1,7 @@
 import { isObj, num } from "./record-base.js";
 import { LEVELS, USUAL, isLevel, levelOf } from "./priority.js";
 import { bareKey } from "./session-blocks.js";
+import { tabOfTerm } from "./term-place.js";
 
 export const RAISE_EVERY_MS = 7200000;
 export const RUN_HELD_MS = 180000;
@@ -89,6 +90,14 @@ export function nextToStart(doc, { roomIn, isOn, isFreeOfRoom, now }) {
     }
   }
   return out;
+}
+
+const endsWith = (list, tail) => tail.length > 0 && tail.every((word, i) => list[list.length - tail.length + i] === word);
+
+export function bornTab(terms, { at, argv, cwd, before }, taken) {
+  if (!at || !Array.isArray(argv)) return null;
+  const isOurs = (term) => !term.parent && num(term.created_ms) >= at && term.cwd === cwd && endsWith(term.argv ?? [], argv);
+  return (terms ?? []).filter(isOurs).map(tabOfTerm).find((tab) => tab && !before.includes(tab) && !taken.includes(tab)) ?? null;
 }
 
 export function openedTab(tabs, { name, before }) {

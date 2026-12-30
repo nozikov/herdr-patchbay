@@ -31,7 +31,7 @@ function planError(plan, agent) {
 
 const madeBefore = ({ worktree, args, name }, branches) => (worktree && worktree.branch === (trimmed(args.branch) || slug(name)) && branches?.includes(worktree.branch) ? worktree : null);
 
-async function planOf(view, item) {
+export async function planOf(view, item) {
   const { config } = view, { args, parent } = item;
   const world = config.worlds.find((candidate) => candidate.id === item.worldId), project = world && projectInWorld(world, item.projectId);
   if (!project) return { error: { text: cannotStart(PROJECT_GONE), key: "queue.failed.project" } };
@@ -82,12 +82,12 @@ async function terminalFor(where, onTab, cx) {
   return null;
 }
 
-const hearsAnswer = ({ ask }) => Boolean(ask) && Date.now() < ask.until - ANSWER_LATEST_MS;
+export const hearsAnswer = ({ ask }) => Boolean(ask) && Date.now() < ask.until - ANSWER_LATEST_MS;
 
 const errorOf = (error) => ({ text: cannotStart(oneLine(String(error?.message ?? error))) });
 
 async function openPlanned(view, item, plan, run) {
-  const opening = { name: plan.record.name, cwd: plan.cwd, text: plan.firstMessage, record: plan.record, before: allTabs().map((tab) => tab.id) };
+  const opening = { at: Date.now(), argv: plan.agentArgv, name: plan.record.name, cwd: plan.cwd, text: plan.firstMessage, record: plan.record, before: allTabs().map((tab) => tab.id) };
   if (!await view.setQueueItem(item.id, { phase: PHASES.opening, since: Date.now(), opening }) || !holdsRun(view, item, run)) return null;
   try { return openedNow(view, item, plan); } catch (error) {
     return openedTab(allTabs(), opening) ? null : { error: errorOf(error) };

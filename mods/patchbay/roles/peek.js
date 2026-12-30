@@ -2,7 +2,6 @@ import { props, openOverlay, closeOverlay, settings, shared, setShared, home } f
 import { peekView, PEEK_MARGIN } from "../ui/peek.js";
 import { peekModel, peekRow } from "../lib/peek.js";
 import { queuePeek } from "../lib/queue-view.js";
-import { glyphOf } from "../lib/glyph.js";
 import { startedOf } from "../lib/coordinator.js";
 import { t } from "../lib/i18n.js";
 import { tok } from "./shared.js";
@@ -60,7 +59,7 @@ export const peekMethods = {
     const { row } = ticket;
     const look = this.wtLook();
     const sessions = this.listed();
-    if (row.queued) { this.peekShow(ticket, queuePeek(row.queued, this.queueShown(row.queued.worldId).lists[0]?.all ?? [], glyphOf({ key: row.queued.agent ?? this.config.defaultAgent }), (k, p) => t(look.lang, k, p)), look); return; }
+    if (row.queued) { this.peekShow(ticket, queuePeek(row.queued, this.queueShown(row.queued.worldId).lists[0]?.all ?? [], this.queuedGlyph(row.queued), (k, p) => t(look.lang, k, p)), look); return; }
     const session = sessions.find((s) => s.id === row.sessionId) ?? null;
     const tr = (k, p) => t(look.lang, k, p);
     const full = session ? { ...row, ...peekRow(session, this.config, tr) } : row;

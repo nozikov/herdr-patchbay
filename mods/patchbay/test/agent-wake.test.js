@@ -228,6 +228,9 @@ test("closed by the owner after it had opened: it is not opened again", async (c
 
 test("a session that is waking up holds its place for patchbay-wake and patchbay-start alike", async () => {
   v.config = config(1);
+  const { exec } = H;
+  H.programs = [{ key: "claude", run: ["claude"], installed: true }];
+  H.exec = (command, args) => (command === "git" ? { code: 0, stdout: "main\n", stderr: "" } : exec(command, args));
   await wake({ session: "API" });
   await wake({ session: "Menu" });
   assert.match(answers()[0].text, /^"Menu" is 1st in the queue/);

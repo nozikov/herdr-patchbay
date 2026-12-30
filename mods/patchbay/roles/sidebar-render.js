@@ -10,8 +10,9 @@ import { unfoldBeside } from "../lib/children.js";
 import { withAsks } from "../lib/owner-asks-count.js";
 import { railModel } from "../lib/rail.js";
 import { worldFilter } from "../lib/world-filter.js";
-import { QUEUE_KEY, queueView } from "../lib/queue-view.js";
 import { glyphOf } from "../lib/glyph.js";
+import { agentProgram } from "../lib/asleep.js";
+import { QUEUE_KEY, queueView } from "../lib/queue-view.js";
 import { t } from "../lib/i18n.js";
 import { sidebarView } from "../ui/sidebar.js";
 import { railView } from "../ui/rail.js";
@@ -111,7 +112,12 @@ export const sidebarRenderMethods = {
 
   queueShown(picked) {
     const lang = this.config.language, queue = queueView(shared(START_QUEUE), this.config, { picked, unfolded: this.unfolded, t: (key, params) => t(lang, key, params) });
-    return { ...queue, starts: queue.starts.map((row) => ({ ...row, glyph: glyphOf({ key: row.agent ?? this.config.defaultAgent }) })) };
+    return { ...queue, starts: queue.starts.map((row) => ({ ...row, glyph: this.queuedGlyph(row) })) };
+  },
+
+  queuedGlyph({ agent }) {
+    const key = agent ?? this.config.defaultAgent;
+    return glyphOf(agentProgram(key, this.knownIcons?.get(key)));
   },
 
   followEpics(cx) {
