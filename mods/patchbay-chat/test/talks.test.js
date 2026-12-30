@@ -79,6 +79,17 @@ test("the card warns before the answer that it wakes the session or lifts its bl
   assert.ok(ids.includes("pb-ask-reply-q2") && !ids.includes("pb-ask-reply-q1"));
 });
 
+test("the warning of an opened card is never cut in a narrow chat", () => {
+  const b = talk("k2", { parked: true, state: "idle" });
+  publish([b], [ask("q2", b)]);
+  Object.assign(state, { calls: [] });
+  asksStrip(c, c.tk, cx);
+  const at = state.calls.findIndex((x) => x[0] === "child" && typeof x[1] === "string" && x[1].includes(c.tk.text["talks.unblocks"]));
+  assert.ok(at > 0);
+  assert.notEqual(state.calls.slice(0, at).findLast((x) => ["truncate", "w_full"].includes(x[0]))[0], "truncate");
+  state.calls = null;
+});
+
 test("an answer on its way waits for the topic's turn, not the coordinator's, and says when the session is waking", () => {
   const a = talk("k1", { state: "done" }), answer = { text: "Yes", at: 5 };
   publish([a], [ask("q1", a, { answer })]);

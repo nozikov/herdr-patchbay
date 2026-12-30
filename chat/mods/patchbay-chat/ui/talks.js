@@ -7,7 +7,7 @@ import { led } from "./led.js";
 import { button } from "./question-form.js";
 import { quietStrip, stripHead, stripRow } from "./quiet-strip.js";
 
-const ROWS_SEEN = 4, BACK_PX = 10;
+const ROWS_SEEN = 4, BACK_PX = 10, BEFORE_THE_SWITCH = 8;
 const MARK_OF = {
   run: (tk, id) => led(tk.color.run, true, `talk:${id}`),
   wait: (tk) => led(tk.color.wait),
@@ -38,5 +38,5 @@ export function wayBack(chat, tk) {
   const back = h_flex().id("pb-chat-back").flex_none().h(BTN).px(BACK_PX).gap(4).items_center().rounded(tk.size.r).bg(c.raise).cursor_pointer()
     .hover((over) => over.opacity(0.85)).on_click(onPress(() => chat.openTalk(lead)))
     .children([glyph(tk, "chevron-left", c.fg3), words(tk.text["talks.back"], 12, c.fg).font_weight(500)]);
-  return { back, from: words(tk.text["talks.from"], 12, c.fg3) };
+  return { back, from: words(tk.text["talks.from"], 12, c.fg3).mr(BEFORE_THE_SWITCH) };
 }
