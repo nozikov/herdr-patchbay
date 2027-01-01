@@ -442,6 +442,14 @@ owner's answers that are not being typed (their list has its own file).
 - One window sends and writes (`roles/report-lead.js`), the one that holds the lease of the start queue (`roles/queue-lease.js`).
   Another window hands what it was given over in `patchbay.reports.handed`. A window that closed keeps its lease for
   30 s at most; then any other takes it with everything in both shared keys, so no report depends on the window that took it.
+  Nobody takes a lease that is alive, a window that opens included, so after a reload of the mod what waits goes up to a minute
+  later. The lead is checked once more right before the typing: a window that lost it while it looked leaves the report to
+  the one that has it.
+- A window that hands a report over answers the session before the other has written it to disk: until the next tick (5 s) the
+  report is in Herdr's shared memory only, which a normal restart keeps and a crash in those seconds may not.
+- The owner's answers are sent by the same window. Each window holds its own copy of the list, so a save leaves a mark in
+  `patchbay.owner.asks.saved` (`roles/asks-fresh.js`): a window with answers to send, and one that is about to change the list, reads
+  the file again when the mark is not its own. So an answer given in another window goes, and goes once.
 - An ask of a command (`patchbay-report` and the others) is taken by `rm` without `-f` (`takeAsk`): only one window's removal
   succeeds. Herdr's own `unlink` was not enough: in a trial with two copies on 1 January 2027 both took the same report.
 - What is on disk is compared with what should be at every tick (`isAllOnDisk`): a write that failed, or never ended
@@ -450,7 +458,8 @@ owner's answers that are not being typed (their list has its own file).
   once. The box is looked at twice, before that write and after it: the write may take 3 s. Words seen the second time take
   the `out` back. The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.
 - An entry remembers the session it was meant for (`meant`). After a restart it does not go to the coordinator instead
-  until the list of sessions can be believed (`canTell`).
+  until the list of sessions can be believed (`canTell`). Nor is it dropped as the owner's own (a star) before that; if the
+  session it was meant for is gone for good, it ends among the missed ones.
 - A report kept over a restart or a reload waits for its coordinator to be opened, `KEPT_MAX_MS` (7 days) from the day it was
   made. After ten minutes without anybody to go to, `patchbay-state` shows it as not delivered (`undeliveredLines`) until it
   goes. When the days are over, or its world is no longer in the settings, it ends among the missed ones like any other.
@@ -708,7 +717,8 @@ The notebook (`lib/notebook.js`, `roles/clean-slate-notebook.js`, `io/notebook.j
   its own (`lostHold`): after a long sleep of the computer it ends and says so. An automatic run that stopped at a question of the
   agent after it had asked has used its try (`isInterruption`), or it would begin again without end.
 - A file of the notebook is read with a limit (`readInTime`): one that cannot be read ends the run as `unread`, it is never
-  taken for an empty one. An answer in the log later than the asking, with its turn ended, counts even when nobody saw the work.
+  taken for an empty one. An answer in the log later than the asking, with its turn ended, counts even when nobody saw the work, but only
+  once Herdr no longer shows the session as working: the log is often first.
 - From then on Claude starts, wakes and moves to a new version with `--settings '{"autoMemoryEnabled": false}'`
   (`lib/agent-memory.js`, `roles/coordinator-memory.js`): for that process only, no file of the person's is written, the old
   memory files stay. A person's own `--settings` on the command line is left alone. Tried on Claude Code 2.1.358 on

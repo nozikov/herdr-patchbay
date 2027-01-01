@@ -8,6 +8,7 @@ import { boardCards } from "../lib/parked.js";
 import { putAsk, answerAsk, openAsks, parseAsks } from "../lib/owner-asks.js";
 import { REPORT_KEEP_MS, ANSWER_TRY_MS, BUNDLE_MAX } from "../lib/coordinator-report.js";
 const { SESSIONS_BOARD } = await import("../roles/shared.js");
+const { LEASE_MS } = await import("../roles/queue-lease.js");
 const { default: Patchbay } = await import("../main.js");
 
 const CFG = parseConfig(JSON.stringify({ version: 1, worlds: [
@@ -110,12 +111,14 @@ test("a bundle that did not go stays whole and in order", async () => {
   assert.equal(texts()[1], "[backend / API] One\n\n[backend / Front] Two");
 });
 
-test("a reload of the mod loses no waiting report", async () => {
+test("a reload of the mod loses no waiting report: it goes once the lead of the old copy is over", async (t) => {
   coordinatorIs("working");
   await report("t12", "Done.");
   start();
   coordinatorIs("idle");
-  await tick();
+  const over = Date.now() + LEASE_MS;
+  t.mock.method(Date, "now", () => over);
+  await tick(); await tick();
   assert.deepEqual(texts(), ["[backend / API] Done."]);
   start();
   await tick();

@@ -183,7 +183,7 @@ test("a closed topic and one that asks in its own dialog leave the question with
   assert.deepEqual(open().map((a) => a.answer.failed), [t("en", "asks.failed.closed"), t("en", "asks.failed.itsDialog")]);
 });
 
-test("an answer given before a reload of the window still goes, once", async () => {
+test("an answer given before a reload of the window still goes, once", async (c) => {
   await ask({ text: "A?" });
   H.agents = [{ address: "t12", status: "working" }];
   await answer("q1");
@@ -191,7 +191,7 @@ test("an answer given before a reload of the window still goes, once", async () 
   start();
   v.ownerAsks = kept;
   H.agents = [{ address: "t12", status: "idle" }];
-  await tick(); await tick();
+  for (let i = 0; i < 14; i += 1) { pass(c, 5000); await tick(); }
   assert.equal(sent().length, 1);
 });
 

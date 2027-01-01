@@ -10,7 +10,7 @@ import { emptyQueue } from "../lib/start-queue.js";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { answerAsk, openAsks, parseAsks, putAsk } from "../lib/owner-asks.js";
-import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
+import { REPORT_KEEP_MS, REPORT_SEND_WAIT_MS } from "../lib/coordinator-report.js";
 import { HC_SEND_ENDS_MS, KEPT_MAX_MS } from "../lib/reports-kept.js";
 const { REPORTS_WAITING, ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
@@ -28,12 +28,18 @@ after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true })
 
 const turns = async (count) => { for (let i = 0; i < count; i++) await new Promise((resolve) => setImmediate(resolve)); };
 const settled = () => turns(120);
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => turns(40) };
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => (isPatient && ms >= REPORT_SEND_WAIT_MS ? new Promise(() => {}) : turns(40)) };
 const sent = () => H.hcs.filter((args) => args[0] === "send").map((args) => args[4]);
 const looks = (verb) => H.hcs.filter((args) => args[0] === verb).length;
 const report = (text) => v.agentAnswer({ kind: "report", terminal: "t12", cwd: "/w/backend", args: { text } }, cx);
 const screen = (words) => `${RULE}\n❯ ${words}\n${RULE}\n  ? for shortcuts`;
-let v, box, suggests, hasStyles, log, onSend;
+let v, box, suggests, hasStyles, log, onSend, isPatient;
+
+async function until(isSo) { while (!isSo()) await turns(10); }
+function onABusyComputer() {
+  isPatient = true;
+  H.hcResult = async (args) => { await turns(200); return host(args); };
+}
 
 function host([verb, , key, , text]) {
   if (verb === "read") return { ...OK, stdout: screen(box) };
@@ -67,7 +73,7 @@ async function tick(ms = 5000) { mock.timers.tick(ms); v.reportsTick(cx); await 
 beforeEach(async () => {
   mock.timers.setTime(NOW);
   rmSync(join(app, "data"), { recursive: true, force: true });
-  [box, suggests, hasStyles, log, onSend] = ["", false, true, [], () => OK];
+  [box, suggests, hasStyles, log, onSend, isPatient] = ["", false, true, [], () => OK, false];
   await startHerdr(COORD, API);
 });
 
@@ -105,17 +111,19 @@ test("a standing draft is known by its words: its colours are read again once a 
 
 test("Claude's own suggestion keeps nothing waiting", async () => {
   [box, suggests] = ["run the tests", true];
+  onABusyComputer();
   assert.match((await report("Done.")).text, /^Delivered/);
   assert.equal(looks("keys"), 0);
 });
 
 test("a second report behind a draft says why it waits, and both go as one message", async () => {
   box = "my unfinished words";
+  onABusyComputer();
   await report("One.");
-  await settled();
   assert.match((await report("Two.")).text, /The owner has unfinished text/);
   box = "";
   await tick();
+  await until(() => sent().length);
   assert.deepEqual(sent(), ["[backend / API] One.\n\n[backend / API] Two."]);
 });
 
@@ -225,6 +233,7 @@ test("a reload of the mods alone takes the queue from memory, not a second time 
 test("a broken file of waiting reports is set aside and stops nothing", async () => {
   writeFileSync(file, "{ broken");
   await startHerdr(COORD, API);
+  onABusyComputer();
   assert.match((await report("Done.")).text, /^Delivered/);
   assert.equal(readFileSync(`${file}.bad`, "utf8"), "{ broken");
 });

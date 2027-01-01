@@ -56,7 +56,8 @@ async function waitForTurn(view, run, cx) {
     if (stop) return stop;
     if (!sawWork) view.request(run.sessionId);
     const session = sessionOf(view, run.sessionId);
-    const finishedAt = Math.max(finishedAtOf(view, run.sessionId), answeredAt(factsOf(view, run.sessionId), run.noteAt, sentAt));
+    const inLog = session?.state === "working" ? 0 : answeredAt(factsOf(view, run.sessionId), run.noteAt, sentAt);
+    const finishedAt = Math.max(finishedAtOf(view, run.sessionId), inLog);
     sawWork = sawWork || session?.state === "working" || finishedAt > sentAt;
     const step = noteProgress({ session, finishedAt, sentAt, now: Date.now(), sawWork, turnMs: run.turnMs });
     if (step === "next") return null;

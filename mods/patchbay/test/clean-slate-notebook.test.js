@@ -13,6 +13,7 @@ import { ownerWrote } from "../lib/owner-words.js";
 
 const { default: Patchbay } = await import("../main.js");
 const { dropLostSlates, spawnCleanSlate } = await import("../roles/clean-slate.js");
+const { holdSession } = await import("../roles/update-hold.js");
 const home = slateHome();
 const NOW = Date.UTC(2027, 0, 1, 10), DONE = `Done.\n${NOTEBOOK_READY}`;
 const BIG = "я".repeat(14200), SMALL = "# Notebook\n- \"Gateway retries\": notes/gateway.md\n";
@@ -314,6 +315,28 @@ test("the request keeps the owner's conditions, lists few questions and makes no
     for (const rule of [/in the owner's words, with conditions and dates; in doubt, not allowed/, /a rule keeps its condition/, /only what holds up work now/, /"Ask later"/,
       /A task the tracker has: keep its number, no idea/, /the nearest with their conditions/]) assert.match(text, rule);
   }
+});
+
+test("a turn whose end the log shows before Herdr takes its working state off is waited for, not called busy", async () => {
+  for (const auto of [true, false]) {
+    setUp();
+    await begin(auto);
+    sessions[0].state = "working";
+    await clock.advance(5000);
+    facts = { ...facts, inputs: 8, lastUserAt: Date.now() - 4000, lastAssistantAt: Date.now(), lastAssistantText: DONE, turnState: "ended" };
+    await clock.advance(1500);
+    sessions[0].state = "idle";
+    view.store.records.c1 = { ...view.store.records.c1, finishedAt: Date.now() };
+    await clock.advance(5000);
+    assert.deepEqual([sends()[1], notices()], ["/clear", []]);
+  }
+});
+
+test("a move to a new version whose hold ran out is not told as a failed clean slate", () => {
+  holdSession(view, { sessionId: "c1", address: "t1", worldId: "fw", to: "2.2" });
+  mock.timers.setTime(Date.now() + 3600000);
+  dropLostSlates(view);
+  assert.deepEqual([view.cleanSlates.size, H.notified], [0, []]);
 });
 
 test("none of these messages counts as the owner's words", () => {

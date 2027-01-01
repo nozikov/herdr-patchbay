@@ -10,7 +10,7 @@ import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { emptyQueue } from "../lib/start-queue.js";
 
-const { REPORTS_WAITING, SESSIONS_BOARD } = await import("../roles/shared.js");
+const { REPORTS_MISSED, REPORTS_WAITING, ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
 const { LEASE_MS } = await import("../roles/queue-lease.js");
 const { default: Patchbay } = await import("../main.js");
 
@@ -230,4 +230,103 @@ test("what a closed window was given and had not taken is found by a window with
   await tick([three], LEASE_MS / 2, 6);
   assert.deepEqual(sends().flatMap(([, text]) => text.split("\n\n")).sort(), ["[backend / API] One.", "[backend / API] Two."]);
   assert.deepEqual(onDisk(), []);
+});
+
+function heldLook() {
+  const normal = H.hcResult;
+  let open, isHeld = false;
+  const gate = new Promise((resolve) => { open = resolve; });
+  H.hcResult = async (args) => { if (args[0] === "read" && !isHeld) { isHeld = true; await gate; } return normal(args); };
+  return open;
+}
+
+test("a second window that opens during the look into the box does not take the lead from the one that types", async () => {
+  const one = await startHerdr(COORD, API);
+  box = "";
+  const open = heldLook(), answer = report(one, "Done.");
+  await settled();
+  const two = await openWindow();
+  open(); await answer;
+  await tick([one, two], 5000, 20);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+});
+
+test("a window that lost the lead during its look types nothing: the one that has it does", async () => {
+  const one = await startHerdr(COORD, API), two = await openWindow();
+  box = "";
+  const open = heldLook(), answer = report(one, "Done.");
+  await settled();
+  await tick([two], 60 * MINUTE);
+  await tick([two], LEASE_MS + 1000, 2);
+  open(); await answer; await settled();
+  await tick([two, one], 5000, 10);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+});
+
+test("without colours a suggestion that comes back after the key holds the report no second time", async () => {
+  [box, painted] = ["run the tests", false];
+  const one = await startHerdr(COORD, API);
+  H.shared[ROWS] = { boot: Date.now(), at: Date.now(), rows: [{ id: ID, address: "t3", tab: "tab3", state: "idle", shown: false }] };
+  H.hcResult = (args) => { if (args[0] === "keys") box = args[2] === "space" ? "" : "run the tests"; return host(args); };
+  await report(one, "Done."); await settled();
+  await tick([one], 5000, 4);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+});
+
+test("a starred session's report to the session that started it waits for that session over a restart", async () => {
+  const child = { ...API, startedFrom: PARENT_ID, star: true };
+  const before = await startHerdr(COORD, PARENT, child);
+  await report(before, "Done."); await settled();
+  box = "";
+  const view = await startHerdr(COORD, child);
+  await tick([view]);
+  board(COORD, PARENT, child);
+  opens("t20");
+  await tick([view], 5000, 5);
+  assert.deepEqual(sends(), [["t20", DONE]]);
+});
+
+test("a starred session's report whose session is gone for good is told as missed, not dropped in silence", async () => {
+  const child = { ...API, startedFrom: PARENT_ID, star: true };
+  const before = await startHerdr(COORD, PARENT, child);
+  await report(before, "Done."); await settled();
+  const view = await startHerdr(COORD, child);
+  await tick([view], 5000, 5);
+  assert.deepEqual([view.reportsWaiting.length, H.shared[REPORTS_MISSED].map((item) => item.text), sends()], [0, [DONE], []]);
+});
+
+const savingWindow = async () => { const view = await openWindow(); delete view.editOwnerAsks; await view.loadOwnerAsks(); return view; };
+const coordinator = (view, kind, args) => view.agentAnswer({ kind, terminal: "t3", cwd: "/w", args }, cx);
+const ANSWER = ["t3", "[Owner's answer to q1] Merge?\nYes"];
+async function twoWindowsWithAQuestion() {
+  await startHerdr(COORD, API);
+  const windows = [await savingWindow(), await savingWindow()];
+  assert.equal((await coordinator(windows[0], "question", { action: "put", text: "Merge?", why: "Ready.", options: ["Yes"] })).ok, true);
+  return windows;
+}
+
+test("the owner's answer over a draft goes once, though a second window opens while it waits", async () => {
+  const [one] = await twoWindowsWithAQuestion();
+  await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" }); await settled();
+  const late = await savingWindow();
+  await tick([one, late], 5000, 3);
+  box = "";
+  await tick([one, late], 5000, 15);
+  assert.deepEqual(sends(), [ANSWER]);
+});
+
+test("the owner's answer given in a window that does not send is sent by the one that does, or by itself once that one is gone", async () => {
+  for (const isClosed of [false, true]) {
+    const [one, two] = await twoWindowsWithAQuestion();
+    box = DRAFT;
+    await report(one, "Done."); await settled();
+    assert.equal((await coordinator(two, "verdict", { action: "answer", id: "q1", text: "Yes" })).ok, true);
+    const left = isClosed ? [two] : [one, two];
+    await tick(left, 5000, 3);
+    box = "";
+    await tick(left, 5000, 15);
+    assert.deepEqual(sends().filter(([, text]) => text.includes("Merge?")).length, 1, `closed: ${isClosed}`);
+    assert.ok(sends().some(([, text]) => text.includes(DONE)));
+    rmSync(join(app, "data"), { recursive: true, force: true });
+  }
 });
