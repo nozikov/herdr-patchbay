@@ -666,9 +666,10 @@
       "mods/patchbay/bin/patchbay-close",
       "mods/patchbay/bin/patchbay-unblock",
       "mods/patchbay/bin/patchbay-wake",
-      "mods/patchbay/bin/patchbay-ask"
+      "mods/patchbay/bin/patchbay-ask",
+      "mods/patchbay/bin/patchbay-idea"
     ],
-    "note": "The shared ask-file core, cliMain and node built-in imports of patchbay-state, patchbay-start, patchbay-report, patchbay-close, patchbay-unblock, patchbay-wake and patchbay-ask."
+    "note": "The shared ask-file core, cliMain and node built-in imports of patchbay-state, patchbay-start, patchbay-report, patchbay-close, patchbay-unblock, patchbay-wake, patchbay-ask and patchbay-idea."
   },
   {
     "id": "file-kinds",

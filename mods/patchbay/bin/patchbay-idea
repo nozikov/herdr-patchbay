@@ -1,26 +1,163 @@
 #!/usr/bin/env node
-const fs = process.getBuiltinModule("node:fs");
+const fs = process.getBuiltinModule("node:fs/promises");
+const fsSync = process.getBuiltinModule("node:fs");
 const os = process.getBuiltinModule("node:os");
 const path = process.getBuiltinModule("node:path");
 const crypto = process.getBuiltinModule("node:crypto");
+const { setTimeout: sleep } = process.getBuiltinModule("node:timers/promises");
 
-const [title = "", bodyArg] = process.argv.slice(2);
-if (!title.trim()) {
-  process.stderr.write('usage: patchbay-idea "<title>" ["<body>"]   (no body: it is read from stdin)\n');
-  process.exit(2);
-}
-let body = bodyArg ?? "";
-if (bodyArg === undefined && !process.stdin.isTTY) {
-  try { body = fs.readFileSync(0, "utf8"); } catch { body = ""; }
+const USAGE = `usage: patchbay-idea --project <id> "<title>" ["<text>"]
+       patchbay-idea "<title>" ["<text>"]
+  Save an idea, or work put off, to the ideas of a project; the owner sees it there. Without the text it is read from stdin.
+  --project <id>  a project of your world; Patchbay answers whether the idea is saved, and a repeat is not written twice
+  Without --project the idea goes to the project of the current folder.
+  The title has at most 120 characters, the text 4000.
+`;
+const DEFAULT_WAIT_MS = 10000;
+const TITLE_MAX = 120;
+const TEXT_MAX = 4000;
+const LOOKS_LIKE_AN_OPTION = /^--?[a-z][a-z-]*(=.*)?$/i;
+
+const POLL_MS = 100;
+
+async function writeAsk(asks, kind, args, at, wait) {
+  const name = `${at}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
+  const ask = { kind, terminal: process.env.HC_TERMINAL_ID || null, pid: process.pid,
+    cwd: process.cwd(), args, at, until: at + wait };
+  const file = path.join(asks, `${name}.json`);
+  await fs.writeFile(`${file}.tmp`, JSON.stringify(ask), { mode: 0o600 });
+  await fs.rename(`${file}.tmp`, file);
+  return name;
 }
 
-const herdrAppHome = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
-const dir = path.join(herdrAppHome, "data", "patchbay", "ideas-inbox");
-fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-const name = `${Date.now()}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
-const file = path.join(dir, `${name}.json`);
-const request = { title, body, cwd: process.cwd(), session: process.env.CLAUDE_CODE_SESSION_ID || null,
-  terminal: process.env.HC_TERMINAL_ID || null, at: Date.now() };
-fs.writeFileSync(`${file}.tmp`, JSON.stringify(request), { mode: 0o600 });
-fs.renameSync(`${file}.tmp`, file);
-process.stdout.write(`saved: ${title.trim()}\n`);
+async function readAnswer(file) {
+  try { return JSON.parse(await fs.readFile(file, "utf8")); } catch { return null; }
+}
+
+async function waitAnswer(file, until) {
+  for (;;) {
+    const answer = await readAnswer(file);
+    if (answer) return answer;
+    if (Date.now() >= until) return null;
+    await sleep(POLL_MS);
+  }
+}
+
+const removeQuietly = (file) => fs.unlink(file).catch(() => {});
+
+function printAnswer(prefix, answer, wait) {
+  if (!answer) {
+    process.stderr.write(`${prefix}: Patchbay did not answer in ${wait / 1000} s; is the Herdr app with Patchbay running?\n`);
+    process.exitCode = 1;
+    return;
+  }
+  if (answer.ok) {
+    process.stdout.write(`${answer.text}\n`);
+    return;
+  }
+  process.stderr.write(`${prefix}: ${answer.error}\n`);
+  process.exitCode = 1;
+}
+
+async function askWorld(kind, args, prefix, defaultWait) {
+  const home = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
+  const dir = path.join(home, "data", "patchbay");
+  const asks = path.join(dir, "agent-asks");
+  const answers = path.join(dir, "agent-answers");
+  await fs.mkdir(asks, { recursive: true, mode: 0o700 });
+  await fs.mkdir(answers, { recursive: true, mode: 0o700 });
+  const wait = Number(process.env.PATCHBAY_ASK_WAIT_MS) || defaultWait;
+  const at = Date.now();
+  const name = await writeAsk(asks, kind, args, at, wait);
+  const answerFile = path.join(answers, `${name}.json`);
+  const answer = await waitAnswer(answerFile, at + wait);
+  await removeQuietly(answer ? answerFile : path.join(asks, `${name}.json`));
+  printAnswer(prefix, answer, wait);
+}
+
+async function cliMain(kind, prefix, defaultWait, parseRun) {
+  const argv = process.argv.slice(2);
+  if (argv.includes("-h") || argv.includes("--help")) {
+    process.stdout.write(USAGE);
+    return;
+  }
+  const askArgs = await parseRun(argv);
+  if (askArgs === null) {
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  if (askArgs.error) {
+    process.stderr.write(`${prefix}: ${askArgs.error}\n`);
+    process.stderr.write(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  await askWorld(kind, askArgs, prefix, defaultWait);
+}
+
+function parseArgs(argv) {
+  const words = [];
+  let project = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--project") {
+      project = argv[i + 1];
+      if (!project || project.startsWith("-")) return { error: "--project needs a value" };
+      i += 1;
+    } else if (LOOKS_LIKE_AN_OPTION.test(argv[i])) {
+      return { error: `unknown option ${argv[i]}` };
+    } else {
+      words.push(argv[i]);
+    }
+  }
+  if (words.length > 2) return { error: "give the title and the text as two quoted arguments" };
+  return { project, title: words[0] ?? "", body: words[1] };
+}
+
+function readBody(body) {
+  if (body !== undefined || process.stdin.isTTY) return body ?? "";
+  try { return fsSync.readFileSync(0, "utf8"); } catch { return ""; }
+}
+
+const tooLong = (name, text, max) => (text.trim().length > max ? `the ${name} has ${text.trim().length} characters; at most ${max}` : null);
+
+function saveToInbox(title, body) {
+  const home = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
+  const dir = path.join(home, "data", "patchbay", "ideas-inbox");
+  fsSync.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const file = path.join(dir, `${Date.now()}-${process.pid}-${crypto.randomBytes(4).toString("hex")}.json`);
+  const request = { title, body, cwd: process.cwd(), session: process.env.CLAUDE_CODE_SESSION_ID || null,
+    terminal: process.env.HC_TERMINAL_ID || null, at: Date.now() };
+  fsSync.writeFileSync(`${file}.tmp`, JSON.stringify(request), { mode: 0o600 });
+  fsSync.renameSync(`${file}.tmp`, file);
+  process.stdout.write(`saved: ${title.trim()}\n`);
+  for (const cut of [tooLong("title", title, TITLE_MAX), tooLong("text", body, TEXT_MAX)]) {
+    if (cut) process.stderr.write(`patchbay-idea: ${cut}, the rest is cut off\n`);
+  }
+}
+
+function ideaRun({ project, title, body }) {
+  const error = tooLong("title", title, TITLE_MAX) ?? tooLong("text", body, TEXT_MAX);
+  return error ? { error } : { project, title, body };
+}
+
+async function saveToProject(parsed) {
+  await cliMain("idea", "patchbay-idea", DEFAULT_WAIT_MS, () => ideaRun(parsed));
+  if (process.exitCode) process.stderr.write("patchbay-idea: keep the idea in your notes until this command says it is saved; a repeat is not written twice\n");
+}
+
+async function main() {
+  const argv = process.argv.slice(2), parsed = parseArgs(argv);
+  if (argv.includes("-h") || argv.includes("--help") || parsed.error || !parsed.title.trim()) {
+    await cliMain("idea", "patchbay-idea", DEFAULT_WAIT_MS, () => (parsed.error ? parsed : null));
+    return;
+  }
+  const idea = { ...parsed, body: readBody(parsed.body) };
+  if (idea.project) await saveToProject(idea);
+  else saveToInbox(idea.title, idea.body);
+}
+
+main().catch((e) => {
+  process.stderr.write(`patchbay-idea: ${e?.message ?? e}\n`);
+  process.exitCode = 1;
+});

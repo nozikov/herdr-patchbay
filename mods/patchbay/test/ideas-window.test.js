@@ -36,7 +36,7 @@ test("ideaRows: project name and world hue, the body as stored, newest first", (
   const rows = ideaRows([IDEAS[1], IDEAS[0], { ...IDEAS[1], id: "i3", projectId: "gone" }], CONFIG);
   assert.deepEqual(rows.map((r) => r.id), ["i2", "i1", "i3"]);
   assert.deepEqual(rows[0], { id: "i2", title: "Cache the board", body: "Keep the last\nsnapshot  in memory", projectId: "patrons",
-    project: "patrons", hue: 305, at: NOW - 5 * MIN, work: null });
+    project: "patrons", hue: 305, at: NOW - 5 * MIN, byCoordinator: false, work: null });
   assert.equal(rows[2].projectId, null, "a project no longer in the config is none");
   assert.equal(rows[2].hue, null);
   assert.equal(rows[1].body, "", "no body: an empty string");

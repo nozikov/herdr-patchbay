@@ -1,10 +1,11 @@
 import { watchFolder, shared, readTextFile } from "herdr";
 import { terminals } from "./now.js";
-import { IDEA_LIMITS, cleanRequest, addIdea, parseIdeas, removeIdea, describeIdea, moveIdea, ideaPrefill, newActs } from "../lib/ideas.js";
+import { BY_COORDINATOR, IDEA_LIMITS, cleanRequest, addIdea, parseIdeas, removeIdea, describeIdea, moveIdea, ideaPrefill, newActs } from "../lib/ideas.js";
+import { askerOf } from "../lib/state-summary.js";
 import { parentOf } from "../lib/side.js";
 import { signalAt } from "../lib/settings.js";
 import { loadConfig, fileSize, makeInbox, inboxDir, listInbox, removeInbox, readIdeas, saveIdeas, IDEAS } from "../io.js";
-import { LATE, IDEAS_ACT, IDEA_DONE } from "./shared.js";
+import { LATE, IDEAS_ACT, IDEA_DONE, SESSIONS_BOARD } from "./shared.js";
 
 const INBOX_POLL_MS = 60000;
 const MAYBE_STILL_WRITTEN_MS = 5000;
@@ -43,7 +44,11 @@ function terminalByAddressTail(terminal) {
   return terminals().find((x) => typeof x?.address === "string" && x.address.endsWith(`/${terminal}`))?.address;
 }
 
-function requestParent(terminal) {
+export function ideaAuthor(config, { terminal, cwd }) {
+  return askerOf(config, shared(SESSIONS_BOARD)?.cards, { terminal, cwd }).coordinator ? BY_COORDINATOR : null;
+}
+
+export function requestParent(terminal) {
   return parentOf(terminals(), terminal) ?? (terminal ? parentOf(terminals(), terminalByAddressTail(terminal)) : null);
 }
 
@@ -55,7 +60,7 @@ async function fileRequests(view, valid) {
     let next = doc;
     for (const { id, req } of valid) {
       if (next.ideas.some((i) => i.id === id)) continue;
-      next = addIdea(next, req, { config, id, now, parent: requestParent(req.terminal) });
+      next = addIdea(next, req, { config, id, now, parent: requestParent(req.terminal), by: ideaAuthor(config, req) });
     }
     return next;
   });

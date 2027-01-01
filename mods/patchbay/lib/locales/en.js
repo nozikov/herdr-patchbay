@@ -1081,6 +1081,8 @@ export default {
   "tasks.name.review": "Review !{iid}: {title}",
   "tasks.name.estimate": "Estimate: {title}",
   "ideas.placeholder": "Write an idea and press Enter",
+  "ideas.by.short": "coordinator",
+  "ideas.by": "written by the coordinator",
   "ideas.empty": "No ideas yet",
   "ideas.start": "Start",
   "ideas.issue": "Issue",
