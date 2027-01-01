@@ -1,10 +1,9 @@
 import { adapterFor } from "../agents/index.js";
-import { say } from "../phrases.js";
 import { restarting } from "./shared.js";
-import { asksAfterUpdate, slateHolds, updatingTo } from "./slate-watch.js";
+import { asksAfterUpdate, slateHolds, slateSays, updatingTo } from "./slate-watch.js";
 
 const NEW_TALK = "slate.clear", UPDATE = "slate.update";
-const ASKS = "slate.asks";
+const ASKS = "slate.asks", SLATE = "slate.";
 const WAITED_FOR = new Set([ASKS, "enter.opening", "enter.starting", NEW_TALK, UPDATE]);
 const NO_AGENT = "enter.noAgent";
 const PHASE_KEYS = { finding: "enter.opening", ended: NO_AGENT, unsupported: NO_AGENT };
@@ -30,7 +29,7 @@ export const refusedMethods = {
 
   sayRefused(waitMs = 0) {
     const key = reasonOf(this), goesLater = WAITED_FOR.has(key);
-    if (goesLater && waitMs) this.say(say(this.tk.text, key, { to: updatingTo(this.addr) }), false, waitMs);
+    if (goesLater && waitMs) this.say(key.startsWith(SLATE) ? slateSays(this.addr, this.tk.text, key) : this.tk.text[key], false, waitMs);
     else this.say(this.tk.text[goesLater ? "enter.notYet" : key], true);
   },
 };

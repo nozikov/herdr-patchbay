@@ -697,7 +697,9 @@ new one still has the notebook, which `CLAUDE.md` loads. The old conversation's 
 The owner's own words during a run (`roles/clean-slate-share.js`, the chat's `slate.js` and `chat/slate-watch.js`). Two
 small shared keys, both written and read in one turn of the one script runtime all mods share, so there is no moment
 between the check and the mark:
-- `patchbay.slates`: the runs for the chat, `{ address, at, until, phase }`. The board carries them too, but it is some 35 KB
+- `patchbay.slates`: the runs for the chat, `{ address, at, until, phase }`, and for a move to a new version `says`, the chat's
+  line in the owner's language: it travels only while a move goes, not in `patchbay.ui` all the time. The line
+  under the box about a newer version travels the same way, in the session's row (`update.says`, `update.act`). The board carries them too, but it is some 35 KB
   and the chat looks four times a second while a message waits. It reads the key only then, on a send, and when drawing an
   agent at work, one with a queue or one just opened (`slateWord`).
 - `patchbay.chat.wrote`: when a chat last sent, or queued, words for an address. Marks older than an hour go.

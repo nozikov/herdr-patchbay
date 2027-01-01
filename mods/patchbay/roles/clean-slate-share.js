@@ -1,13 +1,23 @@
 import { shared, setShared } from "herdr";
+import { t } from "../lib/i18n.js";
+import { UPDATE_PHASE } from "../lib/update-rules.js";
 import { CLEAN_FIRST_HELD_MS, CLEAN_SETTLE_MS } from "../lib/clean-slate.js";
 import { CHAT_WROTE, SLATES } from "./shared.js";
 
-const shownToChat = ({ id, address, at, until, phase, to, asks }) => ({ address, at, until, phase, ...(to ? { id, to } : {}), ...(asks ? { asks } : {}) });
+function saysInChat({ phase, to, asks }, view) {
+  if (phase !== UPDATE_PHASE) return {};
+  return { says: t(view.config?.language, asks ? "update.chat.asks" : "update.chat.going", { to }) };
+}
+
+function shownToChat(slate, view) {
+  const { id, address, at, until, phase, to, asks } = slate;
+  return { address, at, until, phase, ...(to ? { id, to } : {}), ...(asks ? { asks } : {}), ...saysInChat(slate, view) };
+}
 
 export function shareSlates(view) {
   const now = Date.now();
   view.slatesSettling = (view.slatesSettling ?? []).filter((s) => now < s.until && !view.cleanSlates.has(s.address));
-  setShared(SLATES, [...[...view.cleanSlates.values(), ...(view.leftSlates?.values() ?? [])].map(shownToChat), ...view.slatesSettling]);
+  setShared(SLATES, [...[...view.cleanSlates.values(), ...(view.leftSlates?.values() ?? [])].map((slate) => shownToChat(slate, view)), ...view.slatesSettling]);
 }
 
 export function clearSharedSlates() {
@@ -23,6 +33,6 @@ export function beginNewTalk(view, run) {
 
 export function endSlate(view, run) {
   view.cleanSlates.delete(run.address);
-  if (run.cleared) (view.slatesSettling ??= []).push({ ...shownToChat(run.slate), until: Date.now() + CLEAN_SETTLE_MS });
+  if (run.cleared) (view.slatesSettling ??= []).push({ ...shownToChat(run.slate, view), until: Date.now() + CLEAN_SETTLE_MS });
   shareSlates(view);
 }

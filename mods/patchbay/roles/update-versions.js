@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n.js";
 import { updateOf } from "../lib/cli-version.js";
 import { mayUpdate } from "../lib/update-rules.js";
 import { cliVersions } from "../io.js";
@@ -21,9 +22,12 @@ export async function readVersions(view, sessions, timeout) {
   view.cliVersions = new Map([...kept, ...seen]);
 }
 
+const shownUnderChat = (update, language) => ({ ...update, says: t(language, "update.chat.new", update), act: t(language, "update.chat.now") });
+
 export function updatesFor(view, sessions) {
   const leads = sessions.filter((s) => s.coordinates != null && !s.asleep);
-  return new Map(leads.map((s) => [s.id, updateOf(versionsOf(view, s.id))]).filter(([, update]) => update));
+  return new Map(leads.map((s) => [s.id, updateOf(versionsOf(view, s.id))]).filter(([, update]) => update)
+    .map(([id, update]) => [id, shownUnderChat(update, view.config?.language)]));
 }
 
 export function lookBeforeMenu(view, session) {

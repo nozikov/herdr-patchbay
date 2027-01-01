@@ -10,7 +10,7 @@ const { splitLead, leadRow } = await imp("lib/lead.js");
 const { Conversation } = await modImp("patchbay-chat", "conversation.js");
 const { toastStack } = await modImp("patchbay-notices", "ui/toast.js");
 
-const FROM = "2.1.356", TO = "2.1.358", LED = "fw", UPDATE = { from: FROM, to: TO };
+const FROM = "2.1.356", TO = "2.1.358", LED = "fw", UPDATE = { from: FROM, to: TO, says: tr("update.chat.new", { from: FROM, to: TO }), act: tr("update.chat.now") };
 const HOLD_MS = 180000, ANSWER_AFTER_SECONDS = 30;
 const { config: CFG, coordinatorOf } = picturedWorlds(LEAD.worlds);
 const WORK = LEAD.sessions.map((row) => S(row));
@@ -51,7 +51,7 @@ for (const [name, asks] of [["moving", false], ["asks", true]]) {both(`new-versi
   const c = leadChat(t, d, { queue: [{ id: "q1", text: D.queued, files: [] }] });
   c.slateLine = c.addr;
   setShared("patchbay.sessions", { rows: [{ address: c.addr, id: "lead", name: D.name, coordinates: LED }] });
-  setShared("patchbay.slates", [{ id: "lead", address: c.addr, at: Date.now(), until: Date.now() + HOLD_MS, phase: "update", to: TO, asks }]);
+  setShared("patchbay.slates", [{ id: "lead", address: c.addr, at: Date.now(), until: Date.now() + HOLD_MS, phase: "update", to: TO, asks, says: tr(asks ? "update.chat.asks" : "update.chat.going", { to: TO }) }]);
   return c;
 })(tk, dark) }));}
 

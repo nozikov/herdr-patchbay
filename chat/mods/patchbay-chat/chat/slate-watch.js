@@ -8,6 +8,8 @@ export const slateHolds = (addr) => holdsWords(slateNow(addr));
 
 export const updatingTo = (addr) => { const slate = slateNow(addr); return isUpdating(slate) ? slate.to : null; };
 
+export const slateSays = (addr, text, key) => slateNow(addr)?.says ?? text[key] ?? "";
+
 export const isAway = (addr) => restarting.has(addr) || updatingTo(addr) !== null;
 
 export const tellWrote = (addr) => setShared(WROTE, withWrote(shared(WROTE), addr, Date.now()));

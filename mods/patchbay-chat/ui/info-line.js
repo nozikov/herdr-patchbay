@@ -32,8 +32,8 @@ function request(name, id) {
 }
 
 function versionPart(tk, { id, update }) {
-  return h_flex().id("pb-chat-version").flex_none().gap(INFO_GAP - ACT_PAD).items_center().child(div().flex_none().child(say(tk.text, "update.new", update)))
-    .child(textActBox(tk.text["update.now"], tk, { strong: true }).id("pb-chat-update").flex_none()
+  return h_flex().id("pb-chat-version").flex_none().gap(INFO_GAP - ACT_PAD).items_center().child(div().flex_none().child(update.says))
+    .child(textActBox(update.act, tk, { strong: true }).id("pb-chat-update").flex_none()
       .on_click((_e, cx) => { cx?.stop_propagation?.(); request("updateNow", id); }));
 }
 
