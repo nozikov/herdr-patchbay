@@ -20,11 +20,13 @@ const file = join(dir, "data/patchbay/ideas.json");
 after(() => rmSync(dir, { recursive: true }));
 const ideas = () => { try { return JSON.parse(readFileSync(file, "utf8")).ideas; } catch { return []; } };
 let v;
-const LONGER_THAN_A_WRITE_MS = 50;
-const cx = { sleep: () => new Promise((resolve) => setTimeout(resolve, LONGER_THAN_A_WRITE_MS)) };
+const A_BUSY_MAC_WRITES_WITHIN_MS = 1000;
+let isHung;
+const cx = { sleep: () => (isHung ? new Promise((resolve) => setTimeout(resolve, A_BUSY_MAC_WRITES_WITHIN_MS)) : new Promise(() => {})) };
 const ask = (args, terminal = "t3") => v.agentAnswer({ kind: "idea", terminal, cwd: "/tmp", args }, cx);
 
 beforeEach(() => {
+  isHung = false;
   rmSync(join(dir, "data"), { recursive: true, force: true });
   mkdirSync(join(dir, "data/patchbay"), { recursive: true });
   resetHost({ appHome: dir, home: "/h", terminals: ["t3", "t12"].map((address) => ({ address, state: "live" })) });
@@ -61,6 +63,7 @@ test("a project of another world, an unknown one, an empty title and a strange t
 });
 
 test("a write Herdr never ends is tried once more, and then it is said that nothing is saved", async () => {
+  isHung = true;
   H.hangWrites = 1;
   assert.equal((await ask({ project: "backend", title: "a" })).ok, true);
   assert.equal(ideas().length, 1);
