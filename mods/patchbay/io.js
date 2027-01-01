@@ -1,5 +1,6 @@
-export { claudeDir, codexDir, dataDir, loadStore, readStore, saveStore, readTasks, writeTasks, removeOldFiles, writePerf, writeLoopErrors,
+export { claudeDir, codexDir, dataDir, loadStore, readStore, saveStore, readTasks, writeTasks, removeOldFiles,
   readCleanSlates, writeCleanSlates, takeNarrowFake, takeSettingsTest } from "./io/data.js";
+export { removeCutWrites, writeLoopErrors, writePerf } from "./io/note-file.js";
 export { loadConfig, loadConfigRaw, loadHerdrSettingsRaw, configOf, configFile, herdrSettingsFile, CONFIG_SIGNAL, saveConfig, saveEpics,
   saveHerdrSettings, pickSound } from "./io/config.js";
 export { ideasFile, inboxDir, IDEAS, IDEAS_WORK, readIdeas, saveIdeas, makeInbox, writeIdeaRequest, newIdeaId, listInbox,

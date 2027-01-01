@@ -1,6 +1,6 @@
 import { unpinAutoRecords } from "../lib/store.js";
 import { startTab } from "../lib/tree.js";
-import { loadConfig, loadStore, removeOldFiles } from "../io.js";
+import { loadConfig, loadStore, removeCutWrites, removeOldFiles } from "../io.js";
 import { clearDeadShared } from "./dead-shared.js";
 import { clearSharedSlates } from "./clean-slate-share.js";
 import { noteFailure } from "./log-reads.js";
@@ -19,6 +19,7 @@ async function readStart(view, start, reached) {
   }
   reached("removing old files");
   await removeOldFiles();
+  await removeCutWrites();
   clearDeadShared();
   clearSharedSlates();
   reached("reading the config and the store");

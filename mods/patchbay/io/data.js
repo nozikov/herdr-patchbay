@@ -90,20 +90,6 @@ export async function writeCleanSlates(text) {
   } catch {}
 }
 
-export async function writeLoopErrors(text) {
-  try {
-    await fs.mkdir(dataDir(), { recursive: true });
-    await fs.writeFile(dataFile("loop-errors.json"), text);
-  } catch {}
-}
-
-export async function writePerf(text) {
-  try {
-    await fs.mkdir(dataDir(), { recursive: true });
-    await fs.writeFile(dataFile("perf.json"), text);
-  } catch {}
-}
-
 async function takeDebugFileOnce(name) {
   const f = dataFile(name);
   const text = await readText(f);
