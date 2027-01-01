@@ -20,7 +20,9 @@ const file = join(dir, "data/patchbay/ideas.json");
 after(() => rmSync(dir, { recursive: true }));
 const ideas = () => { try { return JSON.parse(readFileSync(file, "utf8")).ideas; } catch { return []; } };
 let v;
-const ask = (args, terminal = "t3") => v.agentAnswer({ kind: "idea", terminal, cwd: "/tmp", args }, {});
+const LONGER_THAN_A_WRITE_MS = 50;
+const cx = { sleep: () => new Promise((resolve) => setTimeout(resolve, LONGER_THAN_A_WRITE_MS)) };
+const ask = (args, terminal = "t3") => v.agentAnswer({ kind: "idea", terminal, cwd: "/tmp", args }, cx);
 
 beforeEach(() => {
   rmSync(join(dir, "data"), { recursive: true, force: true });
@@ -56,6 +58,15 @@ test("a project of another world, an unknown one, an empty title and a strange t
   assert.equal((await ask({ project: "backend", title: " " })).ok, false);
   assert.equal((await ask({ project: "backend", title: "a" }, "t99")).ok, false);
   assert.deepEqual(ideas(), []);
+});
+
+test("a write Herdr never ends is tried once more, and then it is said that nothing is saved", async () => {
+  H.hangWrites = 1;
+  assert.equal((await ask({ project: "backend", title: "a" })).ok, true);
+  assert.equal(ideas().length, 1);
+  H.hangWrites = 2;
+  assert.match((await ask({ project: "backend", title: "b" })).error, /not saved/);
+  assert.equal(ideas().length, 1);
 });
 
 test("a file that cannot be written is said to the asker", async () => {
