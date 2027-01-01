@@ -5,7 +5,7 @@ import { knownId } from "../lib/session-id.js";
 import { quotesAsPosix } from "../lib/shell-line.js";
 import { boxWords } from "../lib/sleep-rules.js";
 import { heldByDaemon, onlyBoxHolds } from "../lib/update-rules.js";
-import { leaveMark, markAsks, markFailed, opened } from "../lib/update-left.js";
+import { leaveMark, markAsks, markFailed, opened, withoutMark } from "../lib/update-left.js";
 import { withRecord } from "../lib/record-base.js";
 import { screenOf } from "../io.js";
 import { boxWithoutSuggestion } from "./box-probe.js";
@@ -24,6 +24,7 @@ const RESTS = new Set(["idle", "done"]);
 const UP = { kind: "up" };
 const LOST = { kind: "lost" };
 const ASKS = { kind: "asks" };
+const OTHER_TALK = { kind: "other" };
 const UNKNOWN = { kind: "unknown" };
 const OUTCOMES = new Map([["up", UP], ["asks", ASKS], ["shell", LOST], ["ended", LOST]]);
 const GOES_ON = new Set([ASKS, UNKNOWN]);
@@ -68,7 +69,7 @@ async function talkIsBack(view, run, cx) {
 async function openInPlace(view, run, cx) {
   if (!await typeStart(run, cx)) return UNKNOWN;
   const outcome = OUTCOMES.get(await waitUp(view, run, cx)) ?? UNKNOWN;
-  return outcome === UP && !await talkIsBack(view, run, cx) ? LOST : outcome;
+  return outcome === UP && !await talkIsBack(view, run, cx) ? OTHER_TALK : outcome;
 }
 
 async function swapProgram(view, run, cx) {
@@ -87,6 +88,7 @@ function keepOutcome(view, run, { kind, reason }) {
   const { sessionId: id } = run;
   if (kind === "lost") change(view, markFailed(view.store, id));
   else if (kind === "up") change(view, opened(view.store, id));
+  else if (kind === "other") change(view, withoutMark(view.store, id));
   else if (kind === "asks") change(view, markAsks(view.store, id));
   else if (kind === "kept") change(view, withRecord(forgetSleep(view.store, id), id, reason === "alive" ? {} : { updatedAt: run.updatedBefore }));
 }

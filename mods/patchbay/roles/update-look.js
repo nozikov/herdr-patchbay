@@ -4,7 +4,7 @@ import { boxWords, readsBox } from "../lib/sleep-rules.js";
 import { screenOf } from "../io.js";
 
 const SILENT_UP_MS = 8000;
-const NO_BOX_MS = 15000;
+const NO_BOX_MS = 45000;
 const BOX_STEADY_MS = 1000;
 const NO_BOX_AT_WORK_MS = 60000;
 const ASKING = "blocked";

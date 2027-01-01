@@ -17,11 +17,8 @@ export async function readVersions(view, sessions, timeout) {
   const found = await cliVersions(asked, timeout);
   const kept = [...(view.cliVersions ?? [])].filter(([id]) => view.live.some((a) => a.id === id));
   const at = Date.now();
-  const next = ({ id, pid }) => {
-    const was = view.cliVersions?.get(id);
-    return !found.has(pid) && was?.pid === pid ? was : { running: null, installed: null, ...found.get(pid), pid, at };
-  };
-  view.cliVersions = new Map([...kept, ...asked.map((x) => [x.id, next(x)])]);
+  const seen = asked.filter(({ pid }) => found.has(pid)).map(({ id, pid }) => [id, { running: null, installed: null, ...found.get(pid), pid, at }]);
+  view.cliVersions = new Map([...kept, ...seen]);
 }
 
 export function updatesFor(view, sessions) {

@@ -42,6 +42,12 @@ test("OpenCode: blank lines or the start placeholder are an empty box, words are
   assert.equal(opencodeBox(opencodeScreen("раз", "два")), "раз\nдва");
 });
 
+test("OpenCode in a wide terminal: the words of the panel on the right are not the box", () => {
+  const WIDE = `  ╹${"▀".repeat(40)}`;
+  const beside = (...words) => opencodeScreen(...words).replace(BOTTOM, WIDE).split("\n").map((l) => `${l.padEnd(48)}Todo: fix`).join("\n");
+  assert.deepEqual([opencodeBox(beside("")), opencodeBox(beside("раз", "два"))], ["", "раз\nдва"]);
+});
+
 test("OpenCode: a transcript block at another indent is not the box; no bottom edge is unreadable", () => {
   assert.equal(opencodeBox(opencodeScreen("")), "");
   assert.equal(opencodeBox("    ┃\n    ┃ ответ\n    ┃"), null);

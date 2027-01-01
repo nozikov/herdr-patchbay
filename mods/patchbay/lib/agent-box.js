@@ -19,7 +19,7 @@ export function codexBox(text) {
   return typed === CODEX_PLACEHOLDER ? "" : typed;
 }
 
-const OPENCODE_BOTTOM = /^(\s*)╹▀{10,}$/;
+const OPENCODE_BOTTOM = /^(\s*)╹▀{10,}(?=\s|$)/;
 const OPENCODE_PLACEHOLDER = /^Ask anything…/;
 
 function opencodeInside(ls, bottom, indent) {
@@ -33,7 +33,8 @@ function opencodeLines(text) {
   const ls = screenLines(text);
   const bottom = ls.findLastIndex((l) => OPENCODE_BOTTOM.test(l));
   if (bottom < 0 || !footerFits(ls, bottom)) return null;
-  const inside = opencodeInside(ls, bottom, OPENCODE_BOTTOM.exec(ls[bottom])[1]);
+  const [edge, indent] = OPENCODE_BOTTOM.exec(ls[bottom]);
+  const inside = opencodeInside(ls.map((l) => l.slice(0, edge.length).trimEnd()), bottom, indent);
   return inside.length < 2 ? null : inside;
 }
 

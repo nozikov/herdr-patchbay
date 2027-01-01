@@ -7,8 +7,8 @@ import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { STALE_MS } from "../lib/jump.js";
 import { CLEAN_HOLD_MS } from "../lib/clean-slate.js";
-import { reportText, coordinatorFor, reportTarget, REPORT_KEEP_MS, REPORT_RETRY_MS } from "../lib/coordinator-report.js";
-const { SESSIONS_BOARD } = await import("../roles/shared.js");
+import { reportText, coordinatorFor, reportTarget, BUNDLE_MAX, REPORT_KEEP_MS, REPORT_RETRY_MS } from "../lib/coordinator-report.js";
+const { REPORTS_MISSED, REPORTS_UNSEEN, REPORTS_WAITING, SESSIONS_BOARD } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
 const CFG = parseConfig(JSON.stringify({ version: 1, worlds: [
@@ -419,13 +419,79 @@ test("a report is not typed into a question that stands in the place of the box,
   assert.deepEqual([sent(), v.reportsWaiting.length], [1, 0]);
 });
 
-test("a report whose coordinator shows no box for the whole time is told as missed, not kept in silence", async (c) => {
+const BOX = ["done", "─".repeat(20), "❯ ", "─".repeat(20), "  ? for shortcuts"].join("\n");
+const sentNow = () => H.hcs.filter(([verb]) => verb === "send").map((args) => args.at(-1));
+const titlesNow = () => H.notified.map((n) => n.title);
+
+function boxHidden(c) {
   c.mock.timers.enable({ apis: ["Date"], now: Date.now() });
-  board([{ ...COORD, program: { key: "claude" } }, API]);
+  const desk = { screen: "Showing detailed transcript · ctrl+o to toggle" };
+  desk.board = () => board([{ ...COORD, program: { key: "claude" } }, API]);
+  desk.board();
   H.agents = [{ address: "t3", status: "idle" }];
-  H.hcResult = (args) => (args[0] === "read" ? { code: 0, stdout: "no box here", stderr: "" } : SENT);
+  H.hcResult = (args) => (args[0] === "read" ? { code: 0, stdout: desk.screen, stderr: "" } : SENT);
+  desk.wait = async (ms) => { for (let gone = 0; gone < ms; gone += REPORT_RETRY_MS) { c.mock.timers.tick(REPORT_RETRY_MS); desk.board(); await tick(); await flush(); } };
+  return desk;
+}
+
+test("a report waits for as long as the box of its live coordinator is not seen, the owner is told once, and it goes once when the box is back", async (c) => {
+  const desk = boxHidden(c);
   await answer();
-  for (let i = 0; i < 3; i++) { c.mock.timers.tick(REPORT_KEEP_MS / 2); await tick(); }
-  await tick();
-  assert.deepEqual([H.hcs.filter(([verb]) => verb === "send").length, v.reportsWaiting.length], [0, 0]);
+  await desk.wait(REPORT_KEEP_MS - 60000);
+  assert.deepEqual([sentNow(), titlesNow(), v.reportsWaiting.length], [[], [], 1]);
+  await desk.wait(3 * REPORT_KEEP_MS);
+  assert.deepEqual([sentNow(), titlesNow(), v.reportsWaiting.length, H.shared[REPORTS_MISSED]], [[], ["Coordinator of “Eastley”: reports wait"], 1, undefined]);
+  desk.screen = BOX;
+  await desk.wait(20000);
+  assert.deepEqual([sentNow(), v.reportsWaiting, H.shared[REPORTS_UNSEEN]], [["[backend / API] Done."], [], {}]);
+});
+
+test("a session whose box was not seen for the last time over a day ago is forgotten", async (c) => {
+  boxHidden(c);
+  H.shared[REPORTS_UNSEEN] = { gone: { since: 0, last: Date.now() - 2 * 86400000, told: true } };
+  await answer();
+  assert.deepEqual(Object.keys(H.shared[REPORTS_UNSEEN]), ["c1"]);
+});
+
+test("more reports than go at once all wait for the box", async (c) => {
+  const desk = boxHidden(c);
+  for (let i = 0; i < BUNDLE_MAX + 2; i++) await answer({ args: { text: `Done ${i}.` } });
+  await desk.wait(2 * REPORT_KEEP_MS);
+  assert.equal(v.reportsWaiting.length, BUNDLE_MAX + 2);
+});
+
+test("a reload of the mod neither burns the time without a box nor tells the owner again", async (c) => {
+  const desk = boxHidden(c);
+  await answer();
+  await desk.wait(REPORT_KEEP_MS / 2);
+  v.initReports();
+  await desk.wait(REPORT_KEEP_MS / 2 + 10000);
+  assert.equal(titlesNow().length, 1);
+  v.initReports();
+  await desk.wait(2 * REPORT_KEEP_MS);
+  assert.deepEqual([titlesNow().length, v.reportsWaiting.length], [1, 1]);
+});
+
+test("a reload while the box is looked at: the report was not typed, so it is not marked as sent again", async (c) => {
+  const desk = boxHidden(c);
+  let looks = 0;
+  H.hcResult = (args) => {
+    if (args[0] !== "read") return SENT;
+    looks += 1;
+    return new Promise(() => {});
+  };
+  await answer();
+  assert.deepEqual([looks, H.shared[REPORTS_WAITING].map((entry) => entry.out)], [1, [undefined]]);
+  H.hcResult = (args) => (args[0] === "read" ? { code: 0, stdout: BOX, stderr: "" } : SENT);
+  v.initReports();
+  await desk.wait(20000);
+  assert.deepEqual(sentNow(), ["[backend / API] Done."]);
+});
+
+test("a report for a coordinator that is gone is still listed as missed after ten minutes", async (c) => {
+  const desk = boxHidden(c);
+  await answer();
+  desk.board = () => board([API]);
+  await desk.wait(2 * REPORT_KEEP_MS);
+  assert.deepEqual([v.reportsWaiting, H.shared[REPORTS_MISSED].length], [[], 1]);
 });

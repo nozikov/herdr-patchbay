@@ -768,7 +768,8 @@ sleep pass (every 10 min), with one session of every other agent, so that the li
 **When.** By itself only a coordinator (`aloneRefusal`), with `coordinator.autoUpdate` on (the default), an hour of quiet
 (`UPDATE_QUIET_MS`, by `lastTouched`), not on the screen, a day since the last try (`updatedAt` in the record), one a pass, not one the owner
 leads (the star), and never twice to one version (`updatedTo`): a version that never comes to match would restart it daily.
-A log not read yet and a model being changed by the chat refuse both ways. Versions that could not be read keep their last value for the same process.
+A log not read yet and a model being changed by the chat refuse both ways. A look at the versions that was cut short
+changes nothing: a known version of the same process stays, an unknown one is asked again.
 Asked for («Update now» in the menu or under the chat field), any session of this computer, without the hour, the day and
 the screen. Both ways need: no turn, question or permission request, block, subagent or background command, draft in the
 chat or words in the terminal's box, clean slate, report on its way, second copy, and a folder and a shell to come back
@@ -786,12 +787,17 @@ coordinator alone in it, and a new address would lose its place, the chat's queu
   so are the reports being typed (`patchbay.reports.sending`, written by the view that sends them) and the owner's last send.
 - A program counts as open when its box is seen (`lookAt` in `roles/update-look.js`), not by its state: Claude may ask something
   before it goes back to a long conversation («Resume this conversation?»), and a report typed there would answer it. A state
-  `blocked`, or 15 s without a box, is the outcome `asks`: the record keeps `updateLeft.asks`, the owner is told once, and
+  `blocked`, or 45 s without a box (a slow start takes up to half a minute), is the outcome `asks`: the record keeps `updateLeft.asks`, the owner is told once, and
   `watchLeft` looks every 3 s until the box shows, the shell is back or the terminal is gone.
-- Every report, not only an answer to a named session, is typed only when the box of the target is seen (`waitForBox`).
+- Every report, not only an answer to a named session, is typed only when the box of the target is seen (`mayType` in
+  `roles/agent-report.js`; the look comes before the entry is marked as being typed, so a reload in it leaves no "sent again").
+  A box can be hidden for long by the owner: `ctrl+o`, `!`, a draft taller than the screen. The report then waits as long as
+  its target lives. `patchbay.reports.unseen` keeps for each target since when its box is not seen and whether the owner was
+  told (`roles/report-unseen.js`): once, after ten minutes, also over a reload. A box that is seen clears it.
 - The watch asks which process and which conversation are there: the old process still in front (cut before the signal) drops
   the mark without `updatedTo`; another conversation leaves the old one asleep, to be opened as any. One outcome is told once
-  for all windows (`patchbay.updates.told`). A report that finds no box for ten minutes is listed as missed.
+  for all windows (`patchbay.updates.told`). The run itself treats another
+  conversation the same way.
 - One window leads: `patchbay.updates.lead` names who runs the moves and who watches each session, by a token that expires;
   it is taken before the checks and again right before the signal.
 - Only a look at the terminal decides that it did not open: the shell seen ten times in a row, by looks and not by the clock,

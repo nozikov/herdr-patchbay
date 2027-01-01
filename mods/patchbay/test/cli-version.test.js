@@ -2,9 +2,9 @@ import "./stubs/hooks.mjs";
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { parseInstalls, parseLook, plainVersion, runningVersion, serializeInstalls, updateOf, versionInPath, withInstall } from "../lib/cli-version.js";
 import { processStartMs } from "../lib/binding.js";
 
@@ -16,19 +16,33 @@ after(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-const SLEEP = 'setTimeout(() => {}, 60000); console.log("up");';
+const SEEN_WITHIN_MS = 180000;
+const SLEEP = 'setTimeout(() => {}, 600000); console.log("up");';
 
 async function started(command, args) {
   const child = spawn(command, args, { stdio: ["ignore", "pipe", "ignore"] });
   children.push(child);
-  await new Promise((resolve) => { child.stdout.once("data", resolve); });
+  await new Promise((resolve, reject) => {
+    child.stdout.once("data", resolve);
+    child.once("error", reject);
+    child.once("exit", (code, signal) => { reject(new Error(`${command} ended before it was up: ${code ?? signal}`)); });
+  });
   return child.pid;
+}
+
+function nodeCopiedTo(bin) {
+  const original = realpathSync(process.execPath), libraries = join(dirname(original), "../lib");
+  mkdirSync(bin, { recursive: true });
+  copyFileSync(original, join(bin, "node"));
+  chmodSync(join(bin, "node"), 0o755);
+  const shared = existsSync(libraries) ? readdirSync(libraries).filter((name) => name.startsWith("libnode.")) : [];
+  for (const name of shared) symlinkSync(join(libraries, name), join(bin, "../lib", name));
 }
 
 const looked = (...pids) => parseLook(execFileSync("sh", ["-c", LOOK, "patchbay", join(root, "bin"), ...pids.map(String)], { encoding: "utf8" }), processStartMs);
 
 async function seen(pid) {
-  for (const end = Date.now() + 40000; Date.now() < end;) {
+  for (const end = Date.now() + SEEN_WITHIN_MS; Date.now() < end;) {
     const [found] = looked(pid);
     if (found) return found;
     await new Promise((resolve) => { setTimeout(resolve, 100); });
@@ -78,7 +92,7 @@ test("a live process is found with its installed version: an npm package, also a
   copyFileSync("/bin/sleep", join(versions, "2.0.1"));
   chmodSync(join(versions, "2.0.1"), 0o755);
   symlinkSync(join(versions, "2.0.2"), join(root, "bin/tool"));
-  const old = spawn(join(versions, "2.0.1"), ["60"], { stdio: "ignore" });
+  const old = spawn(join(versions, "2.0.1"), ["600"], { stdio: "ignore" });
   children.push(old);
   const linked = await seen(old.pid);
   assert.deepEqual([versionInPath(linked.exe), linked.version], ["2.0.1", "2.0.2"]);
@@ -93,14 +107,15 @@ test("a live process is found with its installed version: an npm package, also a
 test("a node program that renamed itself is found by the launcher of its name beside the node it runs on, under nvm too, whose folder of versions is not the program's", async () => {
   const pkg = join(root, "nvm/versions/node/v24.1.0/lib/node_modules/renamed"), bin = join(root, "nvm/versions/node/v24.1.0/bin");
   packageAt(pkg, "1.6.0");
-  mkdirSync(bin, { recursive: true });
-  copyFileSync(realpathSync(process.execPath), join(bin, "node"));
-  chmodSync(join(bin, "node"), 0o755);
+  nodeCopiedTo(bin);
   writeFileSync(join(pkg, "bin/agent.js"), `process.title = "renamed";${SLEEP}`);
   symlinkSync(join(pkg, "bin/agent.js"), join(bin, "renamed"));
-  let pid;
-  try { pid = await started(join(bin, "node"), [join(pkg, "bin/agent.js")]); } catch { return; }
+  const pid = await started(join(bin, "node"), [join(pkg, "bin/agent.js")]);
   assert.equal((await seen(pid))?.version, "1.6.0");
+});
+
+test("a program that dies before it is up fails the test at once instead of holding the run", async () => {
+  await assert.rejects(started(process.execPath, ["-e", "process.exit(3)"]), /ended before it was up: 3/);
 });
 
 test("a process that is gone gives nothing", () => assert.deepEqual(looked(999999), []));
