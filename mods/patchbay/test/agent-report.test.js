@@ -446,11 +446,39 @@ test("a report waits for as long as the box of its live coordinator is not seen,
   assert.deepEqual([sentNow(), v.reportsWaiting, H.shared[REPORTS_UNSEEN]], [["[backend / API] Done."], [], {}]);
 });
 
-test("a session whose box was not seen for the last time over a day ago is forgotten", async (c) => {
-  boxHidden(c);
-  H.shared[REPORTS_UNSEEN] = { gone: { since: 0, last: Date.now() - 2 * 86400000, told: true } };
+for (const [name, asleep] of [["15 minutes", 900000], ["8 hours", 8 * 3600000]]) {
+  test(`a report waiting for a hidden box outlives a computer asleep for ${name}, and goes once when the box is back`, async (c) => {
+    const desk = boxHidden(c);
+    for (let i = 0; i < BUNDLE_MAX + 2; i++) await answer({ args: { text: `Done ${i}.` } });
+    await desk.wait(30000);
+    c.mock.timers.tick(asleep);
+    await desk.wait(20000);
+    assert.deepEqual([sentNow(), v.reportsWaiting.length, H.shared[REPORTS_MISSED]], [[], BUNDLE_MAX + 2, undefined]);
+    c.mock.timers.tick(asleep);
+    desk.screen = BOX;
+    await desk.wait(30000);
+    assert.deepEqual([sentNow().join("\n").match(/Done \d+\./g).length, v.reportsWaiting, H.shared[REPORTS_MISSED]], [BUNDLE_MAX + 2, [], undefined]);
+  });
+}
+
+test("a report refused over a draft in a box that is seen still goes to missed after ten minutes", async (c) => {
+  const desk = boxHidden(c);
+  H.hcResult = (args) => (args[0] === "read" ? { code: 0, stdout: BOX, stderr: "" } : BLOCKED);
   await answer();
-  assert.deepEqual(Object.keys(H.shared[REPORTS_UNSEEN]), ["c1"]);
+  await desk.wait(REPORT_KEEP_MS + 30000);
+  assert.deepEqual([v.reportsWaiting, H.shared[REPORTS_MISSED].length], [[], 1]);
+});
+
+test("the owner is told again when a later report waits for a hidden box after the first ones went away unsent", async (c) => {
+  const desk = boxHidden(c);
+  await answer();
+  await desk.wait(REPORT_KEEP_MS + 30000);
+  v.reportsWaiting = [];
+  await desk.wait(20000);
+  assert.deepEqual([titlesNow().length, H.shared[REPORTS_UNSEEN]], [1, {}]);
+  await answer();
+  await desk.wait(REPORT_KEEP_MS + 30000);
+  assert.equal(titlesNow().length, 2);
 });
 
 test("more reports than go at once all wait for the box", async (c) => {

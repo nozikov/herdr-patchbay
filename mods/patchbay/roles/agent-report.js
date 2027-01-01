@@ -6,7 +6,7 @@ import { isSilentTerm } from "../lib/live.js";
 import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
 import { sendSurely, sendOnceMore } from "./sure-send.js";
-import { isUnseen, noteSeen, noteUnseen } from "./report-unseen.js";
+import { forgetUnseen, noteSeen, noteUnseen } from "./report-unseen.js";
 import { noteMissed } from "./reports-missed.js";
 import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate, ownerLeads, waitsOutTurn, silentIsBusy, bundleText, BUNDLE_MAX, REPORT_KEEP_MS, REPORT_SEND_WAIT_MS, ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
@@ -105,6 +105,7 @@ async function mayType(view, run, target) {
   for (const entry of run.entries) {
     entry.sending = false;
     if (entry.to) giveTimeToStart(entry);
+    else entry.until = Date.now() + REPORT_KEEP_MS;
   }
   return false;
 }
@@ -155,7 +156,7 @@ function sendBundle(view, entries, target, cx) {
   const run = { at: Date.now(), entries };
   view.reportsSending.set(target.address, run);
   tellSending(view);
-  for (const entry of entries) entry.sending = true;
+  for (const entry of entries) Object.assign(entry, { sending: true, triedAt: run.at });
   return new Promise((resolve) => {
     cx.spawn(async (cx) => { resolve(await deliverBundle(view, run, target, cx)); });
   });
@@ -202,6 +203,8 @@ function readySession(view, entry, cards) {
   return null;
 }
 
+const isOwedLook = (entry, target) => readsBox(target?.program?.key) && (entry.triedAt ?? 0) < entry.until;
+
 function readyTarget(view, entry, cards, cx) {
   if (entry.wake) return readyWake(view, entry, cards, cx);
   if (entry.to) return readySession(view, entry, cards);
@@ -210,8 +213,16 @@ function readyTarget(view, entry, cards, cx) {
     entry.until = Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS);
     return null;
   }
-  if (target && isUnseen(target)) entry.until = Math.max(entry.until, Date.now() + REPORT_KEEP_MS);
-  return expired(view, entry, target) || !target || view.reportsSending.has(target.address) ? null : target;
+  const isGivenUp = !isOwedLook(entry, target) && expired(view, entry, target);
+  return isGivenUp || !target || view.reportsSending.has(target.address) ? null : target;
+}
+
+function forgetEndedWaits(view, cards) {
+  const isNoneWaiting = view.reportsWaiting.length === 0;
+  if (!cards || (isNoneWaiting && view.areWaitsForgotten)) return;
+  view.areWaitsForgotten = isNoneWaiting;
+  const awaited = new Set(view.reportsWaiting.map((entry) => placeOfEntry(entry, cards).target?.id));
+  forgetUnseen((id) => !awaited.has(id));
 }
 
 const sameSend = (first, entry) => !first || (!first.wake && !entry.wake && first.out?.at === entry.out?.at && first.doubt?.at === entry.doubt?.at);
@@ -264,6 +275,7 @@ export const agentReportMethods = {
     }
     for (const { target, entries } of ready.values()) sendBundle(this, entries, target, cx);
     keepWaiting(this);
+    forgetEndedWaits(this, cards);
     this.queueTick(cards, cx);
     this.tellOfRoom();
   },

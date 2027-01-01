@@ -48,6 +48,12 @@ test("OpenCode in a wide terminal: the words of the panel on the right are not t
   assert.deepEqual([opencodeBox(beside("")), opencodeBox(beside("раз", "два"))], ["", "раз\nдва"]);
 });
 
+test("OpenCode: words past the bottom edge that are not a panel's make the box unreadable, never empty or cut", () => {
+  const past = (word, gap) => opencodeScreen("").replace("\n  ┃\n", `\n  ┃${" ".repeat(BOTTOM.length - 3 + gap)}${word}\n`);
+  const crossing = opencodeScreen("x".repeat(BOTTOM.length));
+  assert.deepEqual([past("draft", 0), past("draft", 1), past("draft", 12), crossing].map(opencodeBox), [null, null, null, null]);
+});
+
 test("OpenCode: a transcript block at another indent is not the box; no bottom edge is unreadable", () => {
   assert.equal(opencodeBox(opencodeScreen("")), "");
   assert.equal(opencodeBox("    ┃\n    ┃ ответ\n    ┃"), null);

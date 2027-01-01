@@ -29,13 +29,24 @@ function opencodeInside(ls, bottom, indent) {
   return inside;
 }
 
+const PANEL_APART = 2;
+const wordsPast = (width) => (l) => l.slice(width).search(/\S/);
+
+function isPanelBeside(ls, width, { top, bottom }) {
+  const starts = ls.map(wordsPast(width)), besideBox = starts.slice(top, bottom + 1).filter((at) => at >= 0);
+  if (!besideBox.length) return true;
+  const nearest = Math.min(...besideBox), elsewhere = [...starts.slice(0, top), ...starts.slice(bottom + 1)];
+  return nearest >= PANEL_APART && elsewhere.some((at) => at >= PANEL_APART && at <= nearest);
+}
+
 function opencodeLines(text) {
   const ls = screenLines(text);
   const bottom = ls.findLastIndex((l) => OPENCODE_BOTTOM.test(l));
   if (bottom < 0 || !footerFits(ls, bottom)) return null;
   const [edge, indent] = OPENCODE_BOTTOM.exec(ls[bottom]);
   const inside = opencodeInside(ls.map((l) => l.slice(0, edge.length).trimEnd()), bottom, indent);
-  return inside.length < 2 ? null : inside;
+  const isWhole = inside.length >= 2 && isPanelBeside(ls, edge.length, { top: bottom - inside.length, bottom });
+  return isWhole ? inside : null;
 }
 
 export function opencodeBox(text) {

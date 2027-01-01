@@ -16,7 +16,7 @@ after(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-const SEEN_WITHIN_MS = 180000;
+const SEEN_WITHIN_MS = 30000;
 const SLEEP = 'setTimeout(() => {}, 600000); console.log("up");';
 
 async function started(command, args) {
@@ -30,13 +30,13 @@ async function started(command, args) {
   return child.pid;
 }
 
-function nodeCopiedTo(bin) {
-  const original = realpathSync(process.execPath), libraries = join(dirname(original), "../lib");
-  mkdirSync(bin, { recursive: true });
-  copyFileSync(original, join(bin, "node"));
-  chmodSync(join(bin, "node"), 0o755);
+function nodeCopiedTo(copy) {
+  const original = realpathSync(process.execPath), libraries = join(dirname(original), "../lib"), beside = join(dirname(copy), "../lib");
+  for (const folder of [dirname(copy), beside]) mkdirSync(folder, { recursive: true });
+  copyFileSync(original, copy);
+  chmodSync(copy, 0o755);
   const shared = existsSync(libraries) ? readdirSync(libraries).filter((name) => name.startsWith("libnode.")) : [];
-  for (const name of shared) symlinkSync(join(libraries, name), join(bin, "../lib", name));
+  for (const name of shared) symlinkSync(join(libraries, name), join(beside, name));
 }
 
 const looked = (...pids) => parseLook(execFileSync("sh", ["-c", LOOK, "patchbay", join(root, "bin"), ...pids.map(String)], { encoding: "utf8" }), processStartMs);
@@ -87,14 +87,10 @@ test("a live process is found with its installed version: an npm package, also a
   assert.ok(Math.abs(before.started - Date.now()) < 60000 && Math.abs(before.at - Date.now()) < 60000);
 
   const versions = join(root, "share/tool/versions");
-  mkdirSync(versions, { recursive: true });
   mkdirSync(join(root, "bin"), { recursive: true });
-  copyFileSync("/bin/sleep", join(versions, "2.0.1"));
-  chmodSync(join(versions, "2.0.1"), 0o755);
+  nodeCopiedTo(join(versions, "2.0.1"));
   symlinkSync(join(versions, "2.0.2"), join(root, "bin/tool"));
-  const old = spawn(join(versions, "2.0.1"), ["600"], { stdio: "ignore" });
-  children.push(old);
-  const linked = await seen(old.pid);
+  const linked = await seen(await started(join(versions, "2.0.1"), ["-e", SLEEP]));
   assert.deepEqual([versionInPath(linked.exe), linked.version], ["2.0.1", "2.0.2"]);
 
   const aside = join(root, "lib/node_modules/.agent-Ab12Cd34");
@@ -107,7 +103,7 @@ test("a live process is found with its installed version: an npm package, also a
 test("a node program that renamed itself is found by the launcher of its name beside the node it runs on, under nvm too, whose folder of versions is not the program's", async () => {
   const pkg = join(root, "nvm/versions/node/v24.1.0/lib/node_modules/renamed"), bin = join(root, "nvm/versions/node/v24.1.0/bin");
   packageAt(pkg, "1.6.0");
-  nodeCopiedTo(bin);
+  nodeCopiedTo(join(bin, "node"));
   writeFileSync(join(pkg, "bin/agent.js"), `process.title = "renamed";${SLEEP}`);
   symlinkSync(join(pkg, "bin/agent.js"), join(bin, "renamed"));
   const pid = await started(join(bin, "node"), [join(pkg, "bin/agent.js")]);
