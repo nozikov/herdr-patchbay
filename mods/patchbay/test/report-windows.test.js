@@ -2,15 +2,18 @@ import "./stubs/hooks.mjs";
 import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
+import { openAsks } from "../lib/owner-asks.js";
+import { isHeld } from "../lib/hold.js";
 import { emptyQueue } from "../lib/start-queue.js";
 
 const { REPORTS_MISSED, REPORTS_WAITING, ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
+const { isAllOnDisk } = await import("../roles/reports-kept.js");
 const { LEASE_MS } = await import("../roles/queue-lease.js");
 const { default: Patchbay } = await import("../main.js");
 
@@ -28,6 +31,10 @@ mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
 const settled = async () => { for (let i = 0; i < 120; i++) await new Promise((resolve) => setImmediate(resolve)); };
+const until = async (isSo) => { while (!isSo()) await turns(10); };
+async function tickUntil(view, isSo) {
+  while (!isSo()) await tick([view]);
+}
 const turns = async (count) => { for (let i = 0; i < count; i++) await new Promise((resolve) => setImmediate(resolve)); };
 const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => turns(40) };
 const screen = (words) => `${RULE}\n❯ ${words}\n${RULE}\n  ? for shortcuts`;
@@ -121,16 +128,17 @@ test("a write that failed or never ended is made again at a later tick", async (
 
 test("a file that could not be read at the start is read again, and its reports are kept", async () => {
   const before = await startHerdr(COORD, API);
-  await report(before, "Done."); await settled();
+  await report(before, "Done.");
+  await until(() => before.reportsWaiting[0].draft && isAllOnDisk(before) && !isHeld(before, "write reports"));
   const text = readFileSync(file, "utf8");
   rmSync(file);
   mkdirSync(file);
   const view = await startHerdr(COORD, API);
-  await tick([view]);
+  assert.equal(view.areReportsRead, false);
   rmSync(file, { recursive: true });
   writeFileSync(file, text);
   box = "";
-  await tick([view], 5000, 3);
+  await tickUntil(view, () => sends().length);
   assert.deepEqual(sends(), [["t3", DONE]]);
 });
 
@@ -234,9 +242,9 @@ test("what a closed window was given and had not taken is found by a window with
 
 function heldLook() {
   const normal = H.hcResult;
-  let open, isHeld = false;
+  let open, isStopped = false;
   const gate = new Promise((resolve) => { open = resolve; });
-  H.hcResult = async (args) => { if (args[0] === "read" && !isHeld) { isHeld = true; await gate; } return normal(args); };
+  H.hcResult = async (args) => { if (args[0] === "read" && !isStopped) { isStopped = true; await gate; } return normal(args); };
   return open;
 }
 
@@ -329,4 +337,56 @@ test("the owner's answer given in a window that does not send is sent by the one
     assert.ok(sends().some(([, text]) => text.includes(DONE)));
     rmSync(join(app, "data"), { recursive: true, force: true });
   }
+});
+
+function slowReading(whenRead) {
+  const normal = H.exec;
+  let isFirst = true;
+  H.exec = async (command, args) => {
+    if (command === "chmod" && args.includes(file) && isFirst) { isFirst = false; await whenRead(); }
+    return normal(command, args);
+  };
+}
+
+test("after a reload a report goes once beside the owner's answer, whether the file is read before the sending, after it or never", async () => {
+  const READINGS = { "before the sending": async () => {}, "after it": () => until(() => sends().length > 0), "never the first time": () => new Promise(() => {}) };
+  for (const [name, whenRead] of Object.entries(READINGS)) {
+    rmSync(join(app, "data"), { recursive: true, force: true });
+    box = DRAFT;
+    const [one] = await twoWindowsWithAQuestion();
+    await report(one, "Done.");
+    await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" });
+    await tickUntil(one, () => existsSync(file) && onDisk().length === 1);
+    box = "";
+    slowReading(whenRead);
+    const view = await savingWindow();
+    await tickUntil(view, () => sends().length > 0);
+    await tickUntil(view, () => view.areReportsRead);
+    await tick([view], 5000, 12);
+    const texts = sends().flatMap(([, text]) => text.split("\n\n"));
+    assert.deepEqual(texts.sort(), [DONE, ANSWER[1]].sort(), name);
+    assert.deepEqual(onDisk(), [], name);
+  }
+});
+
+test("the owner's answer is on disk while it is typed", async () => {
+  const [one] = await twoWindowsWithAQuestion();
+  box = "";
+  H.hcResult = (args) => (args[0] === "send" ? new Promise(() => {}) : host(args));
+  await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" });
+  await until(() => sends().length);
+  const [kept] = JSON.parse(readFileSync(file, "utf8")).reports;
+  assert.deepEqual([kept.ask.id, kept.out.typed, Number.isFinite(kept.at)], ["q1", ANSWER[1], true]);
+});
+
+test("an answer whose typing a restart cut goes back to the list when nobody is there to take it", async () => {
+  const [one] = await twoWindowsWithAQuestion();
+  box = "";
+  H.hcResult = (args) => (args[0] === "send" ? new Promise(() => {}) : host(args));
+  await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" });
+  await until(() => sends().length);
+  await startHerdr(API);
+  const view = await savingWindow();
+  await tick([view], MINUTE, 14);
+  assert.ok(openAsks(view.ownerAsks, "fw")[0].answer.failed);
 });

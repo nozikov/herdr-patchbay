@@ -454,6 +454,7 @@ owner's answers that are not being typed (their list has its own file).
   succeeds. Herdr's own `unlink` was not enough: in a trial with two copies on 1 January 2027 both took the same report.
 - What is on disk is compared with what should be at every tick (`isAllOnDisk`): a write that failed, or never ended
   (`FILE_CALL_LOST_MS`, 10 s), is made again, and so is the first read. Nothing is written before the file was read.
+  Sending does not wait for that read: what was delivered meanwhile is remembered (`reportsGone`) and a late read does not bring it back.
 - What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
   once. The box is looked at twice, before that write and after it: the write may take 3 s. Words seen the second time take
   the `out` back. The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.

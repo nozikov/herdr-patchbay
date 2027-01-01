@@ -1,4 +1,5 @@
 import { isObj } from "./record-base.js";
+import { sentAgain } from "./coordinator-texts.js";
 import { oneLine } from "./state-lines.js";
 
 export const KEPT_MAX_MS = 7 * 86400000;
@@ -18,15 +19,16 @@ export function parseKept(text) {
 
 export const returned = (entry) => ({ ...entry, published: true, ...(outlivesHerdr(entry) ? { restored: true } : {}) });
 
-const isSame = (a) => (b) => a.at === b.at && a.cardId === b.cardId && a.text === b.text && a.blockOf === b.blockOf && a.ask?.id === b.ask?.id;
+const isSameText = (a, b) => a === b || a === sentAgain(b) || b === sentAgain(a);
+const isSame = (a) => (b) => a.at === b.at && a.cardId === b.cardId && isSameText(a.text, b.text) && a.blockOf === b.blockOf && a.ask?.id === b.ask?.id;
 const isNews = (entry, known) => !known || Boolean(entry.out && !known.out);
 
 export const unknownTo = (waiting, entries) => entries.filter((entry) => !waiting.some(isSame(entry)));
 
-export function withDisk(waiting, fromDisk) {
-  const news = fromDisk.filter((entry) => isNews(entry, waiting.find(isSame(entry))));
+export function withDisk(waiting, fromDisk, gone = []) {
+  const news = unknownTo(gone, fromDisk).filter((entry) => isNews(entry, waiting.find(isSame(entry))));
   if (!news.length) return waiting;
-  const merged = waiting.map((entry) => { const own = news.find(isSame(entry)); return own ? { ...entry, out: own.out } : entry; });
+  const merged = waiting.map((entry) => { const own = news.find(isSame(entry)); return own ? Object.assign(entry, { out: own.out }) : entry; });
   return [...unknownTo(waiting, news), ...merged];
 }
 

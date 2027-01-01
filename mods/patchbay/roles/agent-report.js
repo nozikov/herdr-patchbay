@@ -52,6 +52,7 @@ function lettingGoOfLost(view, now) {
 }
 
 function removeReports(view, entries) {
+  if (!view.areReportsRead) view.reportsGone = [...view.reportsGone ?? [], ...entries];
   view.reportsWaiting = view.reportsWaiting.filter((item) => !entries.includes(item));
 }
 
@@ -133,7 +134,7 @@ async function notedBeforeTyping(view, run, target, cx) {
 function leaveToLeader(view, run, target) {
   if (view.reportsSending.get(target.address) === run) view.reportsSending.delete(target.address);
   tellSending(view);
-  removeReports(view, run.entries);
+  view.reportsWaiting = view.reportsWaiting.filter((item) => !run.entries.includes(item));
 }
 
 async function deliverBundle(view, run, target, cx) {
@@ -210,7 +211,7 @@ function readyTarget(view, entry, cards, cx) {
     return null;
   }
   if (isOverForGood(view, entry)) { giveUp(view, entry, target); return null; }
-  if (findsNobody(view, entry, target) && entry.restored) return null;
+  if (findsNobody(view, entry, target) && entry.restored && !entry.ask) return null;
   const isGivenUp = !isOwedLook(entry, target) && expired(view, entry, target);
   return isGivenUp || !target || view.reportsSending.has(target.address) ? null : target;
 }

@@ -65,7 +65,8 @@ export async function takeFromDisk(view) {
   const isOurs = reading.held();
   reading.free();
   if (text === undefined || !isOurs || !mayRun(view)) return;
-  view.reportsWaiting = withDisk(view.reportsWaiting, parseKept(text).map((entry) => fromReload(entry, Date.now())));
+  view.reportsWaiting = withDisk(view.reportsWaiting, parseKept(text).map((entry) => fromReload(entry, Date.now())), view.reportsGone);
+  view.reportsGone = undefined;
   view.reportsTakenAt = Date.now();
   view.reportsOnDisk = text;
   view.areReportsRead = true;
