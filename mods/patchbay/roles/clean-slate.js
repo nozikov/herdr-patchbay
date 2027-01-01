@@ -65,7 +65,14 @@ async function sendFirst(view, run, cx) {
   return kind && stopped(kind);
 }
 
-const STEPS = [["copy", keepCopies], ["role", refreshRole], ["note", putInOrder], ["owner", ownerStillAway], ["clear", startNew],
+async function beginOverEmptyBox(view, run, cx) {
+  if (run.auto) return null;
+  const stop = await ownerTypes(view, run, cx);
+  if (!stop) notify({ title: say(view, "cleanSlate.started"), level: "info", timeout: 3000 });
+  return stop;
+}
+
+const STEPS = [["box", beginOverEmptyBox], ["copy", keepCopies], ["role", refreshRole], ["note", putInOrder], ["owner", ownerStillAway], ["clear", startNew],
   ["newId", waitForNewId], ["first", sendFirst]];
 
 async function runSteps(view, run, cx) {
@@ -102,7 +109,7 @@ function tellEnd(view, run, stop) {
   if (!stop) tellDone(view, run);
   else if (run.auto && !run.cleared && isInterruption(stop.kind)) forgetTry(view, run.sessionId);
   else if (stop.kind === "answerFirst") refuse(view, ANSWER_FIRST);
-  else if (stop.kind === "draft") refuse(view, "cleanSlate.draft");
+  else if (stop.kind === "draft") notify({ title: say(view, "cleanSlate.notStarted", { world: run.world }), body: say(view, "cleanSlate.draft"), level: "warning" });
   else tellFailure(view, run, stop);
 }
 
@@ -149,7 +156,6 @@ export function spawnCleanSlate(view, session, cx, auto = false) {
   try {
     cx.spawn((taskCx) => runCleanSlate(view, run, taskCx));
     view.publish();
-    if (!auto) notify({ title: say(view, "cleanSlate.started"), level: "info", timeout: 3000 });
   } catch (e) {
     release(view, run);
     tellEnd(view, run, stopped("send", { error: e?.message || String(e) }));

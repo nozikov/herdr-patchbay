@@ -1291,7 +1291,7 @@ export default {
   "coordinator.space": "{world} coordinator",
   "coordinator.failed": "Could not start the coordinator: {error}",
   "cleanSlate.answerFirst": "Answer the coordinator first",
-  "cleanSlate.draft": "First send or erase the text in the coordinator’s terminal",
+  "cleanSlate.draft": "Finish your text in the terminal",
   "cleanSlate.working": "The coordinator is working: start a clean slate once it finishes its turn",
   "cleanSlate.running": "The clean slate is already running",
   "cleanSlate.started": "The coordinator is writing its notebook, then it will start a new conversation",

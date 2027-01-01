@@ -195,6 +195,22 @@ test("after a restart a report waits for its coordinator to be opened, a week at
   assert.deepEqual(sent(), []);
 });
 
+test("Herdr's memory may come back older than the disk: what only the disk knows is added, and nothing twice", async () => {
+  box = "my unfinished words";
+  await report("One.");
+  await settled();
+  const older = H.shared[REPORTS_WAITING];
+  await report("Two.");
+  await settled();
+  await startHerdr(COORD, API);
+  H.shared[REPORTS_WAITING] = older;
+  await startMods();
+  box = "";
+  await tick();
+  assert.equal(sent().length, 1);
+  assert.deepEqual(sent()[0].split("\n\n").sort(), ["[backend / API] One.", "[backend / API] Two."]);
+});
+
 test("a reload of the mods alone takes the queue from memory, not a second time from disk", async () => {
   box = "my unfinished words";
   await report("Done.");

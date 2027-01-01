@@ -1,13 +1,13 @@
 import { setShared, shared } from "herdr";
 import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
-import { parseKept, serializeKept, withoutRun } from "../lib/reports-kept.js";
+import { parseKept, returned, serializeKept, withDisk, withoutRun } from "../lib/reports-kept.js";
 import { readReportsKept, writeReportsKept } from "../io.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { REPORTS_WAITING } from "./shared.js";
 
 const REPORTS = "reports waiting";
 
-const fromReload = (entry, now) => ({ ...entry, ...(entry.wake?.item ? { wake: { ...entry.wake, at: now } } : {}), until: now + REPORT_KEEP_MS });
+const fromReload = (entry, now) => ({ ...returned(entry), ...(entry.wake?.item ? { wake: { ...entry.wake, at: now } } : {}), until: now + REPORT_KEEP_MS });
 
 async function writeDown(view) {
   if (!view.areReportsRead) return;
@@ -27,9 +27,8 @@ export function keepWaiting(view, evenIfSame = false) {
 }
 
 export function takeKept(view) {
-  const now = Date.now(), fromShared = shared(REPORTS_WAITING);
-  view.reportsWaiting = (fromShared ?? []).map((entry) => fromReload(entry, now));
-  view.isHerdrFresh = fromShared === null;
+  const now = Date.now();
+  view.reportsWaiting = (shared(REPORTS_WAITING) ?? []).map((entry) => fromReload(entry, now));
   view.reportsKept = [...view.reportsWaiting];
   view.areReportsRead = false;
   view.reportsOnDisk = null;
@@ -38,10 +37,10 @@ export function takeKept(view) {
 export async function takeFromDisk(view) {
   const text = await readReportsKept().catch(() => undefined);
   if (text === undefined) return;
-  const now = Date.now(), fromDisk = view.isHerdrFresh ? parseKept(text, now).map((entry) => fromReload(entry, now)) : [];
+  const now = Date.now(), together = withDisk(view.reportsWaiting, parseKept(text, now).map((entry) => fromReload(entry, now)));
   view.reportsOnDisk = text;
   view.areReportsRead = true;
-  if (!fromDisk.length) return;
-  view.reportsWaiting = [...fromDisk, ...view.reportsWaiting];
+  if (together === view.reportsWaiting) return;
+  view.reportsWaiting = together;
   await keepWaiting(view, true);
 }

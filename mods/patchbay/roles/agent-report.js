@@ -91,6 +91,7 @@ function endUnknown(view, entries, { target, out, cx }) {
 }
 
 const WRITE_WAIT_MS = 3000;
+const keptSoon = (view, cx) => Promise.race([keepWaiting(view, true), cx.sleep(WRITE_WAIT_MS)]);
 const isLookedAtFirst = ([entry], target) => !entry.out && readsBox(target.program?.key) && statusOf(target) !== IN_A_DIALOG;
 
 function waitLonger(entry, look) {
@@ -141,7 +142,7 @@ async function deliverBundle(view, run, target, cx) {
   if (isLookedAtFirst(entries, target) && !await mayType(view, run, target, cx)) return false;
   const before = entries[0].out ?? null, out = before ?? { at: Date.now(), typed: bundleText(entries) };
   for (const entry of entries) Object.assign(entry, { out, draft: undefined });
-  await Promise.race([keepWaiting(view, true), cx.sleep(WRITE_WAIT_MS)]);
+  await keptSoon(view, cx);
   const result = await sendWhole(entries, { target, out, before }, cx).catch(() => ({ code: null, unsure: true }));
   const sent = result.code === 0, current = view.reportsSending.get(target.address);
   if (current !== run && !sent) return false;
@@ -261,7 +262,10 @@ export const agentReportMethods = {
     keepWaiting(this);
     const to = reportRecipient(target, request.worldName, held);
     const working = turnHolds(entry, target), drafted = !working && ahead.some((item) => item.draft);
-    if (behind || held || working) return { ok: true, text: queuedText(to, { held, working, drafted }) };
+    if (behind || held || working) {
+      await keptSoon(this, cx);
+      return { ok: true, text: queuedText(to, { held, working, drafted }) };
+    }
     const sent = await Promise.race([sendBundle(this, [entry], target, cx), cx.sleep(REPORT_SEND_WAIT_MS).then(() => false)]);
     if (sent) return { ok: true, text: reportDelivered(to) };
     return { ok: true, text: queuedText(to, { drafted: entry.draft }) };
