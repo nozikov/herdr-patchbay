@@ -4,10 +4,7 @@ import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
 import { REPORTS_UNSEEN } from "./shared.js";
 import { DRAFT } from "./box-look.js";
 
-const LOOKS_APART_MS = 60000;
-
 const unseen = () => shared(REPORTS_UNSEEN) ?? {};
-const isRecent = (look) => Boolean(look) && Date.now() - look.last < LOOKS_APART_MS;
 
 function titleOf(view, { coordinates, name }) {
   const say = (key, params) => t(view.config.language, key, params);
@@ -17,8 +14,8 @@ function titleOf(view, { coordinates, name }) {
 
 export function noteUnseen(view, target, look) {
   const now = Date.now(), all = unseen(), was = all[target.id];
-  const since = isRecent(was) ? was.since : now, isTold = was?.told === true, tells = !isTold && now - since >= REPORT_KEEP_MS;
-  setShared(REPORTS_UNSEEN, { ...all, [target.id]: { since, last: now, told: isTold || tells } });
+  const since = was?.since ?? now, isTold = was?.told === true, tells = !isTold && now - since >= REPORT_KEEP_MS;
+  setShared(REPORTS_UNSEEN, { ...all, [target.id]: { since, told: isTold || tells } });
   if (tells) notify({ title: titleOf(view, target), body: t(view.config.language, look === DRAFT ? "report.unseen.draft" : "report.unseen.body"), level: "error" });
 }
 

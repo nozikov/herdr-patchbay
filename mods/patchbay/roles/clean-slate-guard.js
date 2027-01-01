@@ -15,7 +15,7 @@ function sessionRefusal(session) {
   return session.shown ? "shown" : STATE_REFUSALS[session.state] ?? null;
 }
 
-export async function handsOff(view, id, cx) {
+export async function handsOff(view, id, cx, asksAgain = false) {
   const live = view.live.find((a) => a.id === id);
   if (!live) return "gone";
   const [draft, processes] = await Promise.all([hasChatDraft(id), processList()]);
@@ -23,7 +23,7 @@ export async function handsOff(view, id, cx) {
   if (commandRuns(processes, live.pid, live.agent) !== false) return "commands";
   const refusal = sessionRefusal(sessionOf(view, id));
   if (refusal) return refusal;
-  const box = await boxWithoutSuggestion(view, live, cx);
+  const box = await boxWithoutSuggestion(view, { ...live, asksAgain }, cx);
   if (ownerWroteSince(live.address, Date.now() - CLEAN_JUST_WROTE_MS)) return "typed";
   return sessionRefusal(sessionOf(view, id)) ?? (box === "empty" ? null : box);
 }

@@ -8,7 +8,7 @@ import { bigNumber } from "../lib/big-number.js";
 import { NOTES_INDEX, WORLD_NOTES } from "../lib/notebook.js";
 import { isInterruption, triesLeft } from "../lib/clean-slate-auto.js";
 import { forgetTry, markLastTry, sessionOf } from "./clean-slate-guard.js";
-import { blocked, factsOf, ownerCameBack, ownerTypes, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
+import { blocked, factsOf, lostHold, ownerCameBack, ownerTypes, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
 import { keepCopies, putInOrder, settleMove } from "./clean-slate-notebook.js";
 import { isMoving } from "./update-hold.js";
 import { deliverFirstNote } from "./clean-slate-first.js";
@@ -33,7 +33,7 @@ async function ownerStillAway(view, run, cx) {
 
 async function startNew(view, run) {
   if (typedSinceNote(factsOf(view, run.sessionId), run.inputs)) return stopped("interrupted");
-  const block = blocked(view, run.sessionId) ?? ownerWrote(run);
+  const block = lostHold(view, run) ?? blocked(view, run.sessionId) ?? ownerWrote(run);
   if (block) return block;
   beginNewTalk(view, run);
   const sent = await send(run.address, newConversationOf(run.agent));
@@ -60,8 +60,8 @@ async function waitForNewId(view, run, cx) {
 }
 
 async function sendFirst(view, run, cx) {
-  await settleMove(run);
   const kind = await deliverFirstNote(view, run, send, cx);
+  await settleMove(run, cx);
   return kind && stopped(kind);
 }
 
@@ -107,8 +107,8 @@ function tellDone(view, { world, tooBig }) {
 function tellEnd(view, run, stop) {
   if (stop && run.auto && (run.cleared || run.isSpent)) markLastTry(view, run.sessionId);
   if (!stop) tellDone(view, run);
-  else if (run.auto && !run.cleared && isInterruption(stop.kind)) forgetTry(view, run.sessionId);
-  else if (stop.kind === "answerFirst") refuse(view, ANSWER_FIRST);
+  else if (run.auto && !run.cleared && isInterruption(stop.kind, run.isAsked)) forgetTry(view, run.sessionId);
+  else if (stop.kind === "answerFirst" && !run.auto) refuse(view, ANSWER_FIRST);
   else if (stop.kind === "draft") notify({ title: say(view, "cleanSlate.notStarted", { world: run.world }), body: say(view, "cleanSlate.draft"), level: "warning" });
   else tellFailure(view, run, stop);
 }
@@ -131,6 +131,7 @@ export function dropLostSlates(view) {
   const now = Date.now();
   for (const [address, { until, run }] of view.cleanSlates) {
     if (until <= now && run?.cleared) endRun(view, run, stopped("firstUnsure"));
+    else if (until <= now && run) endRun(view, run, stopped("lost"));
     else if (until <= now) {
       view.cleanSlates.delete(address);
       shareSlates(view);

@@ -249,9 +249,11 @@ test("failed sends stay queued for a retry", async () => {
 test("the retry timer spawns only while reports wait and keeps their order", async () => {
   const timer = timers.find((x) => x.ms === REPORT_RETRY_MS);
   assert.ok(timer);
+  v.areReportsRead = true;
   v.ownerAsks = { version: 1, worlds: {} };
   timer.f(taskCx());
   assert.equal(tasks.length, 0);
+  v.areReportsRead = false;
   H.hcResult = BLOCKED;
   await answer({ args: { text: "First" } });
   await answer({ args: { text: "Second" } });

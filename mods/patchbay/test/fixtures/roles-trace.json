@@ -150,9 +150,11 @@
      "every",
      5000,
      [
-      "patchbay.sessions.board"
+      "patchbay.sessions.board",
+      "patchbay.start.queue.runner"
      ],
      [
+      "spawn",
       "spawn",
       "spawn"
      ]
@@ -254,6 +256,7 @@
     "keysStart",
     "knownKeys",
     "lastStartAt",
+    "leadsReports",
     "mailRung",
     "narrowLast",
     "newId",
@@ -275,6 +278,7 @@
     "reportsKept",
     "reportsOnDisk",
     "reportsSending",
+    "reportsTakenAt",
     "reportsWaiting",
     "role",
     "secretClosedAt",

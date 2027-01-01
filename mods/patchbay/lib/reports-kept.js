@@ -1,30 +1,42 @@
 import { isObj } from "./record-base.js";
+import { oneLine } from "./state-lines.js";
 
 export const KEPT_MAX_MS = 7 * 86400000;
+export const HC_SEND_ENDS_MS = 35000;
 
 const isReport = (entry) => isObj(entry) && typeof entry.text === "string" && typeof entry.worldId === "string" && Number.isFinite(entry.at);
 const outlivesHerdr = (entry) => isReport(entry) && !entry.wake && !entry.queued && !entry.blockOf && (!entry.ask || Boolean(entry.out));
 
-export const withoutRun = ({ sending: _now, draft: _seen, ...entry }) => entry;
+export const withoutRun = ({ sending: _now, draft: _seen, published: _told, ...entry }) => entry;
 export const serializeKept = (entries) => `${JSON.stringify({ version: 1, reports: entries.filter(outlivesHerdr).map(withoutRun) })}\n`;
 
-export function parseKept(text, now) {
+export function parseKept(text) {
   let raw;
   try { raw = JSON.parse(text); } catch { return []; }
-  const reports = Array.isArray(raw?.reports) ? raw.reports.filter(outlivesHerdr) : [];
-  return reports.filter(({ at }) => now - at < KEPT_MAX_MS);
+  return Array.isArray(raw?.reports) ? raw.reports.filter(outlivesHerdr) : [];
 }
 
-export const returned = (entry) => (outlivesHerdr(entry) ? { ...entry, restored: true } : entry);
+export const returned = (entry) => ({ ...entry, published: true, ...(outlivesHerdr(entry) ? { restored: true } : {}) });
 
-const isSame = (a) => (b) => a.at === b.at && a.cardId === b.cardId && a.text === b.text;
+const isSame = (a) => (b) => a.at === b.at && a.cardId === b.cardId && a.text === b.text && a.blockOf === b.blockOf && a.ask?.id === b.ask?.id;
 const isNews = (entry, known) => !known || Boolean(entry.out && !known.out);
+
+export const unknownTo = (waiting, entries) => entries.filter((entry) => !waiting.some(isSame(entry)));
 
 export function withDisk(waiting, fromDisk) {
   const news = fromDisk.filter((entry) => isNews(entry, waiting.find(isSame(entry))));
   if (!news.length) return waiting;
   const merged = waiting.map((entry) => { const own = news.find(isSame(entry)); return own ? { ...entry, out: own.out } : entry; });
-  return [...news.filter((entry) => !waiting.some(isSame(entry))), ...merged];
+  return [...unknownTo(waiting, news), ...merged];
 }
 
-export const waitsForReturn = (entry, now) => entry.restored === true && now - entry.at < KEPT_MAX_MS;
+export const isPastKeeping = (entry, now) => entry.restored === true && !entry.out && now - entry.at >= KEPT_MAX_MS;
+export const mayStillBeTyped = (entry, now) => Boolean(entry.out && entry.published && entry.restored) && Math.abs(now - entry.out.at) < HC_SEND_ENDS_MS;
+
+const UNDELIVERED_HEAD = "Reports that have found nobody to go to for ten minutes; each still goes by itself once its coordinator is open:";
+const SHOWN_CHARS = 400;
+
+export function undeliveredLines(waiting, { worldId, asker }) {
+  const mine = (waiting ?? []).filter((entry) => entry.undelivered && entry.worldId === worldId && (asker.coordinator || (entry.meant && entry.meant.id === asker.card?.id)));
+  return mine.length ? [UNDELIVERED_HEAD, ...mine.map((entry) => `  ${oneLine(entry.text, SHOWN_CHARS)}`)] : null;
+}

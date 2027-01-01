@@ -7,19 +7,21 @@ const COUNT = "LC_ALL=en_US.UTF-8 wc -m";
 
 const orderOf = (copies, move) => `${SLATE_COMING} In this turn do nothing but the notebook: start, close and message no session. ${copies}Run patchbay-state and put the notebook in order against it:
 1. Closed work: into notes/archive/, out of ${NOTES_INDEX}.
-2. Work put off: into the project's ideas with patchbay-idea --project <id>, then out of the notebook.
-3. Questions the owner has not answered: on the owner's list with patchbay-ask, unless patchbay-state shows them there; settled ones off it with patchbay-ask --done <id>.
-4. What stays true (projects, how they depend on each other, the owner's decisions and prohibitions with reasons and dates): into ${WORLD_NOTES}, at most ${WORLD_MAX} characters.
-5. ${NOTES_INDEX}, at most ${INDEX_MAX} characters: every session at work for you, by name, with its goal and the path of its brief; what the owner allowed to merge and what is still not allowed; the messages you sent to other coordinators and what you wait for; the next steps. Details go to notes/<topic>.md.
-Shorten by moving, never by dropping. Check both sizes with ${COUNT} and read both files once more. Ask nothing in your answer. ${move}Only if all of this is done, end the answer with a line that says exactly ${NOTEBOOK_READY}; if something is missing, say what, without that line.`;
+2. Work put off: into the project's ideas with patchbay-idea --project <id>, then out of the notebook. A task the tracker has: keep its number, no idea. Approved but not begun: a next step, not an idea.
+3. Open questions to the owner: with patchbay-ask only what holds up work now and is not listed yet, one question each, a session's with --session <address>; the rest into ${NOTES_INDEX} under "Ask later"; settled ones off with patchbay-ask --done <id>.
+4. What stays true (projects, how they depend on each other, the owner's decisions with reasons and dates): into ${WORLD_NOTES}, at most ${WORLD_MAX} characters. Permissions and prohibitions: in the owner's words, with conditions and dates; in doubt, not allowed.
+5. ${NOTES_INDEX}, at most ${INDEX_MAX} characters: every session at work for you, by name, with its goal and the path of its brief; what the owner allowed to merge and what is still not allowed; the messages you sent to other coordinators and what you wait for; the next steps, the nearest with their conditions. Details go to notes/<topic>.md.
+Shorten by moving, never by dropping, and no more than the limits need; a rule keeps its condition and whom it concerns. Check both sizes with ${COUNT} and reread both files. Ask nothing in your answer. ${move}Only if all this is done, end the answer with a line that says exactly ${NOTEBOOK_READY}; else say what is missing, without it.`;
 
 const COPIES = `Patchbay has saved full copies of ${NOTES_INDEX} and ${WORLD_NOTES} in ${ARCHIVE_COPIES}/. `;
-const MOVE = `This is the first time your notebook is split. Until now everything was in ${NOTES_INDEX}: go through it from top to bottom and give every item a place from the list above; what you are not sure about goes to notes/archive/, not away. If you have a memory folder of your own outside the notebook, read it too and copy into ${WORLD_NOTES} what is still true and not there yet. Do not change or delete the files of that folder: you will not use it any more. `;
+const ANY_MEMORY = "If you have a memory folder of your own outside the notebook, read it too. ";
+const memoryAt = (folder) => `If you have a memory of your own (${folder}), read its MEMORY.md and the files it names with your file tool, not the shell. `;
+const moveOf = (memory) => `This is the first time your notebook is split. Until now everything was in ${NOTES_INDEX}: go through it from top to bottom and give every item a place from the list above; what you are not sure about goes to notes/archive/, not away. ${memory}Copy into ${WORLD_NOTES} what is still true there and not in the notebook. Do not change or delete the files of that folder: you will not use it any more. `;
 
 export const CLEAN_SLATE_NOTE = orderOf(COPIES, "");
-export const CLEAN_SLATE_MOVE = orderOf(COPIES, MOVE);
+export const cleanSlateMove = (folder = null) => orderOf(COPIES, moveOf(folder ? memoryAt(folder) : ANY_MEMORY));
 const openQuestionLine = (question) => (question ? ` The owner has read this question of yours and has not answered it: «${question}»` : "");
-export const cleanSlateNote = (question, isMove = false) => `${isMove ? CLEAN_SLATE_MOVE : CLEAN_SLATE_NOTE}${openQuestionLine(question)}`;
+export const cleanSlateNote = (question, isMove = false, memoryFolder = null) => `${isMove ? cleanSlateMove(memoryFolder) : CLEAN_SLATE_NOTE}${openQuestionLine(question)}`;
 
 const faultLine = ({ file, chars, max }) => (chars === 0 ? `- ${file} is empty or missing.` : `- ${file} has ${chars} characters; at most ${max}.`);
 export function cleanSlateAgain(faults, isReadySaid) {

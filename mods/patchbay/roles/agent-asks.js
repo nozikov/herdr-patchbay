@@ -1,6 +1,6 @@
 import { shared, watchFolder } from "herdr";
 import { terminals } from "./now.js";
-import { asksDir, makeAskFolders, askNames, readAsk, removeAsk, writeAnswer, removeOldAnswers, readTasks, readIdeas, askingTerminal } from "../io.js";
+import { asksDir, makeAskFolders, askNames, readAsk, takeAsk, writeAnswer, removeOldAnswers, readTasks, readIdeas, askingTerminal } from "../io.js";
 import { staleBoot, isStale } from "../lib/jump.js";
 import { stateSummary } from "../lib/state-summary.js";
 import { oneLine } from "../lib/state-lines.js";
@@ -34,7 +34,7 @@ async function answerFiles(view, cx) {
   for (const name of await askNames()) {
     const ask = await readAsk(name);
     if (isForOther(view, ask)) continue;
-    if (!await removeAsk(name)) continue;
+    if (!await takeAsk(name)) continue;
     if (!ask || !Number.isFinite(ask.until) || ask.until < Date.now()) continue;
     const answer = await view.agentAnswer(ask, cx, name);
     if (answer !== ANSWER_LATER) await writeAnswer(name, answer);

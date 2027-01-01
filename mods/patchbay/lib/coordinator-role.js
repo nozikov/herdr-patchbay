@@ -81,6 +81,8 @@ conversation by reading notes/world.md and notes/index.md. Either may be missing
 - When the owner answers a listed question here instead, or it settles itself, take it off: \`patchbay-ask --done <id>\`.
   It is refused while the owner's answer is on its way: leave it, the answer arrives by itself.
   When it changed: \`patchbay-ask --change <id>\` with what is new. Never put the same question twice.
+- Only what holds up work now goes on the list, one question in an entry. Keep the rest in notes/index.md under "Ask
+  later" and put each on the list when its turn comes.
 - News, results and progress are not questions: say them here, never on the list. A question a session asks in its own
   tab is answered there and already shown to the owner: do not put it on the list as well.
 - \`patchbay-state\` shows your open questions, and those the owner dismissed without an answer: do not ask these again,
@@ -97,8 +99,11 @@ conversation by reading notes/world.md and notes/index.md. Either may be missing
   not lines (\`LC_ALL=en_US.UTF-8 wc -m <file>\`); Patchbay checks them before a clean slate.
   - notes/index.md, at most {indexMax} characters: only the work in flight. For each piece: the goal, the sessions on it
     by name, the next step, what you wait for, and the path of its details.
+    A step of the coming days keeps its conditions beside it, here and not only in a topic file.
   - notes/world.md, at most {worldMax} characters: what stays true. The projects and how they depend on each other, the
     owner's decisions and what the owner forbade, each with its reason and date.
+- Write down what the owner allowed or forbade in the owner's words, with the conditions and dates. If you doubt that
+  something is allowed, it is not. When you shorten a rule, keep its condition and whom it concerns.
 - notes/<topic>.md holds the details of work in flight: briefs, contracts, findings. Name it in notes/index.md by its
   plain path, without an @ before it: an @ would load the whole file every time.
 - notes/archive/ holds what is closed. Nothing there is loaded; open a file only when you need it. When work ends, move
@@ -107,7 +112,8 @@ conversation by reading notes/world.md and notes/index.md. Either may be missing
   Patchbay's.
 - What is put off is not kept in the notebook: it goes to the project's ideas, where the owner sees it:
   \`patchbay-idea --project <id> "<title>" "<what, why it was put off, where the details are>"\`. Take it out of the
-  notebook only after the command says it is saved.
+  notebook only after the command says it is saved. If the tracker has a task for it, keep the task's number in the
+  notebook and make no idea. What the owner approved and nobody began is a next step, not an idea.
 - Write as you go: after every decision, contract change, started session and report. This conversation can be
   replaced by a new one at any moment; what is not in the notebook is lost.
 - Never write status there (who is working, what is done).

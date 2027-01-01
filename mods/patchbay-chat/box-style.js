@@ -8,6 +8,14 @@ const LONG_COLORS = new Map([["5", 3], ["2", 5]]);
 const IS_INK = /^(3[0-7]|9[0-7])$/;
 const TAKES_COLOR = new Set(["38", "48", "58"]);
 
+function plainCodes(params) {
+  return params.split(";").flatMap((code) => {
+    if (!code.includes(":")) return [code];
+    const [kind, form, ...rest] = code.split(":");
+    return TAKES_COLOR.has(kind) ? [kind, form, ...rest.filter(Boolean).slice(0, (LONG_COLORS.get(form) ?? 2) - 2)] : [];
+  });
+}
+
 function restyled(style, codes) {
   let now = style;
   for (let i = 0; i < codes.length; i++) {
@@ -31,7 +39,7 @@ export function styledRows(painted) {
     const found = painted[at] === ESC ? SEQUENCE.exec(painted) : null;
     if (found) {
       const [all, params = "", verb] = found;
-      if (verb === "m") style = restyled(style, params.split(/[;:]/));
+      if (verb === "m") style = restyled(style, plainCodes(params));
       if (verb === "C") rows.at(-1).push(...gap(params));
       at += all.length;
       continue;

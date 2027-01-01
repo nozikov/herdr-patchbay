@@ -2,6 +2,7 @@ import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
 import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
+import { HC_SEND_ENDS_MS } from "../lib/reports-kept.js";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
@@ -143,10 +144,14 @@ test("the notice of a block whose end is not known goes once more too", async ()
   assert.deepEqual(sent(), ["[Patchbay] Blocked.", "[Patchbay] (Sent again: this may have reached you already.) Blocked."]);
 });
 
-test("a reload of the mod while a report is on its way: it is looked for first, not sent again", async () => {
+test("a reload of the mod while a report is on its way: it is looked for first, not sent again", async (t) => {
   onSend = (text) => { take(text); return new Promise(() => {}); };
   await report("Done.");
   start();
+  await tick();
+  assert.equal(v.reportsWaiting.length, 1, "the send of the old copy may still be typing");
+  const over = Date.now() + HC_SEND_ENDS_MS;
+  t.mock.method(Date, "now", () => over);
   await tick();
   assert.deepEqual(sent(), [DONE]);
   assert.deepEqual(v.reportsWaiting, []);

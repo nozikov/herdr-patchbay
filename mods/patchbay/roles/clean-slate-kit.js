@@ -16,12 +16,14 @@ export function blocked(view, id) {
 
 export const ownerWrote = (run) => (ownerWroteSince(run.address, run.slate.at) ? stopped("interrupted") : null);
 
+export const lostHold = (view, run) => (view.cleanSlates.get(run.address) === run.slate && Date.now() < run.slate.until ? null : stopped("lost"));
+
 export async function ownerTypes(view, { sessionId, address, agent }, cx) {
-  return await boxWithoutSuggestion(view, { id: sessionId, address, agent }, cx) === "typed" ? stopped("draft") : null;
+  return await boxWithoutSuggestion(view, { id: sessionId, address, agent, onScreen: true, asksAgain: true }, cx) === "typed" ? stopped("draft") : null;
 }
 
 export async function ownerCameBack(view, run, cx) {
-  const kind = await handsOff(view, run.sessionId, cx);
+  const kind = await handsOff(view, run.sessionId, cx, true);
   return kind && stopped(kind);
 }
 

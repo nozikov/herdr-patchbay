@@ -13,7 +13,7 @@ export async function refreshRole(view, run) {
   const world = config?.worlds?.find((w) => w.id === run.worldId);
   if (!world) return null;
   const folder = coordinatorFolder(home(), world.id);
-  const files = coordinatorFiles(world.name || world.id, config.coordinator, config.sessionStarts, permitsFor(config.access, world, folder));
+  const files = coordinatorFiles(world.name || world.id, config.coordinator, config.sessionStarts, permitsFor(config.access, world, folder, home()));
   const written = await writeCoordinatorFiles(folder, files, LEAVE_NOTES);
   if (written.changed?.includes(ROLE_FILE)) roleNews(view).add(run.sessionId);
   run.roleChanged = roleNews(view).has(run.sessionId);

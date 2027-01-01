@@ -41,4 +41,4 @@ export function autoCleanRefusal(input) {
 }
 
 const INTERRUPTIONS = new Set(["answerFirst", "busy", "interrupted", "shown", "typed", "unreadable", "commands"]);
-export const isInterruption = (kind) => INTERRUPTIONS.has(kind);
+export const isInterruption = (kind, isAsked = false) => INTERRUPTIONS.has(kind) && !(isAsked && kind === "answerFirst");

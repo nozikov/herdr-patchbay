@@ -11,7 +11,7 @@ import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { answerAsk, openAsks, parseAsks, putAsk } from "../lib/owner-asks.js";
 import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
-import { KEPT_MAX_MS } from "../lib/reports-kept.js";
+import { HC_SEND_ENDS_MS, KEPT_MAX_MS } from "../lib/reports-kept.js";
 const { REPORTS_WAITING, ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
@@ -127,7 +127,7 @@ test("without styles a hidden tab is asked with a key, a shown one only waits", 
   await tick();
   assert.deepEqual([looks("keys"), sent()], [0, []]);
   rows(false);
-  await tick();
+  await tick(MINUTE);
   assert.deepEqual([looks("keys"), sent()], [2, ["[backend / API] Done."]]);
 });
 
@@ -168,6 +168,8 @@ test("a report Herdr was typing when it ended is looked for first: one that went
   onSend = () => OK;
   await startHerdr(COORD, API);
   await tick();
+  assert.equal(v.reportsWaiting.length, 1, "the send of the old window may still be typing");
+  await tick(HC_SEND_ENDS_MS);
   assert.deepEqual([sent(), v.reportsWaiting], [[], []]);
   log = [];
   writeFileSync(file, onDisk);

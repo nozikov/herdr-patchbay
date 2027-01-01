@@ -437,9 +437,23 @@ kept in `patchbay.reports.waiting`, written only when the queue changes, so a re
 `data/patchbay/reports-waiting.json` (`roles/reports-kept.js`, the owner's only, mode 600, written whole), so a restart
 of Herdr loses none either. Herdr writes shared to its own file too, but it may come back older, so at the start the two are joined
 (`withDisk`): a report only the disk knows is added, a send only the disk knows is looked for first. The reporting
-session is answered once its report is on disk (3 s at most). What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
-once. A report kept over a restart or a reload waits for its coordinator to be opened, `KEPT_MAX_MS` (7 days) from the day it was made. Not kept:
-waking, block notices, the queue's own news, and the owner's answers that are not being typed (their list has its own file).
+session is answered once its report is on disk (3 s at most). Not kept: waking, block notices, the queue's own news, and the
+owner's answers that are not being typed (their list has its own file).
+- One window sends and writes (`roles/report-lead.js`), the one that holds the lease of the start queue (`roles/queue-lease.js`).
+  Another window hands what it was given over in `patchbay.reports.handed`. A window that closed keeps its lease for
+  30 s at most; then any other takes it with everything in both shared keys, so no report depends on the window that took it.
+- An ask of a command (`patchbay-report` and the others) is taken by `rm` without `-f` (`takeAsk`): only one window's removal
+  succeeds. Herdr's own `unlink` was not enough: in a trial with two copies on 1 January 2027 both took the same report.
+- What is on disk is compared with what should be at every tick (`isAllOnDisk`): a write that failed, or never ended
+  (`FILE_CALL_LOST_MS`, 10 s), is made again, and so is the first read. Nothing is written before the file was read.
+- What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
+  once. The box is looked at twice, before that write and after it: the write may take 3 s. Words seen the second time take
+  the `out` back. The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.
+- An entry remembers the session it was meant for (`meant`). After a restart it does not go to the coordinator instead
+  until the list of sessions can be believed (`canTell`).
+- A report kept over a restart or a reload waits for its coordinator to be opened, `KEPT_MAX_MS` (7 days) from the day it was
+  made. After ten minutes without anybody to go to, `patchbay-state` shows it as not delivered (`undeliveredLines`) until it
+  goes. When the days are over, or its world is no longer in the settings, it ends among the missed ones like any other.
 The chat reads the headings back (`letters.js` in `patchbay-chat`) and draws the reports of a bundle as one
 block of cards, an answer as the owner's own words; anything that does not parse whole is an ordinary message.
 
@@ -683,10 +697,18 @@ The notebook (`lib/notebook.js`, `roles/clean-slate-notebook.js`, `io/notebook.j
   where the terminal has no UTF-8 locale, so the texts name one.
 - Still too big after that: a run that began by itself leaves the conversation, tells the owner once and is that
   conversation's last; the owner's own goes on and says so, for the copies are kept. An empty index or no ready line stops both.
-- The first clean slate of a world whose notebook was never split asks for the split (`CLEAN_SLATE_MOVE`) and gives the
+- The first clean slate of a world whose notebook was never split asks for the split (`cleanSlateMove`) and gives the
   turn `CLEAN_MOVE_TURN_MS` (20 min). `data/patchbay/notebooks.json` remembers the world once the notebook passed the check
   and the new conversation began, not by `notes/world.md` being there: a split cut in the middle has that file too. A
-  world whose folder Patchbay has just made is remembered at once.
+  world whose folder Patchbay has just made is remembered at once. The mark is written after the first message of the new
+  conversation and waited for 10 s at most.
+- The split names Claude's own memory folder by its path (`ownMemoryFolder`) and asks to read it with the file tool: the
+  permission list allows that folder to be read, while a shell command with `.claude` in it always asks.
+- The box is looked at before every asking, the first one of an automatic run too. A run asks and clears only while its hold is
+  its own (`lostHold`): after a long sleep of the computer it ends and says so. An automatic run that stopped at a question of the
+  agent after it had asked has used its try (`isInterruption`), or it would begin again without end.
+- A file of the notebook is read with a limit (`readInTime`): one that cannot be read ends the run as `unread`, it is never
+  taken for an empty one. An answer in the log later than the asking, with its turn ended, counts even when nobody saw the work.
 - From then on Claude starts, wakes and moves to a new version with `--settings '{"autoMemoryEnabled": false}'`
   (`lib/agent-memory.js`, `roles/coordinator-memory.js`): for that process only, no file of the person's is written, the old
   memory files stay. A person's own `--settings` on the command line is left alone. Tried on Claude Code 2.1.358 on
@@ -832,13 +854,15 @@ coordinator alone in it, and a new address would lose its place, the chat's queu
 - Nothing is typed beside the owner's unfinished text (`roles/report-box.js`): reports, block notices, the owner's answers and
   a session's wake words wait while a draft stands in the target's box, and their time does not run. Claude's own
   suggestion is no draft (below). The reporting session is told so, the answer's card says it (`draft` on the published
-  answer). A standing draft is known by its words; its colours are read again once a minute.
+  answer). The words in the box are known for a
+  minute, as a draft or as not to be told (`SAME_WORDS_MS`): their colours are not read again in that time.
 - Every report, not only an answer to a named session, is typed only when the box of the target is seen (`mayType` in
   `roles/agent-report.js`; the look comes before the entry is marked as being typed, so a reload in it leaves no "sent again").
   A box can be hidden for long by the owner: `ctrl+o`, `!`, a draft taller than the screen. The report then waits as long as
   its target lives. `patchbay.reports.unseen` keeps for each target since when its box is not seen or holds a draft and whether the owner was
   told (`roles/report-unseen.js`): once, after ten minutes, also over a reload. A box that is seen clears it, and so does the
-  end of the wait (no report for that target any more), so the next one that waits is told again.
+  end of the wait (no report for that target any more), so the next one that waits is told again. The ten minutes run from the
+  first such look, also while the target works and while the computer sleeps.
 - A term that ran out does not end a report by itself: the computer may have slept through it. While the target lives and its
   box can be read, the report is tried once after its term (`isOwedLook`, `triedAt`): a hidden box starts the term anew, a
   refusal over a draft in a box that is seen ends it as missed.
@@ -2255,7 +2279,14 @@ letter under the cursor is inverse in both and tells nothing, so one letter alon
 not known here. `hc read` gives no colours, so `io/styled-screen.js` attaches to the terminal as an observer through
 `hc connect --json` (Python, run by `hc exec`) and takes the first frame, about 0.07 s: no key, no resize. It runs only when the
 box holds words. `lookInBox` (`roles/box-look.js`) gives `free`, `draft`, `unseen` (no box) or `unsure` (no colours: no
-`python3`, another machine).
+`python3`, another machine). A core that answers with an error is left at once. A parameter with colons (`4:2`, a double
+underline; `38:2::r:g:b`) is one code, not several.
+
+Without colours:
+- On another machine they can never be read, so a report goes as soon as the box is seen, whatever stands in it.
+- The chat sends its message as it always did. Waiting there would stop the whole chat of a person without `python3`.
+- Here, a report to Claude asks with a key (below) and waits while its tab is on the screen; to another agent it waits
+  while words stand that are not its known hint, and the owner is told after ten minutes.
 
 Only when it is `unsure`, `boxWithoutSuggestion` (`roles/box-probe.js`, pure part `lib/box-probe.js`) asks with a key, for the
 sleep, the move to a new version, the coordinator's clean slate and the reports: a space makes a suggestion go and a draft stay, and a backspace takes the space

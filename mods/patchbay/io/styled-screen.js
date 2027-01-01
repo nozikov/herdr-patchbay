@@ -42,6 +42,8 @@ try:
     while kind != PAINT:
         kind, _, size = HEADER.unpack(take(HEADER.size))
         body = take(size)
+        if kind == CONTROL and "error" in json.loads(body):
+            sys.exit(1)
     sys.stdout.buffer.write(body)
 finally:
     link.kill()

@@ -94,10 +94,11 @@ test("a whole run: the notebook, the new conversation, the open question repeate
   assert.equal(view.cleanSlates.size, 0);
 });
 
-test("Claude's own suggestion in the box is told from the owner's words by one key, taken back at once", async () => {
+test("Claude's own suggestion in the box is told from the owner's words by one key, taken back at once, before the run and before its first asking", async () => {
   box = suggestion("yes, merge");
   await pass();
-  assert.deepEqual([keys(), sends().length], [["space", "backspace"], 1]);
+  await clock.advance(CLEAN_POLL_MS * 2);
+  assert.deepEqual([keys(), sends().length], [["space", "backspace", "space", "backspace"], 1]);
 });
 
 test("the owner's words in the box stop it, and nothing is lost from them", async () => {

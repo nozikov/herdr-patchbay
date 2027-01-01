@@ -110,8 +110,13 @@ test("a message sent a moment ago keeps a clean slate from starting", async () =
 test("an automatic slate the owner's words stopped says nothing and does not start again until half an hour of quiet", async () => {
   const { spawnCleanSlate } = await import("../roles/clean-slate.js");
   const { autoCleanRefusal } = await import("../lib/clean-slate-auto.js");
+  view.live = [{ id: "c1", address: session.address, pid: 10, agent: "claude" }];
+  const was = H.exec, RULE = "─".repeat(40);
+  H.hcResult = (args) => (args[0] === "read" ? { ...ok, stdout: `${RULE}\n❯ \n${RULE}\n  ? for shortcuts` } : ok);
+  H.exec = (command, args) => (command === "ps" ? { code: 0, stdout: "10 1 claude", stderr: "" } : was(command, args));
   spawnCleanSlate(view, session, clock.cx, true);
   await clock.settle();
+  assert.equal(sends().length, 1);
   ownerWrites();
   await clock.advance(CLEAN_POLL_MS);
   assert.deepEqual([view.cleanSlates.size, H.notified], [0, []]);

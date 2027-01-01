@@ -7,6 +7,7 @@ import { oneLine } from "../lib/state-lines.js";
 import { t } from "../lib/i18n.js";
 import { keepSpoiledQueue, readStartQueue, writeStartQueue } from "../io.js";
 import { answersAhead, answersInLine, isLive, sessionCard, takenPlaces } from "./answer-wake.js";
+import { leadNow } from "./report-lead.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { ACT_LATE_MS, postAct } from "./session-acts.js";
 import { canTell, isHeldForWork, isRunner, keepLease, letLeaseGo, mayRun, runnerIsGone, takeLease } from "./queue-lease.js";
@@ -120,6 +121,7 @@ export const startQueueMethods = {
     takeLease(this);
     this.queue = null;
     if (isCutOff) this.queueSlowAt = Date.now();
+    leadNow(this);
     this.queueSeen.clear();
     await this.loadQueue();
     if (!this.queue?.items.length) letLeaseGo(this);
@@ -176,7 +178,7 @@ export const startQueueMethods = {
     if (!this.queue) { cx.spawn(() => this.loadQueue()); return; }
     if (runnerIsGone(this)) { cx.spawn(() => this.takeQueueOver()); return; }
     if (!cards || !isQueueAwake(this)) return;
-    if (!isRunner(this) && (this.queue.items.length || !mayRun(this))) return;
+    if (this.queue.items.length ? !isRunner(this) : !mayRun(this)) return;
     if (this.queue.items.length) keepLease(this);
     this.takeQueueActs(cx);
     dropGoneWorlds(this, cx);

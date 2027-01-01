@@ -76,6 +76,7 @@ test("a new world's coordinator starts without the agent's own memory; one with 
   view.coordinator("fw", cx);
   await settled();
   assert.ok(H.runs[0][1].argv.includes("--settings"));
+  while (!existsSync(join(tmp, "data/patchbay/notebooks.json"))) await new Promise((resolve) => setTimeout(resolve, 5));
   rmSync(join(tmp, "data"), { recursive: true });
   H.runs.length = 0;
   H.shared["patchbay.pending"] = [];

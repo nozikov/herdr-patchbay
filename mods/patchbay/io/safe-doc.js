@@ -5,6 +5,8 @@ import { dataDir, dataFile, makePrivateFolders, readText } from "./data.js";
 const FOR_THE_OWNER = "600";
 const isJson = (text) => { try { JSON.parse(text); return true; } catch { return false; } };
 const lockFiles = async (paths) => (await exec("chmod", [FOR_THE_OWNER, ...paths], { timeout: 5000 })).code === 0;
+const WRITES_APART = 16;
+let writes = Math.floor(Math.random() * WRITES_APART);
 const spoiledFile = (file) => dataFile(`${file}.bad`);
 
 export async function keepSpoiled(file, text) {
@@ -35,7 +37,7 @@ export async function readSafeDoc(file, onSpoiled) {
 }
 
 export async function writeSafeDoc(file, text) {
-  const path = dataFile(file), tmp = `${path}.tmp`;
+  const path = dataFile(file), tmp = `${path}.${writes++ % WRITES_APART}.tmp`;
   try {
     await fs.mkdir(dataDir(), { recursive: true });
     await fs.writeFile(tmp, text);

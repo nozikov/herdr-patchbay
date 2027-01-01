@@ -1,4 +1,5 @@
 import { ASK } from "./access.js";
+import { ownMemoryFolder } from "./agent-memory.js";
 import { NOTES_ARCHIVE } from "./notebook.js";
 
 export const PERMITS_FILE = ".claude/settings.json";
@@ -19,8 +20,8 @@ const under = (folder) => `/${folder}/**`;
 const worldFolders = (world) => [...new Set((world.projects ?? []).flatMap((p) => [p.folder, ...(p.repos ?? []), ...(p.worktreeRoots ?? [])])
   .filter((folder) => typeof folder === "string" && folder.startsWith("/")))];
 
-export function coordinatorPermits(world, folder) {
-  const folders = worldFolders(world);
+export function coordinatorPermits(world, folder, home) {
+  const folders = worldFolders(world), memory = ownMemoryFolder("claude", home, folder);
   return `${JSON.stringify({ permissions: {
     allow: [
       ...COMMANDS.flatMap((name) => withArguments(`patchbay-${name}`)),
@@ -30,6 +31,7 @@ export function coordinatorPermits(world, folder) {
       ...folders.flatMap((f) => GIT_DIFFS.map((form) => bash(`git -C ${f} ${form}`))),
       ...folders.map((f) => `Read(${under(f)})`),
       `Read(${under(folder)})`,
+      `Read(${under(memory)})`,
       `Edit(${under(folder)})`,
     ],
     ask: [...ASKED.flatMap(withArguments), ...ASKED_ALWAYS.map(bash)],
@@ -38,4 +40,4 @@ export function coordinatorPermits(world, folder) {
   } }, null, 2)}\n`;
 }
 
-export const permitsFor = (access, world, folder) => (access === ASK ? coordinatorPermits(world, folder) : null);
+export const permitsFor = (access, world, folder, home) => (access === ASK ? coordinatorPermits(world, folder, home) : null);
