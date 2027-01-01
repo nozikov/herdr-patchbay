@@ -183,7 +183,7 @@ test("the owner's unfinished text in the terminal refuses their own clean slate 
   box = "my unfinished words";
   await begin();
   assert.deepEqual([sends(), view.cleanSlates.size], [[], 0]);
-  assert.deepEqual(notices(), [["warning", "Сначала отправьте или сотрите текст в терминале координатора", undefined]]);
+  assert.deepEqual(notices(), [["warning", "«Eastley»: чистый лист не начат", "Допишите свой текст в терминале"]]);
   suggests = true;
   await begin();
   assert.deepEqual(sends(), [CLEAN_SLATE_NOTE]);
@@ -194,7 +194,7 @@ test("text typed in the terminal while the notebook was put in order keeps /clea
   box = "wait";
   await answers(DONE);
   assert.deepEqual(sends(), [CLEAN_SLATE_NOTE]);
-  assert.equal(notices()[0][1], "Сначала отправьте или сотрите текст в терминале координатора");
+  assert.equal(notices()[0][2], "Допишите свой текст в терминале");
 });
 
 test("an automatic run does not repeat its asking into the owner's text, and says nothing", async () => {

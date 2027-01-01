@@ -1292,7 +1292,7 @@ export default {
   "coordinator.space": "Координатор {world}",
   "coordinator.failed": "Не удалось завести координатора: {error}",
   "cleanSlate.answerFirst": "Сначала ответьте координатору",
-  "cleanSlate.draft": "Сначала отправьте или сотрите текст в терминале координатора",
+  "cleanSlate.draft": "Допишите свой текст в терминале",
   "cleanSlate.working": "Координатор работает: начните с чистого листа, когда он закончит ход",
   "cleanSlate.running": "С чистого листа уже идёт",
   "cleanSlate.started": "Координатор записывает тетрадь, потом начнёт новый разговор",

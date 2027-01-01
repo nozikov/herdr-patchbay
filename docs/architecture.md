@@ -435,9 +435,10 @@ tells the coordinator to stop. After that everything waiting for it goes as one 
 between them, each under its own heading (`bundleText`); a bundle that did not go stays whole. The queue's reports are
 kept in `patchbay.reports.waiting`, written only when the queue changes, so a reload of the mod loses none, and in
 `data/patchbay/reports-waiting.json` (`roles/reports-kept.js`, the owner's only, mode 600, written whole), so a restart
-of Herdr loses none either. The file is read once, and only when shared is empty, which is how a restart differs from a
-reload. What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
-once. A report taken from disk waits for its coordinator to be opened, `KEPT_MAX_MS` (7 days) from the day it was made. Not kept:
+of Herdr loses none either. Herdr writes shared to its own file too, but it may come back older, so at the start the two are joined
+(`withDisk`): a report only the disk knows is added, a send only the disk knows is looked for first. The reporting
+session is answered once its report is on disk (3 s at most). What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
+once. A report kept over a restart or a reload waits for its coordinator to be opened, `KEPT_MAX_MS` (7 days) from the day it was made. Not kept:
 waking, block notices, the queue's own news, and the owner's answers that are not being typed (their list has its own file).
 The chat reads the headings back (`letters.js` in `patchbay-chat`) and draws the reports of a bundle as one
 block of cards, an answer as the owner's own words; anything that does not parse whole is an ordinary message.
