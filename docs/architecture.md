@@ -1350,7 +1350,9 @@ holds is still open (`closeIfOpen`).
   is due calls it, and so does the status tick once a second. It starts the due logs, at most `READS_AT_ONCE` (3),
   each as its own short task. The session on screen goes first and takes no place from the others, so it never waits
   behind them. An error in one read is counted (`counts.failures`) and the last 50 are written to `loop-errors.json`
-  in Patchbay's data folder; that log's next read starts fresh.
+  in Patchbay's data folder; that log's next read starts fresh. `loop-errors.json` and `perf.json` are written by
+  `io/note-file.js`: one write at a time, the newest text wins, into a file of its own beside and then renamed, so two
+  writes, or two windows, never mix in one file. The file on disk is not read first, so a broken one is simply replaced.
 - A read frees its place as soon as the log is parsed. Keeping the records and publishing (`showSoon`) are work over
   all sessions, the longest stretches of script here, so they run after it in a task of their own, once for all the
   reads that ended meanwhile. Run inside the

@@ -23,6 +23,11 @@ beforeEach(() => {
 const put = (name, text) => writeFileSync(join(io.dataDir(), name), text);
 const get = (name) => readFileSync(join(io.dataDir(), name), "utf8");
 const has = (name) => existsSync(join(io.dataDir(), name));
+const realMove = async (command, args) => {
+  if (command !== "mv") return { code: 1, stdout: "", stderr: "" };
+  renameSync(args.at(-2), args.at(-1));
+  return { code: 0, stdout: "", stderr: "" };
+};
 const setA = (n) => (raw) => editConfig(raw, ["a"], n);
 
 test("saveConfig, first in this file as the .bak flag lives for the whole process: the run's first change keeps the text before it in config.json.bak; later ones leave it", async () => {
@@ -237,6 +242,7 @@ test("every writer makes the data folder first", async () => {
   await io.writeTasks(emptySnapshot());
   assert.equal(has("tasks.json"), true);
   fresh();
+  H.exec = realMove;
   await io.writePerf("{}");
   assert.equal(get("perf.json"), "{}");
 });
