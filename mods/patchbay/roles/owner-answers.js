@@ -58,7 +58,7 @@ export const ownerAnswersMethods = {
     this.reportsWaiting = this.reportsWaiting.filter((entry) => !entry.ask || entry.sending || wanted.has(keyOf(entry)));
     for (const entry of this.reportsWaiting) if (entry.ask) wanted.delete(keyOf(entry));
     for (const [key, { worldId, ask, open, to }] of wanted) {
-      if (!this.answersGone.has(key)) this.reportsWaiting.push({ worldId, ask, ...(to ? { to } : {}), text: answerText(open), until: Date.now() + ANSWER_TRY_MS });
+      if (!this.answersGone.has(key)) this.reportsWaiting.push({ worldId, ask, at: ask.at, ...(to ? { to } : {}), text: answerText(open), until: Date.now() + ANSWER_TRY_MS });
     }
   },
 
