@@ -6,7 +6,7 @@ import { state } from "./stubs/ui.mjs";
 const { default: Chat } = await import("../main.js");
 const { uiOf } = await import("../lib.js");
 const { SLATES } = await import("../chat/shared.js");
-const { isAway, slateWord } = await import("../chat/slate-watch.js");
+const { isAway, slateSays, slateWord } = await import("../chat/slate-watch.js");
 
 const ADDR = "t1";
 let agents, sent;
@@ -47,6 +47,13 @@ test("while the agent asks on the way back the words wait and the line sends the
   assert.equal(c.send({ text: "release it", files: [] }, cx), "queue");
   c.sendTick(cx);
   assert.deepEqual([sent, slateWord(c)], [[], "slate.asks"]);
+});
+
+test("the line about the move is the sidebar's, in the owner's language; the key of a missing one is never shown", () => {
+  const c = chat();
+  assert.equal(slateSays(ADDR, c.tk.text, "slate.update"), "");
+  state.shared[SLATES][0].says = "Переходит на версию 2.1.358";
+  assert.equal(slateSays(ADDR, c.tk.text, "slate.update"), "Переходит на версию 2.1.358");
 });
 
 test("the queue is not given up as gone while the agent is away", () => {

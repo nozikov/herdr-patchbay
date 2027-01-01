@@ -326,7 +326,7 @@ test("the hint asks the sidebar like the menu item", () => {
 
 test("a newer version is named under the box, and the button asks the sidebar for the update", () => {
   const c = shownWithOpenQuestionLast("idle"), calls = [];
-  state.shared = { "patchbay.sessions": { rows: [{ id: "coord-1", address: "t1", name: "c", coordinates: "fw", update: { from: "2.1.356", to: "2.1.358" } }] } };
+  state.shared = { "patchbay.sessions": { rows: [{ id: "coord-1", address: "t1", name: "c", coordinates: "fw", update: { from: "2.1.356", to: "2.1.358", says: "2.1.358 is installed, this is 2.1.356", act: "Update now" } }] } };
   c.conv.meta = {};
   const drawn = idsAndWordsDrawn(() => c.footer(c.tk));
   assert.ok(drawn.includes("#pb-chat-update") && drawn.some((x) => x.includes("2.1.358") && x.includes("2.1.356")));
@@ -339,7 +339,7 @@ test("a newer version is named under the box, and the button asks the sidebar fo
 test("while the agent moves to a new version the line over the box says where to", () => {
   const c = shownWithOpenQuestionLast("idle");
   c.slateLine = "t1";
-  state.shared = { "patchbay.slates": [{ id: "coord-1", address: "t1", at: Date.now(), until: Date.now() + 60000, phase: "update", to: "2.1.358" }] };
+  state.shared = { "patchbay.slates": [{ id: "coord-1", address: "t1", at: Date.now(), until: Date.now() + 60000, phase: "update", to: "2.1.358", says: "Moving to version 2.1.358" }] };
   try { assert.ok(idsAndWordsDrawn(() => c.statusRow(c.tk)).some((x) => x.includes("2.1.358"))); } finally { state.shared = {}; }
 });
 

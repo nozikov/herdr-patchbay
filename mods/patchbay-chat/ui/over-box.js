@@ -1,7 +1,7 @@
 import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { say, elapsed, commandsLeftWords } from "../phrases.js";
-import { slateWord, updatingTo } from "../chat/slate-watch.js";
+import { slateSays, slateWord } from "../chat/slate-watch.js";
 import { tint } from "./look.js";
 import { led } from "./led.js";
 import { cutLine, glyph, iconButton, inColumn, mono, onPress } from "./blocks.js";
@@ -27,7 +27,7 @@ function commandsLeftRow(chat, tk) {
 }
 
 function awayRow(chat, tk, slate) {
-  const words = say(tk.text, slate, { to: updatingTo(chat.addr) });
+  const words = slateSays(chat.addr, tk.text, slate);
   const asks = slate === ASKS, row = statusRow(chat, tk, "pb-chat-status", tk.color.fg2, [
     led(asks ? tk.color.wait : tk.color.run, !asks, `slate:${chat.addr}`), cutLine(words, 12, tk.color.fg2).id("pb-chat-slate").tooltip(words)]);
   return asks ? row.cursor_pointer().on_click(onPress(() => chat.openTerminal())) : row;

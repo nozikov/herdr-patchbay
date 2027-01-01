@@ -15,7 +15,7 @@ import { UPDATE_EVERY_MS, UPDATE_QUIET_MS } from "../lib/update-rules.js";
 const { default: Patchbay } = await import("../main.js");
 const { CHAT_RESTARTS, CHAT_WROTE, HISTORY_START, REPORTS_SENDING, SLATES, UPDATE_LEAD } = await import("../roles/shared.js");
 
-const { lookBeforeMenu, readVersions, versionsOf } = await import("../roles/update-versions.js");
+const { lookBeforeMenu, readVersions, updatesFor, versionsOf } = await import("../roles/update-versions.js");
 
 const NOW = Date.UTC(2026, 11, 30, 10);
 const LONG_AGO = NOW - UPDATE_QUIET_MS - 60000;
@@ -323,7 +323,7 @@ for (const [as, back] of [["says so to Herdr", { asks: true, state: "blocked" }]
     assert.deepEqual(titles(), [say("update.asks.coordinator", { world: "Eastley" })]);
     assert.equal(H.notified[0].body, say("update.asks.body"));
     await clock.advance(600000);
-    assert.deepEqual([titles().length, updateLeftOf(record()).asks, H.shared[SLATES].map((x) => [x.address, x.phase, x.asks])], [1, true, [["t1", "update", true]]]);
+    assert.deepEqual([titles().length, updateLeftOf(record()).asks, H.shared[SLATES].map((x) => [x.address, x.phase, x.asks, x.says])], [1, true, [["t1", "update", true, "Waits for your answer in the terminal. Messages go after it"]]]);
     Object.assign(desk, { asks: false, state: "idle" });
     await clock.advance(9000);
     assert.deepEqual([updateLeftOf(record()), isAsleepRecord(record()), H.shared[SLATES], titles().length], [null, false, [], 1]);
@@ -506,4 +506,13 @@ test("a first look at the versions that was cut short is not remembered as an un
   H.exec = execNow;
   await lookBeforeMenu(view, session);
   assert.equal(versionsOf(view, ID).running, "2.1.356");
+});
+
+test("the line under the coordinator's chat comes with its session, in the owner's language, and only while versions differ", async () => {
+  view.config = { ...view.config, language: "ru" };
+  await readVersions(view, [session]);
+  assert.deepEqual([...updatesFor(view, [session])], [[ID, { from: "2.1.356", to: "2.1.358", says: "Установлена 2.1.358, здесь 2.1.356", act: "Обновить сейчас" }]]);
+  desk.installed = "2.1.356";
+  await readVersions(view, [session]);
+  assert.equal(updatesFor(view, [session]).size, 0);
 });
