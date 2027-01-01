@@ -181,7 +181,7 @@ test("a project is found by its name", () => {
   assert.equal(r.text.includes('Project "backend"'), false);
   assert.equal(r.text.includes("More:"), false);
   assert.ok(r.text.includes("MRs for the owner to review 1: !42 shop/front Fix login"));
-  assert.ok(r.text.includes("Ideas 1: Тёмная тема"));
+  assert.ok(r.text.includes("Ideas 1:\n    Тёмная тема"));
 });
 
 function todoOf(n, worldId = "fw", projectId = "backend") {

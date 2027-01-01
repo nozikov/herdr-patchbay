@@ -141,3 +141,11 @@ test("an empty inbox is seen by listing the folder: no process is started to loo
   assert.equal(H.execs.filter(([c]) => c === "find").length, 1);
   assert.deepEqual(ideas().map((i) => i.title), ["first"]);
 });
+
+test("an idea from the coordinator's own terminal or folder is marked, whatever the file says", async () => {
+  const config = parseConfig(JSON.stringify({ version: 1, worlds: [{ id: "fw", name: "Eastley", projects: [{ id: "backend", folder: "/w" }] }] }), "/h");
+  drop("1-1-aa", { title: "its folder", cwd: "/h/.herdr/coordinators/fw" });
+  drop("2-1-bb", { title: "a worker", cwd: "/w", by: "coordinator" });
+  await Object.assign(keys(), { config }).ingestIdeas();
+  assert.deepEqual(Object.fromEntries(ideas().map((i) => [i.title, i.by])), { "its folder": "coordinator", "a worker": undefined });
+});

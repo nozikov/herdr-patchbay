@@ -385,7 +385,7 @@ board cards the sidebar publishes (`patchbay.sessions.board`) plus `tasks.json` 
 ask: no cache, only the asker's world, at most 8000 characters by default. `--project <id>` shows one project in
 full, `--tasks` every task of the world. Without an answer in `PATCHBAY_ASK_WAIT_MS` (5 s by default) the command
 removes its ask and says Patchbay did not answer. Each ask carries a `kind`, so the folders and the watcher are
-shared: `patchbay-start` and `patchbay-report` ask through the same pair.
+shared: `patchbay-start`, `patchbay-report` and `patchbay-idea --project` ask through the same pair.
 
 `patchbay-start` (`kind: "start"`) runs the New session window's own plan (`planSession`, `addWorktree`,
 `placeTab`, `pushPending`, `queueFirst`) with `focus: false`, so the tab it opens never takes the owner's focus.
@@ -983,11 +983,19 @@ three one-line fields; a field that holds the default is removed from `config.js
 ### Ideas
 
 `ideas.js` is the model of `ideas.json`. `bin/patchbay-idea` and the ⌘I popup each drop a request file into the inbox;
-the keys copy (`roles/ideas-inbox.js`, the file's one writer) files them with `cleanRequest` and `addIdea`. An idea
+the keys copy (`roles/ideas-inbox.js`; no other copy writes the file) files them with `cleanRequest` and `addIdea`. An idea
 made in a side branch belongs to the conversation the branch was forked from. The popup sends its acts through
 one shared value, `IDEAS_ACT`, whose `earlier` list keeps the acts a single value would lose between two looks;
 `newActs` takes the ones newer than the last taken, oldest first. A Start from an idea carries `idea` (the session
 is the idea's work); an Issue carries `dropIdea`, and the idea is removed once that session is created.
+
+`patchbay-idea --project <id>` does not use the inbox: it asks (`kind: "idea"`, `roles/ideas-ask.js`) and prints
+Patchbay's answer, so a coordinator takes work out of its notebook only after the idea is in the file. The project must be
+of the asker's world. The same title and text in the same project is not written twice, so a command whose answer was lost
+can simply be run again. Too long a title or text is refused there; the old form without `--project` still works with
+Patchbay closed, cuts as before and now says so. `by: "coordinator"` is put by Patchbay from the terminal or the folder
+the command ran in (`ideaAuthor`), never taken from the request. `patchbay-state --project <id>` shows the
+first 300 characters of each idea's text.
 
 ## Settings, worlds, config and locales (`mods/patchbay/lib`)
 
@@ -1227,7 +1235,7 @@ linked worktree.
 
 The bin scripts are installed outside any `package.json`, where Node reads them as CommonJS, so they import
 nothing and take Node's modules through `process.getBuiltinModule`; what they share with `lib/` is kept in
-registered copies. `bin/patchbay-idea "<title>" ["<body>"]` (stdin is the body when there is no body argument)
+registered copies. `bin/patchbay-idea "<title>" ["<body>"]` without `--project` (stdin is the body when there is no body argument)
 drops one JSON request file into the inbox, by a rename so the inbox never sees half a file; no network, no other
 file. `HERDR_APP_HOME` names Herdr's app folder (the tests point it at a temporary one).
 

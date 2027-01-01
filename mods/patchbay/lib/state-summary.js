@@ -12,6 +12,7 @@ const COLUMN_LABELS = { todo: "To do", doing: "In progress", mine: "Owner's MRs 
 const CUT_TASKS = 3;
 const CUT_IDEAS = 3;
 const CUT_CLOSED = 5;
+const IDEA_TEXT_SHOWN = 300;
 const HIDDEN_LABELS = { blocked: "[blocked]", old: "[old]", rest: "[parent]" };
 const FOOTER = "More: patchbay-state --project <id> shows one project in full, patchbay-state --tasks every task.";
 
@@ -102,11 +103,14 @@ function taskColumnLine(col, cards, cut) {
   return `  ${head}: ${names}`;
 }
 
-function ideasLine(ideas, cut) {
-  const shown = cut ? ideas.slice(0, CUT_IDEAS) : ideas;
+const ideaInFull = ({ title, body }) => `    ${oneLine(title)}${body ? `: ${cutName(body, IDEA_TEXT_SHOWN)}` : ""}`;
+
+function ideasLines(ideas, cut) {
+  if (!cut) return [`  Ideas ${ideas.length}:`, ...ideas.map(ideaInFull)];
+  const shown = ideas.slice(0, CUT_IDEAS);
   const names = shown.map((i) => cutName(i.title, 80)).join("; ");
-  const more = cut && ideas.length > shown.length ? `; ${ideas.length - shown.length} more` : "";
-  return `  Ideas ${ideas.length}: ${names}${more}`;
+  const more = ideas.length > shown.length ? `; ${ideas.length - shown.length} more` : "";
+  return [`  Ideas ${ideas.length}: ${names}${more}`];
 }
 
 function taskLinesOf(tasks, worldId, projectId, cut) {
@@ -138,7 +142,7 @@ function projectBlock(project, ctx, cut) {
   if (closed.length) lines.push(namesLine("Closed", closed, cut));
   lines.push(...taskLinesOf(tasks, worldId, project.id, cut));
   const projectIdeas = (ideas ?? []).filter((i) => i.projectId === project.id).sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
-  if (projectIdeas.length) lines.push(ideasLine(projectIdeas, cut));
+  if (projectIdeas.length) lines.push(...ideasLines(projectIdeas, cut));
   return lines;
 }
 

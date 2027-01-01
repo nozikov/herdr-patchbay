@@ -59,6 +59,15 @@ test("addIdea: new first; project from a known id, a cwd inside a project, a wor
   assert.deepEqual([d.ideas[0].projectId, d.ideas[0].session], [null, null]);
 });
 
+test("the coordinator's mark is kept, and nothing else can stand there", () => {
+  const filed = addIdea({ version: 1, ideas: [] }, cleanRequest({ title: "a", by: "coordinator" }), { config: CFG, id: "n1", now: 9 });
+  assert.equal("by" in filed.ideas[0], false);
+  const marked = addIdea(filed, cleanRequest({ title: "b" }), { config: CFG, id: "n2", now: 9, by: "coordinator" });
+  assert.deepEqual(parseIdeas(serializeIdeas(marked)), marked);
+  assert.deepEqual(ideaRows(marked.ideas, CFG).map((r) => r.byCoordinator).sort(), [false, true]);
+  assert.equal("by" in parseIdeas(JSON.stringify({ ideas: [idea({ by: "someone" })] })).ideas[0], false);
+});
+
 test("removeIdea: same object when absent", () => {
   const d = { version: 1, ideas: [idea({}), idea({ id: "i2" })] };
   assert.equal(removeIdea(d, "zz"), d);

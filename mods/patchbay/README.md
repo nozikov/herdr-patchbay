@@ -44,7 +44,7 @@ It is one part of the layout; see the repository's [recipe](../../RECIPE.md) and
 | Command | What it does |
 |---|---|
 | `patchbay-state` | reads the sessions, tasks and ideas of the world |
-| `patchbay-idea` | saves an idea |
+| `patchbay-idea` | saves an idea, with `--project` to a project of the world |
 | `patchbay-start` | starts a new agent session with a brief, if Settings → Starting sessions allows it (4 working per world unless changed) |
 | `patchbay-report` | sends a message to the session that started this one, or to the coordinator |
 | `patchbay-close` | closes a session, as Delete does; refused for a worktree with uncommitted changes |

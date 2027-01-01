@@ -1082,6 +1082,8 @@ export default {
   "tasks.name.review": "Ревью !{iid}: {title}",
   "tasks.name.estimate": "Оценка: {title}",
   "ideas.placeholder": "Запишите идею и нажмите Enter",
+  "ideas.by.short": "координатор",
+  "ideas.by": "записал координатор",
   "ideas.empty": "Идей пока нет",
   "ideas.start": "Начать",
   "ideas.issue": "Issue",

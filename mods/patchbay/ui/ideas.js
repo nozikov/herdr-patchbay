@@ -47,6 +47,9 @@ function keysHint(v) {
   return t(v.cur.work ? "ideas.hint.work" : "ideas.hint.idea");
 }
 
+const words = (v, ...parts) => parts.filter(Boolean).join(v.t("sep"));
+const byCoordinator = (v, r, key) => (r.byCoordinator ? v.t(key) : null);
+
 const ideaRow = (v, r) => h_flex().w_full().h(v.tk.size.row).flex_none().px(PAD).child(
   h_flex().id(`pb-idea-${r.id}`).flex_1().min_w(0).h_full().px(8).gap(8).items_center().rounded(v.tk.size.r).cursor_pointer()
     .hover((s) => s.bg(v.c.raise))
@@ -54,7 +57,7 @@ const ideaRow = (v, r) => h_flex().w_full().h(v.tk.size.row).flex_none().px(PAD)
     .child(cell(r, v.tk))
     .child(div().flex_1().min_w(0).truncate().text_size(13).font_weight(500).text_color(v.c.fg).child(r.title))
     .child(div().flex_none().text_size(12).text_color(r.work ? stateColor(r.work.state, v.c) : v.c.fg3)
-      .child(r.work ? v.t(`ideas.note.${ideaNote(r.work.state)}`) : age(v.m, r))));
+      .child(r.work ? v.t(`ideas.note.${ideaNote(r.work.state)}`) : words(v, byCoordinator(v, r, "ideas.by.short"), age(v.m, r)))));
 
 function ideaCard(v, r) {
   const { c, tk, ui } = v;
@@ -77,7 +80,7 @@ function cardMeta(v, r) {
     .text_color(ui.picking ? c.fg : c.fg3).hover((s) => s.text_color(c.fg))
     .on_click((_e, cx) => h.toggleProject(r, cx)).child(r.project ?? v.t("ideas.project.none"));
   return h_flex().min_w(0).text_size(12).line_height("16px").text_color(c.fg3)
-    .child(name).child(div().flex_none().child(`${v.t("sep")}${age(v.m, r)}`));
+    .child(name).child(div().flex_none().child(`${v.t("sep")}${words(v, age(v.m, r), byCoordinator(v, r, "ideas.by"))}`));
 }
 
 function projectList(v, r) {

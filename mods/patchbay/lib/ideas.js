@@ -8,17 +8,19 @@ import { glyphOf } from "./glyph.js";
 import { markOf } from "./world-mark.js";
 
 export const IDEA_LIMITS = { title: 120, body: 4000, file: 64 * 1024 };
+export const BY_COORDINATOR = "coordinator";
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max).trim() : "");
 const orNull = (v) => (typeof v === "string" && v ? v : null);
+const writtenBy = (by) => (by === BY_COORDINATOR ? { by } : {});
 
 function cleanIdea(e) {
   if (!isObj(e) || typeof e.id !== "string" || !e.id) return null;
   const title = text(e.title, IDEA_LIMITS.title);
   if (!title) return null;
   return { id: e.id, title, body: text(e.body, IDEA_LIMITS.body), projectId: orNull(e.projectId), session: orNull(e.session),
-    at: Number.isFinite(e.at) ? e.at : 0 };
+    at: Number.isFinite(e.at) ? e.at : 0, ...writtenBy(e.by) };
 }
 
 export function parseIdeas(src) {
@@ -38,11 +40,13 @@ export function cleanRequest(o) {
     projectId: orNull(o.projectId), at: Number.isFinite(o.at) ? o.at : null };
 }
 
-export function addIdea(doc, req, { config, id, now, parent }) {
+export function addIdea(doc, req, { config, id, now, parent, by }) {
   const projectId = knownProject(config, req.projectId) ?? projectForCwd(config, req.cwd)?.projectId ?? null;
-  const idea = { id, title: req.title, body: req.body, projectId, session: parent ?? req.session ?? null, at: req.at ?? now };
+  const idea = { id, title: req.title, body: req.body, projectId, session: parent ?? req.session ?? null, at: req.at ?? now, ...writtenBy(by) };
   return { ...doc, ideas: [idea, ...doc.ideas] };
 }
+
+export const sameIdea = (doc, { title, body, projectId }) => doc.ideas.some((i) => i.title === title && i.body === body && i.projectId === projectId);
 
 export function removeIdea(doc, id) {
   return doc.ideas.some((i) => i.id === id) ? { ...doc, ideas: doc.ideas.filter((i) => i.id !== id) } : doc;
@@ -79,7 +83,7 @@ export function ideaRows(ideas, config, work = null) {
   return [...(ideas ?? [])].sort((a, b) => b.at - a.at).map((i) => {
     const p = i.projectId ? known.get(i.projectId) : null;
     return { id: i.id, title: i.title, body: typeof i.body === "string" ? i.body : "", projectId: p ? i.projectId : null,
-      project: p?.name ?? null, ...markOf(p), at: i.at, work: work?.[i.id] ?? null };
+      project: p?.name ?? null, ...markOf(p), at: i.at, byCoordinator: i.by === BY_COORDINATOR, work: work?.[i.id] ?? null };
   });
 }
 

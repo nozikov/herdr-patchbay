@@ -19,6 +19,7 @@ const scene = (name, said, id, over) => both(`ideas-list${name}`, WINDOW, (tk) =
 scene("", N.list, "p1");
 scene("_described", N.described, "p2");
 scene("_edit", N.edit, "p1", { editing: true, note: note(N.editText) });
+scene("_coordinator", N.byCoordinator, "p5");
 scene("_waiting", N.waiting, "w1");
 scene("_working", N.working, "w2");
 scene("_done", N.done, "w3");
