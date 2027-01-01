@@ -6,6 +6,7 @@ import { isSilentTerm } from "../lib/live.js";
 import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
 import { sendSurely, sendOnceMore } from "./sure-send.js";
+import { isUnseen, noteSeen, noteUnseen } from "./report-unseen.js";
 import { noteMissed } from "./reports-missed.js";
 import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate, ownerLeads, waitsOutTurn, silentIsBusy, bundleText, BUNDLE_MAX, REPORT_KEEP_MS, REPORT_SEND_WAIT_MS, ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
@@ -92,19 +93,24 @@ function endUnknown(view, entries, { target, out, cx }) {
   }
 }
 
-function waitForBox(entry) {
-  if (entry.to) giveTimeToStart(entry);
-  else entry.until = (entry.noBoxUntil ??= Date.now() + REPORT_KEEP_MS);
-}
+const isLookedAtFirst = ([entry], target) => !entry.out && readsBox(target.program?.key) && statusOf(target) !== IN_A_DIALOG;
 
-const NOT_UP_YET = Object.freeze({ code: null });
+async function mayType(view, run, target) {
+  const isSeen = await boxShown(target).catch(() => false);
+  if (view.reportsSending.get(target.address) !== run) return false;
+  if (isSeen) { noteSeen(target); return true; }
+  noteUnseen(view, target);
+  view.reportsSending.delete(target.address);
+  tellSending(view);
+  for (const entry of run.entries) {
+    entry.sending = false;
+    if (entry.to) giveTimeToStart(entry);
+  }
+  return false;
+}
 
 async function sendWhole(entries, { target, out, before }, cx) {
   const { doubt } = entries[0];
-  if (!before && readsBox(target.program?.key) && statusOf(target) !== IN_A_DIALOG && !await boxShown(target)) {
-    for (const entry of entries) waitForBox(entry);
-    return NOT_UP_YET;
-  }
   if (!out.typed) return { code: 0 };
   return doubt && !before ? sendOnceMore(target, out, doubt, cx) : sendSurely(target, out, cx, Boolean(before));
 }
@@ -118,8 +124,19 @@ async function tellQueue(view, entries) {
   for (const entry of entries) if (entry.queued) await view.queueTold(entry);
 }
 
+async function afterSent(view, entries, target, cx) {
+  for (const entry of entries) keepPlaceAWhile(view, entry);
+  removeReports(view, entries);
+  keepWaiting(view);
+  await view.answersSent(entries);
+  liftBlock(target, entries);
+  for (const entry of entries) if (entry.wake) endWoken(view, entry, target, cx);
+  await tellQueue(view, entries);
+}
+
 async function deliverBundle(view, run, target, cx) {
   const { entries } = run;
+  if (isLookedAtFirst(entries, target) && !await mayType(view, run, target)) return false;
   const before = entries[0].out ?? null, out = before ?? { at: Date.now(), typed: bundleText(entries) };
   for (const entry of entries) entry.out = out;
   keepWaiting(view, true);
@@ -129,15 +146,8 @@ async function deliverBundle(view, run, target, cx) {
   if (current?.entries[0] === entries[0]) { view.reportsSending.delete(target.address); tellSending(view); }
   for (const entry of entries) Object.assign(entry, { sending: false, code: result.code, unsure: result.unsure === true, out: undefined });
   if (result.unsure) endUnknown(view, entries, { target, out, cx });
-  if (sent) {
-    for (const entry of entries) keepPlaceAWhile(view, entry);
-    removeReports(view, entries);
-    keepWaiting(view);
-    await view.answersSent(entries);
-    liftBlock(target, entries);
-    for (const entry of entries) if (entry.wake) endWoken(view, entry, target, cx);
-    await tellQueue(view, entries);
-  } else keepWaiting(view, true);
+  if (sent) await afterSent(view, entries, target, cx);
+  else keepWaiting(view, true);
   return sent;
 }
 
@@ -197,9 +207,10 @@ function readyTarget(view, entry, cards, cx) {
   if (entry.to) return readySession(view, entry, cards);
   const { card, target } = placeOfEntry(entry, cards);
   if (isHeld(card, target, entry.worldId) || turnHolds(entry, target)) {
-    Object.assign(entry, { until: Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS), noBoxUntil: undefined });
+    entry.until = Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS);
     return null;
   }
+  if (target && isUnseen(target)) entry.until = Math.max(entry.until, Date.now() + REPORT_KEEP_MS);
   return expired(view, entry, target) || !target || view.reportsSending.has(target.address) ? null : target;
 }
 

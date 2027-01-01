@@ -105,6 +105,11 @@ function oneOfEach(sessions, seen) {
   return sessions.filter(({ agent }) => !agents.has(agent) && agents.add(agent));
 }
 
+async function retryOne(view, id, cx) {
+  const refusal = await oneRun(view, () => reopen(view, id, cx));
+  if (refusal === "another" && !isMoving(id) && updateFailed(recordOf(view, id))) warn(view, id, refusal);
+}
+
 const failedIds = (view) => Object.entries(view.store?.records ?? {}).filter(([, r]) => updateFailed(r)).map(([id]) => id);
 
 export const updateMethods = {
@@ -119,7 +124,7 @@ export const updateMethods = {
   },
 
   async updateRetry(id, cx) {
-    for (const failed of id ? [id] : failedIds(this)) await oneRun(this, () => reopen(this, failed, cx));
+    for (const failed of id ? [id] : failedIds(this)) await retryOne(this, failed, cx);
   },
 
   async updatePass(cx) {

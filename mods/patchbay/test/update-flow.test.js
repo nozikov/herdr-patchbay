@@ -15,6 +15,8 @@ import { UPDATE_EVERY_MS, UPDATE_QUIET_MS } from "../lib/update-rules.js";
 const { default: Patchbay } = await import("../main.js");
 const { CHAT_RESTARTS, CHAT_WROTE, HISTORY_START, REPORTS_SENDING, SLATES, UPDATE_LEAD } = await import("../roles/shared.js");
 
+const { lookBeforeMenu, readVersions, versionsOf } = await import("../roles/update-versions.js");
+
 const NOW = Date.UTC(2026, 11, 30, 10);
 const LONG_AGO = NOW - UPDATE_QUIET_MS - 60000;
 const ID = "0a1b2c3d-2222-4222-8333-444455556661";
@@ -469,4 +471,39 @@ test("facts of a log that is still being read are not trusted: the button says s
   view.logs.set(ID, { ...view.logs.get(ID), read: false });
   await now();
   assert.deepEqual([desk.killed, titles()], [[], [say("update.no.unread")]]);
+});
+
+test("a new conversation begun in answer to the question at once: nothing failed, reports go on, the old one sleeps", async () => {
+  const tick = view.tick;
+  view.tick = () => { tick(); if (desk.pid === NEW_PID) view.live = view.live.map((a) => ({ ...a, id: "0a1b2c3d-3333-4222-8333-444455556662" })); };
+  H.hcResult = (args) => { view.tick(); return hcNow(args); };
+  await now();
+  assert.deepEqual([isAsleepRecord(record()), updateLeftOf(record()), titles(), H.shared[SLATES]], [true, null, [], []]);
+});
+
+test("one more try right after a reload, while the mark of the view that is gone still stands, says so and is not silent", async () => {
+  cutShort("shell");
+  record().updateLeft.failed = true;
+  H.shared[UPDATE_LEAD] = { run: { token: "gone", at: Date.now() } };
+  await runs((cx) => view.updateRetry(ID, cx));
+  assert.deepEqual([titles(), desk.typed], [[say("update.no.another")], []]);
+});
+
+test("a slow start is not a question", async () => {
+  desk.back = { asks: true, state: null };
+  H.hcResult = (args) => {
+    if (desk.asks && Date.now() - desk.statusAt > 25000) Object.assign(desk, { asks: false, state: "idle" });
+    return hcNow(args);
+  };
+  await now();
+  assert.deepEqual([desk.asks, titles(), updateLeftOf(record())], [false, [], null]);
+});
+
+test("a first look at the versions that was cut short is not remembered as an unknown version", async () => {
+  H.exec = (command, args) => (command === "sh" && args[1].includes("package.json") ? new Promise((_, no) => { no(new Error("timeout")); }) : execNow(command, args));
+  await readVersions(view, [session]);
+  assert.equal(versionsOf(view, ID), null);
+  H.exec = execNow;
+  await lookBeforeMenu(view, session);
+  assert.equal(versionsOf(view, ID).running, "2.1.356");
 });

@@ -24,6 +24,7 @@ export const UPDATE_LEAD = "patchbay.updates.lead";
 export const UPDATE_TOLD = "patchbay.updates.told";
 export const REPORTS_SENDING = "patchbay.reports.sending";
 export const SEND_LOST_MS = 300000;
+export const REPORTS_UNSEEN = "patchbay.reports.unseen";
 export const REPORTS_MISSED = "patchbay.reports.missed";
 export const SESSION_ACTS = "patchbay.session.acts";
 export const START_QUEUE = "patchbay.start.queue";
