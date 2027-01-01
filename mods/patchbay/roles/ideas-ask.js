@@ -8,7 +8,16 @@ import { ideaAuthor, requestParent } from "./ideas-inbox.js";
 import { NOT_LISTED } from "./agent-asks.js";
 import { SESSIONS_BOARD } from "./shared.js";
 
+const SAVE_LOST_MS = 4000, SAVE_TRIES = 2;
+const NOT_SAVED = Object.freeze({ ok: false });
+
 const refused = (error) => ({ ok: false, error });
+
+async function saveInTime(edit, cx) {
+  let saved = null;
+  for (let n = 0; n < SAVE_TRIES && !saved; n++) saved = await Promise.race([saveIdeas(edit).catch(() => NOT_SAVED), cx.sleep(SAVE_LOST_MS).then(() => null)]);
+  return saved ?? NOT_SAVED;
+}
 
 function wantedIdea(view, ask) {
   const board = shared(SESSIONS_BOARD);
@@ -23,15 +32,15 @@ function wantedIdea(view, ask) {
 }
 
 export const ideasAskMethods = {
-  async ideaAnswer(ask) {
+  async ideaAnswer(ask, cx) {
     const { idea, project, error } = wantedIdea(this, ask);
     if (error) return refused(error);
     const { config } = this, { terminal, cwd } = ask;
     let isThere = false;
-    const saved = await saveIdeas((doc) => {
+    const saved = await saveInTime((doc) => {
       isThere = sameIdea(doc, idea);
       return isThere ? doc : addIdea(doc, idea, { config, id: newIdeaId(), now: Date.now(), parent: requestParent(terminal), by: ideaAuthor(config, { terminal, cwd }) });
-    }).catch(() => ({ ok: false }));
+    }, cx);
     if (!saved.ok) return refused(IDEA_NOT_WRITTEN);
     if (isThere) return { ok: true, text: ideaAlreadyThere(project, idea.title) };
     this.publishIdeas(parseIdeas(saved.text ?? "").ideas.length);

@@ -1038,6 +1038,8 @@ can simply be run again. Too long a title or text is refused there; the old form
 Patchbay closed, cuts as before and now says so. `by: "coordinator"` is put by Patchbay from the terminal or the folder
 the command ran in (`ideaAuthor`), never taken from the request. `patchbay-state --project <id>` shows the
 first 300 characters of each idea's text.
+Herdr now and then never ends a file call, which would hold every ask for half a minute: the write has 4 s (`SAVE_LOST_MS`)
+and one more try; an idea already there is not written twice.
 
 ## Settings, worlds, config and locales (`mods/patchbay/lib`)
 

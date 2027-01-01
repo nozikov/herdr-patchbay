@@ -75,7 +75,7 @@ export const H = {};
 export function resetHost(over = {}) {
   Object.assign(H, { props: {}, shared: {}, runs: [], closed: [], opened: [], tree: null, settings: { dark: true },
     home: "/nowhere", appHome: "/nowhere", picked: null, pickedFiles: [], pickFiles: null, terminals: [], agents: [], spaces: [], machines: [{ name: null, layout: "ready" }], focused: null,
-    keys: [], played: [], execs: [], exec: null, onRun: null, failWrites: 0, commands: [], hcs: [], hcResult: null, programs: [], notified: [], events: [], agentsAsked: [], agentsFail: null, window: null, watchFolder: null }, over);
+    keys: [], played: [], execs: [], exec: null, onRun: null, failWrites: 0, hangWrites: 0, commands: [], hcs: [], hcResult: null, programs: [], notified: [], events: [], agentsAsked: [], agentsFail: null, window: null, watchFolder: null }, over);
 }
 resetHost();
 export const props = () => H.props, shared = (k) => H.shared[k] ?? null, setShared = (k, v) => { H.shared[k] = v; H.events.push(["shared", k]); };
@@ -85,6 +85,7 @@ export const openOverlay = (spec) => { H.opened.push(spec); H.events.push(["open
 export const layout = () => H.tree, settings = () => H.settings, home = () => H.home, appHome = () => H.appHome;
 export const readTextFile = async (p) => { try { return await fsp.readFile(p, "utf8"); } catch { return null; } };
 export const writeTextFile = async (p, text, expected) => {
+  if (H.hangWrites > 0) { H.hangWrites--; await new Promise(() => {}); }
   if (H.failWrites > 0) { H.failWrites--; throw new Error("busy"); }
   if (expected !== undefined && (await readTextFile(p)) !== expected) throw new Error("changed");
   await fsp.writeFile(p, text);
