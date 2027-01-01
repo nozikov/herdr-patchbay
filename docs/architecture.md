@@ -793,7 +793,13 @@ coordinator alone in it, and a new address would lose its place, the chat's queu
   `roles/agent-report.js`; the look comes before the entry is marked as being typed, so a reload in it leaves no "sent again").
   A box can be hidden for long by the owner: `ctrl+o`, `!`, a draft taller than the screen. The report then waits as long as
   its target lives. `patchbay.reports.unseen` keeps for each target since when its box is not seen and whether the owner was
-  told (`roles/report-unseen.js`): once, after ten minutes, also over a reload. A box that is seen clears it.
+  told (`roles/report-unseen.js`): once, after ten minutes, also over a reload. A box that is seen clears it, and so does the
+  end of the wait (no report for that target any more), so the next one that waits is told again.
+- A term that ran out does not end a report by itself: the computer may have slept through it. While the target lives and its
+  box can be read, the report is tried once after its term (`isOwedLook`, `triedAt`): a hidden box starts the term anew, a
+  refusal over a draft in a box that is seen ends it as missed.
+- OpenCode's side panel stands beside its box. The screen is cut at the width of the bottom edge only when what stands past it
+  is a panel: apart from the edge by two columns or more and seen on lines outside the box too. Otherwise the box is unreadable.
 - The watch asks which process and which conversation are there: the old process still in front (cut before the signal) drops
   the mark without `updatedTo`; another conversation leaves the old one asleep, to be opened as any. One outcome is told once
   for all windows (`patchbay.updates.told`). The run itself treats another
