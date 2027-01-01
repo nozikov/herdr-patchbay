@@ -1,5 +1,5 @@
 import { CLEAN_FIRST_ABSENT_MAX, CLEAN_FIRST_HELD_MS, CLEAN_FIRST_MS, CLEAN_FIRST_RETRY_MS, sendBlock } from "../lib/clean-slate.js";
-import { cleanSlateFirst } from "../lib/coordinator-texts.js";
+import { cleanSlateFirst } from "../lib/clean-slate-texts.js";
 import { firstArrived, turnsOf } from "./first-arrival.js";
 import { sessionOf } from "./clean-slate-guard.js";
 import { shareSlates } from "./clean-slate-share.js";
@@ -11,7 +11,7 @@ function holdLonger(view, run) {
 }
 
 async function typeOnce(view, run, send, cx) {
-  const typed = cleanSlateFirst(run.question, run.roleChanged);
+  const typed = cleanSlateFirst(run.question, run.roleChanged, run.unnamed);
   const out = { typed, turnsBefore: await turnsOf(run.address), at: Date.now() };
   const sent = await send(run.address, typed);
   if (sent.ok) return "sent";

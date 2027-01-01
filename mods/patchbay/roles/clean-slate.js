@@ -1,14 +1,15 @@
-import { hc, notify } from "herdr";
+import { notify } from "herdr";
 import { t } from "../lib/i18n.js";
-import { cutShort, unsettled } from "../lib/arrival.js";
 import { newConversationOf } from "../lib/models.js";
-import { cleanSlateNote } from "../lib/coordinator-texts.js";
 import {
-  CLEAN_POLL_MS, CLEAN_ID_MS, CLEAN_READY_MS, CLEAN_HOLD_MS, CLEAN_JUST_WROTE_MS, cleanSlateRefusal, cleanSlateArgs,
-  sendOutcome, sendBlock, noteProgress, openQuestion, notebookAnswer, typedSinceNote,
+  CLEAN_POLL_MS, CLEAN_ID_MS, CLEAN_HOLD_MS, CLEAN_JUST_WROTE_MS, CLEAN_TURN_MS, cleanSlateRefusal, typedSinceNote,
 } from "../lib/clean-slate.js";
+import { bigNumber } from "../lib/big-number.js";
+import { NOTES_INDEX, WORLD_NOTES } from "../lib/notebook.js";
 import { isInterruption, triesLeft } from "../lib/clean-slate-auto.js";
 import { handsOff, forgetTry, markLastTry, sessionOf } from "./clean-slate-guard.js";
+import { blocked, factsOf, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
+import { keepCopies, putInOrder, settleMove } from "./clean-slate-notebook.js";
 import { isMoving } from "./update-hold.js";
 import { deliverFirstNote } from "./clean-slate-first.js";
 import { refreshRole, settleRole } from "./clean-slate-role.js";
@@ -16,7 +17,7 @@ import { noteStep, noteEnd } from "./clean-slate-runs.js";
 import { beginNewTalk, endSlate, ownerWroteSince, shareSlates } from "./clean-slate-share.js";
 
 const ANSWER_FIRST = "cleanSlate.answerFirst";
-const stopped = (kind, params) => ({ kind, params });
+const NOTEBOOK_WORDS = new Map([[NOTES_INDEX, "cleanSlate.notebook.index"], [WORLD_NOTES, "cleanSlate.notebook.world"]]);
 
 function say(view, key, params) {
   return t(view.config?.language, key, params);
@@ -24,63 +25,6 @@ function say(view, key, params) {
 
 function refuse(view, key) {
   notify({ title: say(view, key), level: "warning" });
-}
-
-const recordOf = (view, id) => view.store?.records?.[id];
-const factsOf = (view, id) => view.logs?.get(id)?.facts ?? null;
-const finishedAtOf = (view, id) => recordOf(view, id)?.finishedAt ?? 0;
-
-function blocked(view, id) {
-  const kind = sendBlock(sessionOf(view, id));
-  return kind && stopped(kind);
-}
-
-const ownerWrote = (run) => (ownerWroteSince(run.address, run.slate.at) ? stopped("interrupted") : null);
-
-async function send(address, text) {
-  let result;
-  try { result = await hc(cleanSlateArgs(address, text)); } catch (e) {
-    const late = cutShort(e);
-    return { ok: false, late, kind: late ? "cut" : "failed", message: String(e?.message ?? e) };
-  }
-  return { ...sendOutcome(result), late: unsettled(result) };
-}
-
-async function sendNote(view, run) {
-  const facts = factsOf(view, run.sessionId);
-  run.question = openQuestion(facts, recordOf(view, run.sessionId));
-  run.inputs = facts?.inputs;
-  run.noteAt = Date.now();
-  const sent = await send(run.address, cleanSlateNote(run.question));
-  if (sent.ok) return null;
-  return sent.kind === "blocked" ? stopped("answerFirst") : stopped("send", { error: sent.message, cause: sent.kind });
-}
-
-async function waitForTurn(view, run, cx) {
-  const sentAt = Date.now();
-  let sawWork = false;
-  for (;;) {
-    await cx.sleep(CLEAN_POLL_MS);
-    if (ownerWrote(run)) return ownerWrote(run);
-    const session = sessionOf(view, run.sessionId);
-    const finishedAt = finishedAtOf(view, run.sessionId);
-    sawWork = sawWork || session?.state === "working" || finishedAt > sentAt;
-    const step = noteProgress({ session, finishedAt, sentAt, now: Date.now(), sawWork });
-    if (step === "next") return null;
-    if (step !== "wait") return stopped(step);
-  }
-}
-
-async function waitForNotebook(view, run, cx) {
-  const deadline = Date.now() + CLEAN_READY_MS;
-  for (;;) {
-    if (ownerWrote(run)) return ownerWrote(run);
-    const facts = factsOf(view, run.sessionId);
-    if (notebookAnswer(facts, run.noteAt) === "ready") return typedSinceNote(facts, run.inputs) ? stopped("interrupted") : null;
-    if (Date.now() >= deadline) return stopped("notReady");
-    view.request(run.sessionId);
-    await cx.sleep(CLEAN_POLL_MS);
-  }
 }
 
 async function ownerStillAway(view, run, cx) {
@@ -118,11 +62,12 @@ async function waitForNewId(view, run, cx) {
 }
 
 async function sendFirst(view, run, cx) {
+  await settleMove(run);
   const kind = await deliverFirstNote(view, run, send, cx);
   return kind && stopped(kind);
 }
 
-const STEPS = [["note", sendNote], ["turn", waitForTurn], ["notebook", waitForNotebook], ["role", refreshRole], ["owner", ownerStillAway], ["clear", startNew],
+const STEPS = [["copy", keepCopies], ["role", refreshRole], ["note", putInOrder], ["owner", ownerStillAway], ["clear", startNew],
   ["newId", waitForNewId], ["first", sendFirst]];
 
 async function runSteps(view, run, cx) {
@@ -134,18 +79,29 @@ async function runSteps(view, run, cx) {
   return null;
 }
 
+function tellNotebook(view, run, [{ file, chars, max }]) {
+  const words = chars ? NOTEBOOK_WORDS.get(file) : "cleanSlate.notebook.empty", lang = view.config?.language;
+  notify({ title: say(view, "cleanSlate.notStarted", { world: run.world }), body: say(view, words, { chars: bigNumber(lang, chars), max: bigNumber(lang, max) }), level: "error" });
+}
+
 function tellFailure(view, run, { kind, params }) {
   if (params?.error) console.log(`patchbay: clean slate: ${params.error}`);
-  const reason = say(view, `cleanSlate.reason.${params?.cause === "cut" ? "tooBusy" : kind}`);
+  if (params?.faults) { tellNotebook(view, run, params.faults); return; }
+  const reason = say(view, `cleanSlate.reason.${params?.cause === "cut" ? "tooBusy" : kind}`, params);
   const again = triesLeft(recordOf(view, run.sessionId), run.sessionId) > 0;
   const key = again ? "cleanSlate.autoFailedForNow" : "cleanSlate.autoFailed";
   const title = run.auto ? say(view, key, { world: run.world, reason }) : say(view, "cleanSlate.failed", { reason });
   notify({ title, level: "error" });
 }
 
+function tellDone(view, { world, tooBig }) {
+  if (tooBig) notify({ title: say(view, "cleanSlate.begun", { world }), body: say(view, "cleanSlate.begun.tooBig"), level: "warning" });
+  else notify({ title: say(view, "cleanSlate.done", { world }), level: "info" });
+}
+
 function tellEnd(view, run, stop) {
-  if (stop && run.auto && run.cleared) markLastTry(view, run.sessionId);
-  if (!stop) notify({ title: say(view, "cleanSlate.done", { world: run.world }), level: "info" });
+  if (stop && run.auto && (run.cleared || run.isSpent)) markLastTry(view, run.sessionId);
+  if (!stop) tellDone(view, run);
   else if (run.auto && !run.cleared && isInterruption(stop.kind)) forgetTry(view, run.sessionId);
   else if (stop.kind === "answerFirst") refuse(view, ANSWER_FIRST);
   else tellFailure(view, run, stop);
@@ -187,7 +143,7 @@ const worldNameOf = (view, id) => view.config?.worlds?.find((w) => w.id === id)?
 export function spawnCleanSlate(view, session, cx, auto = false) {
   const { id, address, agent } = session;
   const worldId = session.coordinates ?? session.worldId ?? null;
-  const run = { sessionId: id, address, agent, auto, worldId, world: worldNameOf(view, worldId) };
+  const run = { sessionId: id, address, agent, auto, worldId, world: worldNameOf(view, worldId), leads: session.coordinates != null, turnMs: CLEAN_TURN_MS };
   run.slate = { id, address, worldId, at: Date.now(), phase: "notebook", until: Date.now() + CLEAN_HOLD_MS, run };
   view.cleanSlates.set(address, run.slate);
   shareSlates(view);

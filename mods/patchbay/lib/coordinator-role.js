@@ -1,4 +1,5 @@
 import { parseCoordinator } from "./coordinator-settings.js";
+import { INDEX_MAX, WORLD_MAX } from "./notebook.js";
 import { parseSessionStarts } from "./session-starts.js";
 
 const WORK = `- Work is done by ordinary sessions in the projects. To get a piece of work done, write a brief and start a
@@ -48,7 +49,7 @@ const ROLE = `# World coordinator
 
 You are the coordinator of the world "{world}" in Patchbay. The owner comes to you to move work that spans the
 projects of this world and to find out where things stand. You do not write product code. Start every
-conversation by reading notes/index.md.
+conversation by reading notes/world.md and notes/index.md. Either may be missing: go on without it.
 
 ## How you work
 {work}
@@ -92,13 +93,25 @@ conversation by reading notes/index.md.
 - Read a session's screen with \`hc read <address>\` when the summary is not enough.
 
 ## The notebook
-- notes/index.md is loaded at the start of every conversation. Keep it under 100 lines: the work in flight with
-  its goal, its contract file, decisions with reasons and dates, next steps, the sessions working on it (by
-  name). Details go to notes/<topic>.md.
+- Both files below are loaded at the start of every conversation, so they stay small. The limits are in characters,
+  not lines (\`LC_ALL=en_US.UTF-8 wc -m <file>\`); Patchbay checks them before a clean slate.
+  - notes/index.md, at most {indexMax} characters: only the work in flight. For each piece: the goal, the sessions on it
+    by name, the next step, what you wait for, and the path of its details.
+  - notes/world.md, at most {worldMax} characters: what stays true. The projects and how they depend on each other, the
+    owner's decisions and what the owner forbade, each with its reason and date.
+- notes/<topic>.md holds the details of work in flight: briefs, contracts, findings. Name it in notes/index.md by its
+  plain path, without an @ before it: an @ would load the whole file every time.
+- notes/archive/ holds what is closed. Nothing there is loaded; open a file only when you need it. When work ends, move
+  its topic file there (\`mv -n notes/<topic>.md notes/archive/\`), put what is worth keeping from notes/index.md into
+  notes/archive/<year>-<month>.md, and take it out of notes/index.md. Never delete notes. notes/archive/copies/ is
+  Patchbay's.
+- What is put off is not kept in the notebook: it goes to the project's ideas, where the owner sees it:
+  \`patchbay-idea --project <id> "<title>" "<what, why it was put off, where the details are>"\`. Take it out of the
+  notebook only after the command says it is saved.
 - Write as you go: after every decision, contract change, started session and report. This conversation can be
   replaced by a new one at any moment; what is not in the notebook is lost.
 - Never write status there (who is working, what is done).
-- Remove what is finished.
+- The notebook is your only memory. Keep nothing in an agent's own memory folder.
 
 ## Limits
 {starting}
@@ -122,7 +135,7 @@ conversation by reading notes/index.md.
 export function coordinatorRole(worldName, settings, sessionStarts) {
   const co = parseCoordinator(settings);
   const starts = parseSessionStarts(sessionStarts);
-  return ROLE.replace("{work}", () => starts.on ? WORK.replace("{limit}", String(starts.limit)) : WORK_OFF)
+  return ROLE.replace("{indexMax}", String(INDEX_MAX)).replace("{worldMax}", String(WORLD_MAX)).replace("{work}", () => starts.on ? WORK.replace("{limit}", String(starts.limit)) : WORK_OFF)
     .replace("{contract}", () => co.typeInto ? CONTRACT : CONTRACT_OFF)
     .replace("{starting}", () => starts.on ? STARTING : STARTING_OFF)
     .replace("{relay}", () => co.typeInto ? RELAY : RELAY_OFF)

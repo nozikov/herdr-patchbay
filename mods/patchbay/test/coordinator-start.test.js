@@ -71,6 +71,20 @@ test("a world without a coordinator gets one: its files, a focused tab in its ow
   assert.deepEqual(pick(H.shared["patchbay.pending"].at(-1), ["coordinates", "cwd"]), { coordinates: "fw", cwd: join(tmp, ".herdr/coordinators/fw") });
 });
 
+test("a new world's coordinator starts without the agent's own memory; one with a notebook from before keeps it until the notebook is split", async () => {
+  H.appHome = tmp;
+  view.coordinator("fw", cx);
+  await settled();
+  assert.ok(H.runs[0][1].argv.includes("--settings"));
+  rmSync(join(tmp, "data"), { recursive: true });
+  H.runs.length = 0;
+  H.shared["patchbay.pending"] = [];
+  view.coordinator("fw", cx);
+  await settled();
+  assert.equal(H.runs[0][0], "space.new");
+  assert.equal(H.runs[0][1].argv.includes("--settings"), false);
+});
+
 test("a world with live coordinators shows the most recently active one instead of starting another", () => {
   view.sessions = () => [coord("c1", 5, "t1"), coord("c2", 9, "t2")];
   view.coordinator("fw", cx);

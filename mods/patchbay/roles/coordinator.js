@@ -3,11 +3,13 @@ import { spaces } from "./now.js";
 import { blockedCoordinator } from "../lib/parked.js";
 import { HeldSet } from "../lib/hold.js";
 import { t } from "../lib/i18n.js";
-import { coordinatorsOf, coordinatorFiles, coordinatorFolder, NOTES_INDEX, NOTES_START } from "../lib/coordinator.js";
+import { coordinatorsOf, coordinatorFiles, coordinatorFolder, NOTES_START } from "../lib/coordinator.js";
+import { NOTES_INDEX } from "../lib/notebook.js";
 import { coordinatorLaunch } from "../lib/coordinator-launch.js";
 import { UNCLAIMED_PENDING_MS, installedProgram, ownNewTab } from "../lib/new-session.js";
 import { permitsFor, PERMITS_FILE } from "../lib/coordinator-permits.js";
-import { writeCoordinatorFiles } from "../io.js";
+import { noteMoved, writeCoordinatorFiles } from "../io.js";
+import { memoryIsOff } from "./coordinator-memory.js";
 import { openTab, pushPending } from "./new-create.js";
 import { PENDING } from "./shared.js";
 import { showTab } from "./open-tab.js";
@@ -98,7 +100,7 @@ async function wroteFiles(lang, folder, texts, permits) {
   const files = await writeCoordinatorFiles(folder, texts, { path: NOTES_INDEX, text: NOTES_START }, permits ? "" : PERMITS_FILE);
   if (!files.ok) notify({ title: t(lang, "coordinator.failed", { error: files.error }), level: "error" });
   else if (files.kept) notify({ title: t(lang, "coordinator.settingsKept"), level: "info" });
-  return files.ok;
+  return files;
 }
 
 export const coordinatorMethods = {
@@ -166,9 +168,11 @@ export const coordinatorMethods = {
     const worldName = world.name || world.id;
     const folder = coordinatorFolder(home(), world.id);
     const permits = permitsFor(config.access, world, folder);
-    if (!(await wroteFiles(lang, folder, coordinatorFiles(worldName, co, config.sessionStarts, permits), permits))) return false;
+    const files = await wroteFiles(lang, folder, coordinatorFiles(worldName, co, config.sessionStarts, permits), permits);
+    if (!files.ok) return false;
+    if (files.began) await noteMoved(world.id, Date.now());
     const launch = coordinatorLaunch({ config, world, program, spaceList: spaces(),
-      name: t(lang, "sidebar.coordinator"), label: t(lang, "coordinator.space", { world: worldName }), folder });
+      memoryOff: await memoryIsOff(world.id), name: t(lang, "sidebar.coordinator"), label: t(lang, "coordinator.space", { world: worldName }), folder });
     if (!isLatest() || pendingOf(world.id).length) return false;
     const { where } = openTab(launch.command, launch.args, launch.record.view);
     pushPending({ at: Date.now(), ...launch.record, ...where });

@@ -22,6 +22,7 @@ export { listFiles } from "./io/find-files.js";
 export { screenOf, processList, hasChatDraft } from "./io/sleep.js";
 export { codexDefaults, knownClaudeModels, programsOfThisRun, askProgramsAgain } from "./io/agents.js";
 export { writeCoordinatorFiles } from "./io/coordinator.js";
+export { copyNotebook, noteMoved, readMoved, readNotebook } from "./io/notebook.js";
 export { askDir, secretBin, hasIssuer, askPending, listAsks, answerAsk, secretCalls } from "./io/secrets.js";
 export { repoRoot, readLog, readRefs, readAuthors, readPaths, commitDetail, fileDiff, cherryPick, localChanges, localFileDiff } from "./io/git-log.js";
 export { asksDir, answersDir, ASK_NAME, ANSWER_KEEP_MS, makeAskFolders, askNames, readAsk, removeAsk, writeAnswer, removeOldAnswers, askingTerminal } from "./io/agent-asks.js";

@@ -88,6 +88,12 @@ test("a settings file the person wrote or edited is theirs: neither rewritten un
   assert.ok(readFileSync(file, "utf8").includes('"mine": true'));
 });
 
+test("a closed note goes to the archive without asking; a move that could reach outside the notebook is asked", () => {
+  const { allow, ask } = rules();
+  assert.ok(allow.includes("Bash(mv -n notes/* notes/archive/)"));
+  for (const rule of ["Bash(mv *..*)", "Bash(mv * /*)", "Bash(mv *~*)", "Bash(mv *$*)"]) assert.ok(ask.includes(rule), rule);
+});
+
 test("git diff compares any two files of the disk when they lie outside the repository, so only forms that take no path run without asking", () => {
   const { allow, ask } = rules();
   const diffs = allow.filter((rule) => rule.startsWith("Bash(git -C /w/site diff"));

@@ -310,13 +310,13 @@ test("the hint never shows for an ordinary session", () => {
 });
 test("the hint shows from the agent's threshold", () => {
   const row = { coordinates: "fw", cleanSlate: true };
-  assert.deepEqual([hintShown("claude", row, { used: 149999, window: 200000 }), hintShown("claude", row, { used: 150000, window: 200000 }), hintShown("claude", row, { used: 150000, window: 1000000 })], [false, true, true]);
+  assert.deepEqual([hintShown("claude", row, { used: 99999, window: 200000 }), hintShown("claude", row, { used: 100000, window: 200000 }), hintShown("claude", row, { used: 100000, window: 1000000 })], [false, true, true]);
   assert.deepEqual([hintShown("codex", row, { used: 300000, window: 400000 }), hintShown("codex", row, { used: 300000 })], [false, false]);
   assert.deepEqual([hintShown("opencode", row, { used: 300000, window: 400000 }), hintShown("pi", row, { used: 300000, window: 400000 })], [false, false]);
 });
 test("the hint asks the sidebar like the menu item", () => {
   const c = shownWithOpenQuestionLast("idle");
-  state.shared = { "patchbay.sessions": { rows: [{ id: "coord-1", address: "t1", name: "c", coordinates: "fw", cleanSlate: true }] } }; c.conv.meta = { used: 150000, window: 200000 };
+  state.shared = { "patchbay.sessions": { rows: [{ id: "coord-1", address: "t1", name: "c", coordinates: "fw", cleanSlate: true }] } }; c.conv.meta = { used: 100000, window: 200000 };
   const calls = []; state.calls = calls; state.sets = [];
   try { c.footer(c.tk); } finally { state.calls = null; state.shared = {}; }
   calls.slice(calls.findIndex((k) => k[0] === "id" && k[1] === "pb-chat-clean-slate")).find((k) => k[0] === "on_click")[1]({}, { stop_propagation() {} });

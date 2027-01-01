@@ -3,12 +3,14 @@ import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
+import { slateHome } from "./slate-kit.mjs";
 import { t } from "../lib/i18n.js";
 import { CLEAN_JUST_WROTE_MS, CLEAN_POLL_MS, CLEAN_SETTLE_MS } from "../lib/clean-slate.js";
 import { CLEAN_QUIET_MS, CLEAN_SLATE_AT } from "../lib/clean-slate-auto.js";
-import { NOTEBOOK_READY } from "../lib/coordinator-texts.js";
+import { NOTEBOOK_READY } from "../lib/clean-slate-texts.js";
 
 const { default: Patchbay } = await import("../main.js");
+const home = slateHome();
 const { SLATES, CHAT_WROTE } = await import("../roles/shared.js");
 const NOW = Date.UTC(2026, 11, 29, 9);
 const ok = { code: 0, stdout: "", stderr: "" };
@@ -19,7 +21,7 @@ after(() => mock.timers.reset());
 let clock, session, facts, view;
 beforeEach(() => {
   mock.timers.setTime(NOW);
-  resetHost({ home: "/h", appHome: "/h" });
+  resetHost(home.begin());
   H.hcResult = ok;
   clock = hostClock();
   session = { id: "c1", agent: "claude", address: "t1", name: "C", state: "idle", coordinates: "fw", closed: false, children: [] };

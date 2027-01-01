@@ -1,3 +1,4 @@
+import { memoryOffFlags } from "./agent-memory.js";
 import { HISTORY_AGENTS, historyAgentOf } from "./history-agents.js";
 import { projectForCwd } from "./config.js";
 import { taskFromBranch } from "./task.js";
@@ -243,7 +244,8 @@ export function resumePlan(req, config, programs) {
   if (!program) return { error: "no-agent" };
   if (!knownId(req.id)) return { error: "no-id" };
   const run = req.flags ? runWithFlags(agent.key, program.run, req.flags) : program.run;
-  const flags = req.flags ? flagsBeyondRun(agent.key, req.flags, run) : agentFlags(agent.key, config?.chat);
+  const kept = req.flags ? flagsBeyondRun(agent.key, req.flags, run) : agentFlags(agent.key, config?.chat);
+  const flags = req.memoryOff ? [...kept, ...memoryOffFlags(agent.key, [...run, ...kept])] : kept;
   return {
     cwd: req.cwd, createWorktree: null, agent: agent.key,
     agentArgv: agent.resumeArgv(run, flags, req.id),
