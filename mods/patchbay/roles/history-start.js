@@ -11,6 +11,7 @@ import { folderExists } from "../io.js";
 import { ROWS, TASKS_SIZE, HISTORY_REQ, HISTORY_CLOSED, HISTORY_START, LATE, newerAt, closeIfOpen } from "./shared.js";
 import { isMoving } from "./update-hold.js";
 import { placedTerminals } from "./placed.js";
+import { withMemoryRule } from "./coordinator-memory.js";
 import { launchPlan } from "./new-create.js";
 import { showRuns } from "./open-tab.js";
 
@@ -33,7 +34,7 @@ async function resumeInPlace(view, req) {
   if (!absolutePath(req.cwd) || !(await folderExists(req.cwd))) { warn(lang, "history.noFolder"); return; }
   const programs = await installedPrograms(lang);
   if (!programs) return;
-  const plan = resumePlan(req, config, programs);
+  const plan = resumePlan(await withMemoryRule(config, req), config, programs);
   if (plan.error === "no-agent") warn(lang, "newnow.noAgent", { agent: HISTORY_AGENTS[req.agent].name });
   if (!plan.error) launchPlan(view, plan, { quiet: req.quiet === true });
 }

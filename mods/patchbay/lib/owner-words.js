@@ -1,5 +1,6 @@
 import { WOKEN_MARK } from "./session-wake.js";
-import { CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST, PATCHBAY_MARK, START_TAIL, NO_WAIT } from "./coordinator-texts.js";
+import { SLATE_BEGAN, SLATE_COMING, SLATE_NOT_YET } from "./clean-slate-texts.js";
+import { PATCHBAY_MARK, START_TAIL, NO_WAIT } from "./coordinator-texts.js";
 
 const PASTE_TAG = /<\/?pasted_content\b[^>]*>/g;
 const NOTE_LINE = /<hc\b[^>]*\/>/g;
@@ -12,7 +13,7 @@ const INTERRUPTED = "[Request interrupted by user";
 const SKILL_COMMAND = "<command-message>";
 const PROGRAM_TAG = /^<[A-Za-z]/;
 
-const typedByPatchbay = (text) => [PATCHBAY_MARK, CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST].some((start) => text.startsWith(start))
+const typedByPatchbay = (text) => [PATCHBAY_MARK, SLATE_COMING, SLATE_NOT_YET, SLATE_BEGAN].some((start) => text.startsWith(start))
   || SESSION_REPORT.test(text) || (text.includes(START_TAIL) && text.endsWith(NO_WAIT));
 
 const withoutWrap = (raw) => String(raw ?? "").replace(PASTE_TAG, "").trim();

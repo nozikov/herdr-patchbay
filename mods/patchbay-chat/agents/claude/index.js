@@ -13,7 +13,7 @@ import * as permissions from "./permissions.js";
 import { windowOf } from "./window.js";
 
 const NAME = "Claude Code";
-const CLEAN_SLATE_AT = 150000;
+const CLEAN_SLATE_AT = 100000;
 
 export default Object.freeze({
   ...tasks, commandsLeft, kind: "claude", name: NAME, program: "claude",

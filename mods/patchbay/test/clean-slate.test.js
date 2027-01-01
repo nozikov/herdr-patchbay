@@ -3,11 +3,13 @@ import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
+import { slateHome } from "./slate-kit.mjs";
 import { t } from "../lib/i18n.js";
-import { CLEAN_START_MS, CLEAN_TURN_MS, CLEAN_ID_MS, CLEAN_POLL_MS, CLEAN_READY_MS, CLEAN_FIRST_MS, CLEAN_FIRST_RETRY_MS, cleanSlateArgs } from "../lib/clean-slate.js";
-import { CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST, NOTEBOOK_READY } from "../lib/coordinator-texts.js";
+import { CLEAN_START_MS, CLEAN_TURN_MS, CLEAN_ID_MS, CLEAN_POLL_MS, CLEAN_READY_MS, CLEAN_REPEATS, CLEAN_FIRST_MS, CLEAN_FIRST_RETRY_MS, cleanSlateArgs } from "../lib/clean-slate.js";
+import { cleanSlateAgain, CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST, NOTEBOOK_READY } from "../lib/clean-slate-texts.js";
 
 const { default: Patchbay } = await import("../main.js");
+const home = slateHome();
 
 const NOW = Date.UTC(2026, 10, 20, 10);
 const MENU_ACT = "patchbay.menu.act";
@@ -19,7 +21,7 @@ after(() => mock.timers.reset());
 
 beforeEach(() => {
   mock.timers.setTime(NOW);
-  resetHost({ home: "/h", appHome: "/h" });
+  resetHost(home.begin());
 });
 
 const sends = () => H.hcs.filter(([verb]) => verb === "send");
@@ -159,7 +161,7 @@ test("a turn that does not end in time stops before the new conversation", async
   await clock.advance(CLEAN_TURN_MS);
   assert.equal(H.hcs.length, 1);
   assert.equal(H.notified.at(-1).level, "error");
-  assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.turn") }));
+  assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.turn", { minutes: 10 }) }));
   assert.equal(view.cleanSlates.has("t1"), false);
 });
 
@@ -412,9 +414,11 @@ test("a coordinator that does not confirm its notebook keeps its conversation, b
   H.hcResult = ok;
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
-  view.store.records.c1 = { finishedAt: Date.now() + 1 };
-  await clock.advance(CLEAN_POLL_MS + CLEAN_READY_MS + CLEAN_POLL_MS);
-  assert.equal(H.hcs.length, 1);
+  for (let n = 0; n <= CLEAN_REPEATS; n++) {
+    view.store.records.c1 = { finishedAt: Date.now() + 1 };
+    await clock.advance(CLEAN_POLL_MS + CLEAN_READY_MS + CLEAN_POLL_MS);
+  }
+  assert.deepEqual(H.hcs.map((args) => args.at(-1)), [CLEAN_SLATE_NOTE, cleanSlateAgain([], false), cleanSlateAgain([], false)]);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.notReady") }));
 });
 

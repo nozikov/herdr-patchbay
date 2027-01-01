@@ -367,12 +367,13 @@ restart do not lose the world. A live session without such a record is still tha
 working folder is the world's coordinator folder (`coordinatedWorld` in `lib/coordinator.js`): `record.coordinates`
 wins, else the folder's next path part under `~/.herdr/coordinators` names the world when it exists. The folder
 itself is `coordinatorFolder(home, worldId)`, and `coordinatorFiles(worldName)` gives the two files every start
-rewrites: `AGENTS.md` (the role, from `coordinator-role.js`) and `CLAUDE.md` (`@AGENTS.md` and `@notes/index.md`).
+rewrites: `AGENTS.md` (the role, from `coordinator-role.js`) and `CLAUDE.md` (`@AGENTS.md`, `@notes/world.md` and
+`@notes/index.md`; Claude goes on without a file that is missing).
 
 A start runs the same parts as the New session window, only without a project: `coordinator-launch.js` builds the
 argv and the `space.new` / `tab.new` plan into the coordinator's own space, `io/coordinator.js`
-(`writeCoordinatorFiles`) makes the folder, rewrites the two files and writes `notes/index.md` only when it does
-not exist (anything else under `notes/` Patchbay never touches) in one `sh` command through `exec`, because Herdr
+(`writeCoordinatorFiles`) makes the folder with `notes/archive/`, rewrites the two files and writes `notes/index.md` only when it does
+not exist (under `notes/` Patchbay itself writes nothing else but the copies in `notes/archive/copies/`) in one `sh` command through `exec`, because Herdr
 lets a mod write with `fs/promises` only under its own data folder and the coordinator folder lies outside it (each
 file is written beside and renamed over the old one, so a full disk never leaves half a role), and
 `roles/coordinator.js` opens the tab and posts the record to `patchbay.pending` with `coordinates`, exactly as the
@@ -640,25 +641,53 @@ coordinator at a time (`cleanSlates`, a map from the terminal's address), starte
 menu item or the chat's hint (both post the menu act `patchbay.menu.act` with `name: "cleanSlate"` and the session id),
 or by the sidebar itself (below). Asked for by hand, a waiting or working coordinator is refused with a warning before
 anything is typed, and so is a second press during a run. The steps (`STEPS`), none with `--force`:
-- `cleanSlateNote`: the coordinator checks its notebook against `patchbay-state` and writes down what is missing, and puts
-  every question the owner has not answered on the owner's list, which outlives the clear (only without `patchbay-ask`
-  under «Unanswered questions» in the notebook, word for word). When its last reply ended with a
-  question, the note quotes it.
+- The notebook's two files are copied whole (`keepCopies`), then the role is written anew (`refreshRole` in
+  `roles/clean-slate-role.js`), so the new conversation starts with the role of the installed Patchbay, not of the day the
+  coordinator was started (below).
+- `cleanSlateNote`: the coordinator puts the notebook in order against `patchbay-state`: closed work to the archive, work put
+  off to the project's ideas, unanswered questions to the owner's list, which outlives the clear, what stays true to
+  `notes/world.md`. When its last reply ended with a question, the note quotes it.
 - The turn ends (`CLEAN_START_MS` to take the note up, `CLEAN_TURN_MS` for the turn).
-- The reply in the log ends with the line `NOTEBOOK_READY`, within `CLEAN_READY_MS`. Without it nothing is cleared and
-  the owner is told. If more messages than the note came in since (`inputs` in Claude's facts), nothing is cleared either.
-- The role is written anew (`refreshRole` in `roles/clean-slate-role.js`), so the new conversation starts with the role of
-  the installed Patchbay, not of the day the coordinator was started (below).
+- The reply in the log ends with the line `NOTEBOOK_READY`, within `CLEAN_READY_MS`, and the files fit their limits; if not,
+  the coordinator is asked again (below). If more messages than the note came in since (`inputs` in Claude's facts),
+  nothing is cleared.
 - The agent's new-conversation command (`newConversationOf` in `lib/models.js`: `/clear` for Claude, `/new` for Pi).
 - A new session id on the same address, within `CLEAN_ID_MS` (`needPids` on each poll). `followIds` then moves the
   record to it, with the `startedFrom` of the sessions it started.
 - `cleanSlateFirst` (`roles/clean-slate-first.js`), tried again for `CLEAN_FIRST_MS` while it is refused: read the notebook, run `patchbay-state`, say where things stand,
   and move questions a notebook still holds under «Unanswered questions» to the list; those on the list are not repeated.
+  It also names the live sessions the coordinator started and the notebook does not name (`unnamedStarts`): a hint, no stop.
+
+The notebook (`lib/notebook.js`, `roles/clean-slate-notebook.js`, `io/notebook.js`):
+
+| File | Holds | Limit |
+| --- | --- | --- |
+| `notes/index.md` | only the work in flight | `INDEX_MAX`, 10 000 characters |
+| `notes/world.md` | what stays true: projects, decisions, prohibitions | `WORLD_MAX`, 8 000 characters |
+| `notes/<topic>.md` | details of work in flight | none |
+| `notes/archive/` | what is closed; loaded by nobody | none |
+
+- Before anything is asked `copyNotebook` puts whole copies of both files into `notes/archive/copies/`, with the time in
+  the name; without them the run ends (`copy`).
+- After each answer the code reads both files itself (`notebookFaults`). When a file is over its limit, the index is
+  blank, or the line `NOTEBOOK READY` is missing, `cleanSlateAgain` names just that and asks again, `CLEAN_REPEATS` (2)
+  times at most. Characters are counted, not bytes: Russian text takes two bytes a letter, and `wc -m` counts bytes too
+  where the terminal has no UTF-8 locale, so the texts name one.
+- Still too big after that: a run that began by itself leaves the conversation, tells the owner once and is that
+  conversation's last; the owner's own goes on and says so, for the copies are kept. An empty index or no ready line stops both.
+- The first clean slate of a world whose notebook was never split asks for the split (`CLEAN_SLATE_MOVE`) and gives the
+  turn `CLEAN_MOVE_TURN_MS` (20 min). `data/patchbay/notebooks.json` remembers the world once the notebook passed the check
+  and the new conversation began, not by `notes/world.md` being there: a split cut in the middle has that file too. A
+  world whose folder Patchbay has just made is remembered at once.
+- From then on Claude starts, wakes and moves to a new version with `--settings '{"autoMemoryEnabled": false}'`
+  (`lib/agent-memory.js`, `roles/coordinator-memory.js`): for that process only, no file of the person's is written, the old
+  memory files stay. A person's own `--settings` on the command line is left alone. Tried on Claude Code 2.1.358 on
+  1 January 2027: a conversation begun with memory and resumed with the flag keeps it until the next `/clear`.
 
 The role step runs the same `writeCoordinatorFiles` with the same texts as a start, for the world as it is named now and
 with today's settings; the role's text does not depend on the agent, so another agent chosen in the settings changes
 nothing for the one that runs. It differs from a start in this:
-- It is given no notebook at all: `notes/` is neither written nor made.
+- It is given no notebook: `notes/index.md` is neither written nor made.
 - With access `full` a permission list written earlier stays: the running agent may have been started to ask, and without
   its list it would stop at the very `patchbay-state` it is told to run. With `ask` the list becomes the one a start would
   write. The person's own `.claude/settings.json` stays, as at a start, and nothing is said of it again.
@@ -667,7 +696,8 @@ nothing for the one that runs. It differs from a start in this:
 When `AGENTS.md` changed, the first message says so (`ROLE_UPDATED`): the notebook may still describe the old commands.
 A run stopped between the writing and the clear leaves the old conversation with the old role, so the news is kept for
 the next run (`view.roleNews`, by conversation, in memory: after a reload of the mod the role is new all the same, only the
-sentence is missing). The step stands before the last look for the owner's hands, which stays right before the clear.
+sentence is missing). The step stands before the first message: the split of an old notebook needs the new permission
+list (`mv -n notes/* notes/archive/`, `patchbay-idea`), and the old conversation goes by the message it gets.
 
 Every agent reads its instructions again for a new conversation; tried on 30 December 2026 by changing `AGENTS.md` between
 two conversations of one process and looking at what the agent sent to its model (for Antigravity, at its answer):
@@ -721,11 +751,11 @@ Reports meanwhile: the board carries `slates` (`{ id, address, worldId, until }`
 the old nor the new conversation is listed: otherwise it would be refused or go to another coordinator of the world.
 They are delivered once the first message went in. A run may last longer than `REPORT_KEEP_MS`: `CLEAN_TURN_MS` alone is
 10 minutes (a reply can take over 5 minutes). `CLEAN_HOLD_MS`, the slate's `until`, is the sum of the run's waits
-and 5 minutes for its sends, and a held report does not age meanwhile.
+and 5 minutes for its sends, counted anew from each time the coordinator is asked, and a held report does not age meanwhile.
 
 By itself (`cleanSlatePass` in `roles/clean-slate-auto.js`): on the timer of the sleep pass, no timer of its own, one
 coordinator a pass. `autoCleanRefusal` (`lib/clean-slate-auto.js`) needs all of it: `coordinator.autoCleanSlate` on
-(the default), a context over `CLEAN_SLATE_AT` (150 000), not working or asking, not on the screen, the last reply
+(the default), a context over `CLEAN_SLATE_AT` (100 000), not working or asking, not on the screen, the last reply
 read, no background helper, and `CLEAN_QUIET_MS` (30 min) since the last turn and since the owner left it. The context
 is read by the sidebar from Claude's log alone (`context`, unknown after a compaction until the next reply), so other
 agents have only the menu item. Then `handsOff` (`roles/clean-slate-guard.js`) looks for a draft in the chat, a running
@@ -740,7 +770,7 @@ try again. A mark without a count (from before the count) is one try long ago. W
 run (`isInterruption`), nothing is said and the mark goes: the next try needs that reply read and another half hour.
 
 Every run, by hand or by itself, is written to `data/patchbay/clean-slates.json` (`roles/clean-slate-runs.js`, the last
-50): the conversation's id, the world, when it began, the step it is at (`note`, `turn`, `notebook`, `role`, `owner`, `clear`,
+50): the conversation's id, the world, when it began, the step it is at (`copy`, `role`, `note`, `turn`, `notebook`, `owner`, `clear`,
 `newId`, `first`) and since when, the end and its reason (`done` or the stop's kind, with `cause`, the kind of `hc`'s
 error), and whether the conversation was cleared. Nothing of the conversation's text. It is written at each step, so a
 run that ends without a word (a reload, a script Herdr stopped) stays there with its last step and no `endedAt`. Such a

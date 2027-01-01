@@ -8,7 +8,8 @@ import { antigravityParser } from "../lib/antigravity-log.js";
 import { answerText } from "../lib/owner-asks.js";
 import { reportText } from "../lib/coordinator-report.js";
 import { blockedText, unblockedText } from "../lib/block-news.js";
-import { briefWithTail, cleanSlateNote, cleanSlateFirst } from "../lib/coordinator-texts.js";
+import { briefWithTail } from "../lib/coordinator-texts.js";
+import { cleanSlateNote, cleanSlateFirst } from "../lib/clean-slate-texts.js";
 
 const AT = "2026-12-25T09:48:00.000Z";
 const MS = Date.parse(AT);

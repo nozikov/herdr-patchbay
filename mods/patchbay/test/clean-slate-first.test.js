@@ -3,11 +3,13 @@ import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
+import { slateHome } from "./slate-kit.mjs";
 import { t } from "../lib/i18n.js";
 import { CLEAN_ID_MS, CLEAN_POLL_MS } from "../lib/clean-slate.js";
-import { CLEAN_SLATE_FIRST, NOTEBOOK_READY } from "../lib/coordinator-texts.js";
+import { CLEAN_SLATE_FIRST, NOTEBOOK_READY } from "../lib/clean-slate-texts.js";
 
 const { default: Patchbay } = await import("../main.js");
+const home = slateHome();
 
 const NOW = Date.UTC(2026, 11, 25, 10), MINUTE = 60000, TURNS_BEFORE = 40;
 const ok = { code: 0, stdout: '{"started":true}', stderr: "" };
@@ -24,7 +26,7 @@ const renamed = () => { session = { ...session, id: "c1-new", state: "idle" }; }
 
 beforeEach(() => {
   mock.timers.setTime(NOW);
-  resetHost({ home: "/h", appHome: "/h" });
+  resetHost(home.begin());
   clock = hostClock();
   session = { id: "c1", agent: "claude", address: "t1", name: "C", state: "idle", coordinates: "fw", closed: false };
   core = { state: "live", status: { state: "idle" }, turn: TURNS_BEFORE };

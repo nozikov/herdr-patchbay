@@ -1,4 +1,5 @@
 import { COORDINATOR_DEFAULTS, coordinatorFlags, coordinatorView } from "./coordinator-settings.js";
+import { memoryOffFlags } from "./agent-memory.js";
 import { nameFlags } from "./models.js";
 import { spaceMatches } from "./live.js";
 
@@ -7,9 +8,10 @@ export function coordinatorSpaceName(config, label, worldId) {
   return taken ? `${label} (${worldId})` : label;
 }
 
-export function coordinatorLaunch({ config, world, program, spaceList, name, label, folder }) {
+export function coordinatorLaunch({ config, world, program, spaceList, name, label, folder, memoryOff = false }) {
   const co = config.coordinator ?? COORDINATOR_DEFAULTS;
-  const argv = [...program.run, ...coordinatorFlags(program.key, co, config.access), ...nameFlags(program.key, name)];
+  const flags = [...program.run, ...coordinatorFlags(program.key, co, config.access)];
+  const argv = [...flags, ...(memoryOff ? memoryOffFlags(program.key, flags) : []), ...nameFlags(program.key, name)];
   const spaceName = coordinatorSpaceName(config, label, world.id);
   const space = spaceList.find((s) => !s.machine && s.name === spaceName);
   const command = space ? "tab.new" : "space.new";

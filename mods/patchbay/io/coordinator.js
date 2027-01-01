@@ -1,8 +1,10 @@
 import { exec } from "herdr";
 import { PERMITS_FILE } from "../lib/coordinator-permits.js";
+import { NOTES_ARCHIVE } from "../lib/notebook.js";
 
 const WRITTEN_COPY = `${PERMITS_FILE}.patchbay`;
 const CHANGED = "changed ";
+const BEGAN = "began";
 
 const SCRIPT = `set -e
 dir=$1
@@ -20,7 +22,8 @@ put() {
   mv -f "$fresh" "$1"
   fresh=
 }
-mkdir -p "$dir"
+[ -e "$dir" ] || echo ${BEGAN}
+mkdir -p "$dir/${NOTES_ARCHIVE}"
 notes_dir=\${notes%/*}
 [ "$notes_dir" = "$notes" ] || mkdir -p "$dir/$notes_dir"
 while [ "$#" -gt 0 ]; do
@@ -49,7 +52,7 @@ function outcomeOf(r) {
   const names = lines.filter((line) => line.startsWith(CHANGED)).map((line) => line.slice(CHANGED.length));
   const changed = names.length ? { changed: names } : {};
   if (r?.code !== 0) return { ok: false, error: stderr || stdout || `exit ${r?.code}`, ...changed };
-  return { ok: true, ...(lines.includes("kept") ? { kept: true } : {}), ...changed };
+  return { ok: true, ...(lines.includes("kept") ? { kept: true } : {}), ...(lines.includes(BEGAN) ? { began: true } : {}), ...changed };
 }
 
 export async function writeCoordinatorFiles(folder, files, notes, stalePermits = "") {

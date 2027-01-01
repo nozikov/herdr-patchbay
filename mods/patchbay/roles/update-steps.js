@@ -3,6 +3,7 @@ import { cutShort, unsettled } from "../lib/arrival.js";
 import { resumePlan } from "../lib/history.js";
 import { lineIn, shellQuiet } from "../lib/shell-line.js";
 import { endProgram, screenOf, programsOfThisRun } from "../io.js";
+import { withMemoryRule } from "./coordinator-memory.js";
 import { stillOurs } from "./update-hold.js";
 import { lookAt, shellInFront, terminalAt } from "./update-look.js";
 
@@ -33,7 +34,7 @@ export async function endAgent(run, cx) {
 }
 
 export async function startLine(view, run, request) {
-  const plan = resumePlan(request, view.config, await programsOfThisRun());
+  const plan = resumePlan(await withMemoryRule(view.config, request), view.config, await programsOfThisRun());
   run.line = plan.error ? null : lineIn(plan.cwd, plan.agentArgv);
   return Boolean(run.line);
 }

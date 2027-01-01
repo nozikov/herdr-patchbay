@@ -2,29 +2,29 @@ import "./stubs/hooks.mjs";
 import { isHeld } from "../lib/hold.js";
 import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
+import { execShellAtOnce, slateHome } from "./slate-kit.mjs";
 import { t } from "../lib/i18n.js";
-import { CLEAN_POLL_MS, CLEAN_READY_MS, CLEAN_ID_MS, CLEAN_FIRST_MS } from "../lib/clean-slate.js";
+import { CLEAN_POLL_MS, CLEAN_READY_MS, CLEAN_TURN_MS, CLEAN_ID_MS, CLEAN_FIRST_MS } from "../lib/clean-slate.js";
 import { CLEAN_SLATE_AT, CLEAN_QUIET_MS, CLEAN_RETRY_MS } from "../lib/clean-slate-auto.js";
-import { NOTEBOOK_READY, cleanSlateNote, cleanSlateFirst } from "../lib/coordinator-texts.js";
+import { NOTEBOOK_READY, cleanSlateNote, cleanSlateFirst } from "../lib/clean-slate-texts.js";
 
 const { default: Patchbay } = await import("../main.js");
 
 const NOW = Date.UTC(2026, 11, 22, 12);
 const LONG_AGO = NOW - CLEAN_QUIET_MS - 60000;
 const QUESTION = "Merge the branch api-v2?";
-const app = mkdtempSync(join(tmpdir(), "pb-slate-"));
+const home = slateHome(), app = home.root;
 const drafts = join(app, "data/patchbay/chat-drafts");
 const journal = join(app, "data/patchbay/clean-slates.json");
 const rule = "─".repeat(20);
 const ok = (stdout = "") => ({ code: 0, stdout, stderr: "" });
 
 mock.timers.enable({ apis: ["Date"], now: NOW });
-after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
+after(() => mock.timers.reset());
 
 let clock, view, session, facts, box, processes;
 
@@ -41,9 +41,7 @@ function terminal() {
 
 beforeEach(() => {
   mock.timers.setTime(NOW);
-  resetHost({ home: "/h", appHome: app });
-  rmSync(drafts, { recursive: true, force: true });
-  rmSync(journal, { force: true });
+  resetHost(home.begin());
   mkdirSync(drafts, { recursive: true });
   clock = hostClock();
   box = draft("");
@@ -51,7 +49,7 @@ beforeEach(() => {
   session = { id: "c1", agent: "claude", address: "t1", name: "C", state: "seen", coordinates: "fw", shown: false, closed: false, lastAt: LONG_AGO, turnAt: LONG_AGO, children: [] };
   facts = { context: CLEAN_SLATE_AT + 1, inputs: 7, lastAssistantText: `Green.\n\n${QUESTION}`, lastAssistantAt: LONG_AGO, lastUserAt: LONG_AGO - 1000, tasks: [], pendingAsk: false };
   H.hcResult = terminal();
-  H.exec = (command) => ok(command === "ps" ? processes : "");
+  H.exec = (command, args) => (command === "ps" ? ok(processes) : execShellAtOnce(command, args));
   view = Object.assign(Object.create(Patchbay.prototype), {
     role: "sidebar", loaded: true, pidsOk: true, config: { language: "en", worlds: [{ id: "fw", name: "Eastley" }], coordinator: { autoCleanSlate: true } },
     store: { version: 1, records: { c1: { seenAt: LONG_AGO + 1000 } } }, cleanSlates: new Map(), live: [{ id: "c1", address: "t1", pid: 10, agent: "claude" }],
@@ -133,12 +131,12 @@ for (const [what, arrange] of HELD) {
   });
 }
 
-test("a coordinator that did not confirm its notebook keeps the conversation, the owner is told and it is asked again only two hours later", async () => {
+test("a coordinator that did not finish its notebook in time keeps the conversation, the owner is told and it is asked again only two hours later", async () => {
   await pass();
-  await replies("I could not write the file.");
-  await clock.advance(CLEAN_READY_MS + CLEAN_POLL_MS);
+  Object.assign(session, { state: "working" });
+  await clock.advance(CLEAN_TURN_MS);
   assert.equal(sends().length, 1);
-  const reason = t("en", "cleanSlate.reason.notReady");
+  const reason = t("en", "cleanSlate.reason.turn", { minutes: 10 });
   assert.deepEqual(H.notified.map((n) => [n.level, n.title]), [["error", t("en", "cleanSlate.autoFailedForNow", { world: "Eastley", reason })]]);
   const readAndQuiet = () => {
     Object.assign(session, { state: "idle" });
@@ -227,8 +225,10 @@ async function written() {
 
 test("every try leaves its step, reason and times on disk, and not a word of the conversation", async () => {
   await pass();
-  await replies("I could not write the file.");
-  await clock.advance(CLEAN_READY_MS + CLEAN_POLL_MS);
+  for (const inputs of [8, 9, 10]) {
+    await replies("I could not write the file.", { inputs });
+    await clock.advance(CLEAN_READY_MS + CLEAN_POLL_MS);
+  }
   const [run, ...others] = await written();
   assert.deepEqual(others, []);
   assert.deepEqual({ ...run, startedAt: 0, stepAt: 0, endedAt: 0 },

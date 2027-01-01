@@ -1,9 +1,11 @@
 import { cleanSlateOffered } from "./coordinator.js";
-import { NOTEBOOK_READY } from "./coordinator-texts.js";
+import { NOTEBOOK_READY } from "./clean-slate-texts.js";
 import { endsWithQuestion, lastParagraph } from "./state.js";
 
 export const CLEAN_START_MS = 30000;
 export const CLEAN_TURN_MS = 600000;
+export const CLEAN_MOVE_TURN_MS = 1200000;
+export const CLEAN_REPEATS = 2;
 export const CLEAN_ID_MS = 45000;
 export const CLEAN_POLL_MS = 1000;
 export const CLEAN_READY_MS = 20000;
@@ -58,12 +60,12 @@ export function sendBlock(session) {
   return null;
 }
 
-export function noteProgress({ session, finishedAt, sentAt, now, sawWork }) {
+export function noteProgress({ session, finishedAt, sentAt, now, sawWork, turnMs = CLEAN_TURN_MS }) {
   if (!session || session.closed) return "gone";
   if (session.state === "waiting") return "answerFirst";
   if (finishedAt > sentAt) return session.state === "working" ? "busy" : "next";
   if (!sawWork && now - sentAt >= CLEAN_START_MS) return "notStarted";
-  if (now - sentAt >= CLEAN_TURN_MS) return "turn";
+  if (now - sentAt >= turnMs) return "turn";
   return "wait";
 }
 

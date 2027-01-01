@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { autoCleanRefusal, contextKnown, isInterruption, triesLeft, CLEAN_SLATE_AT, CLEAN_QUIET_MS, CLEAN_RETRY_MS, CLEAN_TRIES } from "../lib/clean-slate-auto.js";
 import { openQuestion, notebookAnswer, typedSinceNote, slatesShare, CLEAN_TURN_MS, CLEAN_HOLD_MS, CLEAN_READY_MS, CLEAN_ID_MS, CLEAN_FIRST_MS } from "../lib/clean-slate.js";
 import { t } from "../lib/i18n.js";
-import { CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST, NOTEBOOK_READY, cleanSlateNote, cleanSlateFirst } from "../lib/coordinator-texts.js";
+import { CLEAN_SLATE_NOTE, CLEAN_SLATE_FIRST, NOTEBOOK_READY, cleanSlateNote, cleanSlateFirst } from "../lib/clean-slate-texts.js";
 import { parseStore, serializeStore } from "../lib/store.js";
 
 const NOW = Date.UTC(2026, 11, 22, 12);
@@ -18,7 +18,7 @@ function refusal({ session = {}, facts = {}, record = {}, on = true } = {}) {
 }
 
 test("the owner's numbers: 150 thousand tokens and half an hour", () => {
-  assert.deepEqual([CLEAN_SLATE_AT, CLEAN_QUIET_MS], [150000, 1800000]);
+  assert.deepEqual([CLEAN_SLATE_AT, CLEAN_QUIET_MS], [100000, 1800000]);
 });
 
 test("a large, read and quiet coordinator starts anew by itself, with a read question too", () => {
@@ -125,12 +125,11 @@ test("a coordinator has ten minutes for its notebook, and the hold on reports ou
   assert.equal(CLEAN_TURN_MS, 600000);
   assert.ok(CLEAN_HOLD_MS >= CLEAN_TURN_MS + CLEAN_READY_MS + CLEAN_ID_MS + CLEAN_FIRST_MS + 300000);
   assert.ok(CLEAN_HOLD_MS < CLEAN_RETRY_MS);
-  for (const lang of ["en", "ru"]) assert.ok(t(lang, "cleanSlate.reason.turn").includes(String(CLEAN_TURN_MS / 60000)));
+  for (const lang of ["en", "ru"]) assert.ok(t(lang, "cleanSlate.reason.turn", { minutes: CLEAN_TURN_MS / 60000 }).includes("10"));
 });
 
 test("the owner's questions outlive a clean slate on their list; a notebook from before it is carried over", () => {
-  assert.match(CLEAN_SLATE_NOTE, /there with patchbay-ask if patchbay-state does not show it/);
-  assert.match(CLEAN_SLATE_NOTE, /Only if patchbay-ask is not there, under the heading "Unanswered questions"/);
+  assert.match(CLEAN_SLATE_NOTE, /on the owner's list with patchbay-ask, unless patchbay-state shows them there/);
   assert.match(CLEAN_SLATE_FIRST, /do not ask them again/);
   assert.match(CLEAN_SLATE_FIRST, /under "Unanswered questions" that are not on the list, put them there/);
 });

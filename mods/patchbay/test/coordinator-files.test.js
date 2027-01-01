@@ -7,7 +7,8 @@ import { promisify } from "node:util";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseConfig } from "../lib/config.js";
-import { coordinatorFiles, NOTES_INDEX, NOTES_START } from "../lib/coordinator.js";
+import { coordinatorFiles, NOTES_START } from "../lib/coordinator.js";
+import { NOTES_INDEX } from "../lib/notebook.js";
 import { coordinatorLaunch, coordinatorSpaceName } from "../lib/coordinator-launch.js";
 import { coordinatorRole } from "../lib/coordinator-role.js";
 import { H, resetHost } from "./stubs/ui.mjs";
@@ -65,13 +66,13 @@ test("a world name with a dollar stays as written", () => {
 });
 
 test("CLAUDE.md loads the role and the notebook index into every new conversation", () => {
-  assert.equal(coordinatorFiles("Eastley")["CLAUDE.md"], "@AGENTS.md\n@notes/index.md\n");
+  assert.equal(coordinatorFiles("Eastley")["CLAUDE.md"], "@AGENTS.md\n@notes/world.md\n@notes/index.md\n");
   assert.equal(coordinatorFiles("Eastley")["AGENTS.md"], coordinatorRole("Eastley"));
 });
 
 test("the notebook is the coordinator's: a second start rewrites the role but never touches notes/index.md", async () => {
   const folder = join(mkdtempSync(join(tmpdir(), "pb-coord-")), "fw");
-  assert.deepEqual(await writeCoordinatorFiles(folder, { "AGENTS.md": "v1" }, { path: NOTES_INDEX, text: NOTES_START }), { ok: true });
+  assert.deepEqual(await writeCoordinatorFiles(folder, { "AGENTS.md": "v1" }, { path: NOTES_INDEX, text: NOTES_START }), { ok: true, began: true });
   writeFileSync(join(folder, NOTES_INDEX), "# Notebook\n- contract: notes/api.md\n");
   await writeCoordinatorFiles(folder, { "AGENTS.md": "v2" }, { path: NOTES_INDEX, text: NOTES_START });
   assert.equal(readFileSync(join(folder, "AGENTS.md"), "utf8"), "v2");
@@ -107,7 +108,7 @@ test("a folder that cannot be made is a failure with a reason, not an exception"
 
 test("the coordinator's files are written by one shell command: Herdr lets a mod write with fs only under its own folder", async () => {
   const folder = join(mkdtempSync(join(tmpdir(), "pb-coord-")), "fw");
-  assert.deepEqual(await writeCoordinatorFiles(folder, coordinatorFiles("Eastley"), { path: NOTES_INDEX, text: NOTES_START }), { ok: true });
+  assert.deepEqual(await writeCoordinatorFiles(folder, coordinatorFiles("Eastley"), { path: NOTES_INDEX, text: NOTES_START }), { ok: true, began: true });
   assert.equal(H.execs.length, 1);
   assert.equal(H.execs[0][0], "sh");
   assert.ok(existsSync(folder));
@@ -119,7 +120,7 @@ test("the coordinator's files are written by one shell command: Herdr lets a mod
 test("a notebook text with quotes, dollars and percent signs is written as it is", async () => {
   const folder = join(mkdtempSync(join(tmpdir(), "pb-coord-")), "fw");
   const value = 'a "b" $HOME %s \\n';
-  assert.deepEqual(await writeCoordinatorFiles(folder, { "AGENTS.md": "v" }, { path: NOTES_INDEX, text: value }), { ok: true });
+  assert.deepEqual(await writeCoordinatorFiles(folder, { "AGENTS.md": "v" }, { path: NOTES_INDEX, text: value }), { ok: true, began: true });
   assert.equal(readFileSync(join(folder, NOTES_INDEX), "utf8"), value);
 });
 

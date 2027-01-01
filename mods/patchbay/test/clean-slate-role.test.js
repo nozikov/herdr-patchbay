@@ -1,18 +1,17 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
+import { execShellAtOnce, slateHome } from "./slate-kit.mjs";
 import { t } from "../lib/i18n.js";
 import { parseConfig } from "../lib/config.js";
 import { CLEAN_POLL_MS } from "../lib/clean-slate.js";
 import { coordinatorRole } from "../lib/coordinator-role.js";
 import { PERMITS_FILE, coordinatorPermits } from "../lib/coordinator-permits.js";
-import { CLEAN_SLATE_FIRST, CLEAN_SLATE_NOTE, NOTEBOOK_READY, ROLE_UPDATED } from "../lib/coordinator-texts.js";
+import { CLEAN_SLATE_FIRST, CLEAN_SLATE_NOTE, NOTEBOOK_READY, ROLE_UPDATED } from "../lib/clean-slate-texts.js";
 import { ownerWrote } from "../lib/owner-words.js";
 
 const { default: Patchbay } = await import("../main.js");
@@ -21,20 +20,15 @@ const NOW = Date.UTC(2026, 11, 30, 10);
 const ok = { code: 0, stdout: "", stderr: "" };
 const OLD_ROLE = "# World coordinator, as an older Patchbay wrote it\n";
 const NOTES = "# Notebook\n- contract: notes/api.md\n";
-const roots = [];
+const home = slateHome(), { folder } = home;
 mock.timers.enable({ apis: ["Date"], now: NOW });
-after(() => {
-  mock.timers.reset();
-  for (const root of roots) rmSync(root, { recursive: true, force: true });
-});
+after(() => mock.timers.reset());
 
-const realExec = (command, args) => new Promise((resolve) => {
-  execFile(command, args, { encoding: "utf8" }, (error, stdout, stderr) => resolve({ code: error ? error.code ?? 1 : 0, stdout, stderr }));
-});
+const realExec = async (command, args) => execShellAtOnce(command, args);
 const configOf = (over = {}, name = "Eastley") => ({ ...parseConfig(JSON.stringify({ version: 1, ...over,
   worlds: [{ id: "fw", name, hue: 250, projects: [{ id: "backend", name: "backend", folder: "/w/backend" }] }] }), "/h"), language: "en" });
 
-let clock, view, folder, session, running, roleAtClear;
+let clock, view, session, running, roleAtClear;
 const at = (name) => join(folder, name);
 const role = () => readFileSync(at("AGENTS.md"), "utf8");
 const sent = () => H.hcs.filter(([verb]) => verb === "send").map((args) => args.at(-1));
@@ -42,12 +36,7 @@ const titles = () => H.notified.map((n) => n.title);
 
 beforeEach(() => {
   mock.timers.setTime(NOW);
-  resetHost();
-  const root = mkdtempSync(join(tmpdir(), "pb-slate-role-"));
-  roots.push(root);
-  H.home = root;
-  folder = join(root, ".herdr/coordinators/fw");
-  mkdirSync(at("notes"), { recursive: true });
+  resetHost(home.begin());
   writeFileSync(at("AGENTS.md"), OLD_ROLE);
   writeFileSync(at("notes/index.md"), NOTES);
   running = [];
@@ -119,10 +108,10 @@ test("the notebook is never touched: neither a written one nor a missing one", a
   writeFileSync(at("notes/api.md"), "GET /things\n");
   await slate();
   assert.equal(readFileSync(at("notes/index.md"), "utf8"), NOTES);
-  assert.deepEqual(readdirSync(at("notes")).sort(), ["api.md", "index.md"]);
+  assert.deepEqual(readdirSync(at("notes")).sort(), ["api.md", "archive", "index.md"]);
   rmSync(at("notes"), { recursive: true });
   await slate();
-  assert.equal(existsSync(at("notes")), false);
+  assert.deepEqual(readdirSync(at("notes")), ["archive"]);
 });
 
 test("the person's own .claude/settings.json stays as it is", async () => {
@@ -150,7 +139,8 @@ test("with full access a list written earlier stays: the running agent may still
 
 test("a role that cannot be written does not stop the clean slate: the old one stays and the owner is told once", async (run) => {
   run.mock.method(console, "log", () => {});
-  H.exec = async () => ({ code: 1, stdout: "", stderr: "No space left on device" });
+  const work = H.exec, full = { code: 1, stdout: "", stderr: "No space left on device" };
+  H.exec = async (command, args) => (args.includes("AGENTS.md") ? full : work(command, args));
   await slate();
   assert.equal(roleAtClear, OLD_ROLE);
   assert.equal(sent().at(-1), CLEAN_SLATE_FIRST);
@@ -159,7 +149,7 @@ test("a role that cannot be written does not stop the clean slate: the old one s
   assert.equal(titles().at(-1), t("en", "cleanSlate.done", { world: "Eastley" }));
 });
 
-test("the owner's words that came while the role was being written stop the new conversation, and the next clean slate still tells of the new role", async () => {
+test("the owner's words that came while the role was being written stop the clean slate before it asks anything, and the next clean slate still tells of the new role", async () => {
   const write = H.exec;
   H.exec = async (...args) => {
     const result = await write(...args);
@@ -167,7 +157,7 @@ test("the owner's words that came while the role was being written stop the new 
     return result;
   };
   await slate();
-  assert.deepEqual(sent(), [CLEAN_SLATE_NOTE]);
+  assert.deepEqual(sent(), []);
   H.exec = write;
   mock.timers.setTime(NOW + 60000);
   await slate();

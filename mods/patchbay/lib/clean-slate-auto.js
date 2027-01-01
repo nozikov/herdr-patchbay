@@ -2,7 +2,7 @@ import { cleanSlateRefusal } from "./clean-slate.js";
 import { lastTouched } from "./sleep-rules.js";
 import { num } from "./record-base.js";
 
-export const CLEAN_SLATE_AT = 150000;
+export const CLEAN_SLATE_AT = 100000;
 export const CLEAN_QUIET_MS = 1800000;
 export const CLEAN_RETRY_MS = 7200000;
 export const CLEAN_TRIES = 3;
