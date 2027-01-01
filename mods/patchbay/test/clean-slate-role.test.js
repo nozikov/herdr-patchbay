@@ -125,7 +125,7 @@ test("the person's own .claude/settings.json stays as it is", async () => {
 test("with access on ask the permission list is the one a start would write", async () => {
   view.config = configOf({ access: "ask" });
   await slate();
-  assert.equal(readFileSync(at(PERMITS_FILE), "utf8"), coordinatorPermits(view.config.worlds[0], folder));
+  assert.equal(readFileSync(at(PERMITS_FILE), "utf8"), coordinatorPermits(view.config.worlds[0], folder, H.home));
 });
 
 test("with full access a list written earlier stays: the running agent may still ask by it, and without it would stop at patchbay-state", async () => {

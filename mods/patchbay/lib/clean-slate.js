@@ -76,12 +76,17 @@ export function openQuestion(facts, record) {
   return [...lastParagraph(lastAssistantText)].slice(-QUESTION_MAX).join("");
 }
 
+export const answeredAt = (facts, noteAt, sentAt) => (facts?.turnState === "ended" && facts.lastAssistantAt > noteAt && facts.lastUserAt > noteAt && facts.lastAssistantAt >= facts.lastUserAt
+  ? Math.max(facts.lastAssistantAt, sentAt + 1) : 0);
+
 const lastLine = (text) => String(text ?? "").split("\n").map((line) => line.trim()).filter(Boolean).at(-1) ?? "";
 
 export function notebookAnswer(facts, noteAt) {
   if (!facts || (facts.lastAssistantAt ?? 0) <= noteAt || facts.lastUserAt > facts.lastAssistantAt) return "wait";
   return lastLine(facts.lastAssistantText).replace(/^[*_`]+|[*_`.]+$/g, "") === NOTEBOOK_READY ? "ready" : "notReady";
 }
+
+export const wroteMore = (facts, inputsBefore) => Number.isFinite(inputsBefore) && facts?.inputs > inputsBefore + 1;
 
 export function typedSinceNote(facts, inputsBefore) {
   return Number.isFinite(inputsBefore) && facts?.inputs !== inputsBefore + 1;

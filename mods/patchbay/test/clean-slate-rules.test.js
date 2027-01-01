@@ -129,7 +129,7 @@ test("a coordinator has ten minutes for its notebook, and the hold on reports ou
 });
 
 test("the owner's questions outlive a clean slate on their list; a notebook from before it is carried over", () => {
-  assert.match(CLEAN_SLATE_NOTE, /on the owner's list with patchbay-ask, unless patchbay-state shows them there/);
+  assert.match(CLEAN_SLATE_NOTE, /with patchbay-ask only what holds up work now and is not listed yet/);
   assert.match(CLEAN_SLATE_FIRST, /do not ask them again/);
   assert.match(CLEAN_SLATE_FIRST, /under "Unanswered questions" that are not on the list, put them there/);
 });

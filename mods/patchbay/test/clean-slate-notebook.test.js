@@ -6,16 +6,18 @@ import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
 import { execShellAtOnce, slateHome } from "./slate-kit.mjs";
 import { CLEAN_MOVE_TURN_MS, CLEAN_POLL_MS, CLEAN_READY_MS, CLEAN_TURN_MS } from "../lib/clean-slate.js";
-import { CLEAN_SLATE_MOVE, CLEAN_SLATE_NOTE, NOTEBOOK_READY, cleanSlateAgain, cleanSlateFirst } from "../lib/clean-slate-texts.js";
+import { CLEAN_SLATE_NOTE, NOTEBOOK_READY, cleanSlateAgain, cleanSlateFirst, cleanSlateMove } from "../lib/clean-slate-texts.js";
+import { coordinatorPermits } from "../lib/coordinator-permits.js";
 import { CLEAN_TRIES } from "../lib/clean-slate-auto.js";
 import { ownerWrote } from "../lib/owner-words.js";
 
 const { default: Patchbay } = await import("../main.js");
-const { spawnCleanSlate } = await import("../roles/clean-slate.js");
+const { dropLostSlates, spawnCleanSlate } = await import("../roles/clean-slate.js");
 const home = slateHome();
 const NOW = Date.UTC(2027, 0, 1, 10), DONE = `Done.\n${NOTEBOOK_READY}`;
 const BIG = "я".repeat(14200), SMALL = "# Notebook\n- \"Gateway retries\": notes/gateway.md\n";
 const TOO_BIG = { file: "notes/index.md", chars: 14200, max: 10000 };
+const MEMORY = `${home.root}/.claude/projects/${home.folder.replace(/[^A-Za-z0-9]/g, "-")}/memory`;
 const ok = { code: 0, stdout: "", stderr: "" };
 mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => mock.timers.reset());
@@ -150,7 +152,7 @@ test("without a copy nothing is asked of the coordinator", async (run) => {
 test("the first clean slate after the update asks to split the notebook, gives it twenty minutes and is remembered when the new conversation begins", async () => {
   setUp({ isMoved: false });
   await begin();
-  assert.deepEqual(sends(), [CLEAN_SLATE_MOVE]);
+  assert.deepEqual(sends(), [cleanSlateMove(MEMORY)]);
   sessions[0].state = "working";
   await clock.advance(CLEAN_TURN_MS + CLEAN_POLL_MS);
   assert.equal(view.cleanSlates.size, 1);
@@ -205,6 +207,115 @@ test("an automatic run does not repeat its asking into the owner's text, and say
   assert.deepEqual([sends().length, notices(), view.store.records.c1.slateTried], [1, [], null]);
 });
 
+const unpainted = () => {
+  const was = H.hcResult;
+  let isSpaced = false;
+  H.hcResult = (args) => {
+    if (args[0] === "exec") return { ...ok, code: 1 };
+    if (args[0] === "keys") { isSpaced = args[2] === "space"; return ok; }
+    return args[0] === "read" && isSpaced ? { ...ok, stdout: screen("") } : was(args);
+  };
+};
+
+test("without colours the agent's suggestion on an open tab does not refuse the owner's clean slate, at the first look or the next", async () => {
+  home.write("notes/index.md", BIG);
+  box = "run the tests"; sessions[0].shown = true;
+  unpainted();
+  await begin();
+  await clock.advance(5000);
+  assert.deepEqual([sends(), notices()], [[CLEAN_SLATE_NOTE], []]);
+  await answers(DONE);
+  await clock.advance(5000);
+  assert.equal(sends().length, 2);
+});
+
+test("an automatic run stopped by a permission it asked for spends its try, and says why", async () => {
+  await begin(true);
+  sessions[0].state = "waiting";
+  await clock.advance(3000);
+  assert.equal(view.store.records.c1.slateTried, "c1");
+  assert.match(notices()[0][1], /спросил разрешения посреди просьбы/);
+});
+
+test("the move names the agent's own memory folder, and asking for permissions does not stop at reading it", () => {
+  assert.ok(cleanSlateMove(MEMORY).includes(`(${MEMORY})`));
+  const { allow } = JSON.parse(coordinatorPermits({ projects: [] }, home.folder, home.root)).permissions;
+  assert.ok(allow.includes(`Read(/${MEMORY}/**)`));
+});
+
+test("a mark of the split that never ends does not keep the first message from the new conversation", async () => {
+  setUp({ isMoved: false });
+  await begin();
+  H.hangWrites = 1;
+  await answers(DONE, { "notes/index.md": SMALL });
+  assert.deepEqual(sends().slice(1), ["/clear", cleanSlateFirst(null)]);
+  await clock.advance(15000);
+  assert.deepEqual([view.cleanSlates.size, notices()], [0, []]);
+});
+
+test("a notebook that cannot be read in time stops the run and is not called empty", async (run) => {
+  run.mock.method(console, "log", () => {});
+  await begin();
+  const was = H.exec;
+  H.exec = (command, args, options) => {
+    if (!/index\.md$/.test(String(args.at(-1)))) return was(command, args);
+    assert.ok(options.timeout > 0);
+    throw new Error("took longer");
+  };
+  await answers(DONE);
+  assert.equal(sends().length, 1);
+  assert.match(notices()[0][1], /тетрадь не прочиталась/);
+});
+
+test("the owner's text that appears before the first asking of an automatic run keeps it out", async () => {
+  const was = H.exec;
+  H.exec = (command, args) => { if (command === "sh") box = "my unfinished words"; return was(command, args); };
+  await begin(true);
+  assert.deepEqual([sends(), notices()], [[], []]);
+});
+
+test("a repeat answered faster than anyone looks is an answer, not a request nobody took up", async () => {
+  home.write("notes/index.md", BIG);
+  await begin(true);
+  await answers(DONE);
+  home.write("notes/index.md", SMALL);
+  facts = { ...facts, inputs: facts.inputs + 1, lastUserAt: Date.now(), lastAssistantAt: Date.now(), lastAssistantText: DONE, turnState: "ended" };
+  await clock.advance(CLEAN_POLL_MS * 5);
+  assert.equal(sends()[2], "/clear");
+});
+
+test("a run whose hold is over asks nothing more and clears nothing, and says so", async () => {
+  for (const isDropped of [true, false]) {
+    setUp();
+    await begin();
+    sessions[0].state = "working"; await clock.advance(3000);
+    sessions[0].state = "idle";
+    facts = { ...facts, inputs: 8, lastUserAt: Date.now(), lastAssistantAt: Date.now() + 1, lastAssistantText: DONE };
+    view.store.records.c1 = { ...view.store.records.c1, finishedAt: Date.now() + 1 };
+    mock.timers.setTime(Date.now() + 3600000);
+    if (isDropped) dropLostSlates(view);
+    await clock.advance(10000);
+    assert.deepEqual([sends(), view.cleanSlates.size], [[CLEAN_SLATE_NOTE], 0]);
+    assert.match(notices()[0][1], /компьютер спал/);
+  }
+});
+
+test("the owner's words typed in the terminal while the ready line is awaited are named as the reason", async () => {
+  await begin();
+  facts = { ...facts, inputs: 8, lastUserAt: Date.now(), lastAssistantAt: Date.now() + 1, lastAssistantText: "x" };
+  view.store.records.c1.finishedAt = Date.now() + 1;
+  facts = { ...facts, inputs: 9, lastUserAt: Date.now() + 2 };
+  await clock.advance(CLEAN_READY_MS + 5000);
+  assert.match(notices()[0][1], /пришло новое сообщение/);
+});
+
+test("the request keeps the owner's conditions, lists few questions and makes no idea of a tracker task", () => {
+  for (const text of [CLEAN_SLATE_NOTE, cleanSlateMove(MEMORY)]) {
+    for (const rule of [/in the owner's words, with conditions and dates; in doubt, not allowed/, /a rule keeps its condition/, /only what holds up work now/, /"Ask later"/,
+      /A task the tracker has: keep its number, no idea/, /the nearest with their conditions/]) assert.match(text, rule);
+  }
+});
+
 test("none of these messages counts as the owner's words", () => {
-  for (const text of [CLEAN_SLATE_MOVE, CLEAN_SLATE_NOTE, cleanSlateAgain([TOO_BIG], false), cleanSlateFirst("Merge?", true, ["A"])]) assert.equal(ownerWrote(text), false);
+  for (const text of [cleanSlateMove(MEMORY), cleanSlateMove(), CLEAN_SLATE_NOTE, cleanSlateAgain([TOO_BIG], false), cleanSlateFirst("Merge?", true, ["A"])]) assert.equal(ownerWrote(text), false);
 });

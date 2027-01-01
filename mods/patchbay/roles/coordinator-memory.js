@@ -2,7 +2,7 @@ import { coordinatedWorld } from "../lib/coordinator.js";
 import { isMoved } from "../lib/notebooks-moved.js";
 import { readMoved } from "../io.js";
 
-export const memoryIsOff = async (worldId) => isMoved(await readMoved(), worldId);
+export const memoryIsOff = (worldId) => readMoved().then((doc) => isMoved(doc, worldId), () => false);
 
 export async function withMemoryRule(config, request) {
   const worldId = coordinatedWorld(config, {}, request.cwd);

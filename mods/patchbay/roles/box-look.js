@@ -10,9 +10,9 @@ async function styleOf(agent, address) {
   return isSuggestion(painted, (text) => boxWords(agent, text));
 }
 
-export async function lookInBox(agent, address) {
+export async function lookInBox(agent, address, screen) {
   if (!readsBox(agent)) return { look: FREE, words: "" };
-  const words = boxWords(agent, await screenOf(address));
+  const words = boxWords(agent, screen ?? await screenOf(address));
   if (!words) return { look: words === "" ? FREE : UNSEEN, words };
   const isQuiet = await styleOf(agent, address);
   if (isQuiet === null) return { look: suggestionPossible(agent, words) ? UNSURE : DRAFT, words };

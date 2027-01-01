@@ -11,7 +11,7 @@ import { boardCards } from "../lib/parked.js";
 import { ownerWrote } from "../lib/owner-words.js";
 import { parseAsks } from "../lib/owner-asks.js";
 import { WAKE_ANSWER_BY_MS, WAKE_GIVE_UP_MS } from "../lib/session-wake.js";
-const { QUEUE_RUNNER, SESSIONS_BOARD, SESSION_ACTS } = await import("../roles/shared.js");
+const { QUEUE_RUNNER, REPORTS_WAITING, SESSIONS_BOARD, SESSION_ACTS } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
 const config = (limit = 3, on = true) => ({ ...parseConfig(JSON.stringify({ version: 1, language: "en", worlds: [
@@ -269,7 +269,7 @@ test("after a restart nothing is woken while the core still loads its terminals:
   next.publishOwnerAsks = () => {}; next.ownerAsks = parseAsks(null);
   next.initAgentAsks({ spawn() {}, timer: { every() {} } });
   next.queue = { version: 1, items: [{ ...item, phase: "starting", since: clock }] };
-  H.shared[SESSION_ACTS] = []; H.shared[QUEUE_RUNNER] = { token: next.queueToken, at: clock, busy: true }; next.reportsWaiting = [];
+  H.shared[SESSION_ACTS] = []; H.shared[QUEUE_RUNNER] = { token: next.queueToken, at: clock, busy: true }; next.reportsWaiting = []; H.shared[REPORTS_WAITING] = [];
   H.machines = [{ name: null, layout: "loading" }]; v = next;
   for (let i = 0; i < 12; i += 1) { pass(c, 5000); await tick(); }
   assert.deepEqual([wakes(), next.queue.items[0].phase], [[], "starting"]);

@@ -16,7 +16,8 @@ function untouched(view, { id, address, onScreen }) {
 
 const touchedAt = (view, id) => lastTouched(view.sessions().find((s) => s.id === id) ?? {}, view.store?.records?.[id]);
 
-function firstLook(view, { id }, words) {
+function firstLook(view, { id, asksAgain }, words) {
+  if (asksAgain) return true;
   view.boxProbes ??= new Map();
   const touched = touchedAt(view, id), was = view.boxProbes.get(id);
   if (was?.words === words && was.touched === touched) return false;
@@ -43,7 +44,10 @@ const SEEN = new Map([[FREE, "empty"], [DRAFT, "typed"], [UNSEEN, "unreadable"]]
 export async function boxWithoutSuggestion(view, target, cx) {
   if (!readsBox(target.agent)) return "unreadable";
   const { look, words } = await lookInBox(target.agent, target.address);
-  if (look !== UNSURE) return SEEN.get(look);
+  return look === UNSURE ? askWithKey(view, target, words, cx) : SEEN.get(look);
+}
+
+export async function askWithKey(view, target, words, cx) {
   if (!untouched(view, target) || !firstLook(view, target, words)) return "typed";
   return pressAndTakeBack(view, target, words, cx);
 }

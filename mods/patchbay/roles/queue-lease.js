@@ -14,7 +14,10 @@ const leaseNow = () => {
 const isAlive = (lease) => lease?.busy === true && Math.abs(Date.now() - lease.at) < LEASE_MS;
 
 export const isRunner = (view) => leaseNow()?.token === view.queueToken;
-export const mayRun = (view) => isRunner(view) || !isAlive(leaseNow());
+export function mayRun(view) {
+  const lease = leaseNow();
+  return lease?.token === view.queueToken || !isAlive(lease);
+}
 
 export const isHeldForWork = () => leaseNow()?.busy === true;
 
@@ -27,7 +30,13 @@ export function keepLease(view) {
   if (!lease?.busy || Date.now() - lease.at >= RENEW_MS) takeLease(view);
 }
 
+export const leaderSince = (view) => {
+  const lease = leaseNow();
+  return lease && lease.token !== view.queueToken ? lease.at : 0;
+};
+
 export function letLeaseGo(view) {
+  if (view.reportsWaiting?.length) return;
   if (isRunner(view) && leaseNow().busy) setShared(QUEUE_RUNNER, { token: view.queueToken, at: Date.now(), busy: false });
 }
 

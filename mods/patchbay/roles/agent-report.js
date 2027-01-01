@@ -1,34 +1,26 @@
 import { isMoving, isUnopened } from "./update-hold.js";
-import { shared, setShared } from "herdr";
-import { placedTerminals } from "./placed.js";
+import { setShared } from "herdr";
 import { readsBox } from "../lib/sleep-rules.js";
-import { isSilentTerm } from "../lib/live.js";
 import { askerOf } from "../lib/state-summary.js";
-import { staleBoot } from "../lib/jump.js";
 import { sendSurely, sendOnceMore } from "./sure-send.js";
 import { forgetUnseen, noteSeen, noteUnseen } from "./report-unseen.js";
 import { noteMissed } from "./reports-missed.js";
-import { keepWaiting, takeFromDisk, takeKept } from "./reports-kept.js";
-import { waitsForReturn } from "../lib/reports-kept.js";
+import { keepWaiting, takeFromDisk } from "./reports-kept.js";
+import { mayStillBeTyped } from "../lib/reports-kept.js";
+import { beginReports, claimLead, handOver, restOrKeep, settleLead } from "./report-lead.js";
+import { findsNobody, isHeld, isOverForGood, placeOfEntry, reportCards, turnHolds } from "./report-place.js";
+import { isCoordinator } from "../lib/session-blocks.js";
 import { boxForReports } from "./report-box.js";
 import { FREE, UNSEEN } from "./box-look.js";
-import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate, ownerLeads, waitsOutTurn, silentIsBusy, bundleText, BUNDLE_MAX, REPORT_KEEP_MS, REPORT_SEND_WAIT_MS, ANSWER_TRY_MS } from "../lib/coordinator-report.js";
+import { reportText, reportState, reportTarget, ownerLeads, bundleText, BUNDLE_MAX, REPORT_KEEP_MS, REPORT_SEND_WAIT_MS, ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportAfterDraft, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
-import { askerNow } from "../lib/start-queue.js";
-import { IN_A_DIALOG, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, keepPlaceAWhile, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
+import { IN_A_DIALOG, giveTimeToStart, holdAnswer, isBlockedSince, isUp, keepPlaceAWhile, statusOf, wakeFor } from "./answer-wake.js";
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
-import { isRunner } from "./queue-lease.js";
-import { SESSIONS_BOARD, REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
+import { REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
-
-
-function reportCards(view) {
-  const board = shared(SESSIONS_BOARD);
-  return view.config && Array.isArray(board?.cards) && !staleBoot(board, view.keysStart) ? board.cards : null;
-}
 
 function reportRequest(view, ask) {
   const cards = reportCards(view);
@@ -45,18 +37,6 @@ function reportRequest(view, ask) {
   if (!target && !held) return { error: noReportCoordinator(worldName) };
   const project = world.projects.find((item) => item.id === who.card.projectId);
   return { worldId: world.id, worldName, card: who.card, target, held, state, text: reportText(who.card, ask.args?.text, project?.name || project?.id, state) };
-}
-
-function isHeld(card, target, worldId) {
-  return heldByCleanSlate(shared(SESSIONS_BOARD)?.slates, { card, target, worldId, now: Date.now() });
-}
-
-const isSilentHere = (target) => isSilentTerm(placedTerminals().find((t) => t.address === target.address));
-
-function turnHolds(entry, target) {
-  if (!target) return false;
-  const status = statusOf(target);
-  return status === null ? isSilentHere(target) && silentIsBusy(target) : waitsOutTurn(entry, status);
 }
 
 const tellSending = (view) => setShared(REPORTS_SENDING, Object.fromEntries([...view.reportsSending].map(([address, { at }]) => [address, at])));
@@ -137,12 +117,22 @@ async function afterSent(view, entries, target, cx) {
   await tellQueue(view, entries);
 }
 
-async function deliverBundle(view, run, target, cx) {
-  const { entries } = run;
-  if (isLookedAtFirst(entries, target) && !await mayType(view, run, target, cx)) return false;
-  const before = entries[0].out ?? null, out = before ?? { at: Date.now(), typed: bundleText(entries) };
+async function notedBeforeTyping(view, run, target, cx) {
+  const { entries } = run, before = entries[0].out ?? null, isLookedAt = isLookedAtFirst(entries, target);
+  if (isLookedAt && !await mayType(view, run, target, cx)) return null;
+  const out = before ?? { at: Date.now(), typed: bundleText(entries) };
   for (const entry of entries) Object.assign(entry, { out, draft: undefined });
   await keptSoon(view, cx);
+  if (!isLookedAt || await mayType(view, run, target, cx)) return { out, before };
+  for (const entry of entries) entry.out = undefined;
+  keepWaiting(view, true);
+  return null;
+}
+
+async function deliverBundle(view, run, target, cx) {
+  const { entries } = run, noted = await notedBeforeTyping(view, run, target, cx);
+  if (!noted) return false;
+  const { out, before } = noted;
   const result = await sendWhole(entries, { target, out, before }, cx).catch(() => ({ code: null, unsure: true }));
   const sent = result.code === 0, current = view.reportsSending.get(target.address);
   if (current !== run && !sent) return false;
@@ -164,16 +154,6 @@ function sendBundle(view, entries, target, cx) {
   });
 }
 
-function placeOfEntry(entry, cards) {
-  if (entry.to) {
-    const card = sessionCard(cards, entry.to);
-    return { card, target: isLive(card) ? card : null };
-  }
-  if (entry.ask || entry.blockOf) return { card: null, target: coordinatorFor(cards, entry.worldId) };
-  const card = entry.queued ? { startedFrom: askerNow(cards, entry.parent)?.id } : (cards ?? []).find((item) => item.id === entry.cardId);
-  return { card, target: reportTarget(cards, card, entry.worldId) };
-}
-
 function expired(view, entry, target) {
   if (Date.now() < entry.until) return false;
   if (!entry.ask) console.log(reportExpired(entry.worldId));
@@ -181,16 +161,14 @@ function expired(view, entry, target) {
   return true;
 }
 
-function keptByOwner(entry, cards) {
+function keptByOwner(view, entry, cards) {
   if (entry.ask || entry.sending || entry.out) return false;
   const card = (cards ?? []).find((item) => item.id === entry.cardId);
   return ownerLeads(card, entry.blockOf ? null : reportTarget(cards, card, entry.worldId));
 }
 
-const isOfOtherWindow = (view, entry) => Boolean(entry.queued) && !entry.sending && !entry.out && !isRunner(view);
-
 function readySession(view, entry, cards) {
-  const { card, target } = placeOfEntry(entry, cards);
+  const { card, target } = placeOfEntry(view, entry, cards);
   if (isMoving(card?.id) || isUnopened(card?.id)) { holdAnswer(entry); return null; }
   if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
   if (target) entry.noRoomSince = undefined;
@@ -208,14 +186,16 @@ function readySession(view, entry, cards) {
 const isOwedLook = (entry, target) => readsBox(target?.program?.key) && (entry.triedAt ?? 0) < entry.until;
 
 function readyTarget(view, entry, cards, cx) {
+  if (mayStillBeTyped(entry, Date.now())) return null;
   if (entry.wake) return readyWake(view, entry, cards, cx);
   if (entry.to) return readySession(view, entry, cards);
-  const { card, target } = placeOfEntry(entry, cards);
+  const { card, target } = placeOfEntry(view, entry, cards);
   if (isHeld(card, target, entry.worldId) || turnHolds(entry, target)) {
     Object.assign(entry, { until: Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS), draft: undefined });
     return null;
   }
-  if (!target && waitsForReturn(entry, Date.now())) return null;
+  if (isOverForGood(view, entry)) { giveUp(view, entry, target); return null; }
+  if (findsNobody(view, entry, target) && entry.restored) return null;
   const isGivenUp = !isOwedLook(entry, target) && expired(view, entry, target);
   return isGivenUp || !target || view.reportsSending.has(target.address) ? null : target;
 }
@@ -224,7 +204,8 @@ function forgetEndedWaits(view, cards) {
   const isNoneWaiting = view.reportsWaiting.length === 0;
   if (!cards || (isNoneWaiting && view.areWaitsForgotten)) return;
   view.areWaitsForgotten = isNoneWaiting;
-  const awaited = new Set(view.reportsWaiting.map((entry) => placeOfEntry(entry, cards).target?.id));
+  const awaited = new Set(view.reportsWaiting.map((entry) => placeOfEntry(view, entry, cards).target?.id));
+  if (awaited.has(undefined)) return;
   forgetUnseen((id) => !awaited.has(id));
 }
 
@@ -236,9 +217,11 @@ function queuedText(to, { held, working, drafted }) {
   return working ? reportAfterTurn(to) : reportQueued(to);
 }
 
+const meantFor = (target) => (target && !isCoordinator(target) ? { meant: { id: target.id, name: target.name } } : {});
+
 export const agentReportMethods = {
   initReports() {
-    takeKept(this);
+    beginReports(this);
     this.reportsSending = new Map();
     this.answersGone = new Map();
   },
@@ -254,13 +237,13 @@ export const agentReportMethods = {
     if (request.kept) return { ok: true, text: request.kept };
     const { worldId, card, text, target, held } = request, cardId = card.id;
     keepCard(cx, { config: this.config, text, card, kind: request.state ?? "report" });
-    const cards = reportCards(this), address = target?.address;
-    const ahead = this.reportsWaiting.filter((item) => placeOfEntry(item, cards).target?.address === address);
+    const cards = reportCards(this), address = target?.address, to = reportRecipient(target, request.worldName, held), leads = claimLead(this);
+    const ahead = this.reportsWaiting.filter((item) => placeOfEntry(this, item, cards).target?.address === address);
     const behind = this.reportsSending.has(address) || ahead.length > 0;
-    const entry = { worldId, cardId, text, at: Date.now(), until: Date.now() + REPORT_KEEP_MS };
+    const entry = { worldId, cardId, text, ...meantFor(target), at: Date.now(), until: Date.now() + REPORT_KEEP_MS };
+    if (!leads) { handOver([entry]); return { ok: true, text: queuedText(to, { held, working: turnHolds(entry, target) }) }; }
     this.reportsWaiting.push(entry);
     keepWaiting(this);
-    const to = reportRecipient(target, request.worldName, held);
     const working = turnHolds(entry, target), drafted = !working && ahead.some((item) => item.draft);
     if (behind || held || working) {
       await keptSoon(this, cx);
@@ -277,7 +260,8 @@ export const agentReportMethods = {
     const cards = reportCards(this), ready = new Map();
     tellLateWakes(this, cards, cx);
     if (cards) noteBlockNews(this, cards, cx);
-    removeReports(this, this.reportsWaiting.filter((entry) => keptByOwner(entry, cards) || isOfOtherWindow(this, entry)));
+    settleLead(this, cx);
+    removeReports(this, this.reportsWaiting.filter((entry) => keptByOwner(this, entry, cards)));
     for (const entry of [...this.reportsWaiting]) {
       const target = entry.sending ? null : readyTarget(this, entry, cards, cx);
       if (!target) continue;
@@ -286,7 +270,9 @@ export const agentReportMethods = {
       ready.set(target.address, bundle);
     }
     for (const { target, entries } of ready.values()) sendBundle(this, entries, target, cx);
-    keepWaiting(this);
+    keepWaiting(this, this.areReportsChanged);
+    this.areReportsChanged = false;
+    restOrKeep(this);
     forgetEndedWaits(this, cards);
     this.queueTick(cards, cx);
     this.tellOfRoom();

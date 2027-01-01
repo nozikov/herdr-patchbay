@@ -22,6 +22,7 @@ export const CHAT_PREFS = "patchbay.chat.prefs";
 export const REPORTS_WAITING = "patchbay.reports.waiting";
 export const UPDATE_LEAD = "patchbay.updates.lead";
 export const UPDATE_TOLD = "patchbay.updates.told";
+export const REPORTS_HANDED = "patchbay.reports.handed";
 export const REPORTS_SENDING = "patchbay.reports.sending";
 export const SEND_LOST_MS = 300000;
 export const REPORTS_UNSEEN = "patchbay.reports.unseen";

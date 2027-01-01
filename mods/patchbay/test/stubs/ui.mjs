@@ -1,4 +1,4 @@
-import { statSync, readFileSync } from "node:fs";
+import { statSync, readFileSync, unlinkSync } from "node:fs";
 import * as fsp from "node:fs/promises";
 
 const DTS = readFileSync(new URL("../../gpui-kit.d.ts", import.meta.url), "utf8");
@@ -107,7 +107,13 @@ export const hc = async (args) => {
 export const window = () => H.window ?? null;
 const isFolderAsk = (command, args) => command === "test" && args?.[0] === "-d";
 const isRealFolder = (path) => { try { return statSync(path).isDirectory(); } catch { return false; } };
+const isAskTaken = (command, args) => command === "rm" && args.length === 1 && args[0].includes("/agent-asks/");
+function takeAskFile(path) {
+  try { unlinkSync(path); } catch { return { code: 1, stdout: "", stderr: "" }; }
+  return { code: 0, stdout: "", stderr: "" };
+}
 export const exec = async (command, args, options) => {
+  if (isAskTaken(command, args)) return takeAskFile(args[0]);
   H.execs.push([command, args]);
   if (!H.exec && isFolderAsk(command, args)) return { code: isRealFolder(args[1]) ? 0 : 1, stdout: "", stderr: "" };
   return H.exec ? H.exec(command, args, options) : { code: 1, stdout: "", stderr: "" };

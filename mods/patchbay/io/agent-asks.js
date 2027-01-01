@@ -45,7 +45,10 @@ async function removeFile(path) {
   try { await fs.unlink(path); return true; } catch { return false; }
 }
 
-export const removeAsk = (name) => validName(name) ? removeFile(askPath(name)) : Promise.resolve(false);
+export async function takeAsk(name) {
+  if (!validName(name)) return false;
+  try { return (await exec("rm", [askPath(name)], { timeout: 5000 })).code === 0; } catch { return false; }
+}
 
 export async function writeAnswer(name, answer) {
   if (!validName(name)) return false;

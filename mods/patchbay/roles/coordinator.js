@@ -167,12 +167,12 @@ export const coordinatorMethods = {
     }
     const worldName = world.name || world.id;
     const folder = coordinatorFolder(home(), world.id);
-    const permits = permitsFor(config.access, world, folder);
+    const permits = permitsFor(config.access, world, folder, home());
     const files = await wroteFiles(lang, folder, coordinatorFiles(worldName, co, config.sessionStarts, permits), permits);
     if (!files.ok) return false;
-    if (files.began) await noteMoved(world.id, Date.now());
+    if (files.began) noteMoved(world.id, Date.now());
     const launch = coordinatorLaunch({ config, world, program, spaceList: spaces(),
-      memoryOff: await memoryIsOff(world.id), name: t(lang, "sidebar.coordinator"), label: t(lang, "coordinator.space", { world: worldName }), folder });
+      memoryOff: files.began || await memoryIsOff(world.id), name: t(lang, "sidebar.coordinator"), label: t(lang, "coordinator.space", { world: worldName }), folder });
     if (!isLatest() || pendingOf(world.id).length) return false;
     const { where } = openTab(launch.command, launch.args, launch.record.view);
     pushPending({ at: Date.now(), ...launch.record, ...where });

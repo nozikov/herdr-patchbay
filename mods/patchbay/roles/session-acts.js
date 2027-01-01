@@ -8,7 +8,10 @@ import { SESSION_ACTS } from "./shared.js";
 const ACTS_KEPT = 20;
 export const ACT_LATE_MS = 30000;
 
-const posted = () => (Array.isArray(shared(SESSION_ACTS)) ? shared(SESSION_ACTS) : []);
+function posted() {
+  const acts = shared(SESSION_ACTS);
+  return Array.isArray(acts) ? acts : [];
+}
 
 export function postAct(kind, id, more = {}) {
   const acts = posted();

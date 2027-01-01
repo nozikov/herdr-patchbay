@@ -86,3 +86,18 @@ test("a waiting message can still be taken away, and the owner's words are not w
   await pass();
   assert.deepEqual(typed(), []);
 });
+
+test("an agent that tells Herdr no state is looked at too before a message is typed", async () => {
+  state.agents = [];
+  state.terminals = [{ address: "t1", state: "live", foreground: { pid: 7, argv: ["claude"] }, created_ms: 1, status: null }];
+  state.sessionRows = [{ address: "t1", state: "idle" }];
+  c.silentSeen = new Map([["t1", { pid: 7, at: NOW - 1e6 }]]);
+  assert.equal(c.isSilent("t1"), true);
+  await write("next");
+  assert.deepEqual([typed(), row().drafted], [[], DRAFT]);
+  box = "";
+  await pass();
+  await pass();
+  assert.deepEqual(typed(), ["next"]);
+  Object.assign(state, { terminals: [], sessionRows: [] });
+});

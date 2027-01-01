@@ -2,7 +2,8 @@ import "./stubs/hooks.mjs";
 import { test, beforeEach, afterEach } from "node:test";
 import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile, readFile, readdir, access, mkdir } from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
+import fsPromises, { mkdtemp, rm, writeFile, readFile, readdir, access, mkdir } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -18,7 +19,7 @@ const { ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
 
 const { default: Patchbay } = await import("../main.js");
 const { ASK_POLL_WATCHED_MS } = await import("../roles/agent-asks.js");
-const { asksDir, answersDir, makeAskFolders, askNames, readAsk, removeAsk, writeAnswer, ANSWER_KEEP_MS } = await import("../io/agent-asks.js");
+const { asksDir, answersDir, makeAskFolders, askNames, readAsk, takeAsk, writeAnswer, ANSWER_KEEP_MS } = await import("../io/agent-asks.js");
 const execFileP = promisify(execFile);
 const CFG = parseConfig(JSON.stringify({ version: 1, worlds: [
   { id: "fw", name: "Eastley", projects: [{ id: "backend", name: "backend", folder: "/w/backend" }] },
@@ -47,7 +48,7 @@ beforeEach(async () => {
   H.shared[SESSIONS_BOARD] = { boot: Date.now(), cards: boardCards({ version: 1, records: {} }, sessions, CFG) };
   H.shared[ROWS] = { boot: Date.now(), rows: [] };
 });
-afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
+afterEach(async () => { await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 20 }); });
 
 async function ready() {
   await makeAskFolders();
@@ -170,7 +171,7 @@ test("only validated names reach ask and answer paths", async () => {
   await ready();
   for (const name of ["../escape", "1234567890123-1-00000001/../escape", null, "x"]) {
     assert.equal(await readAsk(name), null);
-    assert.equal(await removeAsk(name), false);
+    assert.equal(await takeAsk(name), false);
     assert.equal(await writeAnswer(name, { ok: true, text: "x" }), false);
   }
   assert.deepEqual(H.execs, []);
@@ -344,4 +345,16 @@ test("an answer is kept longer than any command waits", () => {
     return Number(match[1]);
   });
   assert.ok(ANSWER_KEEP_MS > Math.max(...waits));
+});
+
+test("two windows that see the same ask at once: one answers it, though Herdr's own removal tells neither that the file was gone", async (run) => {
+  const one = await ready(), two = made(), name = nameOf(), { unlink } = fsPromises;
+  let taken = 0;
+  for (const view of [one, two]) view.agentAnswer = async () => { taken++; return { ok: true, text: "" }; };
+  run.mock.method(fsPromises, "unlink", (path) => unlink(path).catch(() => {}));
+  syncBuiltinESMExports();
+  run.after(() => { run.mock.restoreAll(); syncBuiltinESMExports(); });
+  await putAsk(name);
+  await Promise.all([one.answerAgentAsks(), two.answerAgentAsks()]);
+  assert.equal(taken, 1);
 });

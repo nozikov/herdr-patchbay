@@ -1,0 +1,233 @@
+import "./stubs/hooks.mjs";
+import { test, beforeEach, after, mock } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { H, resetHost } from "./stubs/ui.mjs";
+import { parseConfig } from "../lib/config.js";
+import { boardCards } from "../lib/parked.js";
+import { emptyQueue } from "../lib/start-queue.js";
+
+const { REPORTS_WAITING, SESSIONS_BOARD } = await import("../roles/shared.js");
+const { LEASE_MS } = await import("../roles/queue-lease.js");
+const { default: Patchbay } = await import("../main.js");
+
+const CFG = parseConfig(JSON.stringify({ version: 1, language: "ru", worlds: [
+  { id: "fw", name: "Eastley", projects: [{ id: "backend", name: "backend", folder: "/w/backend" }] }] }), "/h");
+const ID = "0a1b2c3d-5555-4222-8333-444455556666", PARENT_ID = "1a1b2c3d-5555-4222-8333-444455556666";
+const COORD = { id: ID, name: "Coordinator", worldId: "fw", coordinates: "fw", address: "t3", tab: "tab3", lastAt: 10, state: "idle", program: { key: "claude" } };
+const PARENT = { id: PARENT_ID, name: "Parent", worldId: "fw", projectId: "backend", address: "t20", tab: "tab9", lastAt: 9, state: "idle", program: { key: "claude" } };
+const API = { id: "s1", name: "API", worldId: "fw", projectId: "backend", address: "t12", dir: "/w/backend" };
+const OK = { code: 0, stdout: "{}", stderr: "" }, RULE = "─".repeat(60), MINUTE = 60000, NOW = Date.UTC(2027, 0, 1, 9);
+const DRAFT = "my unfinished words", DONE = "[backend / API] Done.";
+const app = mkdtempSync(join(tmpdir(), "pb-windows-"));
+const file = join(app, "data/patchbay/reports-waiting.json");
+mock.timers.enable({ apis: ["Date"], now: NOW });
+after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
+
+const settled = async () => { for (let i = 0; i < 120; i++) await new Promise((resolve) => setImmediate(resolve)); };
+const turns = async (count) => { for (let i = 0; i < count; i++) await new Promise((resolve) => setImmediate(resolve)); };
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => turns(40) };
+const screen = (words) => `${RULE}\n❯ ${words}\n${RULE}\n  ? for shortcuts`;
+const codex = (words) => ["  Local", RULE, `› ${words}`, RULE, "  GPT-6 · Context 100% left", "  ← for agents · ? for shortcuts"].join("\n");
+const sends = () => H.hcs.filter((args) => args[0] === "send").map((args) => [args[1], args[4]]);
+const looks = (verb) => H.hcs.filter((args) => args[0] === verb).length;
+const onDisk = () => JSON.parse(readFileSync(file, "utf8")).reports.map((entry) => entry.text);
+const report = (view, text) => view.agentAnswer({ kind: "report", terminal: "t12", cwd: "/w/backend", args: { text } }, cx);
+const worldOf = async (view) => { const a = await view.agentAnswer({ kind: "state", terminal: "t3", cwd: "/w", args: {} }, cx); return a.text ?? a.error; };
+let box, painted, moves, paper;
+
+function host([verb]) {
+  if (verb === "read") return { ...OK, stdout: paper(box) };
+  if (verb === "exec") return painted ? { ...OK, stdout: screen(`\u001b[39m${box}\u001b[0m`).replaceAll("\n", "\r\n") } : { ...OK, code: 1, stdout: "" };
+  return OK;
+}
+
+function exec(command, args) {
+  if (command === "mv" && moves.length) return moves.shift()();
+  if (["chmod", "mv"].includes(command)) { execFileSync(command, args); return OK; }
+  return { ...OK, stdout: "" };
+}
+
+const opens = (address) => { H.terminals.push({ address, state: "live" }); H.agents.push({ address, status: "idle" }); };
+const board = (...sessions) => { H.shared[SESSIONS_BOARD] = { boot: Date.now(), cards: boardCards({ records: {} }, sessions, CFG) }; };
+
+async function openWindow() {
+  const view = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now(), publishOwnerAsks() {} });
+  view.editOwnerAsks = async (edit) => { view.ownerAsks = edit(view.ownerAsks); return view.ownerAsks; };
+  view.initAgentAsks({ spawn() {}, timer: { every() {} } });
+  view.queue = emptyQueue();
+  await view.takeReportsFromDisk();
+  return view;
+}
+
+function startHerdr(...sessions) {
+  const addresses = ["t12", ...sessions.map((s) => s.address).filter((address) => address !== "t12")];
+  resetHost({ home: "/h", appHome: app, hcResult: host, exec, terminals: addresses.map((address) => ({ address, state: "live" })),
+    agents: addresses.slice(1).map((address) => ({ address, status: "idle" })) });
+  board(...sessions);
+  return openWindow();
+}
+
+async function tick(views, ms = 5000, times = 1) {
+  for (let n = 0; n < times; n++) { mock.timers.tick(ms); for (const view of views) view.reportsTick(cx); await settled(); }
+}
+
+beforeEach(() => {
+  mock.timers.setTime(NOW);
+  rmSync(join(app, "data"), { recursive: true, force: true });
+  [box, painted, moves, paper] = [DRAFT, true, [], screen];
+});
+
+test("two windows: reports taken by either are all on disk, and each goes once", async () => {
+  const one = await startHerdr(COORD, API), two = await openWindow();
+  await report(one, "One."); await settled();
+  await report(two, "Two."); await settled();
+  await tick([one, two], 5000, 4);
+  assert.deepEqual(onDisk().sort(), ["[backend / API] One.", "[backend / API] Two."]);
+  box = "";
+  await tick([one, two], 5000, 4);
+  assert.equal(sends().length, 1);
+  assert.deepEqual(sends()[0][1].split("\n\n").sort(), ["[backend / API] One.", "[backend / API] Two."]);
+  assert.deepEqual(onDisk(), []);
+});
+
+test("a window that closes takes no report with it, whether it was the one that sends or not", async () => {
+  for (const closes of [0, 1]) {
+    const windows = [await startHerdr(COORD, API), await openWindow()];
+    box = DRAFT;
+    await report(windows[0], "One."); await settled();
+    await report(windows[1], "Two."); await settled();
+    const [left] = windows.filter((_, i) => i !== closes);
+    await tick([left], LEASE_MS / 3, 5);
+    box = "";
+    await tick([left], 5000, 3);
+    assert.deepEqual(sends().flatMap(([, text]) => text.split("\n\n")).sort(), ["[backend / API] One.", "[backend / API] Two."], `window ${closes}`);
+  }
+});
+
+test("a write that failed or never ended is made again at a later tick", async () => {
+  for (const broken of [() => ({ ...OK, code: 1 }), () => new Promise(() => {})]) {
+    const view = await startHerdr(COORD, API);
+    moves = [broken];
+    await report(view, "Done."); await settled();
+    await tick([view], 5000, 4);
+    assert.deepEqual(onDisk(), [DONE]);
+    rmSync(file);
+  }
+});
+
+test("a file that could not be read at the start is read again, and its reports are kept", async () => {
+  const before = await startHerdr(COORD, API);
+  await report(before, "Done."); await settled();
+  const text = readFileSync(file, "utf8");
+  rmSync(file);
+  mkdirSync(file);
+  const view = await startHerdr(COORD, API);
+  await tick([view]);
+  rmSync(file, { recursive: true });
+  writeFileSync(file, text);
+  box = "";
+  await tick([view], 5000, 3);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+});
+
+test("after a restart a report goes to the session that waits for it, not to the coordinator that is listed first", async () => {
+  const child = { ...API, startedFrom: PARENT_ID };
+  const before = await startHerdr(COORD, PARENT, child);
+  await report(before, "Done."); await settled();
+  box = "";
+  const view = await startHerdr(COORD, { ...API });
+  await tick([view]);
+  assert.deepEqual(sends(), []);
+  board(COORD, PARENT, { ...API });
+  opens("t20");
+  await tick([view]);
+  assert.deepEqual(sends(), [["t20", DONE]]);
+});
+
+test("a kept report that finds nobody is shown as not delivered after ten minutes, and no more once it is", async () => {
+  const before = await startHerdr(COORD, API);
+  await report(before, "Done."); await settled();
+  box = "";
+  const view = await startHerdr(API);
+  await tick([view], MINUTE, 12);
+  assert.equal(H.shared[REPORTS_WAITING][0].undelivered, true);
+  board(COORD, API);
+  opens("t3");
+  assert.match(await worldOf(view), /found nobody[^]*\[backend \/ API\] Done\./);
+  await tick([view]);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+  assert.doesNotMatch(await worldOf(view), /\[backend \/ API\] Done\./);
+});
+
+test("a kept report whose week is over or whose world is gone ends among the missed ones, not silently", async () => {
+  const before = await startHerdr(COORD, API);
+  await report(before, "Done."); await settled();
+  const view = await startHerdr(API);
+  await tick([view], 24 * 60 * MINUTE, 7);
+  board(COORD, API);
+  opens("t3");
+  assert.match(await worldOf(view), /may not have reached you[^]*Done\./);
+  rmSync(file);
+  const again = await startHerdr(COORD, API);
+  await report(again, "Done."); await settled();
+  const late = await startHerdr();
+  late.config = { ...CFG, worlds: [] };
+  await tick([late], MINUTE, 12);
+  assert.equal(late.reportsWaiting.length, 0);
+  late.config = CFG;
+  opens("t3");
+  board(COORD, API);
+  assert.match(await worldOf(late), /may not have reached you[^]*Done\./);
+});
+
+test("words typed while the send is being noted on disk keep the report waiting", async () => {
+  box = "";
+  const view = await startHerdr(COORD, API);
+  moves = [() => { box = DRAFT; return { ...OK, code: 1 }; }];
+  const answer = await report(view, "Done.");
+  await settled();
+  assert.deepEqual(sends(), []);
+  assert.match(answer.text, /unfinished text/);
+  box = "";
+  await tick([view]);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+});
+
+test("colours that cannot be read are asked for once a minute, not at every tick", async () => {
+  painted = false;
+  const view = await startHerdr(COORD, API);
+  await report(view, "Done."); await settled();
+  await tick([view], 5000, 24);
+  assert.ok(looks("exec") <= 4, `${looks("exec")} starts of python3 in two minutes`);
+});
+
+test("the ten minutes of a draft go on while the coordinator works and while the computer sleeps", async () => {
+  const view = await startHerdr(COORD, API);
+  await report(view, "Done."); await settled();
+  for (let n = 0; n < 4; n++) {
+    H.agents[0].status = "working"; await tick([view], 2 * MINUTE);
+    H.agents[0].status = "idle"; await tick([view], MINUTE);
+  }
+  assert.equal(H.notified.filter((n) => n.level === "error").length, 1);
+});
+
+test("on another machine, where no colours can be read, words in the box hold nothing back, as before", async () => {
+  [box, paper] = ["Something new to ask", codex];
+  const view = await startHerdr({ ...COORD, address: "box/t3", program: { key: "codex" } }, API);
+  await report(view, "Done."); await settled();
+  assert.deepEqual([sends(), looks("exec")], [[["box/t3", DONE]], 0]);
+});
+
+test("what a closed window was given and had not taken is found by a window with nothing of its own", async () => {
+  const one = await startHerdr(COORD, API), two = await openWindow(), three = await openWindow();
+  await report(one, "One."); await settled();
+  await report(two, "Two."); await settled();
+  box = "";
+  await tick([three], LEASE_MS / 2, 6);
+  assert.deepEqual(sends().flatMap(([, text]) => text.split("\n\n")).sort(), ["[backend / API] One.", "[backend / API] Two."]);
+  assert.deepEqual(onDisk(), []);
+});

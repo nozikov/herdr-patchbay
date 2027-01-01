@@ -11,6 +11,7 @@ const SUGGESTED = [
   ["the dark themes", `❯\u00a0${RESET}${E}2mrun the tests${RESET}`],
   ["the light themes", `❯\u00a0${E}38;2;95;95;95mrun the tests${RESET}`],
   ["the light theme of sixteen colours", `❯\u00a0${E}38;5;8mrun the tests${RESET}`],
+  ["the light themes, written with colons", `❯\u00a0${E}38:2::95:95:95mrun the tests${RESET}`],
   ["the cursor on its first letter", `❯\u00a0${E}7mr${RESET}${E}2mun the tests${RESET}`],
   ["two lines of it", `❯\u00a0${E}2mrun the tests and then${RESET}`, `  ${E}2mmerge${RESET}`],
 ];
@@ -25,6 +26,8 @@ const DRAFTS = [
   ["a command with the grey end Claude offers", `❯\u00a0/com${E}2mpact${RESET}`],
   ["a colour nobody has seen", `❯\u00a0${E}38;2;10;20;30mrun the tests${RESET}`],
   ["a coloured ground with a dim-looking number in it", `❯\u00a0${E}48;5;2mrun the tests${RESET}`],
+  ["a double underline", `❯\u00a0${E}4:2mrun the tests${RESET}`],
+  ["a colour written with colons", `❯\u00a0${E}38:2::10:20:30mrun the tests${RESET}`],
   ["bold", `❯\u00a0${E}1mrun${E}22m the tests`],
 ];
 

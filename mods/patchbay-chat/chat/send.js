@@ -172,7 +172,7 @@ export const sendMethods = {
     const g = gate({ live, fgArgv, kind: msg.kind, screen: read.screen, steer, marked, silent });
     if (g !== "send") return g;
     if (marked) stopMarks.delete(msg.addr);
-    seen.draft = marked || silent ? null : await draftOn(msg.addr, msg.kind, read.screen);
+    seen.draft = marked ? null : await draftOn(msg.addr, msg.kind, read.screen);
     return seen.draft ? "draft" : g;
   },
 

@@ -1204,6 +1204,7 @@
       "LONG_COLORS",
       "IS_INK",
       "TAKES_COLOR",
+      "plainCodes",
       "restyled",
       "isQuiet",
       "gap",

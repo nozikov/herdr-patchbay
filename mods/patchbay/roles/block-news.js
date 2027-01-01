@@ -2,6 +2,7 @@ import { shared, setShared } from "herdr";
 import { blockNews, blockedText, unblockedText } from "../lib/block-news.js";
 import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
 import { BLOCKS_KNOWN } from "./shared.js";
+import { mayRun } from "./queue-lease.js";
 import { keepCard } from "./report-cards.js";
 
 const knownBlocks = () => shared(BLOCKS_KNOWN) ?? {};
@@ -27,13 +28,13 @@ function queueNews(view, news, cx) {
   if (untold && !untold.doubt && undoes(untold, news)) return;
   const text = lifted ? unblockedText(card, projectName, gone) : blockedText(card, reason, projectName);
   keepCard(cx, { config: view.config, text, card, kind: lifted ? "unblocked" : "blocked", more: { reason, gone: gone || null } });
-  view.reportsWaiting.push({ worldId: card.worldId, cardId: card.id, blockOf: card.id, lifted, reason, text, until: Date.now() + REPORT_KEEP_MS });
+  view.reportsWaiting.push({ worldId: card.worldId, cardId: card.id, blockOf: card.id, lifted, reason, text, at: Date.now(), until: Date.now() + REPORT_KEEP_MS });
 }
 
 export function noteBlockNews(view, cards, cx) {
   const now = Date.now();
   view.blocksKnown ??= knownBlocks();
-  if (blockNews(view.blocksKnown, cards, now).known === view.blocksKnown) return;
+  if (blockNews(view.blocksKnown, cards, now).known === view.blocksKnown || !mayRun(view)) return;
   const fresh = knownBlocks();
   const { known, news } = blockNews(fresh, cards, now);
   if (known !== fresh) setShared(BLOCKS_KNOWN, known);

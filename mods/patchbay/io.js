@@ -27,7 +27,7 @@ export { writeCoordinatorFiles } from "./io/coordinator.js";
 export { copyNotebook, noteMoved, readMoved, readNotebook } from "./io/notebook.js";
 export { askDir, secretBin, hasIssuer, askPending, listAsks, answerAsk, secretCalls } from "./io/secrets.js";
 export { repoRoot, readLog, readRefs, readAuthors, readPaths, commitDetail, fileDiff, cherryPick, localChanges, localFileDiff } from "./io/git-log.js";
-export { asksDir, answersDir, ASK_NAME, ANSWER_KEEP_MS, makeAskFolders, askNames, readAsk, removeAsk, writeAnswer, removeOldAnswers, askingTerminal } from "./io/agent-asks.js";
+export { asksDir, answersDir, ASK_NAME, ANSWER_KEEP_MS, makeAskFolders, askNames, readAsk, takeAsk, writeAnswer, removeOldAnswers, askingTerminal } from "./io/agent-asks.js";
 export { pictureFromSite, pictureFromFile, dropPicture, pickPicture, withWholePictures } from "./io/world-pictures.js";
 export { readOwnerAsks, writeOwnerAsks } from "./io/owner-asks.js";
 export { keepSpoiledQueue, readStartQueue, writeStartQueue } from "./io/start-queue.js";
