@@ -4,6 +4,7 @@ import { newConversationOf } from "../lib/models.js";
 import {
   CLEAN_POLL_MS, CLEAN_ID_MS, CLEAN_HOLD_MS, CLEAN_JUST_WROTE_MS, CLEAN_TURN_MS, cleanSlateRefusal, typedSinceNote,
 } from "../lib/clean-slate.js";
+import { UPDATE_PHASE } from "../lib/update-rules.js";
 import { bigNumber } from "../lib/big-number.js";
 import { NOTES_INDEX, WORLD_NOTES } from "../lib/notebook.js";
 import { isInterruption, triesLeft } from "../lib/clean-slate-auto.js";
@@ -129,9 +130,9 @@ function endRun(view, run, stop) {
 
 export function dropLostSlates(view) {
   const now = Date.now();
-  for (const [address, { until, run }] of view.cleanSlates) {
+  for (const [address, { until, run, phase }] of view.cleanSlates) {
     if (until <= now && run?.cleared) endRun(view, run, stopped("firstUnsure"));
-    else if (until <= now && run) endRun(view, run, stopped("lost"));
+    else if (until <= now && run && phase !== UPDATE_PHASE) endRun(view, run, stopped("lost"));
     else if (until <= now) {
       view.cleanSlates.delete(address);
       shareSlates(view);

@@ -177,7 +177,7 @@ test("a send that hangs is told as unsure in time, and once", async (c) => {
   assert.match(answers()[0].error, /could not confirm that the message arrived/);
 });
 
-test("a reload of Patchbay in the middle keeps the message, and it goes once", async () => {
+test("a reload of Patchbay in the middle keeps the message, and it goes once the lead of the old copy is over, once", async (c) => {
   await wake({ session: "API", text: "Go on" });
   const next = Object.assign(Object.create(Patchbay.prototype), { config: config(), keysStart: clock - 1000 });
   next.publishOwnerAsks = () => {};
@@ -185,7 +185,7 @@ test("a reload of Patchbay in the middle keeps the message, and it goes once", a
   next.ownerAsks = parseAsks(null);
   v = next;
   board([COORD, API]);
-  await tick(); await tick();
+  for (let i = 0; i < 14; i += 1) { pass(c, 5000); await tick(); }
   assert.deepEqual([sent().length, answers().length], [1, 1]);
 });
 

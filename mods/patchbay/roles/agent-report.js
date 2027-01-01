@@ -20,6 +20,7 @@ import { IN_A_DIALOG, giveTimeToStart, holdAnswer, isBlockedSince, isUp, keepPla
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
 import { REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
+import { canTell, isRunner } from "./queue-lease.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
 function reportRequest(view, ask) {
@@ -81,8 +82,8 @@ function waitLonger(entry, look) {
   else entry.until = Date.now() + REPORT_KEEP_MS;
 }
 
-async function mayType(view, run, target, cx) {
-  const look = await boxForReports(view, target, cx).catch(() => UNSEEN);
+async function mayType(view, run, target, cx, asksAgain = false) {
+  const look = await boxForReports(view, target, cx, asksAgain).catch(() => UNSEEN);
   if (view.reportsSending.get(target.address) !== run) return false;
   if (look === FREE) { noteSeen(target); return true; }
   noteUnseen(view, target, look);
@@ -123,15 +124,22 @@ async function notedBeforeTyping(view, run, target, cx) {
   const out = before ?? { at: Date.now(), typed: bundleText(entries) };
   for (const entry of entries) Object.assign(entry, { out, draft: undefined });
   await keptSoon(view, cx);
-  if (!isLookedAt || await mayType(view, run, target, cx)) return { out, before };
+  if (!isLookedAt || await mayType(view, run, target, cx, true)) return { out, before };
   for (const entry of entries) entry.out = undefined;
   keepWaiting(view, true);
   return null;
 }
 
+function leaveToLeader(view, run, target) {
+  if (view.reportsSending.get(target.address) === run) view.reportsSending.delete(target.address);
+  tellSending(view);
+  removeReports(view, run.entries);
+}
+
 async function deliverBundle(view, run, target, cx) {
   const { entries } = run, noted = await notedBeforeTyping(view, run, target, cx);
   if (!noted) return false;
+  if (!isRunner(view)) { leaveToLeader(view, run, target); return false; }
   const { out, before } = noted;
   const result = await sendWhole(entries, { target, out, before }, cx).catch(() => ({ code: null, unsure: true }));
   const sent = result.code === 0, current = view.reportsSending.get(target.address);
@@ -163,8 +171,15 @@ function expired(view, entry, target) {
 
 function keptByOwner(view, entry, cards) {
   if (entry.ask || entry.sending || entry.out) return false;
+  if (entry.meant && !canTell(view)) return false;
   const card = (cards ?? []).find((item) => item.id === entry.cardId);
-  return ownerLeads(card, entry.blockOf ? null : reportTarget(cards, card, entry.worldId));
+  return ownerLeads(card, entry.blockOf ? null : placeOfEntry(view, entry, cards).target);
+}
+
+function dropKeptByOwner(view, cards) {
+  const kept = view.reportsWaiting.filter((entry) => keptByOwner(view, entry, cards));
+  removeReports(view, kept);
+  for (const entry of kept) if (entry.meant) noteMissed(entry, entry.meant);
 }
 
 function readySession(view, entry, cards) {
@@ -261,7 +276,7 @@ export const agentReportMethods = {
     tellLateWakes(this, cards, cx);
     if (cards) noteBlockNews(this, cards, cx);
     settleLead(this, cx);
-    removeReports(this, this.reportsWaiting.filter((entry) => keptByOwner(this, entry, cards)));
+    dropKeptByOwner(this, cards);
     for (const entry of [...this.reportsWaiting]) {
       const target = entry.sending ? null : readyTarget(this, entry, cards, cx);
       if (!target) continue;

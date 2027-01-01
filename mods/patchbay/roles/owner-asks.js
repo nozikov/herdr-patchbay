@@ -4,6 +4,7 @@ import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
 import { TO_SESSION, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, dismissAsk, answerAsk, takeBack, isOf, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
 import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, answerGoesTo, takenOffText, notYours, ASKS_NOT_READ, ASK_LIMITS } from "../lib/owner-ask-request.js";
+import { areAsksFresh, lastSaved, tellAsksSaved } from "./asks-fresh.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { SESSIONS_BOARD, OWNER_ASKS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
@@ -63,6 +64,7 @@ async function done(view, { worldId }, { id }) {
   return r.error ? refused(r.error) : { ok: true, text: takenOffText(id, openAsks(view.ownerAsks, worldId).length, r.lost) };
 }
 
+const readInTurn = (view) => saveInTurn(view, "asksWriting", () => readOwnerAsks().catch(() => undefined));
 const saveLatest = (view) => saveInTurn(view, "asksWriting", () => writeOwnerAsks(serializeAsks(view.ownerAsks)));
 
 const ACTIONS = { put, change, done };
@@ -75,16 +77,20 @@ const VERDICTS = {
 
 export const ownerAsksMethods = {
   async loadOwnerAsks() {
-    if (this.ownerAsks) return;
-    let text;
-    try { text = await readOwnerAsks(); } catch { return; }
-    if (this.ownerAsks) return;
+    const isKnown = () => Boolean(this.ownerAsks) && areAsksFresh(this);
+    if (isKnown()) return;
+    const saved = lastSaved(), text = await readInTurn(this);
+    if (text === undefined || isKnown()) return;
+    const isFirst = !this.ownerAsks;
     this.ownerAsks = parseAsks(text);
+    this.asksSavedSeen = saved;
+    if (!isFirst && !this.leadsReports) return;
+    if (this.published) delete this.published[OWNER_ASKS];
     this.publishOwnerAsks();
   },
 
   async ownerAsksInTime(cx) {
-    if (!this.ownerAsks) await Promise.race([this.loadOwnerAsks(), cx.sleep(LOAD_WAIT_MS)]);
+    if (!this.ownerAsks || !areAsksFresh(this)) await Promise.race([this.loadOwnerAsks(), cx.sleep(LOAD_WAIT_MS)]);
   },
 
   publishOwnerAsks() {
@@ -95,12 +101,15 @@ export const ownerAsksMethods = {
   },
 
   async editOwnerAsks(edit) {
+    if (!areAsksFresh(this)) await this.loadOwnerAsks();
+    if (!areAsksFresh(this)) return { error: ASK_UNSAVED_ERROR };
     const was = this.ownerAsks, r = edit(was);
     const next = r.worlds ? r : r.doc ?? was;
     if (r.error || next === was) return r;
     this.ownerAsks = next;
     const saved = await saveLatest(this);
     if (!saved && this.ownerAsks === next) this.ownerAsks = was;
+    if (saved) tellAsksSaved(this);
     this.publishOwnerAsks();
     return saved ? r : { error: ASK_UNSAVED_ERROR };
   },

@@ -3,6 +3,8 @@ import { answerDelivered, answerFailed, answerText, answersToSend, followSession
 import { ownerWroteIn } from "../lib/talks.js";
 import { FINISH_DONE, SESSIONS_BOARD, TALKS } from "./shared.js";
 import { t } from "../lib/i18n.js";
+import { areAsksFresh } from "./asks-fresh.js";
+import { claimLead } from "./report-lead.js";
 import { ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 
 const HC_BLOCKED = 9;
@@ -47,11 +49,12 @@ export const ownerAnswersMethods = {
   },
 
   queueAnswers(cx) {
-    if (!this.ownerAsks) { cx.spawn(() => this.loadOwnerAsks()); return; }
+    const answers = this.ownerAsks ? answersToSend(this.ownerAsks) : [];
+    if (!this.ownerAsks || ((this.leadsReports || answers.length) && !areAsksFresh(this))) { cx.spawn(() => this.loadOwnerAsks()); return; }
     this.followAsked(cx);
     this.settleElsewhere(cx);
     if (this.answersGone.size) cx.spawn(() => this.strikeAnswered());
-    const wanted = new Map(answersToSend(this.ownerAsks).map((x) => [keyOf(x), x]));
+    const wanted = new Map(answers.length && claimLead(this) ? answers.map((x) => [keyOf(x), x]) : []);
     this.reportsWaiting = this.reportsWaiting.filter((entry) => !entry.ask || entry.sending || wanted.has(keyOf(entry)));
     for (const entry of this.reportsWaiting) if (entry.ask) wanted.delete(keyOf(entry));
     for (const [key, { worldId, ask, open, to }] of wanted) {

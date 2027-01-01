@@ -28,7 +28,7 @@ function noteWords(view, address, { look, words }) {
   return look;
 }
 
-export async function boxForReports(view, target, cx) {
+export async function boxForReports(view, target, cx, asksAgain = false) {
   const { address, id } = target, agent = target.program?.key;
   if (!readsBox(agent)) return FREE;
   const screen = await screenOf(address), words = boxWords(agent, screen);
@@ -37,6 +37,6 @@ export async function boxForReports(view, target, cx) {
   const known = sameAsBefore(view, address, words);
   if (known) return known;
   const seen = await lookInBox(agent, address, screen);
-  if (seen.look === UNSURE && await askWithKey(sessionsSeen(view), { id, address, agent }, words, cx) === "empty") return FREE;
+  if (seen.look === UNSURE && await askWithKey(sessionsSeen(view), { id, address, agent, asksAgain }, words, cx) === "empty") return FREE;
   return noteWords(view, address, seen);
 }

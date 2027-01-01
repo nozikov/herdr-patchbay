@@ -7,7 +7,7 @@ import { H, resetHost } from "./stubs/ui.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { putAsk, answerAsk, openAsks, parseAsks } from "../lib/owner-asks.js";
-const { SESSIONS_BOARD } = await import("../roles/shared.js");
+const { REPORTS_WAITING, SESSIONS_BOARD } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
 const CFG = parseConfig(JSON.stringify({ version: 1, worlds: [
@@ -149,10 +149,10 @@ test("a reload of the mod while a report is on its way: it is looked for first, 
   await report("Done.");
   start();
   await tick();
-  assert.equal(v.reportsWaiting.length, 1, "the send of the old copy may still be typing");
+  assert.deepEqual([sent(), H.shared[REPORTS_WAITING].length], [[DONE], 1], "the send of the old copy may still be typing");
   const over = Date.now() + HC_SEND_ENDS_MS;
   t.mock.method(Date, "now", () => over);
-  await tick();
+  await tick(); await tick();
   assert.deepEqual(sent(), [DONE]);
   assert.deepEqual(v.reportsWaiting, []);
 });

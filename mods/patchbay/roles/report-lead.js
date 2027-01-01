@@ -59,5 +59,5 @@ export function restOrKeep(view) {
 export function beginReports(view) {
   takeKept(view);
   view.leadsReports = false;
-  if (view.reportsWaiting.length) takeLease(view);
+  if (view.reportsWaiting.length && mayRun(view)) takeLease(view);
 }
