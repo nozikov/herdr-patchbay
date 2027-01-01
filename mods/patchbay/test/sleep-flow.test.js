@@ -105,7 +105,7 @@ test("a pass lists processes once, and a session it was refused is not looked at
   const { v, cx } = sidebar(ids);
   H.hcResult = () => ({ code: 0, stdout: screen("не забыть") });
   const keys = () => H.hcs.filter(([verb]) => verb === "keys").length;
-  const looks = () => new Set(H.hcs.map((args) => args[1])).size;
+  const looks = () => new Set(H.hcs.filter(([verb]) => verb !== "exec").map((args) => args[1])).size;
   const lists = () => H.execs.filter(([command]) => command === "ps").length;
   await v.sleepPass(cx);
   assert.deepEqual([H.runs.length, lists(), looks(), keys()], [0, 1, 5, 10]);

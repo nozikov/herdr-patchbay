@@ -32,7 +32,7 @@ export function sendArgs(addr, text, onlyIdle = false) {
 export const HOLD_MAX = 60000;
 
 export function plainRow(msg) {
-  const { sending: _s, busy: _b, failed: _f, raw: _r, doubt: _d, boxed: _x, sent: _t, stepAt: _a, ...plain } = msg;
+  const { sending: _s, busy: _b, failed: _f, raw: _r, doubt: _d, boxed: _x, sent: _t, stepAt: _a, drafted: _w, ...plain } = msg;
   return plain;
 }
 
@@ -40,6 +40,7 @@ const refusedRow = (plain, r) => ({ ...plain, failed: r.refused, ...(r.doubt ? {
 
 function heldRow({ heldSince, ...plain }, r) {
   if (r.slate) return plain;
+  if (r.drafted) return { ...plain, drafted: r.drafted };
   const now = r.at ?? 0, since = heldSince ?? now;
   return now - since >= HOLD_MAX ? { ...plain, failed: r.why || "?" } : { ...plain, heldSince: since };
 }

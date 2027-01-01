@@ -1,7 +1,8 @@
 import { hc } from "herdr";
 import { cutShort, unsettled } from "../lib/arrival.js";
 import { cleanSlateArgs, sendBlock, sendOutcome } from "../lib/clean-slate.js";
-import { sessionOf } from "./clean-slate-guard.js";
+import { boxWithoutSuggestion } from "./box-probe.js";
+import { handsOff, sessionOf } from "./clean-slate-guard.js";
 import { ownerWroteSince } from "./clean-slate-share.js";
 
 export const stopped = (kind, params) => ({ kind, params });
@@ -14,6 +15,15 @@ export function blocked(view, id) {
 }
 
 export const ownerWrote = (run) => (ownerWroteSince(run.address, run.slate.at) ? stopped("interrupted") : null);
+
+export async function ownerTypes(view, { sessionId, address, agent }, cx) {
+  return await boxWithoutSuggestion(view, { id: sessionId, address, agent }, cx) === "typed" ? stopped("draft") : null;
+}
+
+export async function ownerCameBack(view, run, cx) {
+  const kind = await handsOff(view, run.sessionId, cx);
+  return kind && stopped(kind);
+}
 
 export async function send(address, text) {
   let result;

@@ -1,7 +1,8 @@
 import { hc } from "herdr";
-import { boxOf, boxWords, lastTouched } from "../lib/sleep-rules.js";
-import { suggestionPossible, afterSpace } from "../lib/box-probe.js";
+import { boxWords, lastTouched, readsBox } from "../lib/sleep-rules.js";
+import { afterSpace } from "../lib/box-probe.js";
 import { screenOf } from "../io.js";
+import { DRAFT, FREE, UNSEEN, UNSURE, lookInBox } from "./box-look.js";
 
 const SETTLE_MS = 1000;
 const NOT_NOW = new Set(["working", "waiting"]);
@@ -37,11 +38,12 @@ async function pressAndTakeBack(view, target, before, cx) {
   return (left === "" || left === before) && untouched(view, target) ? "empty" : "typed";
 }
 
+const SEEN = new Map([[FREE, "empty"], [DRAFT, "typed"], [UNSEEN, "unreadable"]]);
+
 export async function boxWithoutSuggestion(view, target, cx) {
-  const screen = await screenOf(target.address);
-  const box = boxOf(target.agent, screen);
-  if (box !== "typed") return box;
-  const words = boxWords(target.agent, screen);
-  if (!suggestionPossible(target.agent, words) || !untouched(view, target) || !firstLook(view, target, words)) return box;
+  if (!readsBox(target.agent)) return "unreadable";
+  const { look, words } = await lookInBox(target.agent, target.address);
+  if (look !== UNSURE) return SEEN.get(look);
+  if (!untouched(view, target) || !firstLook(view, target, words)) return "typed";
   return pressAndTakeBack(view, target, words, cx);
 }

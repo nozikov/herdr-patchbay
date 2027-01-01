@@ -11,6 +11,7 @@ import { terminalNow, argvInFront } from "./foreground.js";
 import { sendOut, nothingTypedNow } from "./type-out.js";
 import { slateHolds, updatingTo, tellWrote, keepTalkFor } from "./slate-watch.js";
 import { DEBUG, SENDREQ, VIEW_ACT, RESTARTREQ, restarting, stopHeld, stopMarked, stopMarks } from "./shared.js";
+import { draftOn, waitForDraft } from "./box-draft.js";
 import { standsAlone } from "../alone.js";
 
 const PRUNE_EVERY_MS = 5 * 60 * 1000;
@@ -48,6 +49,7 @@ function drainQueue(chat, addr, q, now, cx) {
   if (g.goneAt) return;
   const m = nextToSend(q, { status: chat.busy(addr), ready: true, sentAt: chat.sentAt.get(addr) ?? 0, now });
   if (!m) return;
+  if (m.drafted) { waitForDraft(chat, m, cx); return; }
   chat.deliver(m, cx);
   cx.notify();
 }
@@ -70,6 +72,8 @@ const oneOnItsWay = (chat, addr) => chat.queueOf(addr).some((m) => m.sending);
 async function screenNow(addr) {
   try { return { screen: (await hc(["read", addr, "--lines", SCREEN_LINES]))?.stdout ?? null, late: false }; } catch (e) { return { screen: null, late: cutShort(e) }; }
 }
+
+const screenFor = ({ addr, kind }, { fgArgv, silent }) => (!fgArgv || !(silent || readsBox(kind)) ? { screen: null, late: false } : screenNow(addr));
 
 export const sendMethods = {
   queueOf(addr) {
@@ -162,12 +166,14 @@ export const sendMethods = {
     const { term, late } = await terminalNow(msg.addr);
     if (late) return "late";
     const fgArgv = argvInFront(term);
-    const read = steer || !fgArgv || !(silent || readsBox(msg.kind)) ? { screen: null, late: false } : await screenNow(msg.addr);
+    const read = await screenFor(msg, { fgArgv, silent });
     if (read.late) return "late";
     Object.assign(seen, { term, screen: read.screen });
     const g = gate({ live, fgArgv, kind: msg.kind, screen: read.screen, steer, marked, silent });
-    if (marked && g === "send") stopMarks.delete(msg.addr);
-    return g;
+    if (g !== "send") return g;
+    if (marked) stopMarks.delete(msg.addr);
+    seen.draft = marked || silent ? null : await draftOn(msg.addr, msg.kind, read.screen);
+    return seen.draft ? "draft" : g;
   },
 
   sendNow(msg, cx) {

@@ -69,6 +69,7 @@ export const agentAsksMethods = {
     cx.spawn(async (cx) => {
       await makeAskFolders();
       await this.loadQueue();
+      await this.takeReportsFromDisk();
       await this.answerAgentAsks(cx);
       for (;;) {
         try { await watchFolder(asksDir()); } catch { pollAsks(this, cx, ASK_POLL_MS); return; }

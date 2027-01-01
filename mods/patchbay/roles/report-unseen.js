@@ -2,6 +2,7 @@ import { notify, setShared, shared } from "herdr";
 import { t } from "../lib/i18n.js";
 import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
 import { REPORTS_UNSEEN } from "./shared.js";
+import { DRAFT } from "./box-look.js";
 
 const LOOKS_APART_MS = 60000;
 
@@ -14,11 +15,11 @@ function titleOf(view, { coordinates, name }) {
   return world ? say("report.unseen.coordinator", { world: world.name || world.id }) : say("report.unseen.session", { name });
 }
 
-export function noteUnseen(view, target) {
+export function noteUnseen(view, target, look) {
   const now = Date.now(), all = unseen(), was = all[target.id];
   const since = isRecent(was) ? was.since : now, isTold = was?.told === true, tells = !isTold && now - since >= REPORT_KEEP_MS;
   setShared(REPORTS_UNSEEN, { ...all, [target.id]: { since, last: now, told: isTold || tells } });
-  if (tells) notify({ title: titleOf(view, target), body: t(view.config.language, "report.unseen.body"), level: "error" });
+  if (tells) notify({ title: titleOf(view, target), body: t(view.config.language, look === DRAFT ? "report.unseen.draft" : "report.unseen.body"), level: "error" });
 }
 
 export function forgetUnseen(isOver) {

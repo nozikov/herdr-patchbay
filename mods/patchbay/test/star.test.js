@@ -80,6 +80,7 @@ test("a report that was waiting is withdrawn when the star lights, and does not 
   H.hcResult = BUSY;
   board([COORD, { ...MINE, star: false }]);
   await report();
+  await flush();
   assert.equal(v.reportsWaiting.length, 1);
   H.hcResult = SENT;
   H.hcs.length = 0;

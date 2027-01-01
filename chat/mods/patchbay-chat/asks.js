@@ -42,6 +42,7 @@ export function askState(T, ask, posted, { busy, asleep = false, held = false })
   const { failed, text } = ask.answer;
   if (failed) return { words: say(T, "asks.failed", { why: failed }), failed: true, text };
   if (held) return { words: T["talks.held"], held, text };
+  if (ask.answer.draft) return { words: `${T.waitsDraft} · ${text}`, text };
   if (ask.answer.noRoom) return { words: say(T, "talks.noRoom", { text }), text };
   if (asleep) return { words: say(T, "talks.waking", { text }), text };
   return busy ? { words: say(T, "asks.waits", { text }), text } : sending(T, text);

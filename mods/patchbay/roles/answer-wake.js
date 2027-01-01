@@ -1,9 +1,8 @@
 import { shared } from "herdr";
-import { boxWords, readsBox } from "../lib/sleep-rules.js";
+import { readsBox } from "../lib/sleep-rules.js";
 import { busyStarts } from "../lib/coordinator-start.js";
 import { ANSWER_TRY_MS } from "../lib/coordinator-report.js";
 import { isOf } from "../lib/owner-asks.js";
-import { screenOf } from "../io.js";
 import { agents } from "./now.js";
 import { placedTerminals } from "./placed.js";
 import { PENDING } from "./shared.js";
@@ -118,9 +117,4 @@ export function isUp(entry, target, status) {
   if (status !== null) return false;
   entry.silentAt ??= Date.now();
   return Date.now() - entry.silentAt >= SILENT_READY_MS;
-}
-
-export async function boxShown(target) {
-  const agent = target.program?.key;
-  return !readsBox(agent) || boxWords(agent, await screenOf(target.address)) !== null;
 }

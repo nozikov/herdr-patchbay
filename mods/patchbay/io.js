@@ -20,6 +20,8 @@ export { sideIds, outsideSessions, folderExists } from "./io/history.js";
 export { searchLogs, recentLogs, moreLogs } from "./io/history-search.js";
 export { listFiles } from "./io/find-files.js";
 export { screenOf, processList, hasChatDraft } from "./io/sleep.js";
+export { styledScreenOf } from "./io/styled-screen.js";
+export { readReportsKept, writeReportsKept } from "./io/reports-kept.js";
 export { codexDefaults, knownClaudeModels, programsOfThisRun, askProgramsAgain } from "./io/agents.js";
 export { writeCoordinatorFiles } from "./io/coordinator.js";
 export { copyNotebook, noteMoved, readMoved, readNotebook } from "./io/notebook.js";

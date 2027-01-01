@@ -1190,5 +1190,46 @@
     "names": ["shellQuote"],
     "copies": ["mods/patchbay/lib/shell-line.js"],
     "note": "One word of a command typed into a POSIX shell."
+  },
+  {
+    "id": "box-style",
+    "original": "mods/patchbay/lib/box-style.js",
+    "names": [
+      "ESC",
+      "BELL",
+      "SEQUENCE",
+      "SUGGESTION_GREYS",
+      "PLAIN",
+      "SWITCHES",
+      "LONG_COLORS",
+      "IS_INK",
+      "TAKES_COLOR",
+      "restyled",
+      "isQuiet",
+      "gap",
+      "styledRows",
+      "textOf",
+      "isBlank",
+      "cellsOf",
+      "wordsFrom",
+      "lastPlaceOf",
+      "isSuggestion"
+    ],
+    "copies": [
+      "mods/patchbay-chat/box-style.js"
+    ],
+    "note": "Tells the agent's own grey suggestion from the owner's unfinished text by its colours: nothing is typed beside the owner's words."
+  },
+  {
+    "id": "styled-screen",
+    "original": "mods/patchbay/io/styled-screen.js",
+    "names": [
+      "READ_STYLED",
+      "styledScreenOf"
+    ],
+    "copies": [
+      "mods/patchbay-chat/chat/styled-screen.js"
+    ],
+    "note": "The screen of a terminal with its colours, read without a key press and without a resize."
   }
 ]
