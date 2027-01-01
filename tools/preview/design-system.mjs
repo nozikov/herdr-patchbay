@@ -255,6 +255,7 @@ const CARDS = [
   ["WaitsYouTitle", "Чат", ["waits-you-title_two", "waits-you-title_four", "waits-you-title_narrow", "waits-you-title_after"], ABOUT_OF_FIRST_SCENE],
   ["ReportCards", "Чат", ["report-cards_bundle", "report-cards_blocks", "report-cards_old"], ABOUT_OF_FIRST_SCENE],
   ["CleanSlate", "Чат", ["sidebar-worlds_coordinator-menu", "chat-info_clean-slate"], ABOUT_OF_FIRST_SCENE],
+  ...[["NewVersion", "Чат", ["chat", "chat-moving", "chat-asks", "menu", "menu-failed"]], ["NewVersionPanel", SIDEBAR, ["lead-moving", "lead-asks", "lead-failed"]], ["NewVersionNotices", SIDEBAR, ["notice-failed", "notice-asks", "notice-refused"]]].map(([comp, group, states]) => [comp, group, states.map((st) => `new-version_${st}`), ABOUT_OF_FIRST_SCENE]),
   ["SessionSleep", SIDEBAR, ["session-sleep_status", "session-sleep_worlds", "session-sleep_stopped", "session-sleep_stopped-worlds", "session-sleep_menu", "session-sleep_wake", "session-sleep_settings"], ABOUT_OF_FIRST_SCENE],
   ["CommandsLeft", SIDEBAR, ["commands-left_status", "commands-left_chat"], ABOUT_OF_FIRST_SCENE],
   ...Object.entries(FIRST_SCENE_CARDS).map(([comp, names]) => [comp, SIDEBAR, names, ABOUT_OF_FIRST_SCENE]),
