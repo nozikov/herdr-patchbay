@@ -7,6 +7,7 @@ export const UNSENT_WORDS = Object.freeze({
   "tooBusy": "the computer is too busy",
   "restart.notTaken": "the agent did not take the command",
   "sendAgain": "Send again",
+  "waitsDraft": "Waits: your text is in the terminal",
   "toBox": "Back to the box",
   "openTerminal": "Open terminal",
   "undo": "Undo",

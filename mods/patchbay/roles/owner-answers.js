@@ -21,14 +21,21 @@ const failedBecause = (entry, target) => {
   return entry.code === HC_BLOCKED ? "asks.failed.asking" : "asks.failed.failed";
 };
 
-const waitsForRoom = (view, worldId, ask) => (view.reportsWaiting ?? []).some((entry) => entry.ask && entry.noRoomSince !== undefined
-  && entry.worldId === worldId && entry.ask.id === ask.id && entry.ask.at === ask.answer?.at);
-export const roomSignature = (view) => (view.reportsWaiting ?? []).filter((entry) => entry.ask && entry.noRoomSince !== undefined).map(keyOf).join();
+const holdOf = (entry) => {
+  if (entry.noRoomSince !== undefined) return "noRoom";
+  return entry.draft ? "draft" : null;
+};
+const heldAnswers = (view) => (view.reportsWaiting ?? []).filter((entry) => entry.ask && holdOf(entry));
+const holdFor = (view, worldId, ask) => heldAnswers(view).find((entry) => entry.worldId === worldId && entry.ask.id === ask.id && entry.ask.at === ask.answer?.at);
+export const roomSignature = (view) => heldAnswers(view).map((entry) => `${keyOf(entry)}/${holdOf(entry)}`).join();
 
 export const ownerAnswersMethods = {
   asksWithRoom(worlds) {
     if (!roomSignature(this)) return worlds;
-    const shown = (worldId) => (ask) => (waitsForRoom(this, worldId, ask) ? { ...ask, answer: { ...ask.answer, noRoom: true } } : ask);
+    const shown = (worldId) => (ask) => {
+      const entry = holdFor(this, worldId, ask);
+      return entry ? { ...ask, answer: { ...ask.answer, [holdOf(entry)]: true } } : ask;
+    };
     return Object.fromEntries(Object.entries(worlds).map(([worldId, asks]) => [worldId, asks.map(shown(worldId))]));
   },
 

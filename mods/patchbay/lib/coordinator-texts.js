@@ -36,6 +36,7 @@ export const reportDelivered = (to) => `Delivered to ${to}.`;
 export const reportQueued = (to) => `Your report will reach ${to} within ten minutes; you do not need to wait.`;
 export const reportHeld = (to) => `${to[0].toUpperCase()}${to.slice(1)} is starting a new conversation or a new version of its program; your report will reach it right after that, you do not need to wait.`;
 export const reportAfterTurn = (to) => `${to[0].toUpperCase()}${to.slice(1)} is in the middle of a turn; your report will reach it when its turn ends, you do not need to wait.`;
+export const reportAfterDraft = (to) => `The owner has unfinished text in the input box of ${to}; your report will reach it after that, you do not need to wait.`;
 export const reportExpired = (worldId) => `patchbay: report for world "${worldId}" expired after ten minutes`;
 const HEADING = /^(\[[^\n]*?\] )?/;
 export const sentAgain = (text) => text.replace(HEADING, (heading) => `${heading}(Sent again: this may have reached you already.) `);

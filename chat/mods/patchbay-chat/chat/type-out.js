@@ -45,6 +45,7 @@ async function typeOut(chat, job, steer) {
   if (g === "late") return { late: "before" };
   if (g === "refuse") return { refused: chat.tk.text.notAgent };
   if (g === "hold") return heldAt(chat, msg);
+  if (g === "draft") return { held: true, drafted: seen.draft };
   const paths = await attach.deliver(msg.files, msg.addr, msg.machine);
   return busyNow(msg.addr) ? waits(chat, msg) : type(job, compose(text, paths), seen);
 }

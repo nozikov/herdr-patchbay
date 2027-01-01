@@ -8,6 +8,8 @@ import { state } from "./stubs/ui.mjs";
 import { chat } from "./rows-snapshot.mjs";
 
 const ASK_NAME = /^\d{13}-\d+-[0-9a-f]{8}$/;
+const { askState } = await import("../asks.js");
+const { UNSENT_WORDS } = await import("../en-words-unsent.js");
 const { asksStrip } = await import("../ui/asks.js");
 const { OWNER_ASKS, PREFS, SESSIONS, MENU_ACT, TALKS } = await import("../chat/shared.js");
 const MIN = 60000;
@@ -230,4 +232,9 @@ test("the topic's own chat gives the owner's word from the coordinator's folder,
   c.answerOwner("q1", "Yes", cx);
   await Promise.all(waits);
   assert.deepEqual(verdicts().map((v) => [v.terminal, v.cwd]), [[null, "/h/.herdr/coordinators/fw"]]);
+});
+
+test("an answer held by the owner's own text in the terminal says what it waits for and what it says", () => {
+  const held = { id: "q1", text: "Merge?", options: [], answer: { text: "Yes", at: 1, draft: true } };
+  assert.equal(askState(UNSENT_WORDS, held, null, { busy: false }).words, "Waits: your text is in the terminal · Yes");
 });

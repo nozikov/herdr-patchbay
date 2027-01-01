@@ -72,6 +72,8 @@ scene("ChatQueueRows_too_busy", "ChatQueueRows", "row_too_busy", { answered: tru
   queueRows((T) => [{ ...qa, id: "qt", text: D.longMessage, failed: T.tooBusy }]));
 scene("ChatQueueRows_in_box", "ChatQueueRows", "row_in_box", { answered: true, status: "idle" },
   queueRows((T) => [{ ...qa, id: "qi", failed: T.leftInBox, doubt: true, boxed: true }]));
+scene("ChatQueueRows_draft", "ChatQueueRows", "row_draft", { answered: true, status: "idle" },
+  queueRows(() => [{ ...qa, id: "qw", drafted: qa.text }, qb]));
 scene("ChatQueueRows_removed", "ChatQueueRows", "row_removed", { answered: true, status: "idle" },
   queueRows(() => [{ ...qa, id: "qx", removed: Infinity }]));
 both("ChatQueueEdit", CHAT_SIZE, (tk, dark) => ({ about: D.about.ChatQueueEdit, note: D.notes.edit, hover: ["pb-q-edit-q1"],

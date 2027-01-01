@@ -7,8 +7,8 @@ import {
 import { bigNumber } from "../lib/big-number.js";
 import { NOTES_INDEX, WORLD_NOTES } from "../lib/notebook.js";
 import { isInterruption, triesLeft } from "../lib/clean-slate-auto.js";
-import { handsOff, forgetTry, markLastTry, sessionOf } from "./clean-slate-guard.js";
-import { blocked, factsOf, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
+import { forgetTry, markLastTry, sessionOf } from "./clean-slate-guard.js";
+import { blocked, factsOf, ownerCameBack, ownerTypes, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
 import { keepCopies, putInOrder, settleMove } from "./clean-slate-notebook.js";
 import { isMoving } from "./update-hold.js";
 import { deliverFirstNote } from "./clean-slate-first.js";
@@ -28,9 +28,7 @@ function refuse(view, key) {
 }
 
 async function ownerStillAway(view, run, cx) {
-  if (!run.auto) return null;
-  const kind = await handsOff(view, run.sessionId, cx);
-  return kind && stopped(kind);
+  return run.auto ? ownerCameBack(view, run, cx) : ownerTypes(view, run, cx);
 }
 
 async function startNew(view, run) {
@@ -104,6 +102,7 @@ function tellEnd(view, run, stop) {
   if (!stop) tellDone(view, run);
   else if (run.auto && !run.cleared && isInterruption(stop.kind)) forgetTry(view, run.sessionId);
   else if (stop.kind === "answerFirst") refuse(view, ANSWER_FIRST);
+  else if (stop.kind === "draft") refuse(view, "cleanSlate.draft");
   else tellFailure(view, run, stop);
 }
 

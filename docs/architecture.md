@@ -433,8 +433,13 @@ something in a dialog (`waitsOutTurn`, by Herdr's live status) or is held by a c
 and their time starts again once that is over. A notice of a block (`blockOf`) alone does not wait for the turn's end: it
 tells the coordinator to stop. After that everything waiting for it goes as one message, at most `BUNDLE_MAX` entries, an empty line
 between them, each under its own heading (`bundleText`); a bundle that did not go stays whole. The queue's reports are
-kept in `patchbay.reports.waiting`, written only when the queue changes, so a reload of the mod loses none; a restart of
-Herdr does. The chat reads the headings back (`letters.js` in `patchbay-chat`) and draws the reports of a bundle as one
+kept in `patchbay.reports.waiting`, written only when the queue changes, so a reload of the mod loses none, and in
+`data/patchbay/reports-waiting.json` (`roles/reports-kept.js`, the owner's only, mode 600, written whole), so a restart
+of Herdr loses none either. The file is read once, and only when shared is empty, which is how a restart differs from a
+reload. What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
+once. A report taken from disk waits for its coordinator to be opened, `KEPT_MAX_MS` (7 days) from the day it was made. Not kept:
+waking, block notices, the queue's own news, and the owner's answers that are not being typed (their list has its own file).
+The chat reads the headings back (`letters.js` in `patchbay-chat`) and draws the reports of a bundle as one
 block of cards, an answer as the owner's own words; anything that does not parse whole is an ordinary message.
 
 ### A report's card
@@ -640,7 +645,9 @@ The clean slate runs in the sidebar copy (`roles/clean-slate.js`, pure parts in 
 coordinator at a time (`cleanSlates`, a map from the terminal's address), started by the owner from the coordinator's
 menu item or the chat's hint (both post the menu act `patchbay.menu.act` with `name: "cleanSlate"` and the session id),
 or by the sidebar itself (below). Asked for by hand, a waiting or working coordinator is refused with a warning before
-anything is typed, and so is a second press during a run. The steps (`STEPS`), none with `--force`:
+anything is typed, and so is a second press during a run. Before every message the
+box is looked at: with the owner's text in it their own run is refused or stopped with the reason, one that began by itself ends
+quietly as an interruption. The steps (`STEPS`), none with `--force`:
 - The notebook's two files are copied whole (`keepCopies`), then the role is written anew (`refreshRole` in
   `roles/clean-slate-role.js`), so the new conversation starts with the role of the installed Patchbay, not of the day the
   coordinator was started (below).
@@ -821,10 +828,14 @@ coordinator alone in it, and a new address would lose its place, the chat's queu
   before it goes back to a long conversation («Resume this conversation?»), and a report typed there would answer it. A state
   `blocked`, or 45 s without a box (a slow start takes up to half a minute), is the outcome `asks`: the record keeps `updateLeft.asks`, the owner is told once, and
   `watchLeft` looks every 3 s until the box shows, the shell is back or the terminal is gone.
+- Nothing is typed beside the owner's unfinished text (`roles/report-box.js`): reports, block notices, the owner's answers and
+  a session's wake words wait while a draft stands in the target's box, and their time does not run. Claude's own
+  suggestion is no draft (below). The reporting session is told so, the answer's card says it (`draft` on the published
+  answer). A standing draft is known by its words; its colours are read again once a minute.
 - Every report, not only an answer to a named session, is typed only when the box of the target is seen (`mayType` in
   `roles/agent-report.js`; the look comes before the entry is marked as being typed, so a reload in it leaves no "sent again").
   A box can be hidden for long by the owner: `ctrl+o`, `!`, a draft taller than the screen. The report then waits as long as
-  its target lives. `patchbay.reports.unseen` keeps for each target since when its box is not seen and whether the owner was
+  its target lives. `patchbay.reports.unseen` keeps for each target since when its box is not seen or holds a draft and whether the owner was
   told (`roles/report-unseen.js`): once, after ten minutes, also over a reload. A box that is seen clears it, and so does the
   end of the wait (no report for that target any more), so the next one that waits is told again.
 - A term that ran out does not end a report by itself: the computer may have slept through it. While the target lives and its
@@ -2235,8 +2246,16 @@ The program is `agy`, Herdr's app name `antigravity`. Checked live against `agy`
 ### Words in the box: a draft or Claude's suggestion
 
 After a turn Claude's box nearly always shows its own suggestion, which the screen's text does not tell from a draft.
-`boxWithoutSuggestion` (`roles/box-probe.js`, pure part `lib/box-probe.js`) tells them apart, for the sleep and for the
-coordinator's automatic clean slate: a space makes a suggestion go and a draft stay, and a backspace takes the space
+Its colours do (`lib/box-style.js`; the same file in `patchbay-chat`): a suggestion is dim (`2`) in the dark themes and grey
+(`38;2;95;95;95`, `38;5;8`) in the light ones, a draft has the plain colour. Checked on Claude Code 2.1.358 in six themes. The
+letter under the cursor is inverse in both and tells nothing, so one letter alone counts as a draft, as does any colour
+not known here. `hc read` gives no colours, so `io/styled-screen.js` attaches to the terminal as an observer through
+`hc connect --json` (Python, run by `hc exec`) and takes the first frame, about 0.07 s: no key, no resize. It runs only when the
+box holds words. `lookInBox` (`roles/box-look.js`) gives `free`, `draft`, `unseen` (no box) or `unsure` (no colours: no
+`python3`, another machine).
+
+Only when it is `unsure`, `boxWithoutSuggestion` (`roles/box-probe.js`, pure part `lib/box-probe.js`) asks with a key, for the
+sleep, the move to a new version, the coordinator's clean slate and the reports: a space makes a suggestion go and a draft stay, and a backspace takes the space
 back, wherever the cursor stands (checked live, also with several lines and the cursor inside).
 - Asked last, once nothing but the box refuses (`onlyBoxRefuses` for the sleep), and only for Claude: no other agent
   is known to suggest.
@@ -2711,10 +2730,12 @@ The rules themselves are pure, in `queue.js`, with no Herdr import:
 - A held message keeps its first place and the time of its first hold; held `HOLD_MAX` (60 s) it becomes a failed row
   with Retry, so nothing waits forever. A refusal in doubt (the agent's own server may have taken it) is marked and
   never sent by itself.
-- The gate (`gate`): words in the agent's box do not hold a send, as after a turn they are nearly always the agent's
-  own suggestion, which the typed words replace. An agent whose box the chat cannot read (the adapter has no `box`;
-  one never checked against real screens would hold every message on a misread) and Send now to a working agent
-  skip the screen. After a Stop (`marked`), the box must read empty, Send now too: words there may be the stopped
+- The gate (`gate`): the agent's own suggestion in its box does not hold a send, the typed words replace it. The person's
+  unfinished text does (`chat/box-draft.js`, told by the colours, above): the message stays in the queue with the
+  reason and «Open terminal», never failed by time, Send now too, and goes by itself once the text is gone; the box is looked at every
+  `SETTLE`. Where the colours cannot be read, it goes as before. An agent whose box the chat cannot read (the adapter has no `box`;
+  one never checked against real screens would hold every message on a misread) skips the screen, and Send now to a working
+  agent does not wait for the box to show. After a Stop (`marked`), the box must read empty, Send now too: words there may be the stopped
   message come back, and a send would type the next one after them.
 - A send request from outside is taken by the copy showing its agent, once, at most `LATE` (2 s) old, like the
   sidebar's requests (`mods/patchbay/roles/shared.js` `LATE`). The session id for "Open terminal" is the uuid

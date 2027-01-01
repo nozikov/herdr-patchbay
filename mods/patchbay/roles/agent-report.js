@@ -8,16 +8,20 @@ import { staleBoot } from "../lib/jump.js";
 import { sendSurely, sendOnceMore } from "./sure-send.js";
 import { forgetUnseen, noteSeen, noteUnseen } from "./report-unseen.js";
 import { noteMissed } from "./reports-missed.js";
+import { keepWaiting, takeFromDisk, takeKept } from "./reports-kept.js";
+import { waitsForReturn } from "../lib/reports-kept.js";
+import { boxForReports } from "./report-box.js";
+import { FREE, UNSEEN } from "./box-look.js";
 import { reportText, reportState, reportTarget, coordinatorFor, heldByCleanSlate, ownerLeads, waitsOutTurn, silentIsBusy, bundleText, BUNDLE_MAX, REPORT_KEEP_MS, REPORT_SEND_WAIT_MS, ANSWER_TRY_MS } from "../lib/coordinator-report.js";
-import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
+import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportAfterDraft, reportExpired, sentAgain, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
 import { askerNow } from "../lib/start-queue.js";
-import { IN_A_DIALOG, boxShown, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, keepPlaceAWhile, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
+import { IN_A_DIALOG, giveTimeToStart, holdAnswer, isBlockedSince, isLive, isUp, keepPlaceAWhile, sessionCard, statusOf, wakeFor } from "./answer-wake.js";
 import { endUnsureWake, endWoken, readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
 import { isRunner } from "./queue-lease.js";
-import { SESSIONS_BOARD, REPORTS_WAITING, REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
+import { SESSIONS_BOARD, REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
 
 
@@ -55,13 +59,6 @@ function turnHolds(entry, target) {
   return status === null ? isSilentHere(target) && silentIsBusy(target) : waitsOutTurn(entry, status);
 }
 
-function keepWaiting(view, evenIfSame = false) {
-  const kept = view.reportsKept ?? [], waiting = view.reportsWaiting.filter((entry) => !entry.ask || entry.out);
-  if (!evenIfSame && kept.length === waiting.length && kept.every((entry, i) => entry === waiting[i])) return;
-  view.reportsKept = waiting;
-  setShared(REPORTS_WAITING, waiting.map(({ sending: _now, ...entry }) => entry));
-}
-
 const tellSending = (view) => setShared(REPORTS_SENDING, Object.fromEntries([...view.reportsSending].map(([address, { at }]) => [address, at])));
 
 function lettingGoOfLost(view, now) {
@@ -93,20 +90,24 @@ function endUnknown(view, entries, { target, out, cx }) {
   }
 }
 
+const WRITE_WAIT_MS = 3000;
 const isLookedAtFirst = ([entry], target) => !entry.out && readsBox(target.program?.key) && statusOf(target) !== IN_A_DIALOG;
 
-async function mayType(view, run, target) {
-  const isSeen = await boxShown(target).catch(() => false);
+function waitLonger(entry, look) {
+  const isHeldByDraft = look !== UNSEEN && !entry.wake;
+  Object.assign(entry, { sending: false, draft: isHeldByDraft || undefined });
+  if (entry.to && !isHeldByDraft) giveTimeToStart(entry);
+  else entry.until = Date.now() + REPORT_KEEP_MS;
+}
+
+async function mayType(view, run, target, cx) {
+  const look = await boxForReports(view, target, cx).catch(() => UNSEEN);
   if (view.reportsSending.get(target.address) !== run) return false;
-  if (isSeen) { noteSeen(target); return true; }
-  noteUnseen(view, target);
+  if (look === FREE) { noteSeen(target); return true; }
+  noteUnseen(view, target, look);
   view.reportsSending.delete(target.address);
   tellSending(view);
-  for (const entry of run.entries) {
-    entry.sending = false;
-    if (entry.to) giveTimeToStart(entry);
-    else entry.until = Date.now() + REPORT_KEEP_MS;
-  }
+  for (const entry of run.entries) waitLonger(entry, look);
   return false;
 }
 
@@ -137,10 +138,10 @@ async function afterSent(view, entries, target, cx) {
 
 async function deliverBundle(view, run, target, cx) {
   const { entries } = run;
-  if (isLookedAtFirst(entries, target) && !await mayType(view, run, target)) return false;
+  if (isLookedAtFirst(entries, target) && !await mayType(view, run, target, cx)) return false;
   const before = entries[0].out ?? null, out = before ?? { at: Date.now(), typed: bundleText(entries) };
-  for (const entry of entries) entry.out = out;
-  keepWaiting(view, true);
+  for (const entry of entries) Object.assign(entry, { out, draft: undefined });
+  await Promise.race([keepWaiting(view, true), cx.sleep(WRITE_WAIT_MS)]);
   const result = await sendWhole(entries, { target, out, before }, cx).catch(() => ({ code: null, unsure: true }));
   const sent = result.code === 0, current = view.reportsSending.get(target.address);
   if (current !== run && !sent) return false;
@@ -194,7 +195,7 @@ function readySession(view, entry, cards) {
   if (target) entry.noRoomSince = undefined;
   else if (card?.resumable) wakeFor(view, entry, { card, cards });
   if (turnHolds(entry, target)) {
-    entry.until = Date.now() + ANSWER_TRY_MS;
+    Object.assign(entry, { until: Date.now() + ANSWER_TRY_MS, draft: undefined });
     return null;
   }
   if (expired(view, entry, target) || !target || view.reportsSending.has(target.address)) return null;
@@ -210,9 +211,10 @@ function readyTarget(view, entry, cards, cx) {
   if (entry.to) return readySession(view, entry, cards);
   const { card, target } = placeOfEntry(entry, cards);
   if (isHeld(card, target, entry.worldId) || turnHolds(entry, target)) {
-    entry.until = Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS);
+    Object.assign(entry, { until: Date.now() + (entry.ask ? ANSWER_TRY_MS : REPORT_KEEP_MS), draft: undefined });
     return null;
   }
+  if (!target && waitsForReturn(entry, Date.now())) return null;
   const isGivenUp = !isOwedLook(entry, target) && expired(view, entry, target);
   return isGivenUp || !target || view.reportsSending.has(target.address) ? null : target;
 }
@@ -227,17 +229,21 @@ function forgetEndedWaits(view, cards) {
 
 const sameSend = (first, entry) => !first || (!first.wake && !entry.wake && first.out?.at === entry.out?.at && first.doubt?.at === entry.doubt?.at);
 
-function queuedText(to, { held, working }) {
+function queuedText(to, { held, working, drafted }) {
   if (held) return reportHeld(to);
+  if (drafted) return reportAfterDraft(to);
   return working ? reportAfterTurn(to) : reportQueued(to);
 }
 
 export const agentReportMethods = {
   initReports() {
-    this.reportsWaiting = (shared(REPORTS_WAITING) ?? []).map((entry) => ({ ...entry, ...(entry.wake?.item ? { wake: { ...entry.wake, at: Date.now() } } : {}), until: Date.now() + REPORT_KEEP_MS }));
-    this.reportsKept = [...this.reportsWaiting];
+    takeKept(this);
     this.reportsSending = new Map();
     this.answersGone = new Map();
+  },
+
+  takeReportsFromDisk() {
+    return takeFromDisk(this);
   },
 
   async reportAnswer(ask, cx) {
@@ -248,15 +254,17 @@ export const agentReportMethods = {
     const { worldId, card, text, target, held } = request, cardId = card.id;
     keepCard(cx, { config: this.config, text, card, kind: request.state ?? "report" });
     const cards = reportCards(this), address = target?.address;
-    const behind = this.reportsSending.has(address) || this.reportsWaiting.some((item) => placeOfEntry(item, cards).target?.address === address);
-    const entry = { worldId, cardId, text, until: Date.now() + REPORT_KEEP_MS };
+    const ahead = this.reportsWaiting.filter((item) => placeOfEntry(item, cards).target?.address === address);
+    const behind = this.reportsSending.has(address) || ahead.length > 0;
+    const entry = { worldId, cardId, text, at: Date.now(), until: Date.now() + REPORT_KEEP_MS };
     this.reportsWaiting.push(entry);
     keepWaiting(this);
     const to = reportRecipient(target, request.worldName, held);
-    const working = turnHolds(entry, target);
-    if (behind || held || working) return { ok: true, text: queuedText(to, { held, working }) };
+    const working = turnHolds(entry, target), drafted = !working && ahead.some((item) => item.draft);
+    if (behind || held || working) return { ok: true, text: queuedText(to, { held, working, drafted }) };
     const sent = await Promise.race([sendBundle(this, [entry], target, cx), cx.sleep(REPORT_SEND_WAIT_MS).then(() => false)]);
-    return { ok: true, text: sent ? reportDelivered(to) : reportQueued(to) };
+    if (sent) return { ok: true, text: reportDelivered(to) };
+    return { ok: true, text: queuedText(to, { drafted: entry.draft }) };
   },
 
   reportsTick(cx) {

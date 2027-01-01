@@ -24,7 +24,8 @@ beforeEach(() => {
   resetHost(home.begin());
 });
 
-const sends = () => H.hcs.filter(([verb]) => verb === "send");
+const typed = () => H.hcs.filter(([verb]) => verb !== "read");
+const sends = () => typed().filter(([verb]) => verb === "send");
 
 function coord(over = {}) {
   return { id: "c1", agent: "claude", address: "t1", name: "Coordinator", state: "idle", coordinates: "fw", closed: false, ...over };
@@ -52,19 +53,19 @@ test("the steps run in order: note and wait, the new-conversation command, the n
 
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
-  assert.deepEqual(H.hcs, [cleanSlateArgs("t1", CLEAN_SLATE_NOTE)]);
+  assert.deepEqual(typed(), [cleanSlateArgs("t1", CLEAN_SLATE_NOTE)]);
   assert.equal(view.cleanSlates.has("t1"), true);
   assert.equal(H.notified[0].level, "info");
   assert.equal(H.notified[0].title, t("en", "cleanSlate.started"));
 
   sessions[0].state = "working";
   await clock.advance(CLEAN_POLL_MS);
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
 
   sessions[0].state = "idle";
   store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
-  assert.deepEqual(H.hcs[1], cleanSlateArgs("t1", "/clear"));
+  assert.deepEqual(typed()[1], cleanSlateArgs("t1", "/clear"));
 
   sessions[0].id = "c1-new";
   await clock.advance(CLEAN_POLL_MS);
@@ -85,14 +86,14 @@ test("a coordinator without a status report still gets its clean slate: the newe
   await clock.settle();
   store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
-  assert.deepEqual(H.hcs[1], cleanSlateArgs("t1", "/clear"));
+  assert.deepEqual(typed()[1], cleanSlateArgs("t1", "/clear"));
 });
 
 test("a coordinator waiting for the owner gets nothing typed", () => {
   const clock = hostClock();
   const view = viewOf([coord({ state: "waiting" })]);
   refusal(view, clock.cx);
-  assert.deepEqual(H.hcs, []);
+  assert.deepEqual(typed(), []);
   assert.equal(H.notified[0].level, "warning");
   assert.equal(H.notified[0].title, t("en", "cleanSlate.answerFirst"));
 });
@@ -101,7 +102,7 @@ test("a working coordinator gets nothing typed", () => {
   const clock = hostClock();
   const view = viewOf([coord({ state: "working" })]);
   refusal(view, clock.cx);
-  assert.deepEqual(H.hcs, []);
+  assert.deepEqual(typed(), []);
   assert.equal(H.notified[0].level, "warning");
   assert.equal(H.notified[0].title, t("en", "cleanSlate.working"));
 });
@@ -113,7 +114,7 @@ test("a dialog refuses the note and nothing else is sent", async () => {
 
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.answerFirst"));
   assert.equal(view.cleanSlates.has("t1"), false);
 });
@@ -128,7 +129,7 @@ test("a dialog during the turn stops before the new conversation", async () => {
   await clock.settle();
   sessions[0].state = "waiting";
   await clock.advance(CLEAN_POLL_MS);
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.answerFirst"));
   assert.equal(view.cleanSlates.has("t1"), false);
 });
@@ -145,7 +146,7 @@ test("a turn that ends with a question stops too", async () => {
   await clock.advance(CLEAN_POLL_MS);
   sessions[0].state = "waiting";
   await clock.advance(CLEAN_POLL_MS);
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.answerFirst"));
 });
 
@@ -159,7 +160,7 @@ test("a turn that does not end in time stops before the new conversation", async
   await clock.settle();
   sessions[0].state = "working";
   await clock.advance(CLEAN_TURN_MS);
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).level, "error");
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.turn", { minutes: 10 }) }));
   assert.equal(view.cleanSlates.has("t1"), false);
@@ -174,7 +175,7 @@ test("a note no turn took stops before the new conversation", async () => {
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
   await clock.advance(CLEAN_START_MS);
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.notStarted") }));
 });
 
@@ -192,11 +193,11 @@ test("no new conversation within the wait sends no first message", async () => {
   sessions[0].state = "idle";
   store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
-  assert.deepEqual(H.hcs[1], cleanSlateArgs("t1", "/clear"));
+  assert.deepEqual(typed()[1], cleanSlateArgs("t1", "/clear"));
 
   await clock.advance(CLEAN_ID_MS);
   await clock.settle();
-  assert.equal(H.hcs.length, 2);
+  assert.equal(typed().length, 2);
   assert.equal(view.needPids, true);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.newId") }));
 });
@@ -209,20 +210,20 @@ test("a second press while it runs starts nothing, and a press after the run sta
 
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
 
   view.cleanSlate("c1", clock.cx);
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.running"));
 
   await clock.advance(CLEAN_START_MS);
   assert.equal(view.cleanSlates.has("t1"), false);
 
-  const before = H.hcs.length;
+  const before = typed().length;
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
-  assert.equal(H.hcs.length, before + 1);
-  assert.deepEqual(H.hcs.at(-1), cleanSlateArgs("t1", CLEAN_SLATE_NOTE));
+  assert.equal(typed().length, before + 1);
+  assert.deepEqual(typed().at(-1), cleanSlateArgs("t1", CLEAN_SLATE_NOTE));
 });
 
 test("the chat's request starts it through the sidebar's own menu path", async () => {
@@ -242,12 +243,12 @@ test("the chat's request starts it through the sidebar's own menu path", async (
   for (const [ms, run] of timers) if (ms === MAIL_LOOK_MS) run(clock.cx);
   await clock.settle();
 
-  assert.deepEqual(H.hcs[0], cleanSlateArgs("t1", CLEAN_SLATE_NOTE));
+  assert.deepEqual(typed()[0], cleanSlateArgs("t1", CLEAN_SLATE_NOTE));
   assert.equal(view.cleanSlates.has("t1"), true);
 
   for (const [ms, run] of timers) if (ms === MAIL_LOOK_MS) run(clock.cx);
   await clock.settle();
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.length, 1);
 });
 
@@ -290,12 +291,12 @@ test("a closed session on the address is not the new conversation", async () => 
   sessions[0].state = "idle";
   store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
-  assert.deepEqual(H.hcs[1], cleanSlateArgs("t1", "/clear"));
+  assert.deepEqual(typed()[1], cleanSlateArgs("t1", "/clear"));
 
   sessions.push({ ...coord({ id: "c1-closed", closed: true }) });
   await clock.advance(CLEAN_ID_MS);
   await clock.settle();
-  assert.equal(H.hcs.length, 2);
+  assert.equal(typed().length, 2);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.newId") }));
 });
 
@@ -310,7 +311,7 @@ test("a coordinator closed during the turn is reported", async () => {
   sessions.length = 0;
   await clock.advance(CLEAN_POLL_MS);
 
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).level, "error");
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.gone") }));
   assert.equal(view.cleanSlates.has("t1"), false);
@@ -336,7 +337,7 @@ test("a coordinator busy again before the new conversation gets no /clear", asyn
   store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
 
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).level, "error");
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.busy") }));
   assert.equal(view.cleanSlates.has("t1"), false);
@@ -355,7 +356,7 @@ test("a coordinator busy again before the new conversation gets no /clear", asyn
   store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
 
-  assert.equal(H.hcs.length, 1);
+  assert.equal(typed().length, 1);
   assert.equal(H.notified.at(-1).level, "warning");
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.answerFirst"));
   assert.equal(view.cleanSlates.has("t1"), false);
@@ -366,7 +367,7 @@ async function clearedInto(clock, sessions, view, next) {
   await clock.settle();
   view.store.records.c1 = { finishedAt: Date.now() + 1 };
   await clock.advance(CLEAN_POLL_MS);
-  assert.deepEqual(H.hcs[1], cleanSlateArgs("t1", "/clear"));
+  assert.deepEqual(typed()[1], cleanSlateArgs("t1", "/clear"));
   sessions[0] = next;
   await clock.advance(CLEAN_POLL_MS);
 }
@@ -377,7 +378,7 @@ test("a new conversation that is busy gets its first message as soon as it is fr
   const view = viewOf(sessions);
   H.hcResult = ok;
   await clearedInto(clock, sessions, view, coord({ id: "c1-new", state: "working" }));
-  assert.equal(H.hcs.length, 2);
+  assert.equal(typed().length, 2);
   sessions[0].state = "idle";
   await clock.advance(CLEAN_FIRST_RETRY_MS);
   assert.deepEqual(sends()[2], cleanSlateArgs("t1", CLEAN_SLATE_FIRST));
@@ -402,7 +403,7 @@ test("a new conversation that asks something at once gets nothing typed", async 
   const view = viewOf(sessions);
   H.hcResult = ok;
   await clearedInto(clock, sessions, view, coord({ id: "c1-new", state: "waiting" }));
-  assert.equal(H.hcs.length, 2);
+  assert.equal(typed().length, 2);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.answerFirst"));
 });
 
@@ -418,7 +419,7 @@ test("a coordinator that does not confirm its notebook keeps its conversation, b
     view.store.records.c1 = { finishedAt: Date.now() + 1 };
     await clock.advance(CLEAN_POLL_MS + CLEAN_READY_MS + CLEAN_POLL_MS);
   }
-  assert.deepEqual(H.hcs.map((args) => args.at(-1)), [CLEAN_SLATE_NOTE, cleanSlateAgain([], false), cleanSlateAgain([], false)]);
+  assert.deepEqual(typed().map((args) => args.at(-1)), [CLEAN_SLATE_NOTE, cleanSlateAgain([], false), cleanSlateAgain([], false)]);
   assert.equal(H.notified.at(-1).title, t("en", "cleanSlate.failed", { reason: t("en", "cleanSlate.reason.notReady") }));
 });
 
@@ -449,6 +450,6 @@ test("a spawn that throws leaves no guard behind", async () => {
   release();
   view.cleanSlate("c1", clock.cx);
   await clock.settle();
-  assert.deepEqual(H.hcs[0], cleanSlateArgs("t1", CLEAN_SLATE_NOTE));
+  assert.deepEqual(typed()[0], cleanSlateArgs("t1", CLEAN_SLATE_NOTE));
   assert.equal(view.cleanSlates.has("t1"), true);
 });

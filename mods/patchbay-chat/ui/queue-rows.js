@@ -21,7 +21,7 @@ function stateWord(m, T) {
   if (m.sending) return m.busy ? T.sendingBusy : T.sending;
   if (m.boxed || m.failed) return unsentWord(m, T);
   if (m.stopped) return m.fromBox ? T.waitsYou : T.stopped;
-  return T.queued;
+  return m.drafted ? T.waitsDraft : T.queued;
 }
 
 function stateTip(m, T) {
@@ -41,8 +41,10 @@ const oneRow = (tk, m) => h_flex().id(`pb-q-${m.id}`).w_full().h(tk.size.row).pl
 const removedRow = (chat, m, tk) => quietLine(`pb-q-${m.id}`, say(tk.text, "removedMsg", { words: firstLine(m) }), [
   actOf(tk)(`pb-q-undo-${m.id}`, tk.text.undo, () => chat.bringBackRow(m))], tk);
 
+const openTerminal = (chat, m, tk) => actOf(tk)(`pb-q-term-${m.id}`, tk.text.openTerminal, () => chat.openTerminal());
+
 function wayOut(chat, m, tk) {
-  if (m.boxed) return actOf(tk)(`pb-q-term-${m.id}`, tk.text.openTerminal, () => chat.openTerminal());
+  if (m.boxed) return openTerminal(chat, m, tk);
   return actOf(tk)(`pb-q-retry-${m.id}`, m.doubt ? tk.text.sendAgain : tk.text.retry, () => chat.retry(m, true));
 }
 
@@ -66,6 +68,7 @@ function waitingRow(chat, m, tk, blocked) {
   const row = oneRow(tk, m).children([...queuedPictures(chat, tk, m.files), editableWords(chat, m, tk),
     words(stateWord(m, T), 12, c.fg3).id(`pb-q-why-${m.id}`).max_w(STATE_MAX_W).truncate().tooltip(stateTip(m, T))]);
   if (m.sending) return row;
+  if (m.drafted) return row.children([openTerminal(chat, m, tk), aside(chat, m, tk)]);
   const now = blocked ? [] : [actOf(tk)(`pb-q-now-${m.id}`, T.sendNow, (cx) => chat.sendNow(m, cx))];
   return row.children([...now, aside(chat, m, tk)]);
 }

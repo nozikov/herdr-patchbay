@@ -9,7 +9,7 @@ import { copyStamp, isTooBig, notebookFaults, unnamedStarts } from "../lib/noteb
 import { isMoved } from "../lib/notebooks-moved.js";
 import { copyNotebook, noteMoved, readMoved, readNotebook } from "../io.js";
 import { sessionOf } from "./clean-slate-guard.js";
-import { blocked, factsOf, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
+import { blocked, factsOf, ownerCameBack, ownerTypes, ownerWrote, recordOf, send, stopped } from "./clean-slate-kit.js";
 import { noteStep } from "./clean-slate-runs.js";
 import { shareSlates } from "./clean-slate-share.js";
 
@@ -31,8 +31,13 @@ function holdForTurn(view, run) {
   view.publish();
 }
 
-async function ask(view, run, text) {
-  const stop = blocked(view, run.sessionId) ?? ownerWrote(run);
+async function boxIsTaken(view, run, cx) {
+  if (!run.auto) return ownerTypes(view, run, cx);
+  return run.noteAt ? ownerCameBack(view, run, cx) : null;
+}
+
+async function ask(view, run, text, cx) {
+  const stop = await boxIsTaken(view, run, cx) ?? blocked(view, run.sessionId) ?? ownerWrote(run);
   if (stop) return stop;
   holdForTurn(view, run);
   run.inputs = factsOf(view, run.sessionId)?.inputs;
@@ -71,7 +76,7 @@ async function readAnswer(view, run, cx) {
 
 async function askedAndAnswered(view, run, text, cx) {
   noteStep(view, run, "note");
-  const unsent = await ask(view, run, text);
+  const unsent = await ask(view, run, text, cx);
   if (unsent) return { stop: unsent };
   noteStep(view, run, "turn");
   const unfinished = await waitForTurn(view, run, cx);

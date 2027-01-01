@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { hostClock } from "./stubs/host-clock.mjs";
-import { slateHome } from "./slate-kit.mjs";
+import { execShellAtOnce, slateHome } from "./slate-kit.mjs";
 import { CLEAN_MOVE_TURN_MS, CLEAN_POLL_MS, CLEAN_READY_MS, CLEAN_TURN_MS } from "../lib/clean-slate.js";
 import { CLEAN_SLATE_MOVE, CLEAN_SLATE_NOTE, NOTEBOOK_READY, cleanSlateAgain, cleanSlateFirst } from "../lib/clean-slate-texts.js";
 import { CLEAN_TRIES } from "../lib/clean-slate-auto.js";
@@ -20,7 +20,10 @@ const ok = { code: 0, stdout: "", stderr: "" };
 mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => mock.timers.reset());
 
-let clock, view, sessions, facts;
+const RULE = "─".repeat(40);
+const screen = (words) => `${RULE}\n❯ ${words}\n${RULE}\n  ? for shortcuts`;
+const styled = (words) => screen(`${suggests ? "\u001b[2m" : "\u001b[39m"}${words}\u001b[0m`).replaceAll("\n", "\r\n");
+let clock, view, sessions, facts, box, suggests;
 const sends = () => H.hcs.filter(([verb]) => verb === "send").map((args) => args.at(-1));
 const notices = () => H.notified.filter((n) => n.level !== "info").map((n) => [n.level, n.title, n.body]);
 
@@ -28,15 +31,19 @@ function setUp(over) {
   mock.timers.setTime(NOW);
   resetHost(home.begin(over));
   clock = hostClock();
+  [box, suggests] = ["", false];
   sessions = [{ id: "c1", agent: "claude", address: "t1", name: "C", state: "idle", coordinates: "fw", closed: false, children: [] }];
   facts = { inputs: 7, lastAssistantText: "Green.", lastAssistantAt: NOW - 1000, lastUserAt: NOW - 2000, tasks: [] };
+  H.exec = (command, args) => (command === "ps" ? { ...ok, stdout: "10 1 claude" } : execShellAtOnce(command, args));
   H.hcResult = (args) => {
+    if (args[0] === "read") return { ...ok, stdout: screen(box) };
+    if (args[0] === "exec") return { ...ok, stdout: styled(box) };
     if (args.at(-1) === "/clear") sessions[0] = { ...sessions[0], id: "c2" };
     return ok;
   };
   view = Object.assign(Object.create(Patchbay.prototype), {
     role: "sidebar", loaded: true, pidsOk: true, config: { language: "ru", worlds: [{ id: "fw", name: "Eastley", projects: [] }] },
-    store: { version: 1, records: { c1: { slateTried: "c1", slateTries: 1 } } }, cleanSlates: new Map(), live: [],
+    store: { version: 1, records: { c1: { slateTried: "c1", slateTries: 1 } } }, cleanSlates: new Map(), live: [{ id: "c1", address: "t1", pid: 10, agent: "claude" }],
     sessions: () => sessions, request() {}, publish() {}, logs: { get: () => ({ facts }) }, flush: async () => {} });
 }
 beforeEach(() => setUp());
@@ -170,6 +177,32 @@ test("live sessions the coordinator started and the notebook does not name are t
   await answers(DONE, { "notes/index.md": SMALL });
   assert.equal(sends().at(-1), cleanSlateFirst(null, false, ["Report page"]));
   assert.match(sends().at(-1), /the notebook does not name: "Report page"\. Look at them/);
+});
+
+test("the owner's unfinished text in the terminal refuses their own clean slate before anything is asked, a suggestion does not", async () => {
+  box = "my unfinished words";
+  await begin();
+  assert.deepEqual([sends(), view.cleanSlates.size], [[], 0]);
+  assert.deepEqual(notices(), [["warning", "Сначала отправьте или сотрите текст в терминале координатора", undefined]]);
+  suggests = true;
+  await begin();
+  assert.deepEqual(sends(), [CLEAN_SLATE_NOTE]);
+});
+
+test("text typed in the terminal while the notebook was put in order keeps /clear out of it", async () => {
+  await begin();
+  box = "wait";
+  await answers(DONE);
+  assert.deepEqual(sends(), [CLEAN_SLATE_NOTE]);
+  assert.equal(notices()[0][1], "Сначала отправьте или сотрите текст в терминале координатора");
+});
+
+test("an automatic run does not repeat its asking into the owner's text, and says nothing", async () => {
+  home.write("notes/index.md", BIG);
+  await begin(true);
+  box = "wait";
+  await answers(DONE);
+  assert.deepEqual([sends().length, notices(), view.store.records.c1.slateTried], [1, [], null]);
 });
 
 test("none of these messages counts as the owner's words", () => {
