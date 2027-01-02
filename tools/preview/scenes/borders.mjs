@@ -7,6 +7,8 @@ import { CFG } from "./report-cards.mjs";
 const D = text("borders"), { tell: TELL, session: SESSION, request: REQUEST } = D;
 const { Conversation } = await modImp("patchbay-chat", "conversation.js");
 const { tellText } = await modImp("patchbay", "lib/session-tell.js");
+const { worded } = await modImp("patchbay-chat", "lib.js");
+const { wordsOnNeed } = await modImp("patchbay", "lib/words-on-need.js");
 const WORLD = CFG.worlds.find((world) => world.id === "fw"), COORDINATOR = tr("sidebar.coordinator");
 const WIDTH = 760, NARROW = 460, RECORD_BYTES = 1000, SECOND = 1000, TOLD_AFTER = 20;
 const say = (words, seconds) => asst(`b${seconds}`, seconds, [{ type: "text", text: words }], "end_turn");
@@ -21,6 +23,7 @@ function chat(tk, dark, { records, name, coordinates, told = [], opened = [], wa
   c.conv = new Conversation(c.kind);
   c.conv.feed(records.map((record, i) => ({ off: i * RECORD_BYTES, kind: "line", data: JSON.stringify(record) })));
   Object.assign(c, { height, toldNotes: told.map(noteOf(toldAt(records[0]))), toldWaiting: waiting });
+  c.tk = worded(c.tk, wordsOnNeed(LANG, "told"), wordsOnNeed(LANG, "asks"));
   c.initAsks();
   if (asks.length) c.askChosen.set(WORLD.id, asks[0].id);
   for (const id of opened) c.opened.add(id);

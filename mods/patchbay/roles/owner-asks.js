@@ -2,9 +2,10 @@ import { shared } from "herdr";
 import { readOwnerAsks, writeOwnerAsks } from "../io.js";
 import { askerOf } from "../lib/state-summary.js";
 import { staleBoot } from "../lib/jump.js";
-import { TO_SESSION, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, isOf, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
+import { TO_SESSION, isLift, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, isOf, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
 import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, answerGoesTo, takenOffText, notYours, ASKS_NOT_READ } from "../lib/owner-ask-request.js";
 import { areAsksFresh, lastSaved, tellAsksSaved } from "./asks-fresh.js";
+import { wordsOnNeed } from "../lib/words-on-need.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { SESSIONS_BOARD, OWNER_ASKS } from "./shared.js";
 import { NOT_LISTED } from "./agent-asks.js";
@@ -19,6 +20,7 @@ function asking(view, ask) {
   return who.error ? { error: ASK_COORDINATOR_ERROR } : { ...who, cards: board.cards };
 }
 
+const asksToLift = (worlds) => Object.values(worlds).some((asks) => asks.some(isLift));
 const refOf = ({ id, name, address }) => ({ id, name, address: address ?? null });
 const askNow = (view, worldId, id) => openAsks(view.ownerAsks, worldId).find((ask) => ask.id === id);
 
@@ -86,7 +88,7 @@ export const ownerAsksMethods = {
     const worlds = this.asksWithRoom(sharedAsks(this.ownerAsks));
     if (!Object.keys(worlds).length && !shared(OWNER_ASKS)) return;
     (this.published ??= {})[OWNER_ASKS] ??= JSON.stringify(shared(OWNER_ASKS));
-    this.share(OWNER_ASKS, { worlds });
+    this.share(OWNER_ASKS, { worlds, ...(asksToLift(worlds) ? { words: wordsOnNeed(this.config?.language, "asks") } : {}) });
   },
 
   async editOwnerAsks(edit) {

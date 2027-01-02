@@ -13,7 +13,7 @@ import { foldMethods } from "./folds.js";
 import { FileRows } from "./file-rows.js";
 import { PictureRows, withoutPaths } from "./picture-rows.js";
 import { sentRows } from "./sent-rows.js";
-import { ToldRows } from "./told.js";
+import { ToldRows, gotFrom } from "./told.js";
 import { passedOn } from "../passed-on.js";
 import { quietPictures } from "../pictures.js";
 
@@ -96,7 +96,7 @@ class RowList {
   }
 
   passed(x, { by, text }) {
-    this.out.push({ kind: "brief", id: x.id, label: by === null ? this.T["told.got"] : say(this.T, "told.gotBy", { name: by }), text });
+    this.out.push({ kind: "brief", id: x.id, label: gotFrom(this.chat.tk, by), text });
   }
 
   letters(x, letters) {

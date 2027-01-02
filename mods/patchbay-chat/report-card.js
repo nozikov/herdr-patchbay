@@ -11,6 +11,7 @@ const NO_REASON = "no reason given", NO_PROJECT = "no project";
 const FOLDED_CHARS = 240;
 
 const isObject = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+const known = (fields) => Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== null));
 const wordsOr = (v) => (typeof v === "string" && v ? v : null);
 
 function parsed(text) {
@@ -23,7 +24,7 @@ export function recordIn(text) {
   const { id, name, address } = raw.session, { project, task, branch, reason, worktree } = raw;
   const world = isObject(raw.world) && wordsOr(raw.world.id) ? { id: raw.world.id, name: wordsOr(raw.world.name) ?? raw.world.id } : null;
   return { kind: raw.kind, session: { id, name, address: wordsOr(address) }, world, project: wordsOr(project), task: wordsOr(task), branch: wordsOr(branch),
-    reason: wordsOr(reason), gone: raw.gone === true, ...(ASKED.has(raw.asked) ? { asked: raw.asked } : {}), ...(worktree === false || wordsOr(worktree) ? { worktree } : {}) };
+    reason: wordsOr(reason), ...known({ word: wordsOr(raw.word), says: wordsOr(raw.says) }), gone: raw.gone === true, ...(ASKED.has(raw.asked) ? { asked: raw.asked } : {}), ...(worktree === false || wordsOr(worktree) ? { worktree } : {}) };
 }
 
 const EMPTY = Object.freeze({ state: null, line: null, more: [], world: null, project: null, task: null, branch: null, gone: false, session: null });

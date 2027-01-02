@@ -1,4 +1,4 @@
-export const TOLD_WORDS = Object.freeze({
+export const ON_NEED_WORDS = Object.freeze({
   "told.got": "Message from the coordinator",
   "told.gotBy": "Message from the session “{name}”",
   "told.from": "From the coordinator:",
@@ -32,4 +32,14 @@ export const TOLD_WORDS = Object.freeze({
   "told.why.day": "waited for a day",
   "told.why.cancelled": "you cancelled it",
   "told.why.back": "taken back",
+  "asks.lift": "Lift the block",
+  "asks.keep": "Keep it",
+  "asks.yourReason": "You blocked it because",
+  "asks.coordinatorWhy": "The coordinator asks to lift it because",
+  "asks.blockedFor": "blocked {age} ago",
+  "asks.asksFor": "asks for {age}",
+  "card.kept": "The block stays",
+  "card.keptLine": "You kept the block. The coordinator will not ask again until something changes",
+  "card.liftedAsked": "You allowed it when the coordinator asked. The session can work again",
+  "card.liftedAlone": "You lifted it yourself, the coordinator's request is gone",
 });

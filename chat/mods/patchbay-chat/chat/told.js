@@ -1,14 +1,20 @@
 import * as fs from "fs/promises";
-import { appHome, shared } from "herdr";
-import { sessionRows } from "../live.js";
+import { appHome } from "herdr";
+import { passedMessages, sessionRows } from "../live.js";
+import { say } from "../phrases.js";
+import { worded } from "../lib.js";
 import { toldIn } from "../passed-on.js";
-import { TOLD } from "./shared.js";
 import { postVerdict } from "./asks.js";
 
 const NOT_IN_A_NAME = /[^\w.-]/g;
 const notesOf = (id) => `${appHome()}/data/patchbay/told/${String(id).replace(NOT_IN_A_NAME, "_")}.json`;
 const sessionHere = (chat) => sessionRows().find((row) => row.address === chat.addr)?.id ?? null;
 const waitsHere = (chat, { to, address }) => (address ? address === chat.addr : to === sessionHere(chat));
+
+export function gotFrom(ui, by) {
+  const { text } = worded(ui, passedMessages()?.words);
+  return by === null ? text["told.got"] : say(text, "told.gotBy", { name: by });
+}
 
 function toldBefore(notes, from, at) {
   let end = from;
@@ -49,7 +55,8 @@ export class ToldRows {
 export const toldMethods = {
   toldNow(cx) {
     if (this.side || this.shown === false) return;
-    const told = shared(TOLD), waiting = (told?.waiting ?? []).filter((one) => waitsHere(this, one)), now = JSON.stringify(waiting);
+    const told = passedMessages(), waiting = (told?.waiting ?? []).filter((one) => waitsHere(this, one)), now = JSON.stringify(waiting);
+    this.tk = worded(this.tk, told?.words);
     this.toldNotesSoon(told?.changed ?? {}, cx);
     if (now !== (this.toldSeen ?? "[]")) Object.assign(this, { toldSeen: now, toldWaiting: waiting });
   },
