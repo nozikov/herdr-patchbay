@@ -49,6 +49,8 @@ The numbers only go down.
   ```
 
   Run the tests that way until the raise is in `main`, and give the reason with the change.
+- `shared kilobytes / all keys` went from 77 to 79 on 2 January 2027: the words of the chat travel in `patchbay.ui`, and the
+  request to lift a block and the messages passed between sessions brought about fifty short ones in the owner's language.
 
 ## Facts about Herdr that decide the load
 

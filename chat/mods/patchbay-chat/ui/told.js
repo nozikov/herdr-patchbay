@@ -13,7 +13,7 @@ const firstLine = (text) => text.split("\n").find((line) => line.trim()) ?? "";
 const byWhom = (T, key, { by }) => (by === null ? T[key] : say(T, `${key}By`, { name: by }));
 
 const cancelledRow = (chat, tk, one) => quietLine(`pb-told-${one.key}`, byWhom(tk.text, "told.cancelled", one), [
-  actOf(tk)(`pb-told-undo-${one.key}`, tk.text.undo, (cx) => chat.pressTold("retell", one, cx))], tk);
+  actOf(tk)(`pb-told-undo-${one.key}`, tk.text["told.undo"], (cx) => chat.pressTold("retell", one, cx))], tk);
 
 function waitingRow(chat, tk, one) {
   const { color: c, text: T } = tk;

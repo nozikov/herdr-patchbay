@@ -4,7 +4,7 @@ import { say } from "../phrases.js";
 import { askAge, askState, isLift, liftUnder } from "../asks.js";
 import { askedState, goesToSession, isHeld, isWorking } from "../talks.js";
 import { ownAnswerKey } from "../chat/asks.js";
-import { cardRoom, stripRoom } from "../asks-room.js";
+import { BOTH_REASONS, cardRoom, stripRoom } from "../asks-room.js";
 import { designPx } from "../zoom.js";
 import { BTN, chevron, rBox, tint } from "./look.js";
 import { led } from "./led.js";
@@ -130,7 +130,7 @@ function questions(chat, tk, shown) {
   const { asks, opened } = shown, at = asks.findIndex((ask) => ask.id === opened);
   if (at < 0) return listed(chat, tk, asks, { shown, id: "pb-asks-list", most: stripRoom(chat.height) });
   const before = asks.slice(0, at), after = asks.slice(at + 1), { text, ...sizes } = chat.askSizes.get(opened) ?? {};
-  const room = cardRoom({ height: chat.height, row: tk.size.row2, ...sizes, text: asks[at].why || asks[at].answer ? text : 0, before: before.length, after: after.length });
+  const room = cardRoom({ height: chat.height, row: tk.size.row2, ...sizes, text: asks[at].why || asks[at].answer ? text : 0, ...(isLift(asks[at]) ? { least: BOTH_REASONS } : {}), before: before.length, after: after.length });
   return [...listed(chat, tk, before, { shown, id: "pb-asks-before", most: room.before }),
     item(chat, tk, asks[at], { shown, room }),
     ...listed(chat, tk, after, { shown, id: "pb-asks-after", most: room.after })];
