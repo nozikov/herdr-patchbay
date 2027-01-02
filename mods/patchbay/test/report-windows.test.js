@@ -32,7 +32,11 @@ mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
 const settled = async () => { for (let i = 0; i < 120; i++) await new Promise((resolve) => setImmediate(resolve)); };
-const until = async (isSo) => { while (!isSo()) await turns(10); };
+const UNTIL_MS = 20000;
+const until = async (isSo) => {
+  const started = performance.now();
+  while (!isSo()) { assert.ok(performance.now() - started < UNTIL_MS, `never came true: ${isSo}`); await turns(10); }
+};
 async function tickUntil(view, isSo) {
   while (!isSo()) await tick([view]);
 }

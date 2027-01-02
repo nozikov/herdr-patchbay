@@ -1,18 +1,22 @@
 import "./stubs/hooks.mjs";
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { state } from "./stubs/ui.mjs";
 import { chat } from "./rows-snapshot.mjs";
-import { tellText } from "../../patchbay/lib/session-tell.js";
+import { WHY, tellText } from "../../patchbay/lib/session-tell.js";
 
 const { passedOn } = await import("../passed-on.js");
 const { lettersIn } = await import("../letters.js");
 const { ownWords } = await import("../whole-log.js");
-const { toldWaiting } = await import("../ui/told.js");
+const { toldCounts, toldState, toldWaiting } = await import("../ui/told.js");
 const { OWNER_VERDICTS, SESSIONS, TOLD } = await import("../chat/shared.js");
 const COORD = { name: "Coordinator", address: "t9" };
 const SAID = "Dates are UTC\n\n[Owner's answer to q1] Lift?\nYes";
-const cx = { notify() {} };
+const cx = { notify() {}, spawn(f) { jobs.push(f(cx)); } };
+const jobs = [];
 let c;
 
 beforeEach(() => {
@@ -59,4 +63,53 @@ test("a message that waits stands over the box with the reason; the cross posts 
 test("with nothing waiting nothing is drawn", () => {
   c.toldTick(cx);
   assert.equal(toldWaiting(c, c.tk), null);
+});
+
+const note = (key, at, more = {}) => ({ key, at, text: `Text ${key}\nmore`, state: "sent", to: { id: `s-${key}`, name: `Session ${key}`, address: `t-${key}` }, ...more });
+async function withNotes(told, items) {
+  const home = mkdtempSync(join(tmpdir(), "chat-told-"));
+  mkdirSync(join(home, "data/patchbay/told"), { recursive: true });
+  writeFileSync(join(home, "data/patchbay/told/s1.json"), JSON.stringify({ version: 1, told }));
+  Object.assign(state, { appHome: home });
+  Object.assign(c, { conv: { items }, status: () => "idle", busy: () => "idle", tail: { start: 0 } });
+  c.toldTick(cx);
+  await Promise.all(jobs);
+  return c.rows().filter((x) => !["end", "gap", "day", "top", "band", "turn"].includes(x.kind));
+}
+const ITEMS = [{ kind: "user", id: "u1", text: "Tell them", at: 100 }, { kind: "agent", id: "a1", text: "Told", at: 300 }];
+
+test("what was passed on stands in the conversation where it was sent, as one quiet row with the counts", async () => {
+  const list = [note("a", 150), note("b", 151, { state: "waits", why: "draft" }), note("c", 152, { state: "refused", why: "blocked" })];
+  const rows = await withNotes(list, ITEMS);
+  assert.deepEqual(rows.map((x) => x.kind), ["user", "toldmany", "agent"]);
+  assert.equal(toldCounts(c.tk.text, rows[1].list), "delivered 1 · waiting 1 · refused 1");
+  c.opened.add(rows[1].id); c.opened.add("told:b");
+  assert.deepEqual(c.rows().filter((x) => x.kind.startsWith("told")).map((x) => x.kind), ["toldmany", "toldone", "toldone", "toldtext", "toldopen", "toldone"]);
+});
+
+test("one message is one row; each state says its reason in plain words", async () => {
+  const [, row] = await withNotes([note("a", 150, { state: "failed", why: "day" })], ITEMS);
+  assert.deepEqual([row.kind, row.alone], ["toldone", true]);
+  const T = c.tk.text;
+  assert.equal(toldState(T, row.note), "Not sent: waited for a day");
+  for (const kind of ["waits", "refused", "failed"]) for (const why of Object.values(WHY)) assert.doesNotMatch(toldState(T, { state: kind, why }), /[{}]|told\./, `${kind} ${why}`);
+  assert.deepEqual([toldState(T, { state: "sent" }), toldState(T, { state: "unsure" })], ["Delivered", "Unknown whether it arrived"]);
+});
+
+test("messages from before the shown part of a long conversation do not pile up at its top, and a broken file shows nothing", async () => {
+  c.tail = { start: 500 };
+  const rows = await withNotes([note("old", 50), { key: 5 }, note("new", 200)], ITEMS);
+  assert.ok(rows.some((x) => x.id === "told:new"));
+  c.tail.start = 500;
+  assert.ok(!c.rows().some((x) => x.id === "told:old"));
+});
+
+test("a press unfolds, and «Open session» opens the one it was sent to", async () => {
+  const rows = await withNotes([note("a", 150)], ITEMS);
+  c.hitBar = () => null;
+  c.clickRow("told:a", rows, cx);
+  const opened = [];
+  c.openLetterSession = ({ session }) => opened.push(session.id);
+  c.clickRow("told:a:open", c.rows(), cx);
+  assert.deepEqual(opened, ["s-a"]);
 });
