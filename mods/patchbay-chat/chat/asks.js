@@ -10,7 +10,7 @@ const REDRAW_SLACK_MS = 50, PRESSES_KEPT = 20;
 const RANDOM_BASE = 36;
 let posts = 0;
 
-function postVerdict(world, press) {
+export function postVerdict(world, press) {
   const pressed = Array.isArray(shared(OWNER_VERDICTS)) ? shared(OWNER_VERDICTS) : [];
   const key = `${press.at}-${++posts}-${Math.random().toString(RANDOM_BASE).slice(2)}`;
   setShared(OWNER_VERDICTS, [...pressed.slice(1 - PRESSES_KEPT), { key, world, ...press }]);

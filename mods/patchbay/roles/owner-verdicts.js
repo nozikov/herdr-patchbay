@@ -7,6 +7,8 @@ import { askedAbout, noteAsked } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
 import { reportCards } from "./report-place.js";
 import { sendNews } from "./news-to-lead.js";
+import { mayRun } from "./queue-lease.js";
+import { pressOnTold } from "./tell-ends.js";
 import { postAct } from "./session-acts.js";
 import { OWNER_VERDICTS } from "./shared.js";
 
@@ -44,6 +46,7 @@ async function keep(view, { world, id }, ask, cx) {
 const ON_LIFT = { lift, keep, dismiss: keep };
 
 async function obey(view, press, cx) {
+  if (isForLeader(press)) { pressOnTold(view, press); return; }
   await view.loadOwnerAsks();
   const ask = askNow(view, press);
   if (!ask) return;
@@ -51,14 +54,17 @@ async function obey(view, press, cx) {
   if (Object.hasOwn(acts, press.action)) await acts[press.action](view, press, ask, cx);
 }
 
+const ON_TOLD = new Set(["untell", "retell"]);
+const isForLeader = (press) => ON_TOLD.has(press.action);
+
 function takePresses(view) {
-  const presses = pressedNow();
-  if (!presses.length || !reportCards(view)) return [];
-  setShared(OWNER_VERDICTS, []);
-  return presses.filter(isFresh);
+  const presses = pressedNow(), left = mayRun(view) ? [] : presses.filter(isForLeader);
+  if (presses.length === left.length || !reportCards(view)) return [];
+  setShared(OWNER_VERDICTS, left);
+  return presses.filter((press) => !left.includes(press) && isFresh(press));
 }
 
-const hasAsks = (view) => Object.values(view.ownerAsks?.worlds ?? {}).some(({ open }) => open.length > 0);
+const hasAsks = (view) => view.reportsWaiting.some((entry) => entry.tell) || Object.values(view.ownerAsks?.worlds ?? {}).some(({ open }) => open.length > 0);
 
 function isGoneForGood(view, { ask }) {
   const now = Date.now(), seen = (view.liftsGone ??= new Map());

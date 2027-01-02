@@ -13,6 +13,7 @@ import { foldMethods } from "./folds.js";
 import { FileRows } from "./file-rows.js";
 import { PictureRows, withoutPaths } from "./picture-rows.js";
 import { sentRows } from "./sent-rows.js";
+import { passedOn } from "../passed-on.js";
 import { quietPictures } from "../pictures.js";
 
 const LIVE_STEPS = 4;
@@ -92,6 +93,10 @@ class RowList {
     this.out.push({ kind: "brief", id: x.id, label: say(this.T, "from", { name: this.chat.sender(x.from) }), text: x.text });
   }
 
+  passed(x, { by, text }) {
+    this.out.push({ kind: "brief", id: x.id, label: by === null ? this.T["told.got"] : say(this.T, "told.gotBy", { name: by }), text });
+  }
+
   letters(x, letters) {
     this.block(x.id, letterGroups(letters).flatMap((group, i) => {
       const id = i ? `${x.id}:l${i}` : x.id;
@@ -101,6 +106,8 @@ class RowList {
   }
 
   own(x) {
+    const passed = passedOn(x.text);
+    if (passed) { this.passed(x, passed); return; }
     const letters = lettersOf(x);
     if (letters) this.letters(x, letters);
     else this.user(this.ownWords(x));

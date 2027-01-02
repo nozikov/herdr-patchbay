@@ -1,5 +1,6 @@
 import { FILE_WORDS } from "./en-words-files.js";
 import { ASKS_WORDS } from "./en-words-asks.js";
+import { TOLD_WORDS } from "./en-words-told.js";
 import { CARD_WORDS } from "./en-words-cards.js";
 import { UNSENT_WORDS } from "./en-words-unsent.js";
 import { PERMIT_WORDS } from "./en-words-permit.js";
@@ -279,6 +280,7 @@ export const EN_WORDS = Object.freeze({
   "turn.dec": ".",
   ...ASKS_WORDS,
   ...CARD_WORDS,
+  ...TOLD_WORDS,
   ...PERMIT_WORDS,
   ...SIDE_WORDS,
   "act.branch": "Reply in a side branch",

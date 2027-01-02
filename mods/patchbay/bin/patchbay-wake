@@ -103,10 +103,10 @@ async function messageOf(text, brief) {
   try { return { text: await fs.readFile(brief, "utf8") }; } catch { return { error: `cannot read the brief file ${brief}` }; }
 }
 
-async function wakeRun(argv) {
+async function messageRun(argv) {
   if (argv.length === 2 && argv[1] === "--cancel" && !argv[0].startsWith("-")) return { session: argv[0].trim(), cancel: true };
   const { words: [session, text, ...more], brief } = parseArgs(argv);
-  if (!session?.trim() || session.startsWith("-") || more.length) return { error: "give the name or id of one session, then the message as one quoted argument" };
+  if (!session?.trim() || session.startsWith("-") || more.length) return { error: "name one session, then the message as one quoted argument" };
   if (brief !== null && text !== undefined) return { error: "give the message or --brief, not both" };
   const message = await messageOf(text, brief);
   if (message.error) return message;
@@ -117,7 +117,7 @@ async function wakeRun(argv) {
 }
 
 async function main() {
-  await cliMain("wake", "patchbay-wake", DEFAULT_WAIT_MS, wakeRun);
+  await cliMain("wake", "patchbay-wake", DEFAULT_WAIT_MS, messageRun);
 }
 
 main().catch((e) => {
