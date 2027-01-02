@@ -114,12 +114,13 @@ test("the notebook is never touched: neither a written one nor a missing one", a
   assert.deepEqual(readdirSync(at("notes")), ["archive"]);
 });
 
-test("the person's own .claude/settings.json stays as it is", async () => {
+test("the person's own .claude/settings.json stays as it is, and the person is told that the bans go by it", async () => {
   mkdirSync(at(".claude"));
   writeFileSync(at(PERMITS_FILE), '{"permissions":{}}');
   await slate();
   assert.equal(readFileSync(at(PERMITS_FILE), "utf8"), '{"permissions":{}}');
   assert.notEqual(roleAtClear, OLD_ROLE);
+  assert.deepEqual(titles().filter((title) => title.includes(PERMITS_FILE)), [t("en", "coordinator.settingsKept", { files: PERMITS_FILE })]);
 });
 
 test("with access on ask the permission list is the one a start would write", async () => {
