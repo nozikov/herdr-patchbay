@@ -5,6 +5,7 @@ import { held } from "../run-mark.js";
 import { permitRuns } from "../chat/shared.js";
 import { MONO, tint } from "./look.js";
 import { glyph, onPress } from "./blocks.js";
+import { BAR_ROOM, scrollBox } from "./scroll-box.js";
 
 const LINES_SHOWN = 6, LINES_SLACK = 2;
 const OPEN_SHARE = 0.35, OPEN_MIN_PX = 160;
@@ -25,7 +26,7 @@ export function permitCode(chat, tk, ask, lines) {
   const flip = div().id("pb-permit-more").w_full().cursor_pointer().text_color(tk.color.fg3).hover((over) => over.text_color(tk.color.fg))
     .on_click(onPress(() => { chat.permitOpen = open ? null : ask.id; }))
     .child(open ? tk.text.showLess : say(tk.text, "more", { n: lines.length - LINES_SHOWN }));
-  return codeBox(tk).children([open ? said.max_h(openRoom(chat)).overflow_y_scroll() : said, flip]);
+  return codeBox(tk).children([open ? scrollBox("pb-permit-lines", openRoom(chat), said.pr(BAR_ROOM)) : said, flip]);
 }
 
 export function permitOption(tk, id, { label, on }, act) {

@@ -17,10 +17,13 @@ const KINDS = {
   ghost: ({ fg2 }) => ({ ink: fg2, weight: 500 }),
 };
 
-export function button(id, label, { kind, enabled = true, onClick }, tk) {
+const ONE_LINE = (el) => el.flex_none().h(BTN).whitespace_nowrap();
+const IN_LINES = (el) => el.min_h(BTN).max_w_full().min_w(0).py(4).whitespace_normal();
+
+export function button(id, label, { kind, enabled = true, wraps = false, onClick }, tk) {
   const { fill, ink, weight } = KINDS[kind](tk.color);
-  const shape = h_flex().id(id).flex_none().h(BTN).px(BUTTON_PX).items_center().rounded(tk.size.r).whitespace_nowrap()
-    .text_size(12).font_weight(weight).text_color(ink).child(label);
+  const shape = (wraps ? IN_LINES : ONE_LINE)(h_flex().id(id)).px(BUTTON_PX).items_center().rounded(tk.size.r)
+    .text_size(12).font_weight(weight).text_color(ink).child(wraps ? div().min_w(0).child(label) : label);
   const look = fill ? shape.bg(fill) : shape;
   return enabled ? look.cursor_pointer().hover((over) => over.opacity(0.85)).on_click(onPress((cx, e) => onClick(e, cx))) : look.opacity(DIMMED);
 }

@@ -50,9 +50,11 @@ for (const [state, options] of Object.entries(CHATS)) {
 const NARROW = 460;
 const titled = (list, id, title) => list.map((a) => (a.id === id ? { ...a, text: D.titles[title] } : a));
 const explained = (list, id) => list.map((a) => (a.id === id ? { ...a, why: D.longWhy } : a));
+const worded = (list, id) => list.map((a) => (a.id === id ? { ...a, options: D.longOptions } : a));
 const TITLES = {
   two: { list: titled(asks(SHORT), SECOND, "two"), opened: SECOND },
   four: { list: explained(titled(asks(MANY), OPENED, "four"), OPENED), opened: OPENED },
+  options: { list: worded(explained(asks(SHORT), OPENED), OPENED), opened: OPENED, width: NARROW },
   narrow: { list: titled(asks(SHORT), OPENED, "two"), opened: OPENED, width: NARROW },
   after: { list: answered(titled(asks(SHORT), SECOND, "two"), SECOND, { text: D.said }), opened: SECOND, status: "working" },
 };
