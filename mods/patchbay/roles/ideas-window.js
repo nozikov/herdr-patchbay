@@ -1,37 +1,42 @@
 import { InputState, ScrollHandle, TextareaState } from "gpui-base";
-import { props, setShared, settings, shared, closeOverlay } from "herdr";
+import { props, setShared, shared, closeOverlay } from "herdr";
 import { showTab } from "./open-tab.js";
 import { ideaRows, ideaGroups, ideaChildIndex, IDEA_LIMITS } from "../lib/ideas.js";
-import { projectChoices, filterChoices } from "../lib/new-session.js";
+import { ALL, among, inPlace, projectOfPlace } from "../lib/ideas-places.js";
 import { moveSel, staleBoot } from "../lib/jump.js";
 import { signalAt } from "../lib/settings.js";
 import { t } from "../lib/i18n.js";
-import { ideasView, listMaxOf } from "../ui/ideas.js";
+import { IDEAS_KEYS, EDIT_KEYS } from "../ui/ideas-keys.js";
 import { readIdeas, writeIdeaRequest, newIdeaId, IDEAS, IDEAS_WORK } from "../io.js";
-import { tok, CMD_TICK, LATE, IDEAS_ACT, TEXT_FIELD_CONTEXTS } from "./shared.js";
+import { CMD_TICK, LATE, IDEAS_ACT, TEXT_FIELD_CONTEXTS } from "./shared.js";
 import { focusWhenShown } from "./focus.js";
 
-const DESCRIPTION_ROWS = { min: 3, max: 10 };
+const DESCRIPTION_ROWS = { min: 3, max: 16 };
+const IN_LIST = [["escape", "pb_ideas_escape"], ["cmd-f", "pb_ideas_find"], ["cmd-p", "pb_ideas_project"], ["cmd-backspace", "pb_ideas_remove"], ["cmd-a", "pb_ideas_mark_all"],
+  ["shift-up", "pb_ideas_mark_up"], ["shift-down", "pb_ideas_mark_down"], ["cmd-up", "pb_ideas_place_up"], ["cmd-down", "pb_ideas_place_down"]];
+const IN_EDIT = [["escape", "pb_idea_edit_cancel"], ["enter", "pb_idea_edit_save"]];
 
 let ideasBound = false;
+
+const boundIn = (context, pairs) => TEXT_FIELD_CONTEXTS.flatMap((field) => pairs.map(([keystroke, action]) => ({ keystroke, action, context: `${context} > ${field}` })));
 
 function bindIdeaKeys(cx) {
   if (ideasBound) return;
   try {
-    const ctx = TEXT_FIELD_CONTEXTS.map((c) => `pb_idea_edit > ${c}`);
-    cx.bind_keys([...ctx.map((context) => ({ keystroke: "escape", action: "pb_idea_edit_cancel", context })),
-      ...ctx.map((context) => ({ keystroke: "enter", action: "pb_idea_edit_save", context }))]);
+    cx.bind_keys([...boundIn(EDIT_KEYS, IN_EDIT), ...boundIn(IDEAS_KEYS, IN_LIST)]);
     ideasBound = true;
   } catch {}
 }
 
 function ideaState(p) {
-  return { lang: p.lang ?? "en", dark: p.dark !== false, density: p.density, projectId: p.projectId ?? null,
+  const lang = p.lang ?? "en";
+  return { lang, dark: p.dark !== false, density: p.density, projectId: p.projectId ?? null,
     session: p.session ?? null, ideas: [], pending: [], writing: new Map(), shown: [], sel: null,
-    want: typeof p.idea === "string" && p.idea ? p.idea : null, editId: null, gone: new Set(), acts: [], done: false,
+    want: typeof p.idea === "string" && p.idea ? p.idea : null, editId: null, gone: new Map(), acts: [], done: false,
     work: {}, workKey: "{}", editing: false, note: null, picks: 0, picking: null,
+    place: ALL, by: "all", finding: false, placesOpen: false, marks: [], anchor: null, marksBefore: [], removed: null, restoring: null, width: null,
     at: shared(IDEAS)?.at ?? null, scroll: ScrollHandle.new(),
-    input: InputState.new({ placeholder: t(p.lang ?? "en", "ideas.placeholder") }) };
+    input: InputState.new({ placeholder: t(lang, "ideas.placeholder") }), find: InputState.new({ placeholder: t(lang, "ideas.find") }) };
 }
 
 export const ideasWindowMethods = {
@@ -40,21 +45,22 @@ export const ideasWindowMethods = {
     const iw = this.iw = ideaState(p);
     this.config = null;
     iw.input.on("submit", (e, cx) => this.ideasSubmit(e, cx));
-    iw.input.on("focus", (_e, cx) => this.ideaEdit(false, cx));
+    iw.input.on("focus", (_e, cx) => this.ideaFieldTaken(false, cx));
+    iw.find.on("submit", (e, cx) => this.ideaOpen(e?.secondary === true, cx));
+    iw.find.on("focus", (_e, cx) => this.ideaFieldTaken(true, cx));
+    iw.input.on("change", (_e, cx) => this.ideaTypedIn(false, cx));
+    iw.find.on("change", (_e, cx) => { this.ideaTypedIn(true, cx); this.ideasRefiltered(cx); });
     bindIdeaKeys(cx);
-    focusWhenShown(cx, () => (iw.editing ? null : iw.input));
+    focusWhenShown(cx, () => (iw.editing || iw.picking || iw.finding ? null : iw.input));
     const readConfig = this.followConfig(cx, (cx) => cx.notify());
-    const read = async (cx) => {
-      try { iw.ideas = (await readIdeas()).ideas; } catch {}
-      iw.pending = iw.pending.filter((n) => !iw.ideas.some((i) => i.id === n.id));
-      if (iw.editing && !this.ideasKnown().some((i) => i.id === iw.editId)) this.ideaEdit(false, cx);
-      this.ideaLand();
-      cx.notify();
-    };
+    const read = (cx) => this.ideasRead(cx);
     cx.spawn(async (cx) => { await readConfig(cx); await read(cx); });
+    cx.spawn(async (cx) => this.ideasRemovedRead(cx));
     this.ideasWorkRead(cx);
     cx.timer.every(CMD_TICK, (cx) => {
       this.ideasWorkRead(cx);
+      this.ideaActsCheck(cx);
+      this.ideaWidthRead(cx);
       const at = shared(IDEAS)?.at ?? null;
       if (at === iw.at) return;
       iw.at = at;
@@ -62,23 +68,52 @@ export const ideasWindowMethods = {
     });
   },
 
+  async ideasRead(cx) {
+    const iw = this.iw, inView = this.ideaInView();
+    try { iw.ideas = (await readIdeas()).ideas; } catch {}
+    iw.pending = iw.pending.filter((n) => !iw.ideas.some((i) => i.id === n.id));
+    const known = new Set(this.ideasKnown().map((i) => i.id));
+    if (iw.editing && !known.has(iw.editId)) this.ideaEdit(false, cx);
+    iw.marks = iw.marks.filter((id) => known.has(id) && !iw.gone.has(id));
+    this.ideaLand();
+    this.ideaSettle();
+    if (inView) this.ideaShow();
+    cx.notify();
+  },
+
   ideaLand() {
     const iw = this.iw, id = iw.want;
     iw.want = null;
-    if (!id || !this.ideaRowsNow().some((r) => r.id === id)) return;
+    if (!id || !this.ideasAll().some((r) => r.id === id)) return;
+    this.ideaReveal(id);
     this.ideaChoose(id);
   },
 
-  ideaRowsNow() {
+  ideasAll() {
     const iw = this.iw;
     return ideaRows(this.ideasKnown().filter((i) => !iw.gone.has(i.id)), this.config, iw.work);
   },
 
+  ideaRowsNow() {
+    const iw = this.iw;
+    return inPlace(among(this.ideasAll(), { query: iw.find.value(), by: iw.by }), iw.place, this.config, Date.now());
+  },
+
   ideaChoose(id) {
+    this.iw.sel = id;
+    this.iw.picks++;
+    this.ideaShow();
+  },
+
+  ideaShow() {
     const iw = this.iw, groups = ideaGroups(this.ideaRowsNow());
-    iw.sel = id; iw.picks++;
-    const at = groups.order.findIndex((r) => r.id === id);
+    const at = groups.order.findIndex((r) => r.id === iw.sel);
     if (at >= 0) iw.scroll.scroll_to_item(ideaChildIndex(groups, at));
+  },
+
+  ideaSettle() {
+    const iw = this.iw, { order } = ideaGroups(this.ideaRowsNow());
+    if (!order.some((r) => r.id === iw.sel)) iw.sel = order[0]?.id ?? null;
   },
 
   ideasWorkRead(cx) {
@@ -94,15 +129,17 @@ export const ideasWindowMethods = {
     const iw = this.iw;
     if (iw.editing) return;
     const title = iw.input.value().trim();
-    if (e?.secondary) { if (!title) this.ideaAct(this.ideaCurrent(), "issue", cx); return; }
-    if (!title) { const row = this.ideaCurrent(); if (row?.work) this.ideaGo(row); else this.ideaAct(row, "start", cx); return; }
+    if (!title) { this.ideaOpen(e?.secondary === true, cx); return; }
+    if (e?.secondary) return;
     iw.input.set_value("");
-    const idea = { id: newIdeaId(), title: title.slice(0, IDEA_LIMITS.title).trim(), body: "", projectId: iw.projectId,
+    const projectId = projectOfPlace(this.config, iw.place)?.id ?? iw.projectId;
+    const idea = { id: newIdeaId(), title: title.slice(0, IDEA_LIMITS.title).trim(), body: "", projectId,
       session: iw.session, at: Date.now() };
     iw.pending = [idea, ...iw.pending];
+    this.ideaReveal(idea.id);
     this.ideaChoose(idea.id);
     cx.notify();
-    const req = { title, body: "", cwd: null, session: iw.session, terminal: null, at: idea.at, projectId: iw.projectId };
+    const req = { title, body: "", cwd: null, session: iw.session, terminal: null, at: idea.at, projectId };
     let written;
     iw.writing.set(idea.id, new Promise((r) => { written = r; }));
     cx.spawn(async (cx) => {
@@ -110,6 +147,14 @@ export const ideasWindowMethods = {
       iw.writing.delete(idea.id);
       written(ok);
     }, { owner: null });
+  },
+
+  ideaOpen(asIssue, cx) {
+    const row = this.ideaCurrent();
+    if (this.iw.marks.length) return;
+    if (asIssue) this.ideaAct(row, "issue", cx);
+    else if (row?.work) this.ideaGo(row);
+    else this.ideaAct(row, "start", cx);
   },
 
   async ideaRequest(idea, req, cx) {
@@ -124,7 +169,8 @@ export const ideasWindowMethods = {
   },
 
   ideasKnown() {
-    return [...this.iw.pending, ...this.iw.ideas];
+    const { pending, ideas } = this.iw, ids = new Set(pending.map((i) => i.id));
+    return [...pending, ...ideas.filter((i) => !ids.has(i.id))];
   },
 
   ideaCurrent() {
@@ -135,26 +181,18 @@ export const ideasWindowMethods = {
   ideaAct(row, action, cx) {
     const iw = this.iw;
     if (iw.done || !row || (action === "issue" && (!row.projectId || row.work))) return;
-    if (action === "delete") this.ideaEdit(false, cx);
     this.sendIdeaAct({ id: row.id, action }, cx);
-    if (action !== "delete") {
-      iw.done = true;
-      closeOverlay(props().overlay);
-      return;
-    }
-    const was = this.ideaCurrent()?.id === row.id;
-    const i = ideaGroups(iw.shown).order.findIndex((r) => r.id === row.id);
-    iw.gone.add(row.id);
-    iw.shown = iw.shown.filter((r) => r.id !== row.id);
-    const order = ideaGroups(iw.shown).order;
-    if (was) this.ideaChoose(order[Math.min(i, order.length - 1)]?.id ?? null);
-    cx.notify();
+    iw.done = true;
+    closeOverlay(props().overlay);
   },
 
   sendIdeaAct(a, cx) {
-    const writing = this.iw.writing.get(a.id);
-    if (!writing) { this.postIdeaAct(a); return; }
-    cx.spawn(async () => { if (await writing) this.postIdeaAct(a); }, { owner: null });
+    const writing = (a.ids ?? [a.id]).map((id) => this.iw.writing.get(id)).filter(Boolean);
+    if (!writing.length) { this.postIdeaAct(a); return; }
+    cx.spawn(async () => {
+      const written = await Promise.all(writing);
+      if (a.ids || written.every(Boolean)) this.postIdeaAct(a);
+    }, { owner: null });
   },
 
   postIdeaAct(a) {
@@ -177,7 +215,7 @@ export const ideasWindowMethods = {
     if (!on) {
       if (!iw.editing) return;
       iw.editing = false; iw.editId = null; iw.note?.release?.(); iw.note = null;
-      iw.input.focus();
+      this.ideaFocusBack();
       cx.notify();
       return;
     }
@@ -196,84 +234,23 @@ export const ideasWindowMethods = {
     if (iw.done || !iw.editing || !id) return;
     const body = iw.note.value();
     this.sendIdeaAct({ id, action: "describe", body }, cx);
-    iw.ideas = iw.ideas.map((x) => (x.id === id ? { ...x, body: body.trim() } : x));
+    this.ideaPatch([id], { body: body.trim() });
     this.ideaEdit(false, cx);
   },
 
-  ideaPicking(on, cx, row = null) {
-    const iw = this.iw;
-    if (!on) {
-      if (!iw.picking) return;
-      iw.picking = null;
-      iw.input.focus();
-      cx.notify();
-      return;
-    }
-    if (iw.done || !row) return;
-    this.ideaEdit(false, cx);
-    const find = InputState.new({ placeholder: t(iw.lang, "new.find.ph") });
-    find.on("submit", (_e, cx) => this.ideaMoveFound(cx));
-    find.on("change", (_e, cx) => cx.notify());
-    iw.picking = { find, id: row.id };
-    this.ideaChoose(row.id);
-    find.focus();
-    cx.notify();
-  },
-
-  ideaChoices() {
-    return filterChoices(projectChoices(this.config), this.iw.picking?.find.value() ?? "");
-  },
-
-  ideaMoveFound(cx) {
-    const first = this.ideaChoices()[0]?.projects[0];
-    if (first) this.ideaMove(first.id, cx);
-  },
-
-  ideaMove(projectId, cx) {
-    const iw = this.iw, id = iw.picking?.id;
-    if (!id) return;
-    const idea = this.ideasKnown().find((i) => i.id === id);
-    this.ideaPicking(false, cx);
-    if (!idea || idea.projectId === projectId) return;
-    this.sendIdeaAct({ id, action: "project", projectId }, cx);
-    iw.ideas = iw.ideas.map((x) => (x.id === id ? { ...x, projectId } : x));
-    const pending = iw.pending.find((x) => x.id === id);
-    if (pending) pending.projectId = projectId;
-    cx.notify();
+  ideaPatch(ids, change) {
+    const iw = this.iw, patched = (list) => list.map((x) => (ids.includes(x.id) ? { ...x, ...change } : x));
+    iw.ideas = patched(iw.ideas);
+    iw.pending = patched(iw.pending);
   },
 
   moveIdeas(delta, cx) {
     const rows = ideaGroups(this.iw.shown).order;
     if (!rows.length) return;
     this.ideaEdit(false, cx);
+    this.iw.anchor = null;
     const at = Math.max(0, rows.findIndex((r) => r.id === this.iw.sel));
     this.ideaChoose(rows[moveSel(at, delta, rows.length)].id);
     cx.notify();
-  },
-
-  renderIdeas() {
-    const iw = this.iw;
-    const tk = tok(iw.dark, iw.density);
-    iw.shown = this.ideaRowsNow();
-    const current = this.ideaCurrent();
-    const picking = iw.picking && current?.id === iw.picking.id ? { find: iw.picking.find, choices: this.ideaChoices() } : null;
-    return ideasView({ lang: iw.lang, now: Date.now(), rows: iw.shown },
-      { input: iw.input, scroll: iw.scroll, listMax: listMaxOf(globalThis.window?.viewport_size?.()?.height, settings()?.zoom, tk.size), current, editing: iw.editing && current?.id === iw.editId, note: iw.note, picking },
-      tk, (k, p) => t(iw.lang, k, p), {
-        go: (row) => this.ideaGo(row),
-        edit: (row, cx) => this.ideaEdit(true, cx, row),
-        save: (row, cx) => this.ideaSave(row, cx),
-        cancel: (cx) => this.ideaEdit(false, cx),
-        start: (row, cx) => this.ideaAct(row, "start", cx),
-        issue: (row, cx) => this.ideaAct(row, "issue", cx),
-        remove: (row, cx) => this.ideaAct(row, "delete", cx),
-        select: (id, cx) => { if (iw.sel !== id) { this.ideaEdit(false, cx); this.ideaPicking(false, cx); } this.ideaChoose(id); cx.notify(); },
-        toggleProject: (row, cx) => (iw.picking ? this.ideaPicking(false, cx) : this.ideaPicking(true, cx, row)),
-        closeProject: (cx) => this.ideaPicking(false, cx),
-        pickProject: (id, cx) => this.ideaMove(id, cx),
-        toggleList: () => {},
-        move: (d, cx) => this.moveIdeas(d, cx),
-        close: () => closeOverlay(props().overlay),
-      });
   },
 };

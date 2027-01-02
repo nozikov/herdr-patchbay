@@ -15,7 +15,7 @@ const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max).trim() 
 const orNull = (v) => (typeof v === "string" && v ? v : null);
 const writtenBy = (by) => (by === BY_COORDINATOR ? { by } : {});
 
-function cleanIdea(e) {
+export function cleanIdea(e) {
   if (!isObj(e) || typeof e.id !== "string" || !e.id) return null;
   const title = text(e.title, IDEA_LIMITS.title);
   if (!title) return null;
@@ -87,16 +87,17 @@ export function ideaRows(ideas, config, work = null) {
   });
 }
 
-export const IDEA_ACTIONS = ["start", "issue", "delete", "describe", "project"];
+export const IDEA_ACTIONS = ["start", "issue", "delete", "restore", "describe", "project"];
 const ACT_FIELDS = {
   describe: (a) => ({ body: typeof a.body === "string" ? a.body.slice(0, IDEA_LIMITS.body) : "" }),
   project: (a) => ({ projectId: orNull(a.projectId) }),
 };
+const idsOf = (a) => (Array.isArray(a.ids) ? a.ids.filter((id) => typeof id === "string" && id) : [a.id]);
 export function newActs(v, last) {
   if (!isObj(v)) return [];
   const all = [...(Array.isArray(v.earlier) ? v.earlier : []), v];
   return all.filter((a) => isObj(a) && typeof a.id === "string" && a.id && IDEA_ACTIONS.includes(a.action)
-    && Number.isFinite(a.at) && a.at > last).map((a) => ({ id: a.id, action: a.action, at: a.at, ...ACT_FIELDS[a.action]?.(a) }))
+    && Number.isFinite(a.at) && a.at > last).map((a) => ({ id: a.id, ids: idsOf(a), action: a.action, at: a.at, ...ACT_FIELDS[a.action]?.(a) }))
     .sort((a, b) => a.at - b.at);
 }
 

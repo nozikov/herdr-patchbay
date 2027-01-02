@@ -17,6 +17,9 @@ import { newCreateMethods } from "./roles/new-create.js";
 import { newProjectMethods } from "./roles/new-project.js";
 import { settingsMethods } from "./roles/settings.js";
 import { ideasWindowMethods } from "./roles/ideas-window.js";
+import { ideasPickMethods } from "./roles/ideas-pick.js";
+import { ideasUndoMethods } from "./roles/ideas-undo.js";
+import { ideasViewMethods } from "./roles/ideas-view.js";
 import { ideasInboxMethods } from "./roles/ideas-inbox.js";
 import { ideasAskMethods } from "./roles/ideas-ask.js";
 import { historyWindowMethods } from "./roles/history-window.js";
@@ -105,7 +108,7 @@ export function mixIn(Cls, ...parts) {
 }
 
 mixIn(Patchbay, commonMethods, menuCopyMethods, brandMethods, startMethods, finishMethods, parkAskMethods, secretAsksMethods, sessionSettingsMethods, worktreeListMethods, childMethods,
-  tasksWindowMethods, newWindowMethods, newCreateMethods, newProjectMethods, settingsMethods, ideasWindowMethods, ideasInboxMethods, ideasAskMethods, historyWindowMethods, findMethods,
+  tasksWindowMethods, newWindowMethods, newCreateMethods, newProjectMethods, settingsMethods, ideasWindowMethods, ideasPickMethods, ideasUndoMethods, ideasViewMethods, ideasInboxMethods, ideasAskMethods, historyWindowMethods, findMethods,
   gitStartMethods, gitWindowMethods, keysMethods, visitsMethods, keysOpenMethods, historyStartMethods, tasksRefreshMethods, tasksEpicMethods, tasksAddMethods, tasksRenameMethods, tasksPaneMethods, tasksSessionsMethods, viewMethods, narrowMethods, sideMethods, sideTickMethods,
   logMethods, logReadMethods, firstMethods, liveMethods, sidebarInitMethods, sidebarStartMethods, recordMethods, launchMethods,
   sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, leadMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, startQueueMethods, queueStartMethods, queueFollowMethods, queueWakeMethods, sleepMethods, updateMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);

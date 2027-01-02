@@ -1,4 +1,5 @@
 import { compactMasks } from "./card-masks.mjs";
+import { IDEAS_CARDS } from "./ideas-cards.mjs";
 import { FIRST_SCENE_CARDS } from "./sidebar-cards.mjs";
 process.env.PREVIEW_THEME = "vars";
 await import("./hooks.mjs");
@@ -194,8 +195,7 @@ const CARDS = [
   ["SearchAll", WINDOWS, ["SearchAll_all", "SearchAll_query", "SearchAll_sessions", "SearchAll_settings"], ABOUT_OF_FIRST_SCENE],
   ["SearchAllEmpty", WINDOWS, ["SearchAll_searching", "SearchAll_empty", "SearchAll_failed"], ABOUT_OF_FIRST_SCENE],
   ["SearchAllFiles", WINDOWS, ["SearchAll_files", "SearchAll_files_wide", "SearchAll_files_none"], ABOUT_OF_FIRST_SCENE],
-  ["Ideas", WINDOWS, ["ideas-list", "ideas-list_described", "ideas-list_edit", "ideas-list_waiting", "ideas-list_working", "ideas-list_done", "ideas-project", "ideas-project_open", "ideas-project_found", "ideas-project_none"],
-    "Окно идей (⌘I): сверху поле ввода, ниже группы «Идеи» и «В работе», у каждой идеи одна строка. Выбранная идея раскрывается на месте в карточку: заголовок целиком, описание, что говорит её сессия и кнопки справа; клавиши названы тихой строкой внизу окна. Щелчок по проекту под заголовком или ⌘P открывают список проектов: так идею переносят в другой проект."],
+  ...Object.entries(IDEAS_CARDS).map(([comp, names]) => [comp, WINDOWS, names, ABOUT_OF_FIRST_SCENE]),
   ["Ports", WINDOWS, ["ports", "ports_agents", "ports_apps", "ports_empty"], ABOUT_OF_FIRST_SCENE],
   ["PortsPlace", "Полосы", ["ports-place"], ABOUT_OF_FIRST_SCENE],
   ["Disk", WINDOWS, ["disk", "disk_counting", "disk_low"], ABOUT_OF_FIRST_SCENE],

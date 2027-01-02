@@ -58,7 +58,7 @@ test("editing a description: Save sends a describe act, shows it at once, stays 
   assert.equal(H.shared["patchbay.ideas.act"] ?? null, null, "while editing, the input's submit does nothing");
   v.iw.note.fire("submit", mkcx(), { shift: true });
   assert.equal(H.shared["patchbay.ideas.act"] ?? null, null, "Shift+Enter in the field is a new line, not a save");
-  assert.deepEqual(v.iw.note.grow, [3, 10], "the field has a real height");
+  assert.deepEqual(v.iw.note.grow, [3, 16], "the field has a real height");
   v.iw.note.fire("submit", mkcx());
   const a = H.shared["patchbay.ideas.act"];
   assert.deepEqual([a.id, a.action, a.body], ["i2", "describe", " note "]);
@@ -93,12 +93,12 @@ test("the field's keys are bound, since a text field keeps Esc and Enter before 
   const firstInAHostWithoutBindKeys = new Patchbay(); firstInAHostWithoutBindKeys.init({}, mkcx()); await settle();
   const bound = [];
   const k = mkcx(); k.bind_keys = (b) => bound.push(...b);
-  const v = new Patchbay(); v.init({}, k); await settle();
-  const ctx = ["pb_idea_edit > Input", "pb_idea_edit > TextArea", "pb_idea_edit > Textarea"];
-  assert.deepEqual(bound.map((b) => b.context), [...ctx, ...ctx]);
-  assert.ok(bound.slice(0, 3).every((b) => b.keystroke === "escape" && b.action === "pb_idea_edit_cancel"));
-  assert.ok(bound.slice(3).every((b) => b.keystroke === "enter" && b.action === "pb_idea_edit_save"));
-  assert.ok(!bound.some((b) => /shift/.test(b.keystroke)));
+  const v = new Patchbay(); v.init({}, k); await settle(); rerender(v);
+  const inEdit = bound.filter((b) => b.context.startsWith("pb_idea_edit > ")), inList = bound.filter((b) => b.context.startsWith("pb_ideas > "));
+  assert.equal(inEdit.length + inList.length, bound.length, "nothing is bound outside the window");
+  assert.deepEqual(inEdit.filter((b) => b.context.endsWith("> Textarea")).map((b) => [b.keystroke, b.action]), [["escape", "pb_idea_edit_cancel"], ["enter", "pb_idea_edit_save"]]);
+  assert.deepEqual(inList.filter((b) => b.context.endsWith("> Input")).map((b) => b.keystroke), ["escape", "cmd-f", "cmd-p", "cmd-backspace", "cmd-a", "shift-up", "shift-down", "cmd-up", "cmd-down"]);
+  assert.ok(inList.every((b) => state.actions[b.action] || !b.action), "every bound action is heard by the window");
   const again = []; const k2 = mkcx(); k2.bind_keys = (b) => again.push(...b);
   new Patchbay().init({}, k2);
   assert.equal(again.length, 0, "installed once");
@@ -243,10 +243,10 @@ test("Enter with text clears the line at once, and the text comes back when its 
   assert.equal(readdirSync(inbox).length, 0);
 });
 
-test("while a description is edited, Enter in the top line files nothing; the description field grows from 3 to 10 rows (a textarea without a height is one row high)", async () => {
+test("while a description is edited, Enter in the top line files nothing; the description field grows from 3 to 16 rows (a textarea without a height is one row high)", async () => {
   const v = await popup();
   key("tab");
-  assert.deepEqual(v.iw.note.grow, [3, 10]);
+  assert.deepEqual(v.iw.note.grow, [3, 16]);
   v.iw.input.set_value("typed meanwhile");
   v.iw.input.fire("submit", mkcx());
   await settle();

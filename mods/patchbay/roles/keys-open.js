@@ -8,7 +8,7 @@ import { freshRequest } from "../lib/new-session.js";
 import { prefillFor, lastProjectOfWorld } from "../lib/tasks-start.js";
 import { parentOf } from "../lib/side.js";
 import {
-  JUMP_WIDTH, FIND_WIDTH, FIND_CLOSED, FIND_FLIP, FIND_SHOW, FIND_SEEN, findHeight, tok, NEW_WIDTH, NEW_CLOSED, NEW_REQ, LATE, IDEAS_CLOSED, IDEAS_REQ, SETTINGS_SIZE, SETTINGS_CLOSED, SETTINGS_REQ,
+  FIND_WIDTH, FIND_CLOSED, FIND_FLIP, FIND_SHOW, FIND_SEEN, findHeight, tok, NEW_WIDTH, NEW_CLOSED, NEW_REQ, LATE, IDEAS_CLOSED, IDEAS_REQ, SETTINGS_SIZE, SETTINGS_CLOSED, SETTINGS_REQ,
   TASKS_SEEN, TASKS_SIZE, TASKS_REQ, TASKS_START, TASKS_SHOW, TASKS_TAB, newerAt, closeIfOpen,
 } from "./shared.js";
 
@@ -161,7 +161,7 @@ export const keysOpenMethods = {
     const row = currentRow(this.keysRows().rows, f);
     const projectId = row?.projectId ?? projectForCwd(this.config, f?.cwd)?.projectId ?? null;
     const session = parentOf(terminals(), f?.terminal) ?? row?.id ?? null;
-    this.ideasId = openOverlay({ mod: "patchbay", kind: "popup", width: JUMP_WIDTH, at: "top",
+    this.ideasId = openOverlay({ mod: "patchbay", kind: "dialog", modal: false, frame: "none", ...TASKS_SIZE,
       props: { role: "ideas", lang: this.config.language, dark: isDark(this.config.theme, settings()?.dark),
         density: this.config.density, projectId, session, ...only("idea", idea), boot: this.keysStart ?? null } });
   },

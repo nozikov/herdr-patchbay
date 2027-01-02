@@ -9,7 +9,6 @@ export const TEXT_FIELD_CONTEXTS = ["Input", "TextArea", "Textarea"];
 export const SAFETY = 30000;
 export const windowShown = () => window()?.visible !== false;
 export const STATUS_TICK = 1000;
-export const JUMP_WIDTH = 448;
 export { FIND_WIDTH };
 export const findHeight = (size) => size.head + FIND_FIELD_BLOCK + FIND_ROWS * size.row + 2 * FIND_LIST_PAD + size.row + FIND_FRAME;
 export const CMD = "patchbay.cmd";

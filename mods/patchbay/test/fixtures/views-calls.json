@@ -1020,22 +1020,111 @@
   ]
  },
  "ideas-empty": {
-  "calls": "8a9a8121d507d2f00ba8f60df86f65ca3272c2f9507c97d33ff2c1dca7457df2",
-  "count": 36,
+  "calls": "657405f755c7c7e8cb135aeef6cef6fbf0fdaaa13af1f57f7ee55699f92df8cf",
+  "count": 350,
   "ids": [
-   "pb-ideas"
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop"
   ],
   "texts": [
-   "No ideas yet"
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
+   "No ideas here",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
    "mods/patchbay/icons/plus.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
+    null
+   ],
+   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -1099,93 +1188,305 @@
     "action:pb_idea_edit_save",
     "action",
     "[[\"save\",null]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",null]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[]",
     0,
     null
    ]
   ]
  },
  "ideas-none": {
-  "calls": "0d38edec4dd29b99cc3e5572bd886249f6b76dfd2ec2f339e9ac007e6bdfe0bc",
-  "count": 344,
+  "calls": "214679f3acaa33ac0e6f6ea7919f5431e845fd7d7af87e849d95ff3ec3f7749b",
+  "count": 955,
   "ids": [
-   "pb-idea-p1",
-   "pb-idea-p2",
-   "pb-idea-w1",
-   "pb-idea-w2",
-   "pb-idea-w3",
-   "pb-idea-w4",
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
    "pb-ideas-list",
-   "pb-ideas"
+   "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
+   "No project",
+   "",
    "idea w4",
-   "Agent is free"
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1"
   ],
   "svgs": [
-   "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/arc.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w1",
     "click",
-    "[[\"select\",\"w1\"]]",
+    "[[\"click\",\"w1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w2",
     "click",
-    "[[\"select\",\"w2\"]]",
+    "[[\"click\",\"w2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w3",
     "click",
-    "[[\"select\",\"w3\"]]",
+    "[[\"click\",\"w3\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w4",
     "click",
-    "[[\"select\",\"w4\"]]",
+    "[[\"click\",\"w4\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -1251,61 +1552,320 @@
     "[[\"save\",null]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",null]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[]",
+    0,
+    null
    ]
   ]
  },
  "ideas-body": {
-  "calls": "732d8418f3cd301b1f620e0af8a82b36f038ac9361d7150c6925d6639346342b",
-  "count": 454,
+  "calls": "af6f15aa3bebe101da45bb1126483e323fb0a8a16f4ae6300a27ae63b46c6ddd",
+  "count": 1120,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-p1",
    "pb-idea-project",
    "pb-idea-body",
    "pb-idea-del",
    "pb-idea-issue",
    "pb-idea-start",
-   "pb-idea-p2",
-   "pb-idea-w1",
-   "pb-idea-w2",
-   "pb-idea-w3",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
    "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
+   "Ideas",
    "2",
    "idea p1",
+   "1m",
    "patrons",
-   " · 1m",
    "a body",
-   "Delete",
-   "Issue",
-   "Start",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
+   "No project",
+   "",
    "idea w4",
    "Agent is free",
-   "Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "patrons",
+   "written by you · 1m",
+   "idea p1",
+   "Delete",
+   "Issue",
+   "Start",
+   "↑↓ — select · Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
+   [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"click\",\"p1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
+    null
+   ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
-    0,
+    1,
     null
    ],
    [
@@ -1337,44 +1897,9 @@
     null
    ],
    [
-    "pb-idea-p2",
-    "click",
-    "[[\"select\",\"p2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w1",
-    "click",
-    "[[\"select\",\"w1\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w2",
-    "click",
-    "[[\"select\",\"w2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -1409,8 +1934,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -1440,68 +1965,321 @@
     "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-plain": {
-  "calls": "44bf8d11e9438dd641f1ef2f0dec54d1888981ddc4eb2fa0ea6bf6667c8e6fe1",
-  "count": 452,
+  "calls": "b6b1c48b447a4655847595f5b343943ccca388d9babe249957404106e3985080",
+  "count": 1116,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-p2",
    "pb-idea-project",
    "pb-idea-body",
    "pb-idea-del",
    "pb-idea-issue",
    "pb-idea-start",
-   "pb-idea-w1",
-   "pb-idea-w2",
-   "pb-idea-w3",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
+   "1m",
    "No project",
-   " · 1m",
-   "Add a description",
-   "Delete",
-   "Issue",
-   "Start",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
+   "No project",
+   "",
    "idea w4",
    "Agent is free",
-   "Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea p2",
+   "Add a description",
+   "Delete",
+   "Issue",
+   "Start",
+   "↑↓ — select · Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
-    0,
+    1,
     null
    ],
    [
@@ -1526,37 +2304,9 @@
     null
    ],
    [
-    "pb-idea-w1",
-    "click",
-    "[[\"select\",\"w1\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w2",
-    "click",
-    "[[\"select\",\"w2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -1591,8 +2341,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -1622,68 +2372,321 @@
     "[[\"save\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-typed": {
-  "calls": "44bf8d11e9438dd641f1ef2f0dec54d1888981ddc4eb2fa0ea6bf6667c8e6fe1",
-  "count": 452,
+  "calls": "b6b1c48b447a4655847595f5b343943ccca388d9babe249957404106e3985080",
+  "count": 1116,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-p2",
    "pb-idea-project",
    "pb-idea-body",
    "pb-idea-del",
    "pb-idea-issue",
    "pb-idea-start",
-   "pb-idea-w1",
-   "pb-idea-w2",
-   "pb-idea-w3",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
+   "1m",
    "No project",
-   " · 1m",
-   "Add a description",
-   "Delete",
-   "Issue",
-   "Start",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
+   "No project",
+   "",
    "idea w4",
    "Agent is free",
-   "Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea p2",
+   "Add a description",
+   "Delete",
+   "Issue",
+   "Start",
+   "↑↓ — select · Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
-    0,
+    1,
     null
    ],
    [
@@ -1708,37 +2711,9 @@
     null
    ],
    [
-    "pb-idea-w1",
-    "click",
-    "[[\"select\",\"w1\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w2",
-    "click",
-    "[[\"select\",\"w2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -1804,57 +2779,1580 @@
     "[[\"save\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[]",
+    0,
+    null
    ]
   ]
  },
- "ideas-edit": {
-  "calls": "93f42b343c1255bc56bfcd0c571146c47e183d529f11f888cbc4baf913aad613",
-  "count": 435,
+ "ideas-marked": {
+  "calls": "cfa5c6407e7cdd2f52d62bd3337f4bec1f477dbf074144479300abc8fc0f01f4",
+  "count": 1173,
   "ids": [
-   "pb-idea-p1",
-   "pb-idea-project",
-   "pb-idea-cancel",
-   "pb-idea-save",
-   "pb-idea-p2",
-   "pb-idea-w1",
-   "pb-idea-w2",
-   "pb-idea-w3",
-   "pb-idea-w4",
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
    "pb-ideas-list",
-   "pb-ideas"
+   "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-box-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-box-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-box-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-box-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-box-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-idea-box-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-ideas-marked",
+   "pb-idea-del",
+   "pb-idea-unmark",
+   "pb-idea-move",
+   "pb-ideas-foot"
   ],
   "texts": [
    "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
+   "Ideas",
    "2",
    "idea p1",
+   "1m",
    "patrons",
-   " · 1m",
-   "Cancel",
-   "Save",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
+   "No project",
+   "",
    "idea w4",
    "Agent is free",
-   "Enter — save · Shift+Enter — new line · Esc — cancel"
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "Selected: 2",
+   "idea p1",
+   "patrons",
+   "idea w1",
+   "No project",
+   "Delete 2",
+   "Clear selection",
+   "Move…",
+   "⇧↑↓ or ⌘click — mark · ⌘A — all in the list · ⌘P — move · ⌘⌫ — delete · Esc — clear selection"
   ],
   "svgs": [
-   "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/check.svg",
+   "mods/patchbay/icons/check.svg"
   ],
   "handlers": [
+   [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"click\",\"p1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-box-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-box-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-box-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-box-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-box-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-box-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",null]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-unmark",
+    "click",
+    "[[\"unmark\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-move",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"escape\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",null]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-removed": {
+  "calls": "f21b771f9bb7559c5a5b8ab4f9705686b80d797ce56feb2cb78ef0474294e9e5",
+  "count": 1123,
+  "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
+   "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-p2",
+   "pb-idea-project",
+   "pb-idea-body",
+   "pb-idea-del",
+   "pb-idea-issue",
+   "pb-idea-start",
+   "pb-ideas-foot",
+   "pb-ideas-restore"
+  ],
+  "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "patrons",
+   "a body",
+   "idea p2",
+   "1m",
+   "No project",
+   "",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "No project",
+   "",
+   "idea w2",
+   "Agent is working",
+   "No project",
+   "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea p2",
+   "Add a description",
+   "Delete",
+   "Issue",
+   "Start",
+   "Deleted: 2 · ",
+   "Put back"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/chevron-down.svg"
+  ],
+  "handlers": [
+   [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"click\",\"p1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-body",
+    "click",
+    "[[\"edit\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-start",
+    "click",
+    "[[\"start\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-restore",
+    "click",
+    "[[\"restore\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"escape\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[[\"issue\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"p2\",\"title\":\"idea p2\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-narrow": {
+  "calls": "35f8c01f22d32c31a86fdbb110aadef85ad4d8c832501fc4836d2e67fe40f75c",
+  "count": 1006,
+  "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-place",
+   "pb-ideas-place-pop",
+   "pb-ideas-new",
+   "pb-ideas-list",
+   "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-idea-pane",
+   "pb-idea-pane-p1",
+   "pb-idea-project",
+   "pb-idea-body",
+   "pb-idea-del",
+   "pb-idea-issue",
+   "pb-idea-start",
+   "pb-ideas-foot"
+  ],
+  "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "All ideas · 6",
+   "in patrons",
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "patrons",
+   "a body",
+   "idea p2",
+   "1m",
+   "No project",
+   "",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "No project",
+   "",
+   "idea w2",
+   "Agent is working",
+   "No project",
+   "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "patrons",
+   "written by you · 1m",
+   "idea p1",
+   "Delete",
+   "Issue",
+   "Start",
+   "↑↓ — select · Enter — start · ⌘Enter — issue · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/chevron-right.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/chevron-down.svg"
+  ],
+  "handlers": [
+   [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place",
+    "click",
+    "[[\"placesList\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place",
+    "mouse-left",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"click\",\"p1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-body",
+    "click",
+    "[[\"edit\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-del",
+    "click",
+    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-issue",
+    "click",
+    "[[\"issue\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-start",
+    "click",
+    "[[\"start\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-escape",
+    "[[\"escape\"]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-down",
+    "[[\"move\",1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-up",
+    "[[\"move\",-1]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-tab",
+    "[[\"edit\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-enter",
+    "[[\"issue\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
+    null
+   ],
+   [
+    "key#0",
+    "key-cmd-backspace",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-a",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "key#0",
+    "key-enter",
+    "[]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_cancel",
+    "action",
+    "[[\"cancel\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_idea_edit_save",
+    "action",
+    "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ]
+  ]
+ },
+ "ideas-edit": {
+  "calls": "79e8fd03a518d36e4700c6aa785e10d847e7c272ff53d9c203edd692a0a23534",
+  "count": 1102,
+  "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
+   "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-p1",
+   "pb-idea-project",
+   "pb-idea-cancel",
+   "pb-idea-save",
+   "pb-ideas-foot"
+  ],
+  "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
+   "Ideas",
+   "2",
+   "idea p1",
+   "1m",
+   "patrons",
+   "a body",
+   "idea p2",
+   "1m",
+   "No project",
+   "",
+   "In work",
+   "4",
+   "idea w1",
+   "Waiting for you",
+   "No project",
+   "",
+   "idea w2",
+   "Agent is working",
+   "No project",
+   "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "patrons",
+   "written by you · 1m",
+   "idea p1",
+   "Cancel",
+   "Save",
+   "Enter — save · Shift+Enter — new line · Esc — cancel"
+  ],
+  "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
+   "mods/patchbay/icons/arc.svg",
+   "mods/patchbay/icons/chevron-down.svg"
+  ],
+  "handlers": [
+   [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p1",
+    "click",
+    "[[\"click\",\"p1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-p2",
+    "click",
+    "[[\"click\",\"p2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-project",
+    "click",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    1,
     null
    ],
    [
@@ -1869,41 +4367,6 @@
     "click",
     "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
     1,
-    null
-   ],
-   [
-    "pb-idea-p2",
-    "click",
-    "[[\"select\",\"p2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w1",
-    "click",
-    "[[\"select\",\"w1\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w2",
-    "click",
-    "[[\"select\",\"w2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
     null
    ],
    [
@@ -1973,80 +4436,319 @@
     "action:pb_idea_edit_save",
     "action",
     "[[\"save\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"p1\",\"title\":\"idea p1\",\"body\":\"a body\",\"projectId\":\"shop\",\"project\":\"patrons\",\"hue\":305,\"at\":1699999940000,\"work\":null}]]",
     0,
     null
    ]
   ]
  },
  "ideas-edit-work": {
-  "calls": "fa009f8e2b7c2183e0bb969b4893e6b38dd73ab43c024885f8af9be0d707b1d1",
-  "count": 435,
+  "calls": "b86ddef017d177ebe543efe7c9a7a88180f7d21d8456e579ba6ff65d41af351f",
+  "count": 1099,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
    "pb-idea-w1",
+   "pb-idea-mark-w1",
    "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-w2",
    "pb-idea-project",
    "pb-idea-cancel",
    "pb-idea-save",
-   "pb-idea-w3",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
-   "idea w2",
    "No project",
-   " · 1m",
-   "Cancel",
-   "Save",
+   "",
+   "idea w2",
+   "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
+   "No project",
+   "",
    "idea w4",
    "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea w2",
+   "Cancel",
+   "Save",
    "Enter — save · Shift+Enter — new line · Esc — cancel"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w1",
     "click",
-    "[[\"select\",\"w1\"]]",
+    "[[\"click\",\"w1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
-    0,
+    1,
     null
    ],
    [
@@ -2061,20 +4763,6 @@
     "click",
     "[[\"save\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
     1,
-    null
-   ],
-   [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
     null
    ],
    [
@@ -2146,75 +4834,321 @@
     "[[\"save\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-waiting": {
-  "calls": "3734e064fbeb2f103da8b218a83595938e7d2e35e83d35f29563151114c4fffc",
-  "count": 459,
+  "calls": "6be18f81a9390ee841235073faf7ecbf3035385685de49349989c315f4bfff78",
+  "count": 1124,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
    "pb-idea-w1",
+   "pb-idea-mark-w1",
+   "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-w1",
    "pb-idea-project",
    "pb-idea-del",
    "pb-idea-again",
    "pb-idea-go",
-   "pb-idea-w2",
-   "pb-idea-w3",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
+   "Waiting for you",
    "No project",
-   " · 1m",
+   "",
+   "idea w2",
+   "Agent is working",
+   "No project",
+   "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea w1",
    "Waiting for you",
    "Commit?",
    "Delete",
    "Start again",
    "Go to session",
-   "idea w2",
-   "Agent is working",
-   "idea w3",
-   "Agent has finished",
-   "idea w4",
-   "Agent is free",
-   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "↑↓ — select · Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w1",
+    "click",
+    "[[\"click\",\"w1\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
-    0,
+    1,
     null
    ],
    [
@@ -2239,30 +5173,9 @@
     null
    ],
    [
-    "pb-idea-w2",
-    "click",
-    "[[\"select\",\"w2\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -2297,8 +5210,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -2328,84 +5241,322 @@
     "[[\"save\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"w1\",\"title\":\"idea w1\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-waiting\",\"tab\":\"t-waiting\",\"state\":\"waiting\",\"glyph\":null,\"line\":\"Commit?\"}}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-working": {
-  "calls": "2fe577096038f0565d1798a5ef22bdb8ab9f0e898386d204dace674149a14129",
-  "count": 469,
+  "calls": "373ad0f65d27f79c48556980c879fe48e7233a81d48d9d429fdfe1f3d3c66a47",
+  "count": 1134,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
    "pb-idea-w1",
+   "pb-idea-mark-w1",
    "pb-idea-w2",
+   "pb-idea-mark-w2",
+   "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-w2",
    "pb-idea-project",
    "pb-idea-body",
    "pb-idea-del",
    "pb-idea-again",
    "pb-idea-go",
-   "pb-idea-w3",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
-   "idea w2",
    "No project",
-   " · 1m",
+   "",
+   "idea w2",
+   "Agent is working",
+   "No project",
    "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea w2",
    "Agent is working",
    "runs tests",
    "Delete",
    "Start again",
    "Go to session",
-   "idea w3",
-   "Agent has finished",
-   "idea w4",
-   "Agent is free",
-   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "↑↓ — select · Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w1",
     "click",
-    "[[\"select\",\"w1\"]]",
+    "[[\"click\",\"w1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w2",
+    "click",
+    "[[\"click\",\"w2\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
-    0,
+    1,
     null
    ],
    [
@@ -2437,23 +5588,9 @@
     null
    ],
    [
-    "pb-idea-w3",
-    "click",
-    "[[\"select\",\"w3\"]]",
-    0,
-    null
-   ],
-   [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -2488,8 +5625,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -2519,88 +5656,320 @@
     "[[\"save\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"w2\",\"title\":\"idea w2\",\"body\":\"b\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-working\",\"tab\":\"t-working\",\"state\":\"working\",\"glyph\":null,\"line\":\"runs tests\"}}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-done": {
-  "calls": "dff70cc2c44f60de87d3bf8d589ca969e975f0449d3ae1c6cc19a0950b28af99",
-  "count": 453,
+  "calls": "72add56796cc63706de835181c452a757de63dc02e56efe3be11a9fa110c12c0",
+  "count": 1118,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
    "pb-idea-w1",
+   "pb-idea-mark-w1",
    "pb-idea-w2",
+   "pb-idea-mark-w2",
    "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-w3",
    "pb-idea-project",
    "pb-idea-del",
    "pb-idea-again",
    "pb-idea-go",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
-   "idea w3",
    "No project",
-   " · 1m",
+   "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea w3",
    "Agent has finished",
    "Delete",
    "Start again",
    "Go to session",
-   "idea w4",
-   "Agent is free",
-   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "↑↓ — select · Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w1",
     "click",
-    "[[\"select\",\"w1\"]]",
+    "[[\"click\",\"w1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w2",
     "click",
-    "[[\"select\",\"w2\"]]",
+    "[[\"click\",\"w2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
-    0,
+    1,
     null
    ],
    [
@@ -2625,16 +5994,9 @@
     null
    ],
    [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -2669,8 +6031,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -2700,95 +6062,320 @@
     "[[\"save\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-lost": {
-  "calls": "22782e8f8f0dd32603dd539d3f18fe7564137ca592d5b43f192f0fade4d366d9",
-  "count": 453,
+  "calls": "60b730adc638bab38dd423a67586ffec52ceb550cc82cc665328c8a928d22c40",
+  "count": 1118,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-p1",
+   "pb-idea-mark-p1",
    "pb-idea-p2",
+   "pb-idea-mark-p2",
    "pb-idea-w1",
+   "pb-idea-mark-w1",
    "pb-idea-w2",
+   "pb-idea-mark-w2",
    "pb-idea-w3",
+   "pb-idea-mark-w3",
    "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-w4",
    "pb-idea-project",
    "pb-idea-del",
    "pb-idea-again",
    "pb-idea-go",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
    "1m",
+   "No project",
+   "",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
+   "No project",
+   "b",
    "idea w3",
    "Agent has finished",
-   "idea w4",
    "No project",
-   " · 1m",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea w4",
    "Agent is free",
    "Delete",
    "Start again",
    "Go to session",
-   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "↑↓ — select · Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w1",
     "click",
-    "[[\"select\",\"w1\"]]",
+    "[[\"click\",\"w1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w2",
     "click",
-    "[[\"select\",\"w2\"]]",
+    "[[\"click\",\"w2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w3",
     "click",
-    "[[\"select\",\"w3\"]]",
+    "[[\"click\",\"w3\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
-    0,
+    1,
     null
    ],
    [
@@ -2815,7 +6402,7 @@
    [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -2850,8 +6437,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -2881,48 +6468,220 @@
     "[[\"save\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"w4\",\"title\":\"idea w4\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-lost\",\"tab\":\"t-lost\",\"state\":\"lost\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
    ]
   ]
  },
  "ideas-rest": {
-  "calls": "e71357f48eb143d5c937c8061185e3900bd1eeb59d9dfd95ce1418c150a8fada",
-  "count": 135,
+  "calls": "4f39c2c804433542537f28f75788a29c72fe20f078785da815b495df8f67e43a",
+  "count": 543,
   "ids": [
-   "pb-idea-p1",
-   "pb-idea-p2",
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
    "pb-ideas-list",
-   "pb-ideas"
+   "pb-idea-p1",
+   "pb-idea-mark-p1",
+   "pb-idea-p2",
+   "pb-idea-mark-p2",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "Ideas",
    "2",
    "idea p1",
    "1m",
+   "patrons",
+   "a body",
    "idea p2",
-   "1m"
+   "1m",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
    "mods/patchbay/icons/plus.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-p1",
     "click",
-    "[[\"select\",\"p1\"]]",
+    "[[\"click\",\"p1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p1",
+    "click",
+    "[[\"mark\",\"p1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-p2",
     "click",
-    "[[\"select\",\"p2\"]]",
+    "[[\"click\",\"p2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-p2",
+    "click",
+    "[[\"mark\",\"p2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -2988,66 +6747,278 @@
     "[[\"save\",null]]",
     0,
     null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",null]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[]",
+    0,
+    null
    ]
   ]
  },
  "ideas-work": {
-  "calls": "5f2ff3ef8bd9b6e108d71cf121b22fbdfcf73d1049f66bf85e90691682ba3a97",
-  "count": 354,
+  "calls": "5b77d1f2c98558a72e725bfa31c646d5fe34f1715c2597646816f773d0379594",
+  "count": 922,
   "ids": [
+   "pb-ideas",
+   "pb-ideas-find-press",
+   "pb-ideas-find",
+   "pb-ideas-by",
+   "pb-ideas-by-all",
+   "pb-ideas-by-me",
+   "pb-ideas-by-co",
+   "pb-ideas-x",
+   "pb-ideas-new",
+   "pb-ideas-list",
    "pb-idea-w1",
+   "pb-idea-mark-w1",
    "pb-idea-w2",
+   "pb-idea-mark-w2",
    "pb-idea-w3",
+   "pb-idea-mark-w3",
+   "pb-idea-w4",
+   "pb-idea-mark-w4",
+   "pb-ideas-places",
+   "pb-ideas-place-all",
+   "pb-ideas-place-w:sh",
+   "pb-ideas-place-p:shop",
+   "pb-idea-pane",
+   "pb-idea-pane-w3",
    "pb-idea-project",
    "pb-idea-del",
    "pb-idea-again",
    "pb-idea-go",
-   "pb-idea-w4",
-   "pb-ideas-list",
-   "pb-ideas"
+   "pb-ideas-foot"
   ],
   "texts": [
+   "Ideas",
+   "⌘F",
+   "All",
+   "Mine",
+   "From coordinator",
+   "in patrons",
    "In work",
    "4",
    "idea w1",
    "Waiting for you",
+   "No project",
+   "",
    "idea w2",
    "Agent is working",
-   "idea w3",
    "No project",
-   " · 1m",
+   "b",
+   "idea w3",
+   "Agent has finished",
+   "No project",
+   "",
+   "idea w4",
+   "Agent is free",
+   "No project",
+   "",
+   "All ideas",
+   "6",
+   "Ashdown",
+   "1",
+   "patrons",
+   "1",
+   "No project",
+   "written by you · 1m",
+   "idea w3",
    "Agent has finished",
    "Delete",
    "Start again",
    "Go to session",
-   "idea w4",
-   "Agent is free",
-   "Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete"
+   "↑↓ — select · Enter — go to session · Tab — description · ⌘P — project · ⌘⌫ — delete · ⇧↑↓ — mark several · ⌘↑↓ — another project"
   ],
   "svgs": [
+   "mods/patchbay/icons/search.svg",
+   "mods/patchbay/icons/x.svg",
+   "mods/patchbay/icons/plus.svg",
    "mods/patchbay/icons/arc.svg",
-   "mods/patchbay/icons/plus.svg"
+   "mods/patchbay/icons/chevron-down.svg"
   ],
   "handlers": [
    [
+    "pb-ideas",
+    "click",
+    "[[\"press\"]]",
+    0,
+    null
+   ],
+   [
+    "pb-ideas-find-press",
+    "click",
+    "[[\"find\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-me",
+    "click",
+    "[[\"by\",\"me\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-by-co",
+    "click",
+    "[[\"by\",\"co\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-x",
+    "click",
+    "[[\"close\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-new",
+    "click",
+    "[[\"write\"]]",
+    1,
+    null
+   ],
+   [
     "pb-idea-w1",
     "click",
-    "[[\"select\",\"w1\"]]",
+    "[[\"click\",\"w1\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w1",
+    "click",
+    "[[\"mark\",\"w1\"]]",
+    1,
     null
    ],
    [
     "pb-idea-w2",
     "click",
-    "[[\"select\",\"w2\"]]",
+    "[[\"click\",\"w2\",{}]]",
     0,
+    null
+   ],
+   [
+    "pb-idea-mark-w2",
+    "click",
+    "[[\"mark\",\"w2\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w3",
+    "click",
+    "[[\"click\",\"w3\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w3",
+    "click",
+    "[[\"mark\",\"w3\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-idea-w4",
+    "click",
+    "[[\"click\",\"w4\",{}]]",
+    0,
+    null
+   ],
+   [
+    "pb-idea-mark-w4",
+    "click",
+    "[[\"mark\",\"w4\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-all",
+    "click",
+    "[[\"place\",\"all\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-w:sh",
+    "click",
+    "[[\"place\",\"w:sh\"]]",
+    1,
+    null
+   ],
+   [
+    "pb-ideas-place-p:shop",
+    "click",
+    "[[\"place\",\"p:shop\"]]",
+    1,
     null
    ],
    [
     "pb-idea-project",
     "click",
     "[[\"toggleProject\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
-    0,
+    1,
     null
    ],
    [
@@ -3072,16 +7043,9 @@
     null
    ],
    [
-    "pb-idea-w4",
-    "click",
-    "[[\"select\",\"w4\"]]",
-    0,
-    null
-   ],
-   [
     "key#0",
     "key-escape",
-    "[[\"close\"]]",
+    "[[\"escape\"]]",
     1,
     null
    ],
@@ -3116,8 +7080,8 @@
    [
     "key#0",
     "key-cmd-backspace",
-    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
-    1,
+    "[]",
+    0,
     null
    ],
    [
@@ -3145,6 +7109,69 @@
     "action:pb_idea_edit_save",
     "action",
     "[[\"save\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_escape",
+    "action",
+    "[[\"escape\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_find",
+    "action",
+    "[[\"find\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_all",
+    "action",
+    "[[\"markAll\"]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_down",
+    "action",
+    "[[\"markMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_mark_up",
+    "action",
+    "[[\"markMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_down",
+    "action",
+    "[[\"placeMove\",1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_place_up",
+    "action",
+    "[[\"placeMove\",-1]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_project",
+    "action",
+    "[[\"toggleProject\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
+    0,
+    null
+   ],
+   [
+    "action:pb_ideas_remove",
+    "action",
+    "[[\"remove\",{\"id\":\"w3\",\"title\":\"idea w3\",\"body\":\"\",\"projectId\":null,\"project\":null,\"hue\":null,\"at\":1699999940000,\"work\":{\"id\":\"s-done\",\"tab\":\"t-done\",\"state\":\"done\",\"glyph\":null,\"line\":null}}]]",
     0,
     null
    ]

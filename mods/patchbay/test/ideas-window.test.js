@@ -2,33 +2,26 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { state, reset, H, resetHost, TextareaState, ScrollHandle } from "./stubs/ui.mjs";
+import { state, reset, H, resetHost, ScrollHandle } from "./stubs/ui.mjs";
 import { t, formatAge } from "../lib/i18n.js";
 import { ideaRows, ideaGroups, newActs, ideaChildIndex } from "../lib/ideas.js";
-import { registerFileHooks, resetTimers, data, inbox, dir, NOW, MIN, CONFIG, IDEAS, tk, cx, mkcx, tick, settle, popup } from "./ideas-window-kit.mjs";
-
-const { ideasView } = await import("../ui/ideas.js");
+import { registerFileHooks, resetTimers, data, inbox, dir, NOW, MIN, CONFIG, IDEAS, cx, mkcx, tick, settle, popup, drawn, key } from "./ideas-window-kit.mjs";
 
 registerFileHooks();
 
 const WORK = { id: "s1", tab: "t1", state: "waiting", glyph: null, line: "Commit to main?" };
-const EVENTS = ["select", "go", "start", "issue", "remove", "edit", "save", "cancel", "move", "close"];
-function draw(over = {}, ui = {}, sessionInWorkByIdeaId = {}) {
-  reset();
+const EVENTS = ["click", "go", "start", "issue", "remove", "edit", "save", "cancel", "move", "escape", "mark"];
+function draw(ui = {}, work = {}, rowsOver = null) {
   const ev = [];
-  const rows = ideaRows(IDEAS, CONFIG, sessionInWorkByIdeaId);
-  const value = ui.value ?? "";
-  const input = { value: () => value };
   const rec = (name) => (x, ...rest) => ev.push([name, typeof x === "object" && x ? x.id : x, ...rest.filter((r) => typeof r !== "object")]);
-  const h = Object.fromEntries(EVENTS.map((n) => [n, rec(n)]));
-  h.close = () => ev.push(["close"]);
-  const rowWithCurrentIdOrTheFirst = ui.currentId ? rows.find((r) => r.id === ui.currentId) : rows[0] ?? null;
-  ideasView({ lang: "en", now: NOW, rows, ...over }, { input, scroll: {}, current: rowWithCurrentIdOrTheFirst, editing: false, note: {}, ...ui }, tk, (k, p) => t("en", k, p), h);
+  const h = { ...Object.fromEntries(EVENTS.map((n) => [n, rec(n)])), escape: () => ev.push(["escape"]) };
+  const rows = rowsOver ?? ideaRows(IDEAS, CONFIG, work), { currentId, ...rest } = ui;
+  drawn(rows, { ui: { ...rest, ...(currentId ? { current: rows.find((r) => r.id === currentId) } : {}) }, h });
   return ev;
 }
 const press = (ui, ...strokes) => {
-  const ev = draw({}, ui, ui.work ?? {});
-  for (const [key, keystroke] of strokes) state.keyDown.at(-1)({ key, keystroke }, cx);
+  const { work, ...rest } = ui, ev = draw(rest, work);
+  for (const [name, keystroke] of strokes) key(name, keystroke, cx);
   return ev;
 };
 
@@ -67,44 +60,43 @@ test("two groups: Ideas, and In work only when an idea is in work", () => {
   draw();
   assert.ok(state.texts.includes(t("en", "ideas.rest")));
   assert.ok(!state.texts.includes(t("en", "ideas.work")), "no idea in work: no head");
-  draw({}, {}, { i1: WORK });
+  draw({}, { i1: WORK });
   assert.ok(state.texts.includes(t("en", "ideas.rest")) && state.texts.includes(t("en", "ideas.work")));
   assert.ok(state.ids.includes("pb-ideas-list") && state.ids.includes("pb-ideas"));
-  assert.ok(state.calls.some(([m, v]) => m === "max_h" && v === 12 * tk.size.row2 + 2 * 4), "the list is at most 12 lines high");
 });
 
 test("the selected plain idea: title in full, Start, Issue, Delete, a quiet Add a description", () => {
   draw();
   for (const id of ["pb-idea-i2", "pb-idea-start", "pb-idea-issue", "pb-idea-del", "pb-idea-body"]) assert.ok(state.ids.includes(id), id);
   assert.ok(!state.ids.includes("pb-idea-go"));
-  assert.ok(state.texts.includes("Cache the board") && state.texts.includes("Keep the last\nsnapshot  in memory"), "the description is shown in full");
+  assert.ok(state.texts.includes("Cache the board") && state.markdown.some((x) => x.text === "Keep the last  \nsnapshot  in memory"), "the description is shown in full, its lines kept");
   assert.ok(state.clicks["pb-idea-issue"], "a project: Issue is on");
-  draw({}, { currentId: "i1" });
+  draw({ currentId: "i1" });
   assert.ok(state.texts.includes(t("en", "ideas.describe")), "no description: the quiet line");
   assert.ok(!state.clicks["pb-idea-issue"], "no project: Issue is off");
   assert.ok(state.ids.includes("pb-idea-i2"), "the other idea is a line");
 });
 
 test("the selected idea in work: Go and Start again, its state and what the session says; no description: no Add a description, there is nothing to add to", () => {
-  draw({}, { currentId: "i1" }, { i1: WORK });
+  draw({ currentId: "i1" }, { i1: WORK });
   for (const id of ["pb-idea-go", "pb-idea-again", "pb-idea-del"]) assert.ok(state.ids.includes(id), id);
   assert.ok(!state.ids.includes("pb-idea-start") && !state.ids.includes("pb-idea-issue"));
   assert.ok(state.texts.includes(t("en", "ideas.note.waiting")) && state.texts.includes("Commit to main?"));
   assert.ok(!state.texts.includes(t("en", "ideas.describe")), "in work with no description: nothing to add");
-  draw({}, { currentId: "i1" }, { i1: { ...WORK, state: "seen", line: null } });
+  draw({ currentId: "i1" }, { i1: { ...WORK, state: "seen", line: null } });
   assert.ok(state.texts.includes(t("en", "ideas.note.free")), "a seen session is free");
 });
 
 test("an unselected idea shows its age, or its state word when in work", () => {
   draw();
   assert.ok(state.texts.includes(formatAge("en", 90 * MIN)));
-  draw({}, { currentId: "i2" }, { i1: { ...WORK, state: "working" } });
+  draw({ currentId: "i2" }, { i1: { ...WORK, state: "working" } });
   assert.ok(state.texts.includes(t("en", "ideas.note.working")));
   assert.ok(!state.texts.includes(formatAge("en", 90 * MIN)));
 });
 
 test("editing: Save and Cancel instead of the card's buttons", () => {
-  draw({}, { editing: true });
+  draw({ editing: true });
   assert.ok(state.ids.includes("pb-idea-save") && state.ids.includes("pb-idea-cancel"));
   assert.ok(!state.ids.includes("pb-idea-start") && !state.ids.includes("pb-idea-del") && !state.ids.includes("pb-idea-body"));
 });
@@ -112,52 +104,52 @@ test("editing: Save and Cancel instead of the card's buttons", () => {
 test("clicks give the events", () => {
   let ev = draw();
   for (const id of ["pb-idea-start", "pb-idea-issue", "pb-idea-del", "pb-idea-body", "pb-idea-i1"]) state.clicks[id]({}, cx);
-  assert.deepEqual(ev, [["start", "i2"], ["issue", "i2"], ["remove", "i2"], ["edit", "i2"], ["select", "i1"]]);
-  ev = draw({}, { currentId: "i1" }, { i1: WORK });
+  assert.deepEqual(ev, [["start", "i2"], ["issue", "i2"], ["remove", "i2"], ["edit", "i2"], ["click", "i1"]]);
+  ev = draw({ currentId: "i1" }, { i1: WORK });
   for (const id of ["pb-idea-go", "pb-idea-again"]) state.clicks[id]({}, cx);
   assert.deepEqual(ev, [["go", "i1"], ["start", "i1"]]);
-  ev = draw({}, { editing: true });
+  ev = draw({ editing: true });
   for (const id of ["pb-idea-save", "pb-idea-cancel"]) state.clicks[id]({}, cx);
   assert.deepEqual(ev, [["save", "i2"], ["cancel", undefined]]);
 });
 
 test("the keys in the input give the events; with text typed ⌘⌫ and ⌘Enter are the input's own; while editing only Esc is the window's", () => {
   let ev = press({}, ["down", "down"], ["up", "up"], ["tab", "tab"], ["enter", "cmd-enter"], ["backspace", "cmd-backspace"], ["escape", "escape"]);
-  assert.deepEqual(ev, [["move", 1], ["move", -1], ["edit", "i2"], ["issue", "i2"], ["remove", "i2"], ["close"]]);
+  assert.deepEqual(ev, [["move", 1], ["move", -1], ["edit", "i2"], ["issue", "i2"], ["remove", "i2"], ["escape"]]);
   ev = press({ currentId: "i1", work: { i1: WORK } }, ["enter", "cmd-enter"], ["backspace", "cmd-backspace"]);
   assert.deepEqual(ev, [["remove", "i1"]], "⌘Enter on an idea in work: nothing");
-  ev = press({ value: "draft" }, ["backspace", "cmd-backspace"], ["enter", "cmd-enter"]);
+  ev = press({ typed: "draft" }, ["backspace", "cmd-backspace"], ["enter", "cmd-enter"]);
   assert.deepEqual(ev, [], "with text typed ⌘⌫ and ⌘Enter are the input's own");
   ev = press({ editing: true }, ["escape", "escape"], ["enter", "cmd-enter"], ["down", "down"], ["tab", "tab"], ["backspace", "cmd-backspace"]);
   assert.deepEqual(ev, [["cancel", undefined]], "editing: Esc cancels, the rest (Enter saves by the field's submit) is the field's");
 });
 
 test("the bottom line names the keys of the selected idea: plain, in work, editing; none without ideas", () => {
-  const W = { id: "s1", tab: "t1", state: "waiting", glyph: null, line: null };
-  const rows = ideaRows(IDEAS, CONFIG, { i1: W });
-  const view = (current, over = {}) => { reset(); ideasView({ lang: "en", now: NOW, rows }, { input: { value: () => "" }, scroll: {}, current, editing: false, note: null, ...over },
-    tk, (k, p) => t("en", k, p), new Proxy({}, { get: () => () => {} })); return state.texts; };
-  const plain = rows.find((r) => !r.work), inWork = rows.find((r) => r.work);
-  assert.ok(view(plain).includes(t("en", "ideas.hint.idea")));
-  assert.ok(view(inWork).includes(t("en", "ideas.hint.work")) && !state.texts.includes(t("en", "ideas.hint.idea")));
-  assert.ok(view(plain, { editing: true, note: TextareaState.new({}) }).includes(t("en", "ideas.hint.edit")));
-  reset(); ideasView({ lang: "en", now: NOW, rows: [] }, { input: { value: () => "" }, scroll: {}, current: null, editing: false, note: null }, tk, (k, p) => t("en", k, p), {});
-  assert.ok(!state.texts.some((x) => x.startsWith("Enter —")));
+  const rows = ideaRows(IDEAS, CONFIG, { i1: WORK }), plain = rows.find((r) => !r.work), inWork = rows.find((r) => r.work);
+  const hints = (ui, m) => drawn(rows, { ui, m }).texts.filter((x) => /(Enter|Esc) — /.test(x));
+  assert.deepEqual(hints({ current: plain }), [t("en", "ideas.hint.idea")]);
+  assert.deepEqual(hints({ current: inWork }), [t("en", "ideas.hint.work")]);
+  assert.deepEqual(hints({ current: plain, editing: true }), [t("en", "ideas.hint.edit")]);
+  assert.deepEqual(hints({ current: plain }, { query: "a" }), [t("en", "ideas.hint.find")]);
+  assert.deepEqual(hints({ current: inWork }, { query: "a" }), [t("en", "ideas.hint.find.work")]);
+  assert.deepEqual(hints({ current: plain, marked: [plain] }), [t("en", "ideas.hint.marks")]);
+  drawn([]);
+  assert.ok(!state.ids.includes("pb-ideas-foot"));
 });
 
 test("empty: the quiet line, no group heads, no keys line", () => {
-  draw({ rows: [] }, { current: null });
+  draw({}, {}, []);
   assert.ok(state.texts.includes(t("en", "ideas.empty")));
-  assert.ok(!state.texts.includes(t("en", "ideas.rest")) && !state.ids.includes("pb-ideas-list"));
+  assert.ok(!state.ids.includes("pb-ideas-list"));
   assert.ok(!state.texts.includes("Enter — start · ⌘Enter — issue · ⌘⌫ — delete"));
 });
 
 test("the list is a plain scroll area, not a virtual list: every line has a click of its own, which Herdr refuses in a virtual list's item renderer; ideas are few, so every line is built", () => {
-  const ev = draw({}, { currentId: "i2" });
-  assert.ok(state.calls.some(([m]) => m === "overflow_y_scroll") && state.calls.some(([m]) => m === "track_scroll"));
+  const ev = draw({ currentId: "i2" });
+  assert.ok(state.calls.some(([m]) => m === "overflow_y_scrollbar") && state.calls.some(([m]) => m === "track_scroll"));
   assert.ok(state.ids.includes("pb-ideas-list"));
   state.clicks["pb-idea-i1"]({}, { stop_propagation() {} });
-  assert.deepEqual(ev, [["select", "i1"]]);
+  assert.deepEqual(ev, [["click", "i1"]]);
 });
 
 test("the view has no hover state any more", () => {
@@ -219,11 +211,11 @@ test("⌘Enter on an idea without a project does nothing", async () => {
 
 test("delete: the row goes at once, the popup stays open, two quick deletes both reach the keys copy", async () => {
   const v = await popup();
-  state.keyDown.at(-1)({ key: "backspace", keystroke: "cmd-backspace" }, mkcx());
+  key("backspace", "cmd-backspace");
   reset(); v.render();
   assert.ok(!state.texts.includes("Cache the board"));
   assert.ok(state.ids.includes("pb-idea-start") && state.ids.includes("pb-idea-i1"), "the next one is selected");
-  state.keyDown.at(-1)({ key: "backspace", keystroke: "cmd-backspace" }, mkcx());
+  key("backspace", "cmd-backspace");
   const act = H.shared["patchbay.ideas.act"];
   assert.deepEqual([act.id, act.action], ["i1", "delete"]);
   assert.deepEqual(newActs(act, 0).map((a) => a.id), ["i2", "i1"]);

@@ -32,8 +32,8 @@ test("the scenes reach what the views draw and every key the ideas window handle
     "pb-idea-body", "pb-idea-save", "pb-idea-cancel", "pb-idea-del", "pb-idea-again", "pb-idea-go", "pb-idea-issue", "pb-idea-start", "pb-ideas-list",
     "pb-new-p-create", "pb-new-a-codex", "pb-new-adv", "pb-new-where-worktree", "pb-new-create", "pb-new-task"]) assert.ok(ids.includes(id), id);
   const heard = new Set(Object.values(BASE).flatMap((s) => s.handlers.filter((h) => h[2] !== "[]").map((h) => JSON.parse(h[2])[0]?.[0])));
-  for (const name of ["cancel", "close", "move", "edit", "issue", "remove", "save", "branch", "force", "only", "finish", "removeClean",
-    "pickProject", "pickAgent", "where", "advanced", "toggleList", "keys", "create", "select", "go", "start"]) assert.ok(heard.has(name), name);
+  for (const name of ["cancel", "close", "move", "click", "edit", "issue", "remove", "save", "escape", "restore", "mark", "markMove", "markAll", "unmark", "place", "placeMove", "branch", "force", "only", "finish", "removeClean",
+    "pickProject", "pickAgent", "where", "advanced", "toggleList", "keys", "create", "go", "start"]) assert.ok(heard.has(name), name);
 });
 
 test("the ideas' again button has no handler of its own: its click calls start", () => {

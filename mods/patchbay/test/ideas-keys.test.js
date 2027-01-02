@@ -14,7 +14,7 @@ test("⌘I opens the popup with the focused session's project and, as the conver
   H.shared["patchbay.sessions"] = { boot: NOW + 1, rows: [{ id: "parent-s", tab: "t1", address: "main1", projectId: "patrons" }] };
   k.openIdeas();
   const o = H.opened.at(-1);
-  assert.equal(o.kind, "popup"); assert.equal(o.at, "top"); assert.equal(o.width, 448);
+  assert.deepEqual([o.kind, o.modal, o.frame, o.width, o.height], ["dialog", false, "none", 1132, 0.86], "the size and the frame of Tasks and History");
   assert.deepEqual(o.props, { role: "ideas", lang: "en", dark: true, density: CONFIG.density, projectId: "patrons", session: "parent-s", boot: NOW });
   k.openIdeas();
   assert.deepEqual(H.closed, ["ov1"]);

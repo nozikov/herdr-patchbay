@@ -159,10 +159,10 @@ test("ideaWork: live sessions with a tab; the latest ideaAt wins; the line is wo
 });
 
 test("newActs: a describe act carries its body", () => {
-  assert.deepEqual(newActs({ id: "i1", action: "describe", at: 5, body: "hi" }, 0), [{ id: "i1", action: "describe", at: 5, body: "hi" }]);
-  assert.deepEqual(newActs({ id: "i1", action: "describe", at: 5 }, 0), [{ id: "i1", action: "describe", at: 5, body: "" }]);
+  assert.deepEqual(newActs({ id: "i1", action: "describe", at: 5, body: "hi" }, 0), [{ id: "i1", ids: ["i1"], action: "describe", at: 5, body: "hi" }]);
+  assert.deepEqual(newActs({ id: "i1", action: "describe", at: 5 }, 0), [{ id: "i1", ids: ["i1"], action: "describe", at: 5, body: "" }]);
   assert.equal(newActs({ id: "i1", action: "describe", at: 5, body: "x".repeat(5000) }, 0)[0].body.length, 4000);
-  assert.deepEqual(newActs({ id: "i1", action: "start", at: 5, body: "no" }, 0), [{ id: "i1", action: "start", at: 5 }]);
+  assert.deepEqual(newActs({ id: "i1", action: "start", at: 5, body: "no" }, 0), [{ id: "i1", ids: ["i1"], action: "start", at: 5 }]);
 });
 
 test("moveIdea: a known project replaces the idea's; the same doc for an unknown project, an unknown id or no change", () => {
@@ -175,6 +175,6 @@ test("moveIdea: a known project replaces the idea's; the same doc for an unknown
 });
 
 test("newActs: a project act carries its project id", () => {
-  assert.deepEqual(newActs({ id: "i1", action: "project", at: 5, projectId: "b" }, 0), [{ id: "i1", action: "project", at: 5, projectId: "b" }]);
-  assert.deepEqual(newActs({ id: "i1", action: "project", at: 5, projectId: 7 }, 0), [{ id: "i1", action: "project", at: 5, projectId: null }]);
+  assert.deepEqual(newActs({ id: "i1", action: "project", at: 5, projectId: "b" }, 0), [{ id: "i1", ids: ["i1"], action: "project", at: 5, projectId: "b" }]);
+  assert.deepEqual(newActs({ id: "i1", action: "project", at: 5, projectId: 7 }, 0), [{ id: "i1", ids: ["i1"], action: "project", at: 5, projectId: null }]);
 });

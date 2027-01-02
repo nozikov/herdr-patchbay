@@ -1368,7 +1368,7 @@ holds is still open (`closeIfOpen`).
   the shown Claude session created since its log was first read (`lib/created.js`).
 - Ideas (⌘I): the panel column's Ideas button (`patchbay-tabs`) asks with `patchbay.ideas.request` `{ at }`; the popup's close posts
   `patchbay.ideas.closed` `{ id }`; its Start, Issue and delete go to the keys copy as `patchbay.ideas.act`
-  `{ id, action, at, earlier }` (`lib/ideas.js` `newActs`). A New session started from an Issue says so with
+  `{ id, ids?, action, at, earlier }` (`lib/ideas.js` `newActs`; `ids` when one act is for several ideas). A New session started from an Issue says so with
   `patchbay.ideas.done` `{ id, at }`, and the keys copy removes that idea. The sidebar publishes which ideas have
   a live session and what it does as `patchbay.ideas.work` `{ boot, work }` (`lib/ideas.js` `ideaWork`), for the
   popup.
@@ -1797,7 +1797,7 @@ Status group («Ready» or «Decide») instead of jumping out, and dismissing it
 not rows kept in «Ready». The sessions the sidebar builds carry `said` (the whole last reply, code dropped) and
 `turnAt` (when the last turn began) uncapped for the open row; they are not published in `patchbay.sessions`.
 
-### The ideas inbox and the ideas popup
+### The ideas inbox and the ideas window
 
 `roles/ideas-inbox.js` runs in the keys copy alone, the one writer of `ideas.json` (see lib §Ideas). It files the
 inbox at start, whenever the inbox folder changes and every `INBOX_POLL_MS` (1 min) besides, one run at a time
@@ -1814,7 +1814,14 @@ after a Save is filled from the new text. The inbox is filed before the acts, so
 only just added finds it; the acts wait for that at most `ACTS_WAIT_FOR_FILING_MS`, so a hung run delays them, never
 loses them. The acts wait for the config, and `LATE` still applies.
 
-`roles/ideas-window.js` is the popup copy (role `ideas`). It reads `ideas.json` at start and again whenever
+The acts of one look run as `ideaWrites` (`roles/ideas-writes.js`), one batch after another (`inTurn`), each a read
+and a write of `ideas.json` as it is then, so ideas filed meanwhile stay. A deletion first copies the whole ideas to
+`ideas-removed.json` (`{ version, removed: [{ idea, removedAt }] }`, `lib/ideas-removed.js`), then removes them;
+"restore" puts them back whole, in their places by time. A copy is dropped after `KEPT_MS` (1 min) and at start; the
+window offers it back for `UNDO_MS` (10 s), also when it was closed in between.
+
+`roles/ideas-window.js` is the window copy (role `ideas`; its parts are `ideas-pick.js` marks and moves,
+`ideas-undo.js` deletion and return, `ideas-view.js` filters, focus and drawing). It reads `ideas.json` at start and again whenever
 `patchbay.ideas` changes, and follows `config.json` for the projects' names. Enter with text shows and selects the new idea at
 once (`pending`, kept over rereads until `ideas.json` has it) and drops an inbox request under the same id (the keys
 copy files it). The write is spawned with no owner, so Esc right after Enter does not cancel it; a failed write
@@ -1823,6 +1830,10 @@ once the write succeeds (also with no owner), and dropped with the row when it f
 Start and Issue go to the keys copy and close the popup, which ends this copy; delete hides the row at once and
 the popup stays. Go on an idea in work selects its session's tab (it is read when the owner leaves it, as for any shown session), and nothing goes
 to the keys copy. While a description is edited the top line does nothing; a click into it ends the edit.
+The selection is an id: ideas that arrive move neither it nor the marks, the search or the typed text, and the
+selected row is scrolled to again only if it was in view. When a filter hides the selected idea the first shown one
+is taken; an idea just written lifts the filters that would hide it. An act that has not reached the file in
+`ACT_LOST_MS` (5 s) is taken back: a deleted idea shows again, a return is offered again.
 
 ### The settings copy
 
@@ -1966,8 +1977,12 @@ width or `SIDEBAR_DEFAULT`.
 - `InputState.new` needs a live host call, so a window's inputs are made in `init`, never in render.
 - A text field keeps Esc and Enter before the view sees them, so a window that edits text binds them itself in
   the field's key context (the ideas popup's description: `pb_idea_edit > Input|TextArea|Textarea`), and leaves
-  Shift+Enter to the field for a new line.
-- A textarea with no height is one row high; the ideas description grows from 3 to 10 rows (`set_auto_grow`).
+  Shift+Enter to the field for a new line. A key that Herdr's `keys.json` or the field itself has (`cmd-p`, `cmd-f`,
+  `cmd-backspace`, `cmd-a`) never reaches `on_key_down`: the ideas window binds these in `pb_ideas > Input|…` too, and
+  an act that leaves the key to the field calls `cx.propagate()`.
+- A click beside a text field takes the focus from it, and then no key of the window is heard: the ideas window gives
+  it back on every press (`ideaFocusBack`). A window in the background gets no `focus` events.
+- A textarea with no height is one row high; the ideas description grows from 3 to 16 rows (`set_auto_grow`).
 - A popup or dialog opens no popups of its own, so a `select` (`ui/controls.js`) and New session's lists open inline,
   right under their field.
 - A list keeps its scroll position only through a scroll handle the copy holds, so New session's project list scrolls
