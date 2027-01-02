@@ -27,9 +27,15 @@ mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
 const turns = async (count) => { for (let i = 0; i < count; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
-const settled = () => turns(150);
+const isWriting = () => windows.some((view) => view.writesInTurn?.size);
+const WRITING_MS = 9000;
+async function settled() {
+  await turns(150);
+  for (const started = performance.now(); isWriting() && performance.now() - started < WRITING_MS;) await turns(10);
+  await turns(50);
+}
 const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => turns(ms > 50000 ? 2000 : 40), timer: { every() {} } };
-let v, box, sending;
+let v, box, sending, windows = [];
 const screen = () => (box === null ? "Do you want to proceed?" : `${RULE}\n❯ ${box}\n${RULE}\n  ? for shortcuts`);
 
 function host([verb, ...args]) {
@@ -58,6 +64,7 @@ async function openWindow() {
   view.queueStart -= 15000;
   await view.loadOwnerAsks();
   await view.takeReportsFromDisk();
+  windows.push(view);
   return view;
 }
 async function startHerdr(...cards) {
@@ -70,7 +77,7 @@ async function startHerdr(...cards) {
 beforeEach(async () => {
   mock.timers.setTime(NOW);
   rmSync(join(app, "data"), { recursive: true, force: true });
-  box = ""; sending = () => OK;
+  box = ""; sending = () => OK; windows = [];
   await startHerdr(COORD, LOANS, SCAN);
 });
 
@@ -220,6 +227,7 @@ test("the teller takes its own message back", async () => {
 
 test("a day of waiting ends in a message to the teller and a trace, never in silence", async () => {
   box = "draft"; await tell();
+  await settled();
   mock.timers.setTime(NOW + DAY); board(COORD, LOANS, SCAN);
   await tick(1000); box = ""; await tick(5000, 3);
   assert.deepEqual([typed(), typed("t3")], [[], ['[Patchbay] Your message to "Home loans" (t24) was not sent: it waited for a day, and the owner\'s unfinished text stayed in its input box.']]);
