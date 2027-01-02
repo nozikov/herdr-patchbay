@@ -534,7 +534,8 @@ Herdr starts may never come back; a command waits for it `LOAD_WAIT_MS`, 1 s, an
 not read yet); a file that is there but cannot be read is never taken for an empty list.
 
 It is published as `patchbay.owner.asks` (`{ worlds: { <id>: [question] } }`) when it changes, and not at all while there
-never was a question: the panel and the chat redraw from it, without a timer. `lib/owner-asks-count.js` puts the number
+never was a question. While a request to lift a block is open it carries `words`, the chat's words of the request in the owner's
+language (`lib/words-on-need.js`). The panel and the chat redraw from it, without a timer. `lib/owner-asks-count.js` puts the number
 on the world's newest live coordinator. «Решить» counts sessions and the number counts questions: a resting coordinator
 with questions is one row there, a working one stays under «Работают», so nothing is counted twice; when the session a
 question is about is itself waiting for the owner, the command answers with a note to take the question off.
@@ -706,7 +707,9 @@ knows to write to a live session. Who may write to whom is the rule of waking (`
 - It begins with `TOLD_MARK`, which `lib/owner-words.js` never takes for the owner, whatever the text quotes. So it lifts no
   block and gives no answer of the owner.
 - `roles/told-notes.js` keeps what became of it in `data/patchbay/told/<teller>.json` (the last 100, 90 days) and posts
-  `patchbay.told`: the messages that wait, for the chats they wait for, and a stamp per teller. The chat (`chat/told.js`,
+  `patchbay.told`: the messages that wait, for the chats they wait for, and a stamp per teller, and `words`, the chat's words
+  about them in the owner's language: the `onNeed.*` keys do not travel in `patchbay.ui` with every window. The chat lays
+  them over its own English ones (`worded`). A card of a kept or lifted block has its words in its record. The chat (`chat/told.js`,
   `ui/told.js`) draws the waiting one over its field and the kept ones in the coordinator's conversation by their time.
   The owner's cross and "Undo" are presses in `patchbay.owner.verdicts` (`untell`, `retell`), taken by the window that sends.
 - A coordinator that runs with an older role keeps using `hc send` until its clean slate or restart; `patchbay-unblock`

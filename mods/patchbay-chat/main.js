@@ -1,9 +1,9 @@
 import { View } from "gpui-kit";
 import { exec, settings, shared } from "herdr";
-import { inRender } from "./live.js";
+import { inRender, ownerAsks } from "./live.js";
 import { LOG } from "./log-script.js";
 import { LogTail } from "./tail.js";
-import { hostUi, uiOf } from "./lib.js";
+import { hostUi, uiOf, worded } from "./lib.js";
 import { headerMethods } from "./ui/header.js";
 import { noticeMethods } from "./ui/notices.js";
 import { screenOf, screenEl, frame } from "./ui/frame.js";
@@ -87,7 +87,7 @@ class Chat extends View {
   }
 
   draw(cx) {
-    this.tk = uiOf(shared("patchbay.ui") ?? hostUi(settings()));
+    this.tk = worded(uiOf(shared("patchbay.ui") ?? hostUi(settings())), ownerAsks()?.words);
     this.retarget(cx);
     this.toldNow(cx);
     const screen = screenOf(this), listed = screen === "list", rows = listed ? this.rows() : [];

@@ -182,6 +182,16 @@ test("it stays in sight while Patchbay looks into the box again, and the cross o
   }
 });
 
+test("the chat's words about passed messages travel with them, in the owner's language, and never before the first one", async () => {
+  await tick();
+  assert.equal(H.shared[TOLD], undefined);
+  await tell(); await settled();
+  assert.equal(H.shared[TOLD].words["told.undo"], "Undo");
+  v.config = { ...v.config, language: "ru" };
+  await tick();
+  assert.equal(H.shared[TOLD].words["told.undo"], "Вернуть");
+});
+
 test("a box that is not seen makes it wait, never send", async () => {
   box = null;
   assert.match((await tell()).text, /^Waiting: Patchbay cannot see the input box of "Home loans" \(t24\)/);

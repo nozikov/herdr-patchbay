@@ -8,6 +8,8 @@ import { state } from "./stubs/ui.mjs";
 import { chat } from "./rows-snapshot.mjs";
 import { WHY, tellText } from "../../patchbay/lib/session-tell.js";
 
+const { uiOf } = await import("../lib.js");
+const { gotFrom } = await import("../chat/told.js");
 const { passedOn } = await import("../passed-on.js");
 const { lettersIn } = await import("../letters.js");
 const { ownWords } = await import("../whole-log.js");
@@ -66,6 +68,15 @@ test("the chat asks for it while it draws, so Herdr draws it again when the mess
   c.retarget = () => {};
   try { c.draw(cx); } catch {}
   assert.deepEqual(asked, ["told"]);
+});
+
+test("the words come with the passed messages: the waiting row and a message that came are in the owner's language", () => {
+  state.shared[TOLD] = { waiting: [], changed: {}, words: { "told.undo": "Вернуть", "told.got": "Сообщение от координатора" } };
+  c.toldNow(cx);
+  assert.equal(c.tk.text["told.undo"], "Вернуть");
+  assert.equal(gotFrom(uiOf(null), null), "Сообщение от координатора");
+  state.shared[TOLD] = undefined;
+  assert.equal(gotFrom(uiOf(null), null), "Message from the coordinator");
 });
 
 test("with nothing waiting nothing is drawn", () => {

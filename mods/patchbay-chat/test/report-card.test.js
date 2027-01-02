@@ -19,6 +19,14 @@ const API = { id: "s1", name: "756 API", worldId: "fw", projectId: "backend", ad
 const only = (text) => { const [letter] = lettersIn(text); return letter; };
 const saved = (kind, more) => recordIn(JSON.stringify(cardRecord(CFG, API, kind, more)));
 
+test("a kept or lifted block brings its words with the card, in the owner's language", () => {
+  const ru = (kind, more) => recordIn(JSON.stringify(cardRecord({ ...CFG, language: "ru" }, API, kind, more)));
+  const kept = cardOf(only(keptText(API)), ru("kept"));
+  assert.deepEqual([kept.word, kept.says.slice(0, 15)], ["Блок остаётся", "Ты оставил блок"]);
+  assert.match(cardOf(only(liftedAskedText(API)), ru("unblocked", { asked: "lifted" })).says, /^Ты разрешил/);
+  assert.equal("says" in saved("blocked", { reason: "Wait" }), false);
+});
+
 test("the chat finds a card by the same key Patchbay kept it under, a repeat too", () => {
   const text = reportText(API, "It works\nPR open", "Backend", "done");
   assert.equal(keyOfLetter(only(text)), sentKey(text));

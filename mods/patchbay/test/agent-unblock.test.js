@@ -109,6 +109,13 @@ test("«Keep it» leaves the block, tells the coordinator, and the same request 
   assert.equal((await ask({ why: "Something else now" })).ok, true);
 });
 
+test("the words of the request are in the shared memory only while one is open", async (c) => {
+  await ask({ why: WHY }); await tick(c);
+  assert.equal(H.shared["patchbay.owner.asks"].words["asks.keep"], "Keep it");
+  await press("keep"); await tick(c, 1000, 2);
+  assert.equal(H.shared["patchbay.owner.asks"].words, undefined);
+});
+
 test("after the owner blocks it anew the old refusal does not count", async (c) => {
   await ask({ why: WHY }); await tick(c);
   await press("keep");
