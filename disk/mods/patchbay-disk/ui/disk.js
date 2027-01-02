@@ -23,6 +23,8 @@ const { px, gap, mx, mb } = POPUP_FRAME;
 const leftOf = (tk) => px + tk.size.icon + gap;
 const canAsk = (m, row) => m.askedOne && m.asked === row.id;
 const asksAll = (m) => m.asked === ALL && m.ready.n > 0;
+const isUnlisted = (m) => !m.listed && m.unread.includes("folders");
+const hasSize = (m) => m.listed && (m.herdrKb > 0 || !m.left);
 const hasFoot = (m) => !m.askedOne && (m.small > 0 || m.open || m.ready.n > 0);
 
 function listHeight(m, size) {
@@ -35,15 +37,25 @@ function footHeight(m, size) {
   return hasFoot(m) ? FOOT_TOP + size.row : 0;
 }
 
-export const diskHeight = (m, size, most = Infinity) => Math.min(most,
-  POPUP_FRAME.head + SUMMARY_HEIGHT + mb + Math.min(LIST_MAX, listHeight(m, size)) + footHeight(m, size) + POPUP_FRAME.edge);
+const unreadHeight = (m, size) => (m.unread.length ? size.row2 + mb : 0);
 
-const mono = (v, kb, color) => div().w(SIZE_W).flex_none().flex().justify_end().font_family(v.tk.font?.mono ?? "JetBrains Mono").text_size(12).font_weight(600)
-  .text_color(color).child(kb == null ? "" : sizeText(kb, v.lang));
+export const diskHeight = (m, size, most = Infinity) => Math.min(most,
+  POPUP_FRAME.head + SUMMARY_HEIGHT + mb + unreadHeight(m, size) + Math.min(LIST_MAX, listHeight(m, size)) + footHeight(m, size) + POPUP_FRAME.edge);
+
+const mono = (v, kb, color, none = "") => div().w(SIZE_W).flex_none().flex().justify_end().font_family(v.tk.font?.mono ?? "JetBrains Mono").text_size(12).font_weight(600)
+  .text_color(color).child(kb == null ? none : sizeText(kb, v.lang));
 const small = (v, text) => div().flex_none().text_size(11).text_color(v.c.fg3).child(text);
 
+function emptyKey(m) {
+  if (isUnlisted(m)) return "unlisted";
+  if (!m.listed) return "looking";
+  return m.left ? "measuring" : "empty";
+}
+
+const waitingText = (v, m) => (isUnlisted(m) ? "" : t(v.lang, emptyKey(m)));
+
 function head(v, m) {
-  const text = m.listed ? t(v.lang, m.left ? "head.counting" : "head", { size: sizeText(m.herdrKb, v.lang) }) : t(v.lang, "looking");
+  const text = hasSize(m) ? t(v.lang, m.left ? "head.counting" : "head", { size: sizeText(m.herdrKb, v.lang) }) : waitingText(v, m);
   return popupHead(icon("disk", v.c.fg2, v.tk), t(v.lang, "title"), small(v, text), v.tk);
 }
 
@@ -58,18 +70,33 @@ function meter(v, { totalKb, freeKb }, herdrKb, low) {
 
 function summary(v, m) {
   const block = v_flex().h(SUMMARY_HEIGHT).flex_none().mx(mx).mb(mb).pl(leftOf(v.tk)).pr(px).py(SUMMARY.py).rounded(v.tk.size.rBox).bg(v.c.block);
-  if (!m.space) return block.child(div().text_color(v.c.fg2).child(t(v.lang, "free.unknown")));
+  if (!m.space) return block.child(div().text_color(v.c.fg2).child(t(v.lang, m.unread.includes("space") ? "free.unknown" : "free.looking")));
   return block
     .child(h_flex().h(SUMMARY.line).flex_none().justify_between().child(div().font_weight(600).child(t(v.lang, "free", { size: sizeText(m.space.freeKb, v.lang) })))
       .child(small(v, t(v.lang, "free.of", { size: sizeText(m.space.totalKb, v.lang) }))))
     .child(meter(v, m.space, m.herdrKb, isLow(m.space)))
-    .child(h_flex().gap(MARK.gap).items_center().child(div().size(MARK.size).flex_none().rounded(MARK.radius).bg(v.c.acc)).child(small(v, t(v.lang, "herdr", { size: sizeText(m.herdrKb, v.lang) }))));
+    .child(h_flex().gap(MARK.gap).items_center().child(div().size(MARK.size).flex_none().rounded(MARK.radius).bg(v.c.acc)).child(small(v, t(v.lang, hasSize(m) ? "herdr" : "herdr.bare", { size: sizeText(m.herdrKb, v.lang) }))));
 }
+
+function unreadRow(v, m) {
+  const what = m.unread.map((kind) => t(v.lang, `unread.${kind}`)).join(", ");
+  return h_flex().h(v.tk.size.row2).flex_none().mx(mx).mb(mb).px(px).gap(gap).items_center().rounded(v.tk.size.rBox).bg(v.c.block)
+    .child(popupCell(v.tk))
+    .child(v_flex().flex_1().min_w(0)
+      .child(div().h(NAME_LINE).truncate().child(t(v.lang, "unread")))
+      .child(div().h(META_LINE).truncate().text_size(11).text_color(v.c.wait).child(what)))
+    .child(smallButton(v, "pb-disk-again", t(v.lang, "again"), { onClick: (cx) => v.h.again(cx) }));
+}
+
+const errorText = (row, lang) => {
+  if (row.error.silent) return t(lang, "error.silent");
+  return row.error.changed ? t(lang, "error.changed", { why: whyText(row.verdict, lang) }) : t(lang, "error.git", row.error);
+};
 
 function metaOf(v, row) {
   const quiet = v.c.blockQuiet ?? v.c.fg3, lang = v.lang;
   if (row.removing) return [t(lang, "removing"), quiet];
-  if (row.error) return [row.error.changed ? t(lang, "error.changed", { why: whyText(row.verdict, lang) }) : t(lang, "error.git", row.error), v.c.wait];
+  if (row.error) return [errorText(row, lang), v.c.wait];
   if (row.kind === "copy") return [whyText(row.verdict, lang), v.c[TONES[row.verdict?.why]] ?? quiet];
   return [row.kind === "folder" ? t(lang, "why.folder") : changedText(row.at, v.now, lang), quiet];
 }
@@ -83,7 +110,7 @@ function line(v, m, row) {
       .child(div().h(NAME_LINE).truncate().child(row.name ?? t(v.lang, "files")))
       .child(div().h(META_LINE).truncate().text_size(11).text_color(tone).child(meta)))
     .when(canRemove, (x) => x.child(smallButton(v, `pb-disk-remove-${row.id}`, t(v.lang, "remove"), { onClick: (cx) => v.h.ask(row.id, cx) })))
-    .child(mono(v, row.kb, v.c.fg));
+    .child(row.sizeFailed ? mono(v, null, v.c.fg3, t(v.lang, "size.none")) : mono(v, row.kb, v.c.fg));
 }
 
 const rowView = (v, m, row) => v_flex().id(`pb-disk-${row.id}`).flex_none().child(line(v, m, row))
@@ -101,7 +128,7 @@ const groupView = (v, m, group) => [
 ];
 
 const emptyLine = (v, m) => h_flex().h(v.tk.size.row).flex_none().ml(mx + leftOf(v.tk)).items_center().text_size(12).text_color(v.c.fg3)
-  .child(t(v.lang, m.listed && !m.left ? "empty" : "looking"));
+  .child(t(v.lang, emptyKey(m)));
 
 function fold(v, m) {
   const text = m.left ? t(v.lang, "counting", { n: m.left }) : t(v.lang, "smaller", { n: m.small });
@@ -126,6 +153,7 @@ export function diskView(m, tk, lang, h, { most = Infinity, now = Date.now() } =
   const v = { tk, lang, h, now, c: tk.color };
   return popupFrame("pb-disk", diskHeight(m, tk.size, most), tk)
     .child(head(v, m)).child(summary(v, m))
+    .when(m.unread.length > 0, (x) => x.child(unreadRow(v, m)))
     .child(v_flex().id("pb-disk-list").flex_1().min_h(0).overflow_y_scrollbar().children(m.groups.length ? m.groups.flatMap((group) => groupView(v, m, group)) : [emptyLine(v, m)]))
     .when(hasFoot(m), (x) => x.child(foot(v, m)))
     .child(popupEnd());

@@ -1,6 +1,6 @@
 export const state = { shared: {}, focused: null, runs: [] };
 export function resetHost(over = {}) {
-  Object.assign(state, { shared: {}, focused: null, runs: [], overlays: [], closed: [], props: {}, handlers: [], spaces: [], panes: [], layout: null, window: null, settings: { zoom: 1 }, terminals: [], execs: [], reply: null, commands: [], home: "/Users/a" }, over);
+  Object.assign(state, { shared: {}, focused: null, runs: [], overlays: [], closed: [], props: {}, handlers: [], spaces: [], panes: [], layout: null, window: null, settings: { zoom: 1 }, terminals: [], execs: [], reply: null, commands: [], files: {}, home: "/Users/a" }, over);
 }
 resetHost();
 
@@ -52,3 +52,9 @@ export const checking = () => state.checking ?? false;
 export const appHome = () => "/app", notify = (n) => { (state.notices ??= []).push(n); return "n"; };
 export const readTextFile = async (path) => state.files?.[path] ?? null;
 export const nextCommand = () => (state.commands?.length ? Promise.resolve(state.commands.shift()) : new Promise(() => {}));
+export const writeTextFile = async (path, text, expected) => {
+  const now = state.files?.[path] ?? null;
+  if (now !== expected) throw new Error("stale");
+  (state.files ??= {})[path] = text;
+  return null;
+};

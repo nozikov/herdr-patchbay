@@ -10,8 +10,9 @@ const { diskModel, ALL } = await modImp(DISK_MOD, "lib/model.js");
 const GB = 1024 * 1024, DAY = 86400000;
 const copy = (name, gb, verdict, over = {}) => ({ id: name, kind: "copy", group: "app", title: D.app, name, kb: gb == null ? null : gb * GB, verdict, ...over });
 const files = (name, gb, days) => ({ id: name, kind: "files", group: "fw", title: D.world, name, kb: gb * GB, at: NOW - days * DAY });
+const SHELF = "531-empty-shelf";
 const READY = { why: "ready", base: "main" };
-const [FIRST, SECOND, ASLEEP, UNSAVED] = [["520-reading-room-slots", 1.81, READY], ["release-1.14.2", 1.41, READY], ["531-empty-shelf", 1.21, { why: "asleep" }],
+const [FIRST, SECOND, ASLEEP, UNSAVED] = [["520-reading-room-slots", 1.81, READY], ["release-1.14.2", 1.41, READY], [SHELF, 1.21, { why: "asleep" }],
   ["438-loan-history", 1.31, { why: "unsaved", n: 4 }]].map((args) => copy(...args));
 const SMALL = Array.from({ length: 27 }, (_, i) => copy(`small-${i}`, 0.13, { why: "asleep" }));
 const LARGE = [FIRST, SECOND, ASLEEP, UNSAVED, files(D.video, 5.71, 1), files(D.reels, 1.51, 0)];
@@ -24,9 +25,12 @@ const scene = (name, note, over) => {
 scene("disk", D.note.main, {});
 scene("disk_ask", D.note.ask, { items: [FIRST, UNSAVED], asked: FIRST.id });
 scene("disk_all", D.note.all, { items: [FIRST, SECOND, UNSAVED], asked: ALL });
-scene("disk_counting", D.note.counting, { items: [files(D.video, 5.71, 1), copy("531-empty-shelf", null, { why: "asleep" }), copy("later", null, null), copy(FIRST.name, 1.81, null)] });
+scene("disk_counting", D.note.counting, { items: [files(D.video, 5.71, 1), copy(SHELF, null, { why: "asleep" }), copy("later", null, null), copy(FIRST.name, 1.81, null)] });
 scene("disk_failed", D.note.failed, { items: [{ ...FIRST, verdict: { why: "unsaved", n: 1 }, error: { changed: true } }, { ...SECOND, error: { text: "fatal: cannot remove a locked working tree" } }, { ...copy("490-old", 1.1, READY), removing: true },
   copy("77-commits", 0.9, { why: "commits", n: 3, base: "master" }), copy("81-keys", 0.8, { why: "valuable", name: "local/.env" }), copy("85-locked", 0.7, { why: "locked" }), copy("90-node", 0.6, { why: "process", name: "node" }), copy("95-lost", 0.55, { why: "unknown" })] });
+scene("disk_looking", D.note.looking, { items: [], listed: false, space: null });
+scene("disk_unread", D.note.unread, { items: [], listed: false, space: null, failed: { space: true, folders: true, programs: true } });
+scene("disk_partly", D.note.partly, { items: [{ ...FIRST, verdict: { why: "unknown" } }, { ...copy(SHELF, null, { why: "unknown" }), sizeFailed: true }], failed: { programs: true } });
 scene("disk_low", D.note.low, { space: LITTLE });
 
 const { statusView } = await modImp("patchbay-tabs", "status.js");

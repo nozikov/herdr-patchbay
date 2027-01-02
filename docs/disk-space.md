@@ -48,6 +48,35 @@ confirmed removal is finished though the window closes.
 - The work belongs to the button's view, as Herdr answers no call of a closed one. The window only stamps the time it
   was last alive (`seen`); when it closes, or its stamp is 10 s old, the measurement is stopped by its process group,
   whose number the script notes in `/tmp`, after a look that it is still that script.
-- One shared value is kept, `patchbay.disk.low`: the warning comes once for each fall under 30 GB, not at each start.
+- `patchbay.disk.low` is shared: the warning comes once for each fall under 30 GB, not at each start.
   The warning opens the window by `mod.open`: that copy of the mod closes at once and rings the button through
-  `patchbay.disk.closed` (a new value each time, or Herdr redraws nothing). So no command loop is needed.
+  `patchbay.disk.closed`, the time below zero (a new value each time, or Herdr redraws nothing). So no command loop is
+  needed.
+
+## The window and the button may be of different builds
+
+Copies of a mod share what its modules hold (`disk` in `main.js`), but only within one build. When a mod is replaced while
+the computer is short of processor time, Herdr can leave the button's copy on the old build and open every new window from
+the new one; `herdr-app status` shows no error, and it stays so until the next reload. Seen on 2 January 2027 in a trial
+Herdr, six times of six, by replacing ten mods at once as the installer does while the app got little time to run. The
+window then drew a `disk` nobody worked for: "Free space could not be read" and "Looking for folders" for good.
+
+So the window relies on nobody: at each beat (0.5 s) it looks whether somebody works in its own `disk`, and if not it works
+itself. The same helps when the mod is reloaded with the window open. What was confirmed but not yet removed when such a
+window closes goes to the button through `patchbay.disk.left` (younger than a minute, taken once), and the button asks
+everything about each copy again, as always. An old button goes on working for its own `disk` for some 10 s after a press.
+
+## An answer that never comes
+
+`limitedHost` (`io/host-calls.js`) gives every call its own limit, 5 s over the one `exec` has (`df` 10 s, the list and
+`lsof` 60 s, one git question 30 s, one folder's size and a removal 10 min; the two files 10 s). Time the computer slept is
+not counted.
+
+- `df` is asked beside the rest, and the folders are shown before `lsof` has answered.
+- A new opening and "Try again" give up at once what the last look still waits for, except a removal under way.
+- What failed is named in the window. A failed list keeps the folders known before, without their reasons; without `lsof`
+  every copy is `unknown`; a size that failed is "?". None of it can be removed.
+- A removal without an answer says that it is not known whether the copy is gone; the next look tells.
+- A worker cut short in the middle of a removal leaves its copy in `going`; the next worker asks everything about it again.
+- Every failure, and every window that had to work by itself, is written to `data/patchbay/disk-errors.json` (the last 50:
+  when, by the window or the button, which command, why; no folder names of ours).
