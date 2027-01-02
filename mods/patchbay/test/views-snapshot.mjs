@@ -45,15 +45,19 @@ const ROWS = [IR("p1", { body: "a body", projectId: "shop", project: "patrons", 
   IR("w1", { work: WK("waiting", "Commit?") }), IR("w2", { work: WK("working", "runs tests"), body: "b" }), IR("w3", { work: WK("done") }),
   IR("w4", { work: WK("lost") })];
 const input = (text) => ({ value: () => text });
-const I = (current, over = {}) => [{ lang: LANG, now: NOW, rows: ROWS }, { input: input(""), scroll: {}, current, editing: false, note: {}, ...over }];
+const PLACES = [{ id: "all", kind: "all", count: 6 }, { id: "w:sh", kind: "world", name: "Ashdown", hue: 305, count: 1 }, { id: "p:shop", kind: "project", name: "patrons", hue: 305, count: 1 }];
+const MODEL = { total: 6, places: PLACES, place: "all", by: "all", query: "", target: "patrons", oneProject: false, removed: 0 };
+const UI = { find: input(""), finding: false, typed: () => false, width: 1132, placesOpen: false, marked: null, picking: null };
+const I = (current, over = {}) => [{ ...MODEL, lang: LANG, now: NOW, rows: ROWS }, { ...UI, input: input(""), scroll: {}, current, editing: false, note: {}, ...over }];
 const by = (id) => ROWS.find((r) => r.id === id);
 const IDEAS = {
-  "ideas-empty": [{ lang: LANG, now: NOW, rows: [] }, { input: input(""), scroll: {}, current: null, editing: false, note: null }],
-  "ideas-none": I(null), "ideas-body": I(by("p1")), "ideas-plain": I(by("p2")), "ideas-typed": I(by("p2"), { input: input("x") }),
+  "ideas-empty": [{ ...MODEL, lang: LANG, now: NOW, rows: [] }, { ...UI, input: input(""), scroll: {}, current: null, editing: false, note: null }],
+  "ideas-none": I(null), "ideas-body": I(by("p1")), "ideas-plain": I(by("p2")), "ideas-typed": I(by("p2"), { input: input("x"), typed: () => true }),
+  "ideas-marked": I(by("p1"), { marked: [by("p1"), by("w1")] }), "ideas-removed": [{ ...MODEL, lang: LANG, now: NOW, rows: ROWS, removed: 2 }, { ...UI, input: input(""), scroll: {}, current: by("p2"), editing: false, note: {} }], "ideas-narrow": I(by("p1"), { width: 700 }),
   "ideas-edit": I(by("p1"), { editing: true }), "ideas-edit-work": I(by("w2"), { editing: true }),
   "ideas-waiting": I(by("w1")), "ideas-working": I(by("w2")), "ideas-done": I(by("w3")), "ideas-lost": I(by("w4")),
-  "ideas-rest": [{ lang: LANG, now: NOW, rows: ROWS.slice(0, 2) }, { input: input(""), scroll: {}, current: null, editing: false, note: {} }],
-  "ideas-work": [{ lang: LANG, now: NOW, rows: ROWS.slice(2) }, { input: input(""), scroll: {}, current: by("w3"), editing: false, note: {} }],
+  "ideas-rest": [{ ...MODEL, lang: LANG, now: NOW, rows: ROWS.slice(0, 2) }, { ...UI, input: input(""), scroll: {}, current: null, editing: false, note: {} }],
+  "ideas-work": [{ ...MODEL, lang: LANG, now: NOW, rows: ROWS.slice(2) }, { ...UI, input: input(""), scroll: {}, current: by("w3"), editing: false, note: {} }],
 };
 const IDEA_KEYS = [["escape", "escape"], ["down", "down"], ["up", "up"], ["tab", "tab"], ["enter", "cmd-enter"], ["backspace", "cmd-backspace"],
   ["a", "a"], ["enter", "enter"]].map(([key, keystroke]) => [`key-${keystroke}`, { key, keystroke }]);

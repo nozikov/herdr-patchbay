@@ -66,5 +66,3 @@ await import("./scenes/coordinator-talks.mjs");
 await import("./scenes/status-lead.mjs");
 await import("./scenes/session-priority.mjs");
 await import("./scenes/new-version.mjs");
-await import("./scenes/proposal-ideas-big.mjs");
-await import("./scenes/proposal-ideas-small.mjs");

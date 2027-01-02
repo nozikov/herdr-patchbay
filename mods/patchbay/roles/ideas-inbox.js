@@ -1,10 +1,11 @@
 import { watchFolder, shared, readTextFile } from "herdr";
 import { terminals } from "./now.js";
-import { BY_COORDINATOR, IDEA_LIMITS, cleanRequest, addIdea, parseIdeas, removeIdea, describeIdea, moveIdea, ideaPrefill, newActs } from "../lib/ideas.js";
+import { BY_COORDINATOR, IDEA_LIMITS, cleanRequest, addIdea, parseIdeas, ideaPrefill, newActs } from "../lib/ideas.js";
 import { askerOf } from "../lib/state-summary.js";
 import { parentOf } from "../lib/side.js";
 import { signalAt } from "../lib/settings.js";
 import { loadConfig, fileSize, makeInbox, inboxDir, listInbox, removeInbox, readIdeas, saveIdeas, IDEAS } from "../io.js";
+import { ideaWrites, forgetOldRemoved, inTurn } from "./ideas-writes.js";
 import { LATE, IDEAS_ACT, IDEA_DONE, SESSIONS_BOARD } from "./shared.js";
 
 const INBOX_POLL_MS = 60000;
@@ -71,14 +72,6 @@ async function fileRequests(view, valid) {
 
 const OPENING_ACTS = ["start", "issue"];
 
-async function ideaWrites(view, { drop, describes, moves }) {
-  if (!drop.length && !describes.length && !moves.length) return;
-  const r = await saveIdeas((doc) => moves.reduce((d, a) => moveIdea(d, a.id, a.projectId, view.config),
-    describes.reduce((d, a) => describeIdea(d, a.id, a.body), drop.reduce(removeIdea, doc))));
-  if (!r.ok) console.log("patchbay: ideas: the removal of a done or deleted idea, a description or a new project was not written");
-  if (r.ok && r.changed) view.publishIdeas(parseIdeas(r.text ?? "").ideas.length);
-}
-
 async function ideaOpens(view, opens) {
   if (!opens.length) return;
   const { ideas } = await readIdeas();
@@ -96,6 +89,7 @@ export const ideasInboxMethods = {
     cx.spawn(async (cx) => {
       await makeInbox();
       await this.ingestIdeas();
+      await forgetOldRemoved();
       for (;;) {
         try { await watchFolder(inboxDir()); } catch { return; }
         await cx.sleep(0);
@@ -149,21 +143,17 @@ export const ideasInboxMethods = {
     if (acts.length) this.ideasActAt = acts.at(-1).at;
     const now = Date.now();
     const opens = acts.filter((a) => OPENING_ACTS.includes(a.action) && now - a.at <= LATE);
-    const drop = acts.filter((a) => a.action === "delete").map((a) => a.id);
-    const describes = acts.filter((a) => a.action === "describe");
-    const moves = acts.filter((a) => a.action === "project");
+    const writes = acts.filter((a) => !OPENING_ACTS.includes(a.action));
     const done = shared(IDEA_DONE);
     if (typeof done?.at === "number" && done.at > this.ideaDoneAt) {
       this.ideaDoneAt = done.at;
-      if (typeof done.id === "string" && done.id) drop.push(done.id);
+      if (typeof done.id === "string" && done.id) writes.unshift({ action: "done", ids: [done.id] });
     }
-    if (!opens.length && !drop.length && !describes.length && !moves.length) return null;
-    return cx.spawn(async (cx) => {
-      try {
-        await Promise.race([this.ingestIdeas(), cx.sleep(ACTS_WAIT_FOR_FILING_MS)]);
-        await ideaWrites(this, { drop, describes, moves });
-        await ideaOpens(this, opens);
-      } catch {}
-    });
+    if (!opens.length && !writes.length) return null;
+    return cx.spawn((cx) => inTurn(this, cx, async () => {
+      await Promise.race([this.ingestIdeas(), cx.sleep(ACTS_WAIT_FOR_FILING_MS)]);
+      await ideaWrites(this, writes, cx);
+      await ideaOpens(this, opens);
+    }));
   },
 };

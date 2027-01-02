@@ -8,7 +8,10 @@ import { join } from "node:path";
 import { state, reset, H, resetHost } from "./stubs/ui.mjs";
 import { tokens } from "../lib/tokens.js";
 import { parseConfig } from "../lib/config.js";
+import { placesOf } from "../lib/ideas-places.js";
+import { t } from "../lib/i18n.js";
 
+const { ideasView } = await import("../ui/ideas.js");
 export const { default: Patchbay } = await import("../main.js");
 
 export const dir = mkdtempSync(join(tmpdir(), "pb-ideasw-"));
@@ -75,8 +78,27 @@ export async function popup(over = {}) {
   return v;
 }
 
+const SILENT = { value: () => "" };
+export function drawn(rows, { m = {}, ui = {}, h } = {}) {
+  const query = m.query ?? "";
+  const current = ui.current === undefined ? rows[0] ?? null : ui.current;
+  const typed = ui.typed ?? "";
+  reset();
+  ideasView({ lang: "en", now: NOW, rows, total: rows.length, places: placesOf(rows, rows, { config: CONFIG, now: NOW }), place: "all", by: "all", query,
+    target: null, oneProject: false, removed: 0, ...m },
+  { input: SILENT, find: { value: () => query }, finding: false, scroll: {}, width: 1132, placesOpen: false, marked: null, editing: false, note: {}, picking: null,
+    ...ui, current, typed: () => typed }, tk, (k, p) => t("en", k, p), h ?? new Proxy({}, { get: () => () => {} }));
+  return state;
+}
+
 export const FRESH = () => ({ boot: NOW, work: { i2: { id: "s1", tab: "t7", state: "working", glyph: null, line: null } } });
-export const key = (k, keystroke = k) => state.keyDown.at(-1)({ key: k, keystroke }, mkcx());
+const BOUND_IN_LIST = { "cmd-p": "pb_ideas_project", "cmd-backspace": "pb_ideas_remove" };
+const contextNow = () => state.calls.findLast(([m]) => m === "key_context")?.[1];
+export function key(k, keystroke = k, cx = mkcx()) {
+  const action = contextNow() === "pb_ideas" && BOUND_IN_LIST[keystroke];
+  if (action) state.actions[action]({}, cx);
+  else state.keyDown.at(-1)({ key: k, keystroke }, cx);
+}
 export const rerender = (v) => { reset(); v.render(); };
 
 export function keys() {

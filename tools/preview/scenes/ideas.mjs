@@ -4,39 +4,66 @@ import { CFG, S } from "./fixtures.mjs";
 
 const TX = text("ideas");
 const { ideaRows, ideaWork } = await imp("lib/ideas.js");
-const { ideasView } = await imp("ui/ideas.js");
-const startedFromIdea = (id, s) => ({ ...s, idea: id, ideaAt: 1, tab: "t1" });
-const idea = ({ ago: min, session, ...rest }) => ({ ...rest, at: ago(min), ...(session ? { session: startedFromIdea(rest.id, S(session)) } : {}) });
-const LIST = TX.ideas.map(idea);
-const rows = ideaRows(LIST, CFG, ideaWork(LIST.filter((i) => i.session).map((i) => i.session), tr));
-const m = { lang: LANG, now: NOW, rows };
-const ui = (id, over = {}) => ({ input: InputState.new({ placeholder: tr("ideas.placeholder") }), scroll: ScrollHandle.new(), editing: false, note: null, current: rows.find((r) => r.id === id) ?? null, ...over });
-const note = (v) => { const st = TextareaState.new({ placeholder: tr("ideas.describe") }); st.set_auto_grow(3, 10); st.set_value(v); return st; };
-const ABOUT = TX.about, N = TX.notes;
-const WINDOW = { width: 448, estimate: 420 };
-const scene = (name, said, id, over) => both(`ideas-list${name}`, WINDOW, (tk) => ({ about: ABOUT, note: said,
-  build: () => ideasView(m, ui(id, over), tk, tr, handlers()) }));
-scene("", N.list, "p1");
-scene("_described", N.described, "p2");
-scene("_edit", N.edit, "p1", { editing: true, note: note(N.editText) });
-scene("_coordinator", N.byCoordinator, "p5");
-scene("_waiting", N.waiting, "w1");
-scene("_working", N.working, "w2");
-scene("_done", N.done, "w3");
-both("ideas-empty", { width: 448, estimate: 80 }, (tk) => ({ note: N.empty,
-  build: () => ideasView({ ...m, rows: [] }, ui(null), tk, tr, handlers()) }));
-
+const { among, inPlace, placesOf, projectOfPlace } = await imp("lib/ideas-places.js");
 const { projectChoices, filterChoices } = await imp("lib/new-session.js");
-const MOVE = TX.move;
-const picking = (query) => {
-  const find = InputState.new({ placeholder: tr("new.find.ph") });
-  find.set_value(query);
-  return { find, choices: filterChoices(projectChoices(CFG), query) };
-};
-const moving = (name, said, id, over, estimate) => both(`ideas-project${name}`, { ...WINDOW, estimate }, (tk) => ({ note: said,
-  build: () => ideasView(m, ui(id, over), tk, tr, handlers()) }));
-const HEIGHT = { card: 434, open: 626, found: 506 };
-moving("", MOVE.notes.card, "p3", {}, HEIGHT.card);
-moving("_open", MOVE.notes.open, "p3", { picking: picking("") }, HEIGHT.open);
-moving("_found", MOVE.notes.found, "p3", { picking: picking(MOVE.query) }, HEIGHT.found);
-moving("_none", MOVE.notes.none, "p4", {}, HEIGHT.card);
+const { ideasView } = await imp("ui/ideas.js");
+
+const sessionOf = (i) => ({ ...S([null, i.project, i.title, ...i.session]), idea: i.id, ideaAt: 1, tab: "t1" });
+const IDEAS = TX.ideas.map((i) => ({ body: "", ...i, projectId: i.project ?? null, at: ago(i.ago) }));
+const ROWS = ideaRows(IDEAS, CFG, ideaWork(IDEAS.filter((i) => i.session).map(sessionOf), tr));
+const WINDOW = { width: 1132, height: 774 };
+
+function field(placeholder, value = "") {
+  const state = InputState.new({ placeholder });
+  state.set_value(value);
+  return state;
+}
+
+function noteField(value) {
+  const state = TextareaState.new({ placeholder: tr("ideas.describe") });
+  state.set_auto_grow(3, 16);
+  state.set_value(value);
+  return state;
+}
+
+function modelOf({ all = ROWS, place = "all", by = "all", query = "", removed = 0 }) {
+  const found = among(all, { query, by }), own = projectOfPlace(CFG, place);
+  return { lang: LANG, now: NOW, rows: inPlace(found, place, CFG, NOW), total: all.length, places: placesOf(all, found, { config: CFG, now: NOW, picked: place }),
+    place, by, query, target: own?.name ?? TX.target, oneProject: Boolean(own), removed };
+}
+
+function uiOf(look, m) {
+  const { pick, marked = null, edit = null, picking = false, width = WINDOW.width } = look;
+  const first = m.rows.find((r) => !r.work) ?? m.rows[0] ?? null;
+  return { input: field(tr("ideas.placeholder")), find: field(tr("ideas.find"), m.query), finding: Boolean(m.query), typed: () => false, scroll: ScrollHandle.new(),
+    width, placesOpen: false, current: m.rows.find((r) => r.id === pick) ?? first, marked: marked && ROWS.filter((r) => marked.includes(r.id)),
+    editing: edit !== null, note: edit === null ? null : noteField(edit),
+    picking: picking ? { find: field(tr("new.find.ph")), choices: filterChoices(projectChoices(CFG), "") } : null };
+}
+
+const scene = (name, note, look = {}, size = WINDOW) => both(`ideas-${name}`, size, (tk) => ({ about: TX.about, note: TX.notes[note], build: () => {
+  const m = modelOf(look);
+  return ideasView(m, uiOf({ width: size.width, ...look }, m), tk, tr, handlers());
+} }));
+
+const { pick: P, marked } = TX;
+const PATRONS = "p:patrons", PRINTS = "p:prints";
+scene("list", "many", { pick: P.many });
+scene("list_project", "project", { place: PATRONS, pick: P.project });
+scene("list_long", "long", { place: PATRONS, pick: P.long });
+scene("list_found", "found", { query: TX.query });
+scene("list_nothing", "nothing", { query: TX.missing });
+scene("list_coordinator", "coordinator", { place: "w:sh", by: "co" });
+scene("list_old", "old", { place: "old" });
+scene("list_plain", "plain", { place: PATRONS, pick: P.plain });
+scene("list_edit", "edit", { place: PATRONS, pick: P.plain, edit: TX.editText });
+scene("work_waiting", "waiting", { place: "work", pick: P.waiting });
+scene("work_working", "working", { place: "work", pick: P.working });
+scene("work_done", "done", { place: "work", pick: P.done });
+scene("marked", "marks", { place: PRINTS, marked });
+scene("marked_move", "move", { place: PRINTS, marked, picking: true });
+scene("project_open", "project_open", { place: PATRONS, pick: P.many, picking: true });
+scene("removed", "removed", { place: PATRONS, pick: P.many, removed: 5 });
+scene("narrow", "narrow", { place: PATRONS, pick: P.long }, { width: 680, height: 640 });
+scene("low", "low", { place: PATRONS, pick: P.long }, { width: 900, height: 344 });
+scene("empty", "empty", { all: [] });

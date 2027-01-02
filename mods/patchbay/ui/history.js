@@ -47,7 +47,7 @@ function head(m, tk, t, h) {
       .on_click(stop((cx) => h.close(cx))));
 }
 
-function hitLine(r, query, quiet, tk) {
+export function hitLine(r, query, quiet, tk) {
   if (!query || !r.hit) return div().truncate().text_size(12).text_color(quiet).child(r.lastWords ?? "");
   return h_flex().min_w(0).text_size(12).text_color(quiet).whitespace_nowrap().overflow_hidden()
     .child(div().flex_none().child(r.hit.before))
@@ -61,17 +61,17 @@ function chipLook(r, tk) {
   return { fill: tk.tint.halo(hue), text: hue };
 }
 
-function projectChip(r, tk, t) {
+export function projectChip(r, tk, none) {
   const look = chipLook(r, tk);
   return h_flex().h(16).max_w(CHIP_MAX).flex_none().px(6).items_center().rounded(4).bg(look.fill)
     .text_size(11).font_weight(500).when(Boolean(r.pic), (x) => x.max_w(CHIP_MAX + PIC_ROOM).pl(PIC_LEFT).gap(PIC_GAP).child(smallPic(r.pic)))
     .child(div().truncate().text_color(look.text)
-      .child(r.projectId == null ? t("sidebar.other") : r.projectName ?? r.projectId));
+      .child(r.projectId == null ? none : r.projectName ?? r.projectId));
 }
 
 function placeLine(r, m, quiet, tk, t) {
   return h_flex().h(16).gap(6).items_center()
-    .when(m.scope === "all", (x) => x.child(projectChip(r, tk, t)))
+    .when(m.scope === "all", (x) => x.child(projectChip(r, tk, t("sidebar.other"))))
     .when(Boolean(r.task), (x) => x.child(div().flex_none().font_family(tk.font.mono).text_size(11).font_weight(500)
       .text_color(tk.color.fg2).child(r.task)))
     .child(div().flex_1().min_w(0).truncate().text_size(11).text_color(quiet)

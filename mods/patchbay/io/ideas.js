@@ -1,10 +1,12 @@
 import * as fs from "fs/promises";
 import { exec, writeTextFile } from "herdr";
 import { parseIdeas, serializeIdeas } from "../lib/ideas.js";
+import { parseRemoved, serializeRemoved } from "../lib/ideas-removed.js";
 import { dataFile, makePrivateFolders, readText } from "./data.js";
 import { saveDocFile } from "./doc-save.js";
 
 export const ideasFile = () => dataFile("ideas.json");
+const removedFile = () => dataFile("ideas-removed.json");
 export const inboxDir = () => dataFile("ideas-inbox");
 export const IDEAS = "patchbay.ideas";
 export const IDEAS_WORK = "patchbay.ideas.work";
@@ -14,6 +16,12 @@ export async function readIdeas() {
 }
 
 export const saveIdeas = (edit) => saveDocFile(ideasFile(), { parse: parseIdeas, serialize: serializeIdeas }, edit);
+
+export async function readRemoved() {
+  return parseRemoved((await readText(removedFile())) ?? "");
+}
+
+export const saveRemoved = (edit) => saveDocFile(removedFile(), { parse: parseRemoved, serialize: serializeRemoved }, edit);
 
 export async function makeInbox() {
   try { await makePrivateFolders(inboxDir()); } catch {}

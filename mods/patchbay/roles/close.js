@@ -31,6 +31,7 @@ function closeIdeas(view) {
   const id = props()?.overlay;
   if (id) setShared(IDEAS_CLOSED, { id });
   view.iw?.input.release();
+  view.iw?.find?.release();
   view.iw?.note?.release?.();
   view.iw?.scroll.release();
 }
