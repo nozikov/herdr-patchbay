@@ -95,6 +95,6 @@ export function asksStrip(chat, tk, cx) {
   if (!shown) return null;
   return v_flex().id("pb-asks").flex_none().w_full().mb(8).rounded(rBox(tk)).bg(tint(tk).wait)
     .child(head(chat, tk, shown))
-    .when(!shown.folded, (el) => el.child(v_flex().id("pb-asks-list").w_full().max_h(listRoom(chat)).overflow_y_scrollbar()
+    .when(!shown.folded, (el) => el.child(v_flex().id("pb-asks-list").w_full().max_h(listRoom(chat)).overflow_y_scroll()
       .children(shown.asks.map((ask) => item(chat, tk, ask, shown)))));
 }

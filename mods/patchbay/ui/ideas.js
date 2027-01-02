@@ -6,9 +6,9 @@ import { icon } from "./icons.js";
 import { signal } from "./signal.js";
 import { worldMark, groupHead } from "./kit.js";
 import { button } from "./controls.js";
-import { projectList as projectPickList } from "./new-session.js";
+import { popupRoom, projectList as projectPickList } from "./new-session.js";
 
-const SHOWN_LINES = 12;
+const SHOWN_LINES = 12, LEAST_LINES = 4;
 const PAD = 4;
 const STATE_COLOR = new Map([["waiting", "wait"], ["working", "run"], ["done", "done"]]);
 const stateColor = (s, c) => c[STATE_COLOR.get(s) ?? "fg3"];
@@ -18,6 +18,12 @@ const cell = (r, tk) => (r.work ? signal(r.work.state, tk, r.work.glyph, r.id)
   : div().size(tk.size.icon).flex_none().flex().items_center().justify_center()
     .child(r.hue == null ? div().size(tk.size.led) : worldMark(r.hue, tk, r.pic)));
 const group = (title, count, tk) => h_flex().h(tk.size.row).flex_none().px(12).items_center().child(groupHead(title, { count }, tk));
+export function listMaxOf(windowHeight, zoom, size) {
+  const full = SHOWN_LINES * size.row2 + 2 * PAD;
+  if (!Number.isFinite(windowHeight)) return full;
+  return Math.min(full, Math.max(LEAST_LINES * size.row, popupRoom(windowHeight, zoom) - size.head - size.row));
+}
+
 export function ideasView(m, ui, tk, t, h) {
   const v = { m, ui, tk, t, h, c: tk.color, cur: ui.current, INDENT: tk.size.icon + 8 };
   const { rest, work } = ideaGroups(m.rows);
@@ -25,7 +31,7 @@ export function ideasView(m, ui, tk, t, h) {
   const parts = [...(rest.length ? [group(t("ideas.rest"), rest.length, tk), ...rest.map(item)] : []),
     ...(work.length ? [group(t("ideas.work"), work.length, tk), ...work.map(item)] : [])];
   const list = m.rows.length
-    ? v_flex().id("pb-ideas-list").flex_none().py(PAD).max_h(SHOWN_LINES * tk.size.row2 + 2 * PAD).overflow_y_scrollbar().track_scroll(ui.scroll).children(parts)
+    ? v_flex().id("pb-ideas-list").flex_none().py(PAD).max_h(ui.listMax ?? listMaxOf(null, 1, tk.size)).overflow_y_scroll().track_scroll(ui.scroll).children(parts)
     : h_flex().h(tk.size.head).flex_none().px(12).items_center().text_size(12).text_color(v.c.fg3).child(t("ideas.empty"));
   return v_flex().id("pb-ideas").w_full().bg(v.c.panel).text_color(v.c.fg).font_family(tk.font.ui).text_size(13)
     .key_context(ui.editing ? "pb_idea_edit" : "pb_ideas").on_action("pb_idea_edit_cancel", (_e, cx) => h.cancel(cx))

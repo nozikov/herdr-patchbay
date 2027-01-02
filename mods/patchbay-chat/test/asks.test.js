@@ -189,7 +189,7 @@ test("a long list scrolls inside itself and leaves the conversation its room", (
   state.calls = [];
   asksStrip(c, c.tk, cx);
   const max = state.calls.find((x) => x[0] === "max_h")[1];
-  assert.ok(state.calls.some((x) => x[0] === "overflow_y_scrollbar"));
+  assert.ok(state.calls.some((x) => x[0] === "overflow_y_scroll"));
   state.calls = null;
   assert.ok(max <= 320);
 });

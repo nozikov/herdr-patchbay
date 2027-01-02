@@ -31,8 +31,10 @@ function buttonLook(el, ghost, fill, c, { primary, textFg, enabled, onClick }) {
 
 const HEAD_HEIGHT = 48, FOOTER_PAD = 24, EDGES = 4, POPUP_SHARE = 0.85;
 
+export const popupRoom = (windowHeight, zoom) => Math.floor((windowHeight * POPUP_SHARE) / (zoom > 0 ? zoom : 1)) - EDGES;
+
 export const bodyMaxOf = (windowHeight, zoom, row) => (Number.isFinite(windowHeight)
-  ? Math.max(row * 4, Math.floor((windowHeight * POPUP_SHARE) / (zoom > 0 ? zoom : 1)) - HEAD_HEIGHT - row - FOOTER_PAD - EDGES) : null);
+  ? Math.max(row * 4, popupRoom(windowHeight, zoom) - HEAD_HEIGHT - row - FOOTER_PAD) : null);
 
 export function newSessionView(m, tk, lang, h) {
   const v = { m, tk, lang, h, c: tk.color };

@@ -91,7 +91,7 @@ function lookupView(tab, tk) {
     .rounded(tk.size.rBox).border_1().border_color(c.line).bg(c.panel).text_size(13).text_color(c.fg).overflow_hidden()
     .on_mouse_down_out((_e, cx) => tab.closeLookup(cx))
     .child(lookupHead(tab, tk))
-    .child(v_flex().id("code-lookup-list").p(LOOKUP.pad).max_h(LOOKUP.list).overflow_y_scrollbar()
+    .child(v_flex().id("code-lookup-list").p(LOOKUP.pad).max_h(LOOKUP.list).overflow_y_scroll()
       .when(L.hits.length > 0, x => x.children(L.hits.map((h, n) => hitRow(tab, h, n, tk))))
       .when(L.hits.length === 0, x => x.child(lookupNote(emptyText(L, tk.text), tk))))
     .child(lookupFoot(tab, tk));

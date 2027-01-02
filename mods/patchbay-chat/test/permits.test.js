@@ -10,6 +10,7 @@ import { uiOf } from "../lib.js";
 const { answerMethods, answerKey } = await import("../chat/answer.js");
 const { pressed, permitRuns } = await import("../chat/shared.js");
 const { openAsk, formShown } = await import("../ui/question-form.js");
+const { permitCode } = await import("../ui/permit-form.js");
 const { adapterFor } = await import("../agents/index.js");
 const { daemonMethods } = await import("../chat/daemon.js");
 
@@ -286,4 +287,14 @@ test("while the answered call still waits in the log, the same command beside it
   await looked(c, cx);
   assert.equal(formShown(c), null);
   assert.equal(term.keys().length, 1);
+});
+
+test("a long command's wrapped lines keep their height in the opened box, and are not laid over one another", () => {
+  const lines = Array.from({ length: 30 }, (_, i) => `line ${i}`);
+  state.calls = [];
+  permitCode({ addr: "t1", height: 600, permitOpen: "p" }, uiOf(null), { id: "p", permit: true }, lines);
+  const calls = state.calls;
+  state.calls = null;
+  const beforeMinHeight = calls.flatMap(([name], i) => (name === "min_h" ? [calls[i - 1][0]] : []));
+  assert.deepEqual(beforeMinHeight, Array(30).fill("flex_none"));
 });

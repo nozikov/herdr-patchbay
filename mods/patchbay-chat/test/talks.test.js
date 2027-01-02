@@ -142,3 +142,13 @@ test("an answer that waits for a free place says so", () => {
   publish([a], [ask("q1", a, { answer: { text: "Yes", at: 5, noRoom: true } })]);
   assert.ok(list().texts.some((x) => x.startsWith(c.tk.text["talks.noRoom"].split("{")[0])));
 });
+
+test("rows of the strip keep their height in a list that scrolls, and are not squeezed to fit it", () => {
+  publish(Array.from({ length: 9 }, (_, i) => talk(`k${i}`)));
+  state.calls = [];
+  talksStrip(c, c.tk);
+  const calls = state.calls;
+  state.calls = null;
+  const rowsBeforeTheirButton = calls.flatMap(([name, id], i) => (name === "id" && String(id).startsWith("pb-talk-open-") ? [calls[i - 1][0]] : []));
+  assert.deepEqual(rowsBeforeTheirButton, Array(9).fill("flex_none"));
+});
