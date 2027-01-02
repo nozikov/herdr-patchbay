@@ -38,7 +38,7 @@ It asks Patchbay through `agent-asks` and waits up to 120 seconds (`PATCHBAY_ASK
 
 ## patchbay-unblock
 
-`patchbay-unblock <session>` lifts the owner's block from a session of the caller's world, identified by terminal address, id or exact name (a sleeping session has no address). Only the world's coordinator may run it, and its role allows it only when the owner asks. It asks Patchbay through `agent-asks`, waits up to 15 seconds and succeeds only once the block is really gone.
+`patchbay-unblock <session> --why "<text>"` asks the owner to lift their block from a session of the caller's world, identified by terminal address, id or exact name (a sleeping session has no address). It lifts nothing by itself: the request, with the reason of the block and the given words, stands in "Waits for you" in the coordinator's chat, and only the button there lifts the block. Only the world's coordinator may ask. `--cancel` takes the request back. It asks Patchbay through `agent-asks`, waits up to 15 seconds and succeeds once the request is on the list; the owner's answer comes later as a message.
 
 ## patchbay-start
 

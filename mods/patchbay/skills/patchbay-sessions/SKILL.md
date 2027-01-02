@@ -83,13 +83,13 @@ The owner can block a session with a reason. `patchbay-state` lists these under 
 
 A session marked "the owner leads this session" in `patchbay-state` is the owner's own for now: no report comes from it to the coordinator, and nobody types into it, closes it or continues its work unless the owner asks. If you work in such a session, `patchbay-report` to the coordinator answers that nothing was sent: tell the owner in your own tab and do not repeat it.
 
-The owner lifts the block. When the owner asks for it directly, the coordinator of the session's world can do it, and nobody else:
+Only the owner lifts a block, with a button. The coordinator of the session's world can ask for it, and nobody else:
 
 ```
-patchbay-unblock <address>
+patchbay-unblock <address> --why "<why now>"
 ```
 
-A sleeping session has no address: use its name or id. The lifted block does not wake it.
+The owner sees the reason of the block beside your words. The answer comes as a message; do not wait for it. If the owner keeps the block, leave the session alone and do not ask again until something has changed. `--cancel` takes the request back. A sleeping session has no address: use its name or id. The lifted block does not wake it.
 
 ## Open an agent beside you
 

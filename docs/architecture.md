@@ -528,8 +528,11 @@ on the world's newest live coordinator. «Решить» counts sessions and the
 with questions is one row there, a working one stays under «Работают», so nothing is counted twice; when the session a
 question is about is itself waiting for the owner, the command answers with a note to take the question off.
 
-The owner's word goes the other way as an ask file too (`kind: "verdict"`, `answer`, `dismiss` or `back`), written by the
-chat (`chat/asks.js`). An answer is saved on the question first, then queued (`roles/owner-answers.js`) as
+The owner's word goes the other way through Herdr's shared memory, never as a file: the chat (`chat/asks.js`) adds the
+press to `patchbay.owner.verdicts` (`{ key, world, action, id, text, at }`), the first `keys` copy that looks takes the
+list (`roles/owner-verdicts.js`), and a press older than `VERDICT_KEPT_MS` (10 s) does not count: the card then says it
+did not go and the question is still open. No command of Patchbay or Herdr writes that memory, and an ask file of the kind
+`verdict` is refused as unknown. An answer is saved on the question first, then queued (`roles/owner-answers.js`) as
 `[Owner's answer to <id> / <session>] <question>` with the answer on the next line, through the queue above: never with
 `--force`, and Herdr itself keeps the owner's draft. The question leaves the list only when the message was delivered;
 one that did not go in `ANSWER_TRY_MS` (30 s, not counting the coordinator's turn) stays with the reason
@@ -539,9 +542,7 @@ file after a reload or a restart.
 Who gets the answer is written on the question: `to: "session"` for a topic's question and for one put with `--session`
 and `--direct`, otherwise the coordinator. `--session` alone keeps its old meaning, what the question is about, because
 coordinators already at work know it so; the command's reply names who gets the answer. A topic's own question carries
-`own: true`: a topic changes and takes off only those. The owner's word is taken only from the coordinator's terminal or
-folder, and a topic's chat gives it from the folder. That stops a mistake, not a program that writes a request file in
-another terminal's name: everything here runs as one user, and Patchbay draws no boundary inside it. The session is found by its id alone, or by one it had before
+`own: true`: a topic changes and takes off only those. The session is found by its id alone, or by one it had before
 (`formerIds` in the record, kept when a resumed conversation gets a new id), and the question then follows it
 (`followSessions`). An answer to a session:
 - is not held by the coordinator's clean slate and costs it no turn; `patchbay-state` shows the last ones for 7 days;
@@ -662,9 +663,21 @@ A block («Заблокировать», `parkedAt` and `parkedReason` in the re
   reload or a second window repeats nothing. A coordinator's own block is not told.
 - `patchbay-start` refuses a task (`--task`, else the one the branch names) that a blocked session of the same world and
   project holds, live, asleep or stopped (`blockedOnTask`), before any worktree is made. A closed one does not count.
-- `patchbay-unblock <address|id|name>` (`kind: "unblock"`) lifts a block for the coordinator of the session's world and
-  nobody else. The `keys` copy asks the sidebar through `patchbay.park.request`, as the board does, and answers once
-  the board shows the block gone. That the owner asked for it is a rule of the role, not of the code.
+- `patchbay-unblock <address|id|name> --why "<text>"` (`kind: "unblock"`) lifts nothing. For the coordinator of the
+  session's world, and nobody else, it puts a request on the owner's list (`roles/agent-unblock.js`,
+  `lib/block-asks.js`): an ordinary question with `lift: { parkedAt, reason, project }` and no ready answers. It is about
+  that one block: lifted, set anew or its session gone, the request goes by itself (`settleLifts`). Only the button
+  "Lift the block" lifts it (`patchbay.owner.verdicts`, then `patchbay.session.acts` with `upTo`); a typed answer does not.
+  After "Keep it" the same words are refused for 7 days and any words for an hour (`KEPT_QUIET_MS`), until the block is
+  set anew. The coordinator hears of each end by one `[Patchbay]` message.
+- What keeps the coordinator from lifting a block by itself: no ask file lifts one or gives the owner's word; a press that
+  was in the memory when the `keys` copy started is not taken for a lift, since Herdr keeps that memory in `shared.json`;
+  the session's menu takes its items only with a ticket that Patchbay itself put into the memory a moment ago and that
+  serves once (`roles/menu-ticket.js`), since `herdr-app do tab.new` opens any mod with any props.
+- What is not kept: everything runs as one user. A program that writes Patchbay's files or its mods, or types into the
+  session's terminal as the owner does (`hc keys`, `herdr-app do terminal.send_key`, `hc send` without its tag), can still
+  lift a block: the owner's own words in the session lift it. The role forbids it, and so do the agent's permissions where
+  the agent has them.
 
 The clean slate runs in the sidebar copy (`roles/clean-slate.js`, pure parts in `lib/clean-slate.js`), one run per
 coordinator at a time (`cleanSlates`, a map from the terminal's address), started by the owner from the coordinator's
