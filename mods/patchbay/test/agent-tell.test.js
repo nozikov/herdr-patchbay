@@ -30,12 +30,20 @@ after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true })
 
 const isWriting = () => windows.some((view) => view.writesInTurn?.size || isHeld(view, "write reports"));
 const WRITING_MS = 9000;
+async function written() {
+  for (const started = performance.now(); isWriting() && performance.now() - started < WRITING_MS;) await turns(10);
+}
 async function settled() {
   await diskAtRest(150);
-  for (const started = performance.now(); isWriting() && performance.now() - started < WRITING_MS;) await turns(10);
+  await written();
   await diskAtRest(50);
 }
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => diskAtRest(ms > 50000 ? 2000 : 40), timer: { every() {} } };
+const isSlowOnPurpose = () => isDiskDead || slowTurns > 0;
+async function slept(ms) {
+  await diskAtRest(ms > 50000 ? 2000 : 40);
+  if (!isSlowOnPurpose()) await written();
+}
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: slept, timer: { every() {} } };
 let v, box, sending, windows = [];
 const screen = () => (box === null ? "Do you want to proceed?" : `${RULE}\n❯ ${box}\n${RULE}\n  ? for shortcuts`);
 
@@ -341,16 +349,41 @@ test("a block, a star or a switched-off setting that came while it waited ends i
   }
 });
 
+const showBlocked = () => board(COORD, { ...LOANS, parked: { at: 9, reason: "Stop" } }, SCAN);
+const BLOCK_WAYS = {
+  "on the board": showBlocked,
+  "only asked of the sidebar": () => { H.shared[PARK_REQ] = { at: Date.now(), id: "s1", kind: "park", reason: "" }; },
+};
+const atLook = (number, act) => { let reads = 0; H.hcResult = (args) => { if (args[0] === "read" && (reads += 1) === number) act(); return host(args); }; };
+
 test("a block put between the last look at the box and the typing still stops it", async () => {
-  const CASES = { "on the board": () => board(COORD, { ...LOANS, parked: { at: 9, reason: "Stop" } }, SCAN), "only asked of the sidebar": () => { H.shared[PARK_REQ] = { at: Date.now(), id: "s1", kind: "park", reason: "" }; } };
-  for (const [name, block] of Object.entries(CASES)) {
+  for (const [name, block] of Object.entries(BLOCK_WAYS)) {
     await startHerdr(COORD, LOANS, SCAN);
-    let reads = 0;
-    H.hcResult = (args) => { if (args[0] === "read" && (reads += 1) === 2) block(); return host(args); };
+    atLook(2, block);
     const answer = tell({ text: name });
     await settled(); await tick(1000);
     assert.match((await answer).error, /The owner blocked/, name);
     assert.deepEqual(typed(), [], name);
+  }
+});
+
+test("a block put before the typing stops it on a slow disk too: nothing is typed, and the trace says why", async () => {
+  for (const [name, block] of Object.entries(BLOCK_WAYS)) {
+    for (const look of [1, 2]) {
+      const about = `${name}, look ${look}`;
+      let isBlocked = false;
+      slowTurns = 0;
+      rmSync(join(app, "data"), { recursive: true, force: true });
+      await startHerdr(COORD, LOANS, SCAN);
+      slowTurns = 400;
+      atLook(look, () => { isBlocked = true; block(); });
+      await tell({ text: about });
+      await tick(1000);
+      const sidebarTakesTheRequest = showBlocked;
+      sidebarTakesTheRequest();
+      await tick(5000, 6);
+      assert.deepEqual([isBlocked, typed(), trace()], [true, [], ["failed:blocked"]], about);
+    }
   }
 });
 
