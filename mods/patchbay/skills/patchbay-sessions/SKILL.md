@@ -1,12 +1,12 @@
 ---
 name: patchbay-sessions
 description: >-
-  Start, wake, run and close Patchbay sessions and open agents beside them, from inside
+  Start, wake, write to, run and close Patchbay sessions and open agents beside them, from inside
   Herdr. Use in a Herdr terminal (HC_TERMINAL_ID is set) whenever asked to start,
   open, wake, launch or run other sessions or agents, in parallel or not, split work
   across sessions, hand work off, get reports back, close sessions, or open an
   agent beside. There these are done only with Patchbay's commands (patchbay-state,
-  patchbay-start, patchbay-wake, patchbay-report, patchbay-close, patchbay-unblock, patchbay-beside), never with
+  patchbay-start, patchbay-wake, patchbay-tell, patchbay-report, patchbay-close, patchbay-unblock, patchbay-beside), never with
   Orca, raw Herdr/hc tab commands, or subagents standing in for sessions.
 ---
 
@@ -35,7 +35,7 @@ Patchbay puts sessions to sleep after a while: the program is closed, the conver
 - It comes back in its own folder with its conversation, mode, model and effort, never with wider rights, and without taking the focus. The message arrives once, when the agent is ready; the reply says so and names the address. Without a message it is only woken. The command may take up to two minutes: give your tool that much time.
 - The message is marked as yours, not the owner's, and lifts no block.
 - A coordinator wakes any session of its world; another session only those it started. A session the owner blocked or leads is refused, and so is one whose folder is gone. It counts towards the world's limit of working sessions: with no free place it waits in the queue, and the reply names its place.
-- A session that is awake already gets nothing: use `hc send <address> "<text>"`. When two have the same name, the reply lists their ids.
+- A session that is awake already gets nothing: use `patchbay-tell`. When two have the same name, the reply lists their ids.
 - When the reply says that the agent asks something on its screen (trust, sign-in, a permission), the message was not sent: tell the owner.
 
 ## Start sessions
@@ -62,6 +62,18 @@ The world has a limit of working sessions. Past it the answer says `"<name>" is 
 - To take your own waiting start back: `patchbay-start --project <id> --name "<name>" --cancel` (a waiting wake: `patchbay-wake <name or id> --cancel`).
 - A message that a session has not taken its brief yet means it asks for trust or a sign-in: tell the owner. The brief goes by itself afterwards; do not start it again or send the brief by hand, unless a later message gives the brief back to you.
 - When the owner takes one out of the queue, its brief comes back to you. Do not start it again unless the owner asks.
+
+## Pass something on to a live one
+
+```
+patchbay-tell <address, name or id> "<message>" | --brief <file> | --cancel
+```
+
+Only for what the session must know, such as a changed contract. A coordinator writes to any session of its world, another session only to those it started. Never use `hc send` or `hc keys` for it.
+
+- `Delivered` means it arrived. `Waiting` is a success too: the owner has unfinished text there, and the message goes by itself, once. Do not send it again; `--cancel` takes it back. If it does not go after all, a message tells you why.
+- A session the owner blocked or leads is refused, whoever asked. So is one that asks something on its screen, sleeps or is closed; the reply says what to do instead.
+- When Patchbay could not confirm that it arrived, look with `hc read <address>` before you send it again.
 
 ## Wait for reports
 
@@ -97,7 +109,7 @@ The owner sees the reason of the block beside your words. The answer comes as a 
 patchbay-beside codex|opencode
 ```
 
-`patchbay-beside` opens another agent in a pane beside your own and prints its address. Talk to it with `hc send <address> -- <words>` and read it with `hc read <address>`.
+`patchbay-beside` opens another agent in a pane beside your own and prints its address. Talk to it with `hc send <address> -- <words>` and read it with `hc read <address>`. A coordinator may not type into terminals: it starts a session instead.
 
 ## When you are the child
 

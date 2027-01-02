@@ -98,7 +98,7 @@ test("one that is awake gets nothing, and the reply names the address", async ()
   board([COORD, API]);
   await wake({ session: "API", text: "Go on" }); await wake({ session: "API" });
   assert.deepEqual([wakes(), sent()], [[], []]);
-  assert.match(answers()[0].error, /awake already at t12\. The message was not sent: use hc send t12/);
+  assert.match(answers()[0].error, /awake already at t12\. The message was not sent: use patchbay-tell t12/);
   assert.deepEqual(answers()[1], { ok: true, text: '"API" is awake already at t12.' });
 });
 

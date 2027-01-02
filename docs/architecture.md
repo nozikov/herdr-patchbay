@@ -404,11 +404,22 @@ preselects it, coordinators start with it (an agent with no permission flags of 
 `full`), and it is the access of started sessions until `sessionStarts.perm` says otherwise. An install made before
 the setting keeps full access: `scripts/install.sh` runs `scripts/access.mjs` before it copies the mods, and that
 writes `access: "full"` once, when the installed `patchbay` mod has no `lib/access.js` and the setting is not there.
-With `ask`, starting a coordinator writes `.claude/settings.json` into its folder (`lib/coordinator-permits.js`):
-what it may run without asking, and what always asks even where the person's own rules allow everything. Claude
-Code matches each part of a compound command and checks redirections as writes, which was tried against a real
-agent; other agents have no such list from us. With `full` nothing is written, and a start removes a list written
-earlier. The clean slate writes the role and the list anew too (below).
+Starting a coordinator writes three files into its folder (`lib/coordinator-permits.js`), whatever the access and the
+agent: `.claude/settings.json`, `.codex/rules/patchbay.rules` and `opencode.json`. Each forbids typing into a terminal
+past Patchbay: `hc send`, `hc keys`, `herdr-app do terminal.send_key` and `terminal.paste`. With `ask` the first also
+says what Claude Code may run without asking, and what always asks even where the person's own rules allow everything;
+with `full` it holds the bans only, never an `ask` rule, since that one would bring questions where there were none.
+Claude Code matches each part of a compound command and checks redirections as writes, which was tried against a real
+agent. A file the person wrote or edited is left as it is and named (`kept`). The clean slate writes the role and these
+files anew too (below).
+- Tried on 2 January 2027 against a made-up model server, with a home folder of its own and an `hc` that only writes down
+  how it was called, each with full access. Claude Code 2.1.358 refuses `hc send` and `hc keys`, also by their full path,
+  in a chain and with a variable before them; a window already open takes a ban written meanwhile without a restart.
+  OpenCode 2.6.7 (`--auto`) refuses them by name, by path and in a chain, not with a variable before them; the ban does
+  not weaken the person's own `ask`. Codex 0.180.0 refuses them by name, by path and in a chain only in a folder it
+  trusts; in another it reads no rules and runs them.
+- None of the three stops a command wrapped in `sh -c` or a script. Antigravity was not tried (it needs a sign-in) and
+  Pi has no permissions: with them only the role holds it. The ban guards against a mistake or an old habit, not intent.
 `patchbay-report` (`kind: "report"`) sends a session's text to the live session that started it (its
 `startedFrom`), or to the most recently active live coordinator of its world when the parent is closed or gone, as
 `[<project> / <session name>] <text>` through `hc send`, never with `--force`; a send the owner's draft holds waits
@@ -679,6 +690,28 @@ A block («Заблокировать», `parkedAt` and `parkedReason` in the re
   lift a block: the owner's own words in the session lift it. The role forbids it, and so do the agent's permissions where
   the agent has them.
 
+### A message to another session
+
+`patchbay-tell` (`kind: "tell"`, `roles/agent-tell.js`, texts in `lib/session-tell.js`) is the only way a coordinator's role
+knows to write to a live session. Who may write to whom is the rule of waking (`tellTarget`).
+- Refused (`refusedFor`, `whyNot`): writing off in the settings (for a coordinator), the star, the block, a closed or
+  sleeping session, a question on its screen. Doubt is a refusal or a wait, never a sending: a setting that is not exactly
+  `true` is off, a list not read yet answers "not listed", a box that cannot be seen waits.
+- Else the message stands in the reports' queue (`entry.tell`), always alone in its bubble, with its one window, its file and
+  its look into the box. It differs in this: the session is not waited out while it works; everything above is looked at
+  anew at every tick and once more right before the typing (`isRefusedAtTheLast`), a block the owner has just pressed and
+  the board does not show yet included; an unclear end is told and never sent again (`endUnsureTell`).
+- It waits `TELL_KEEP_MS` (a day) and outlives a restart. The command is answered once the message went, waits or is
+  refused. What happens later is told by a `[Patchbay]` message only when it did not go.
+- It begins with `TOLD_MARK`, which `lib/owner-words.js` never takes for the owner, whatever the text quotes. So it lifts no
+  block and gives no answer of the owner.
+- `roles/told-notes.js` keeps what became of it in `data/patchbay/told/<teller>.json` (the last 100, 90 days) and posts
+  `patchbay.told`: the messages that wait, for the chats they wait for, and a stamp per teller. The chat (`chat/told.js`,
+  `ui/told.js`) draws the waiting one over its field and the kept ones in the coordinator's conversation by their time.
+  The owner's cross and "Undo" are presses in `patchbay.owner.verdicts` (`untell`, `retell`), taken by the window that sends.
+- A coordinator that runs with an older role keeps using `hc send` until its clean slate or restart; `patchbay-unblock`
+  lifts nothing for it from the first minute and says how to ask.
+
 The clean slate runs in the sidebar copy (`roles/clean-slate.js`, pure parts in `lib/clean-slate.js`), one run per
 coordinator at a time (`cleanSlates`, a map from the terminal's address), started by the owner from the coordinator's
 menu item or the chat's hint (both post the menu act `patchbay.menu.act` with `name: "cleanSlate"` and the session id),
@@ -742,9 +775,9 @@ The role step runs the same `writeCoordinatorFiles` with the same texts as a sta
 with today's settings; the role's text does not depend on the agent, so another agent chosen in the settings changes
 nothing for the one that runs. It differs from a start in this:
 - It is given no notebook: `notes/index.md` is neither written nor made.
-- With access `full` a permission list written earlier stays: the running agent may have been started to ask, and without
-  its list it would stop at the very `patchbay-state` it is told to run. With `ask` the list becomes the one a start would
-  write. The person's own `.claude/settings.json` stays, as at a start, and nothing is said of it again.
+- With access `full` a list with `ask` rules on disk is renewed as one (`asksByItsList`), not replaced by the bans alone:
+  the running agent may have been started to ask, and without its list it would stop at the very `patchbay-state` it is
+  told to run. With `ask` the list becomes the one a start would write. The person's own `.claude/settings.json` stays, as at a start, and nothing is said of it again.
 - A failure does not stop the run: the old files stay, and once the conversation is cleared the owner is told, once.
 
 When `AGENTS.md` changed, the first message says so (`ROLE_UPDATED`): the notebook may still describe the old commands.

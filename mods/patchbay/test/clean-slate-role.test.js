@@ -137,6 +137,17 @@ test("with full access a list written earlier stays: the running agent may still
   assert.equal(readFileSync(at(PERMITS_FILE), "utf8"), list);
 });
 
+test("a list written before the ban gets it with a clean slate, though access is full by now", async () => {
+  view.config = configOf({ access: "ask" });
+  await slate();
+  const before = readFileSync(at(PERMITS_FILE), "utf8").replace('"Bash(hc get)"', '"Bash(hc send)",\n      "Bash(hc get)"').replace(/ +"Bash\(hc send \*\)",\n/, "");
+  for (const name of [PERMITS_FILE, `${PERMITS_FILE}.patchbay`]) writeFileSync(at(name), before);
+  view.config = configOf({ access: "full" });
+  await slate();
+  const { allow, ask, deny } = JSON.parse(readFileSync(at(PERMITS_FILE), "utf8")).permissions;
+  assert.ok(deny.includes("Bash(hc send *)") && !allow.includes("Bash(hc send)") && ask.length > 0);
+});
+
 test("a role that cannot be written does not stop the clean slate: the old one stays and the owner is told once", async (run) => {
   run.mock.method(console, "log", () => {});
   const work = H.exec, full = { code: 1, stdout: "", stderr: "No space left on device" };
