@@ -63,7 +63,7 @@ export const beatMethods = {
     this.watchShown(cx);
     this.watchBranch(cx);
     this.placeTick(cx);
-    if (drewSince) { this.watchPrefs(cx); this.toldTick(cx); }
+    if (drewSince) this.watchPrefs(cx);
     this.watchMeasured(cx);
     this.watchFar(cx);
     this.watchZoom(cx);

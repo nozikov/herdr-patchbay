@@ -164,6 +164,22 @@ test("over the owner's draft it waits, is shown in that session, and goes once w
   assert.deepEqual([typed(), typed("t3"), trace(), shown()], [[`${HEAD}Dates come in UTC now`], [], ["sent"], []]);
 });
 
+test("it stays in sight while Patchbay looks into the box again, and the cross or the teller's own cancel work in that very moment", async () => {
+  const MOMENT = { untell: async (key) => { pressVerdict(v, cx, { action: "untell", id: key }); }, cancel: () => tell({ cancel: true }) };
+  for (const stop of Object.values(MOMENT)) {
+    await startHerdr(COORD, LOANS, SCAN);
+    box = "draft"; await tell(); await settled();
+    await tick(5000, 2);
+    const [{ key }] = shown();
+    let stopped = null;
+    H.hcResult = (args) => { if (args[0] === "read" && !stopped) { assert.equal(shown().length, 1); stopped = stop(key); } return host(args); };
+    mock.timers.tick(61000); v.reportsTick(cx); box = ""; await settled();
+    await stopped;
+    await tick(5000, 5);
+    assert.deepEqual(typed(), []);
+  }
+});
+
 test("a box that is not seen makes it wait, never send", async () => {
   box = null;
   assert.match((await tell()).text, /^Waiting: Patchbay cannot see the input box of "Home loans" \(t24\)/);

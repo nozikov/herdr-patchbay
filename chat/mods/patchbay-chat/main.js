@@ -89,6 +89,7 @@ class Chat extends View {
   draw(cx) {
     this.tk = uiOf(shared("patchbay.ui") ?? hostUi(settings()));
     this.retarget(cx);
+    this.toldNow(cx);
     const screen = screenOf(this), listed = screen === "list", rows = listed ? this.rows() : [];
     this.picturesSoon(cx, rows);
     return frame(this, this.tk, listed ? listBody(this, rows, this.tk) : screenEl(this, this.tk, screen), cx);
