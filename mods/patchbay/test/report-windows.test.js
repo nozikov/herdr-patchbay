@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
+import { diskWatch, turns } from "./disk-at-rest.mjs";
 import { pressInChat, pressVerdict } from "./press-verdict.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
@@ -31,7 +32,7 @@ const file = join(app, "data/patchbay/reports-waiting.json");
 mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
-const settled = async () => { for (let i = 0; i < 120; i++) await new Promise((resolve) => setImmediate(resolve)); };
+const disk = diskWatch(), settled = () => disk.atRest();
 const UNTIL_MS = 20000;
 const until = async (isSo) => {
   const started = performance.now();
@@ -40,8 +41,7 @@ const until = async (isSo) => {
 async function tickUntil(view, isSo) {
   while (!isSo()) await tick([view]);
 }
-const turns = async (count) => { for (let i = 0; i < count; i++) await new Promise((resolve) => setImmediate(resolve)); };
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => turns(40) };
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: () => disk.atRest(40) };
 const screen = (words) => `${RULE}\n❯ ${words}\n${RULE}\n  ? for shortcuts`;
 const codex = (words) => ["  Local", RULE, `› ${words}`, RULE, "  GPT-6 · Context 100% left", "  ← for agents · ? for shortcuts"].join("\n");
 const sends = () => H.hcs.filter((args) => args[0] === "send").map((args) => [args[1], args[4]]);
@@ -71,7 +71,7 @@ async function openWindow() {
   view.editOwnerAsks = async (edit) => { view.ownerAsks = edit(view.ownerAsks); return view.ownerAsks; };
   view.initAgentAsks({ spawn() {}, timer: { every() {} } });
   view.queue = emptyQueue();
-  await view.takeReportsFromDisk();
+  await disk.add(view).takeReportsFromDisk();
   return view;
 }
 
@@ -87,7 +87,9 @@ async function tick(views, ms = 5000, times = 1) {
   for (let n = 0; n < times; n++) { mock.timers.tick(ms); for (const view of views) view.reportsTick(cx); await settled(); }
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+  await settled();
+  disk.forget();
   mock.timers.setTime(NOW);
   rmSync(join(app, "data"), { recursive: true, force: true });
   [box, painted, moves, paper] = [DRAFT, true, [], screen];
@@ -120,21 +122,44 @@ test("a window that closes takes no report with it, whether it was the one that 
   }
 });
 
+const isSaved = (view) => isAllOnDisk(view) && !isHeld(view, "write reports");
+
 test("a write that failed or never ended is made again at a later tick", async () => {
-  for (const broken of [() => ({ ...OK, code: 1 }), () => new Promise(() => {})]) {
+  for (const broken of [async () => ({ ...OK, code: 1 }), disk.neverEnds]) {
     const view = await startHerdr(COORD, API);
-    moves = [broken];
+    moves = [() => broken(view)];
     await report(view, "Done."); await settled();
     await tick([view], 5000, 4);
+    await until(() => isSaved(view));
     assert.deepEqual(onDisk(), [DONE]);
     rmSync(file);
   }
 });
 
+test("a write given up as lost that lands after a newer one is written over: a delivered report does not come back after a restart", async () => {
+  const view = await startHerdr(COORD, API);
+  let land = null, landed = null;
+  const work = H.exec;
+  H.exec = (command, args) => {
+    if (command !== "mv" || land || !readFileSync(args[0], "utf8").includes(DONE)) return work(command, args);
+    disk.neverEnds(view);
+    return new Promise((resolve) => { land = async () => { const moved = await work(command, args); landed = onDisk(); resolve(moved); }; });
+  };
+  await report(view, "Done."); await settled();
+  box = "";
+  await tick([view], 5000, 4);
+  await until(() => sends().length === 1 && isSaved(view));
+  await land();
+  assert.deepEqual(landed, [DONE]);
+  await settled();
+  await until(() => isSaved(view));
+  assert.deepEqual(onDisk(), []);
+});
+
 test("a file that could not be read at the start is read again, and its reports are kept", async () => {
   const before = await startHerdr(COORD, API);
   await report(before, "Done.");
-  await until(() => before.reportsWaiting[0].draft && isAllOnDisk(before) && !isHeld(before, "write reports"));
+  await until(() => before.reportsWaiting[0].draft && isSaved(before));
   const text = readFileSync(file, "utf8");
   rmSync(file);
   mkdirSync(file);
