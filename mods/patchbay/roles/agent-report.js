@@ -275,6 +275,7 @@ export const agentReportMethods = {
     this.queueAnswers(cx);
     const cards = reportCards(this), ready = new Map();
     tellLateWakes(this, cards, cx);
+    this.settleLifts(cards, cx);
     if (cards) noteBlockNews(this, cards, cx);
     settleLead(this, cx);
     dropKeptByOwner(this, cards);

@@ -6,13 +6,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
+import { pressInChat, pressVerdict } from "./press-verdict.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { openAsks } from "../lib/owner-asks.js";
 import { isHeld } from "../lib/hold.js";
 import { emptyQueue } from "../lib/start-queue.js";
 
-const { REPORTS_MISSED, REPORTS_WAITING, ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
+const { OWNER_VERDICTS, REPORTS_MISSED, REPORTS_WAITING, ROWS, SESSIONS_BOARD } = await import("../roles/shared.js");
 const { isAllOnDisk } = await import("../roles/reports-kept.js");
 const { LEASE_MS } = await import("../roles/queue-lease.js");
 const { default: Patchbay } = await import("../main.js");
@@ -305,6 +306,7 @@ test("a starred session's report whose session is gone for good is told as misse
 
 const savingWindow = async () => { const view = await openWindow(); delete view.editOwnerAsks; await view.loadOwnerAsks(); return view; };
 const coordinator = (view, kind, args) => view.agentAnswer({ kind, terminal: "t3", cwd: "/w", args }, cx);
+const answerYes = (view) => pressVerdict(view, cx, { action: "answer", id: "q1", text: "Yes" });
 const ANSWER = ["t3", "[Owner's answer to q1] Merge?\nYes"];
 async function twoWindowsWithAQuestion() {
   await startHerdr(COORD, API);
@@ -315,7 +317,7 @@ async function twoWindowsWithAQuestion() {
 
 test("the owner's answer over a draft goes once, though a second window opens while it waits", async () => {
   const [one] = await twoWindowsWithAQuestion();
-  await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" }); await settled();
+  answerYes(one); await settled();
   const late = await savingWindow();
   await tick([one, late], 5000, 3);
   box = "";
@@ -328,7 +330,7 @@ test("the owner's answer given in a window that does not send is sent by the one
     const [one, two] = await twoWindowsWithAQuestion();
     box = DRAFT;
     await report(one, "Done."); await settled();
-    assert.equal((await coordinator(two, "verdict", { action: "answer", id: "q1", text: "Yes" })).ok, true);
+    answerYes(two); await settled();
     const left = isClosed ? [two] : [one, two];
     await tick(left, 5000, 3);
     box = "";
@@ -355,7 +357,7 @@ test("after a reload a report goes once beside the owner's answer, whether the f
     box = DRAFT;
     const [one] = await twoWindowsWithAQuestion();
     await report(one, "Done.");
-    await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" });
+    answerYes(one);
     await tickUntil(one, () => existsSync(file) && onDisk().length === 1);
     box = "";
     slowReading(whenRead);
@@ -373,17 +375,42 @@ test("the owner's answer is on disk while it is typed", async () => {
   const [one] = await twoWindowsWithAQuestion();
   box = "";
   H.hcResult = (args) => (args[0] === "send" ? new Promise(() => {}) : host(args));
-  await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" });
+  answerYes(one);
   await until(() => sends().length);
   const [kept] = JSON.parse(readFileSync(file, "utf8")).reports;
   assert.deepEqual([kept.ask.id, kept.out.typed, Number.isFinite(kept.at)], ["q1", ANSWER[1], true]);
+});
+
+test("Herdr closed right after the press: the answer is either delivered after the start or the question is open again, never taken for answered", async () => {
+  const CUTS = {
+    "before the press was taken": { press: pressInChat, until: () => true, sent: 0 },
+    "after the answer was saved, before it was typed": { press: async (press) => { box = DRAFT; pressInChat(press); windows[0].verdictsTick(cx); }, until: () => savedAnswer() === "Yes", sent: 1 },
+  };
+  let windows;
+  const savedAnswer = () => openAsks(JSON.parse(readFileSync(join(app, "data/patchbay/owner-asks.json"), "utf8")), "fw")[0]?.answer?.text;
+  for (const [name, cut] of Object.entries(CUTS)) {
+    rmSync(join(app, "data"), { recursive: true, force: true });
+    windows = await twoWindowsWithAQuestion();
+    await cut.press({ action: "answer", id: "q1", text: "Yes" });
+    await until(cut.until);
+    const left = H.shared[OWNER_VERDICTS];
+    mock.timers.setTime(Date.now() + MINUTE);
+    await startHerdr(COORD, API);
+    H.shared[OWNER_VERDICTS] = left;
+    box = "";
+    const view = await savingWindow();
+    view.verdictsTick(cx);
+    await tick([view], 5000, 15);
+    assert.equal(sends().length, cut.sent, name);
+    assert.deepEqual(openAsks(view.ownerAsks, "fw").map((ask) => ask.answer), cut.sent ? [] : [undefined], name);
+  }
 });
 
 test("an answer whose typing a restart cut goes back to the list when nobody is there to take it", async () => {
   const [one] = await twoWindowsWithAQuestion();
   box = "";
   H.hcResult = (args) => (args[0] === "send" ? new Promise(() => {}) : host(args));
-  await coordinator(one, "verdict", { action: "answer", id: "q1", text: "Yes" });
+  answerYes(one);
   await until(() => sends().length);
   await startHerdr(API);
   const view = await savingWindow();

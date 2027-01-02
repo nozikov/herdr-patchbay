@@ -16,7 +16,7 @@ const ASK_POLL_MS = 1000;
 export const ASK_POLL_WATCHED_MS = 3000;
 const ASK_RUN_ABANDONED_MS = 30000;
 const ASK_METHODS = new Map([["state", "stateAnswer"], ["start", "startAnswer"], ["report", "reportAnswer"], ["close", "closeAnswer"], ["unblock", "unblockAnswer"], ["wake", "wakeAnswer"],
-  ["question", "questionAnswer"], ["verdict", "verdictAnswer"], ["idea", "ideaAnswer"]]);
+  ["question", "questionAnswer"], ["idea", "ideaAnswer"]]);
 export const ANSWER_LATER = Symbol("answer-later");
 export const NOT_LISTED = "Patchbay has not listed the sessions yet; try again in a few seconds.";
 
@@ -65,6 +65,7 @@ export const agentAsksMethods = {
     this.initQueue();
     this.lastStartAt = 0;
     this.initReports();
+    this.initVerdicts();
     cx.timer.every(REPORT_RETRY_MS, (cx) => this.reportsTick(cx));
     cx.spawn(async (cx) => {
       await makeAskFolders();

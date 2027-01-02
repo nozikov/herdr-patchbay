@@ -11,7 +11,8 @@ const EDGE = 1, CARD_PX = 14, CARD_PY = 10, MARK_GAP = 12, FACT_GAP = 14;
 const OPEN_PX = 10, OPEN_PB = 12;
 const LIST_ITEM = /^(?:[-*•]|\d+[.)])\s/;
 const OWN_LAYOUT = /^(?:```|\|)/;
-const STATE_COLOR = { done: "done", stuck: "run", blocked: "wait", unblocked: "fg3" };
+const STATE_COLOR = { done: "done", stuck: "run", blocked: "wait", unblocked: "fg3", kept: "wait" };
+const LIFTED_LINE = { lifted: "card.liftedAsked", alone: "card.liftedAlone" };
 const REPO_BEFORE_NUMBER = /^.*#/, ONLY_DIGITS = /^\d+$/;
 
 const markIndent = (tk) => EDGE + CARD_PX + tk.size.tile + MARK_GAP;
@@ -41,7 +42,8 @@ function stateWord(tk, state) {
 
 function sentence(T, card, open) {
   if (card.state === "blocked" && !card.line) return T["card.noReason"];
-  if (card.state === "unblocked") return card.gone ? null : T["card.goesOn"];
+  if (card.state === "unblocked") return card.gone ? null : T[LIFTED_LINE[card.asked] ?? "card.goesOn"];
+  if (card.state === "kept") return T["card.keptLine"];
   return open ? plainWords(card.line) : foldedLine(card);
 }
 

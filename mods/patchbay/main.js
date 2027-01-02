@@ -58,6 +58,7 @@ import { agentAsksMethods } from "./roles/agent-asks.js";
 import { agentStartMethods } from "./roles/agent-start.js";
 import { agentReportMethods } from "./roles/agent-report.js";
 import { ownerAsksMethods } from "./roles/owner-asks.js";
+import { ownerVerdictsMethods } from "./roles/owner-verdicts.js";
 import { ownerAnswersMethods } from "./roles/owner-answers.js";
 import { asksOpenMethods } from "./roles/asks-open.js";
 import { agentCloseMethods } from "./roles/agent-close.js";
@@ -112,6 +113,6 @@ mixIn(Patchbay, commonMethods, menuCopyMethods, brandMethods, startMethods, fini
   tasksWindowMethods, newWindowMethods, newCreateMethods, newProjectMethods, settingsMethods, ideasWindowMethods, ideasEditMethods, ideasPickMethods, ideasUndoMethods, ideasViewMethods, ideasInboxMethods, ideasAskMethods, historyWindowMethods, findMethods,
   gitStartMethods, gitWindowMethods, keysMethods, visitsMethods, keysOpenMethods, historyStartMethods, tasksRefreshMethods, tasksEpicMethods, tasksAddMethods, tasksRenameMethods, tasksPaneMethods, tasksSessionsMethods, viewMethods, narrowMethods, sideMethods, sideTickMethods,
   logMethods, logReadMethods, firstMethods, liveMethods, sidebarInitMethods, sidebarStartMethods, recordMethods, launchMethods,
-  sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, leadMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, startQueueMethods, queueStartMethods, queueFollowMethods, queueWakeMethods, sleepMethods, updateMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);
+  sessionMenuMethods, cleanSlateMethods, cleanSlateAutoMethods, coordinatorMethods, leadMethods, agentAsksMethods, agentStartMethods, agentReportMethods, agentCloseMethods, agentUnblockMethods, agentWakeMethods, ownerAsksMethods, ownerVerdictsMethods, ownerAnswersMethods, asksOpenMethods, parkedResumeMethods, sessionActsMethods, startQueueMethods, queueStartMethods, queueFollowMethods, queueWakeMethods, sleepMethods, updateMethods, stoppedMethods, renameDragMethods, sidebarRenderMethods, peekMethods);
 
 export default stillView(Patchbay);
