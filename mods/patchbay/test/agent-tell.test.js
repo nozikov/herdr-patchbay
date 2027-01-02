@@ -1,5 +1,5 @@
 import "./stubs/hooks.mjs";
-import { test, beforeEach, after, mock } from "node:test";
+import { test, beforeEach, afterEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -73,6 +73,8 @@ async function startHerdr(...cards) {
   board(...cards);
   v = await openWindow();
 }
+
+afterEach(() => settled());
 
 beforeEach(async () => {
   mock.timers.setTime(NOW);
