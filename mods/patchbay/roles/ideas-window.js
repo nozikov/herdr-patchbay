@@ -1,12 +1,12 @@
 import { InputState, ScrollHandle, TextareaState } from "gpui-base";
-import { props, setShared, shared, closeOverlay } from "herdr";
+import { props, setShared, settings, shared, closeOverlay } from "herdr";
 import { showTab } from "./open-tab.js";
 import { ideaRows, ideaGroups, ideaChildIndex, IDEA_LIMITS } from "../lib/ideas.js";
 import { projectChoices, filterChoices } from "../lib/new-session.js";
 import { moveSel, staleBoot } from "../lib/jump.js";
 import { signalAt } from "../lib/settings.js";
 import { t } from "../lib/i18n.js";
-import { ideasView } from "../ui/ideas.js";
+import { ideasView, listMaxOf } from "../ui/ideas.js";
 import { readIdeas, writeIdeaRequest, newIdeaId, IDEAS, IDEAS_WORK } from "../io.js";
 import { tok, CMD_TICK, LATE, IDEAS_ACT, TEXT_FIELD_CONTEXTS } from "./shared.js";
 import { focusWhenShown } from "./focus.js";
@@ -65,12 +65,20 @@ export const ideasWindowMethods = {
   ideaLand() {
     const iw = this.iw, id = iw.want;
     iw.want = null;
-    if (!id) return;
-    const groups = ideaGroups(ideaRows(this.ideasKnown().filter((i) => !iw.gone.has(i.id)), this.config, iw.work));
-    const at = groups.order.findIndex((r) => r.id === id);
-    if (at < 0) return;
+    if (!id || !this.ideaRowsNow().some((r) => r.id === id)) return;
+    this.ideaChoose(id);
+  },
+
+  ideaRowsNow() {
+    const iw = this.iw;
+    return ideaRows(this.ideasKnown().filter((i) => !iw.gone.has(i.id)), this.config, iw.work);
+  },
+
+  ideaChoose(id) {
+    const iw = this.iw, groups = ideaGroups(this.ideaRowsNow());
     iw.sel = id; iw.picks++;
-    iw.scroll.scroll_to_item(ideaChildIndex(groups, at));
+    const at = groups.order.findIndex((r) => r.id === id);
+    if (at >= 0) iw.scroll.scroll_to_item(ideaChildIndex(groups, at));
   },
 
   ideasWorkRead(cx) {
@@ -92,7 +100,7 @@ export const ideasWindowMethods = {
     const idea = { id: newIdeaId(), title: title.slice(0, IDEA_LIMITS.title).trim(), body: "", projectId: iw.projectId,
       session: iw.session, at: Date.now() };
     iw.pending = [idea, ...iw.pending];
-    iw.sel = idea.id; iw.picks++;
+    this.ideaChoose(idea.id);
     cx.notify();
     const req = { title, body: "", cwd: null, session: iw.session, terminal: null, at: idea.at, projectId: iw.projectId };
     let written;
@@ -139,7 +147,7 @@ export const ideasWindowMethods = {
     iw.gone.add(row.id);
     iw.shown = iw.shown.filter((r) => r.id !== row.id);
     const order = ideaGroups(iw.shown).order;
-    if (was) { iw.picks++; iw.sel = order[Math.min(i, order.length - 1)]?.id ?? null; }
+    if (was) this.ideaChoose(order[Math.min(i, order.length - 1)]?.id ?? null);
     cx.notify();
   },
 
@@ -177,7 +185,8 @@ export const ideasWindowMethods = {
     iw.note = TextareaState.new({ placeholder: t(iw.lang, "ideas.describe"), value: row.body });
     iw.note.set_auto_grow(DESCRIPTION_ROWS.min, DESCRIPTION_ROWS.max);
     iw.note.on("submit", (e, cx) => { if (!e?.shift) this.ideaSave(null, cx); });
-    iw.editing = true; iw.editId = row.id; iw.sel = row.id; iw.picks++;
+    iw.editing = true; iw.editId = row.id;
+    this.ideaChoose(row.id);
     iw.note.focus();
     cx.notify();
   },
@@ -206,7 +215,7 @@ export const ideasWindowMethods = {
     find.on("submit", (_e, cx) => this.ideaMoveFound(cx));
     find.on("change", (_e, cx) => cx.notify());
     iw.picking = { find, id: row.id };
-    iw.sel = row.id; iw.picks++;
+    this.ideaChoose(row.id);
     find.focus();
     cx.notify();
   },
@@ -234,24 +243,22 @@ export const ideasWindowMethods = {
   },
 
   moveIdeas(delta, cx) {
-    const groups = ideaGroups(this.iw.shown), rows = groups.order;
+    const rows = ideaGroups(this.iw.shown).order;
     if (!rows.length) return;
     this.ideaEdit(false, cx);
     const at = Math.max(0, rows.findIndex((r) => r.id === this.iw.sel));
-    const i = moveSel(at, delta, rows.length);
-    this.iw.sel = rows[i].id; this.iw.picks++;
-    this.iw.scroll.scroll_to_item(ideaChildIndex(groups, i));
+    this.ideaChoose(rows[moveSel(at, delta, rows.length)].id);
     cx.notify();
   },
 
   renderIdeas() {
     const iw = this.iw;
     const tk = tok(iw.dark, iw.density);
-    iw.shown = ideaRows(this.ideasKnown().filter((i) => !iw.gone.has(i.id)), this.config, iw.work);
+    iw.shown = this.ideaRowsNow();
     const current = this.ideaCurrent();
     const picking = iw.picking && current?.id === iw.picking.id ? { find: iw.picking.find, choices: this.ideaChoices() } : null;
     return ideasView({ lang: iw.lang, now: Date.now(), rows: iw.shown },
-      { input: iw.input, scroll: iw.scroll, current, editing: iw.editing && current?.id === iw.editId, note: iw.note, picking },
+      { input: iw.input, scroll: iw.scroll, listMax: listMaxOf(globalThis.window?.viewport_size?.()?.height, settings()?.zoom, tk.size), current, editing: iw.editing && current?.id === iw.editId, note: iw.note, picking },
       tk, (k, p) => t(iw.lang, k, p), {
         go: (row) => this.ideaGo(row),
         edit: (row, cx) => this.ideaEdit(true, cx, row),
@@ -260,7 +267,7 @@ export const ideasWindowMethods = {
         start: (row, cx) => this.ideaAct(row, "start", cx),
         issue: (row, cx) => this.ideaAct(row, "issue", cx),
         remove: (row, cx) => this.ideaAct(row, "delete", cx),
-        select: (id, cx) => { if (iw.sel !== id) { this.ideaEdit(false, cx); this.ideaPicking(false, cx); } iw.sel = id; iw.picks++; cx.notify(); },
+        select: (id, cx) => { if (iw.sel !== id) { this.ideaEdit(false, cx); this.ideaPicking(false, cx); } this.ideaChoose(id); cx.notify(); },
         toggleProject: (row, cx) => (iw.picking ? this.ideaPicking(false, cx) : this.ideaPicking(true, cx, row)),
         closeProject: (cx) => this.ideaPicking(false, cx),
         pickProject: (id, cx) => this.ideaMove(id, cx),

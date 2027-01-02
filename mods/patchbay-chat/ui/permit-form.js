@@ -13,7 +13,7 @@ const LINE_PX = 20;
 export const permitBusy = (chat) => held(permitRuns.get(chat.addr));
 
 const openRoom = (chat) => Math.max(OPEN_MIN_PX, Math.round((chat.height ?? 0) * OPEN_SHARE));
-const codeLines = (lines) => lines.map((l) => div().w_full().min_h(LINE_PX).child(l || " "));
+const codeLines = (lines) => lines.map((l) => div().w_full().flex_none().min_h(LINE_PX).child(l || " "));
 
 const codeBox = (tk) => v_flex().id("pb-chat-answer-code").mx(12).mt(4).mb(6).px(10).py(6).rounded(tk.size.r).bg(tk.color.canvas).overflow_hidden()
   .font_family(MONO).text_size(12.5).text_color(tk.color.fg);
@@ -25,7 +25,7 @@ export function permitCode(chat, tk, ask, lines) {
   const flip = div().id("pb-permit-more").w_full().cursor_pointer().text_color(tk.color.fg3).hover((over) => over.text_color(tk.color.fg))
     .on_click(onPress(() => { chat.permitOpen = open ? null : ask.id; }))
     .child(open ? tk.text.showLess : say(tk.text, "more", { n: lines.length - LINES_SHOWN }));
-  return codeBox(tk).children([open ? said.max_h(openRoom(chat)).overflow_y_scrollbar() : said, flip]);
+  return codeBox(tk).children([open ? said.max_h(openRoom(chat)).overflow_y_scroll() : said, flip]);
 }
 
 export function permitOption(tk, id, { label, on }, act) {

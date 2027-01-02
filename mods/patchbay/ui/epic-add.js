@@ -43,7 +43,7 @@ export function epicAddList(m, tk, t, h) {
   return v_flex().id("pb-epic-add").w(LIST_WIDTH).mt(UNDER_TRIGGER).p(LIST_PAD).rounded(tk.size.rBox).border_1().border_color(c.line).bg(c.panel)
     .text_color(c.fg).font_family(tk.font.ui).text_size(13)
     .on_mouse_down_out((e, cx) => h.addOut(e, cx))
-    .child(v_flex().id("pb-epic-add-rows").max_h(ROWS_SHOWN * tk.size.row).overflow_y_scrollbar()
+    .child(v_flex().id("pb-epic-add-rows").max_h(ROWS_SHOWN * tk.size.row).overflow_y_scroll()
       .children(m.items.map((item) => itemRow(item, pinned.has(item.ref), tk, h))))
     .when(Boolean(state), (x) => x.child(state))
     .child(h_flex().mt(LIST_PAD).flex_none().child(field))

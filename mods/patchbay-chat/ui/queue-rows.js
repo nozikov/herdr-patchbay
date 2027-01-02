@@ -50,7 +50,7 @@ function wayOut(chat, m, tk) {
 
 function unsentCard(chat, m, tk) {
   const { color: c, text: T } = tk;
-  const said = div().id(`pb-q-words-${m.id}`).w_full().max_h(UNSENT_WORDS_MAX_H).overflow_y_scrollbar().text_size(12.5).text_color(c.fg).child(allWords(m));
+  const said = div().id(`pb-q-words-${m.id}`).w_full().max_h(UNSENT_WORDS_MAX_H).overflow_y_scroll().text_size(12.5).text_color(c.fg).child(allWords(m));
   const acts = [cutLine(stateWord(m, T), 12, c.wait).id(`pb-q-why-${m.id}`).tooltip(stateTip(m, T)), wayOut(chat, m, tk),
     actOf(tk)(`pb-q-edit-${m.id}`, T.toBox, (cx) => chat.editQueued(m, cx)), aside(chat, m, tk)];
   return v_flex().id(`pb-q-${m.id}`).w_full().pl(8).pr(4).py(4).gap(4).rounded(tk.size.r).bg(tint(tk).wait)

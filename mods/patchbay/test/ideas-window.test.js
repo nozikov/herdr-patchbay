@@ -154,7 +154,7 @@ test("empty: the quiet line, no group heads, no keys line", () => {
 
 test("the list is a plain scroll area, not a virtual list: every line has a click of its own, which Herdr refuses in a virtual list's item renderer; ideas are few, so every line is built", () => {
   const ev = draw({}, { currentId: "i2" });
-  assert.ok(state.calls.some(([m]) => m === "overflow_y_scrollbar") && state.calls.some(([m]) => m === "track_scroll"));
+  assert.ok(state.calls.some(([m]) => m === "overflow_y_scroll") && state.calls.some(([m]) => m === "track_scroll"));
   assert.ok(state.ids.includes("pb-ideas-list"));
   state.clicks["pb-idea-i1"]({}, { stop_propagation() {} });
   assert.deepEqual(ev, [["select", "i1"]]);

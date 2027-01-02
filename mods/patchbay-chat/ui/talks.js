@@ -18,7 +18,7 @@ function talkRow(chat, tk, talk) {
   const c = tk.color, look = talkLook(tk.text, talk), working = isWorking(talk);
   return stripRow(tk, `pb-talk-${talk.id}`, { mark: markOf(tk, look.mark, talk.id), title: talk.name, ink: working ? c.fg : c.fg2, under: look.words,
     time: working && talk.since ? words(elapsed(Date.now() - talk.since), 11, c.fg3) : null })
-    .child(button(`pb-talk-open-${talk.id}`, tk.text["asks.open"], { kind: "ghost", onClick: () => chat.openTalk(talk) }, tk));
+    .flex_none().child(button(`pb-talk-open-${talk.id}`, tk.text["asks.open"], { kind: "ghost", onClick: () => chat.openTalk(talk) }, tk));
 }
 
 export function talksStrip(chat, tk) {
@@ -28,7 +28,7 @@ export function talksStrip(chat, tk) {
   const mark = running.length ? markOf(tk, "run", running[0].id) : glyph(tk, "comment", tk.color.fg3);
   const strip = quietStrip(tk, "pb-talks", stripHead(tk, "pb-talks-head", { mark, title: tk.text["talks.title"], count: talksCount(running.length, resting.length, tk.text, tk.lang),
     busy: running.length > 0, open, press: () => chat.foldTalks(open) }));
-  return open ? strip.child(v_flex().id("pb-talks-list").w_full().pb(4).max_h(tk.size.row2 * ROWS_SEEN).overflow_y_scrollbar()
+  return open ? strip.child(v_flex().id("pb-talks-list").w_full().pb(4).max_h(tk.size.row2 * ROWS_SEEN).overflow_y_scroll()
     .children([...running, ...resting].map((talk) => talkRow(chat, tk, talk)))) : strip;
 }
 
