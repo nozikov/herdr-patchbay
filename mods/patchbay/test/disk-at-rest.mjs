@@ -1,7 +1,8 @@
 import { isHeld } from "../lib/hold.js";
 
 const turn = () => new Promise((resolve) => setImmediate(resolve));
-export const isDiskBusy = () => process.getActiveResourcesInfo().some((name) => name.startsWith("FSReq"));
+const isFileWork = (name) => name.startsWith("FSReq") || name === "CloseReq" || name === "FileHandleCloseReq";
+export const isDiskBusy = () => process.getActiveResourcesInfo().some(isFileWork);
 export const turns = async (count) => { for (let i = 0; i < count; i += 1) await turn(); };
 
 export async function diskAtRest(rounds) {
