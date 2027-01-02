@@ -8,7 +8,7 @@ import { placedTerminals } from "./placed.js";
 import { PENDING } from "./shared.js";
 import { canTell } from "./queue-lease.js";
 import { postAct } from "./session-acts.js";
-import { isPressedHere } from "./pressed-answers.js";
+import { isPressedHere } from "./herdr-run.js";
 
 export const WAKE_KEEP_MS = 120000;
 const WAKE_AGAIN_MS = 35000;
@@ -24,8 +24,8 @@ export const isLive = (card) => Boolean(card && !card.closed && card.address);
 
 export const isBlockedSince = (card, { ask }) => card?.parked?.at > ask.at;
 
-export function isHeldByBlock(view, card, entry) {
-  entry.byBlock = (Boolean(card?.parked) && !entry.out && !isPressedHere(view, entry)) || undefined;
+export function isHeldByBlock(card, entry) {
+  entry.byBlock = (Boolean(card?.parked) && !entry.out && !isPressedHere(entry)) || undefined;
   return entry.byBlock === true || isBlockedSince(card, entry);
 }
 
@@ -73,7 +73,7 @@ export function answersAhead(view, cards, worldId) {
   const wanting = (view.reportsWaiting ?? []).filter((entry) => {
     if (!entry.ask || !entry.to || entry.worldId !== worldId || entry.wokenAt || entry.granted) return false;
     const card = sessionCard(cards, entry.to);
-    return Boolean(card?.resumable) && !isLive(card) && !isHeldByBlock(view, card, entry);
+    return Boolean(card?.resumable) && !isLive(card) && !isHeldByBlock(card, entry);
   });
   return onePerSession(wanting).length;
 }

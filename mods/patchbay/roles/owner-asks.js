@@ -5,6 +5,8 @@ import { staleBoot } from "../lib/jump.js";
 import { TO_SESSION, isLift, parseAsks, serializeAsks, putAsk, changeAsk, withdrawAsk, isOf, openAsks, sharedAsks, askLines } from "../lib/owner-asks.js";
 import { askRequest, askedSession, listedText, alreadyText, dismissedText, ASKS_ITSELF, ASK_COORDINATOR_ERROR, ASK_UNSAVED_ERROR, ASK_STARRED_ERROR, TALK_ASKED, answerGoesTo, takenOffText, notYours, ASKS_NOT_READ } from "../lib/owner-ask-request.js";
 import { areAsksFresh, lastSaved, tellAsksSaved } from "./asks-fresh.js";
+import { languageOf } from "./owner-answers.js";
+import { t } from "../lib/i18n.js";
 import { wordsOnNeed } from "../lib/words-on-need.js";
 import { saveInTurn } from "./save-in-turn.js";
 import { SESSIONS_BOARD, OWNER_ASKS } from "./shared.js";
@@ -66,6 +68,9 @@ const saveLatest = (view) => saveInTurn(view, "asksWriting", () => writeOwnerAsk
 
 const ACTIONS = { put, change, done };
 
+const liftInWords = (language) => (ask) => (isLift(ask) ? { ...ask, text: t(language, "asks.lift", { name: ask.session.name }) } : ask);
+const liftsInWords = (worlds, language) => Object.fromEntries(Object.entries(worlds).map(([worldId, asks]) => [worldId, asks.map(liftInWords(language))]));
+
 export const ownerAsksMethods = {
   async loadOwnerAsks() {
     const isKnown = () => Boolean(this.ownerAsks) && areAsksFresh(this);
@@ -85,7 +90,8 @@ export const ownerAsksMethods = {
   },
 
   publishOwnerAsks() {
-    const worlds = this.asksWithRoom(sharedAsks(this.ownerAsks));
+    const worlds = liftsInWords(this.asksWithRoom(sharedAsks(this.ownerAsks)), this.config?.language);
+    this.asksSaidIn = languageOf(this);
     if (!Object.keys(worlds).length && !shared(OWNER_ASKS)) return;
     (this.published ??= {})[OWNER_ASKS] ??= JSON.stringify(shared(OWNER_ASKS));
     this.share(OWNER_ASKS, { worlds, ...(asksToLift(worlds) ? { words: wordsOnNeed(this.config?.language, "asks") } : {}) });

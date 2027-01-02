@@ -1350,6 +1350,7 @@ export default {
   "asks.failed.noRoom": "every place for working sessions is taken",
   "asks.failed.itsDialog": "the session is waiting for an answer in its own dialog",
   "asks.failed.itsTerminal": "the session's terminal did not take it",
+  "asks.heldByDisk": "Waits: the disk does not take Patchbay's notes",
   "asks.heldByBlock": "Waits: the session is blocked. It goes once you lift the block",
   "asks.lift": "Lift the block on “{name}”?",
   "asks.gone": "This session is closed",

@@ -8,6 +8,7 @@ import { H, resetHost } from "./stubs/ui.mjs";
 import { diskAtRest } from "./disk-at-rest.mjs";
 import { pressInChat, pressVerdict } from "./press-verdict.mjs";
 import { emptyQueue } from "../lib/start-queue.js";
+import { t } from "../lib/i18n.js";
 import { parseConfig } from "../lib/config.js";
 import { KEPT_QUIET_MS, LIFT_COORDINATOR_ERROR } from "../lib/block-asks.js";
 import { ownerWrote } from "../lib/owner-words.js";
@@ -33,8 +34,8 @@ async function tick(c, ms = 0, times = 1) {
   for (let i = 0; i < times; i += 1) { c.mock.timers.setTime(clock += ms); v.reportsTick(cx); await settled(); }
 }
 
-async function openWindow() {
-  const view = Object.assign(Object.create(Patchbay.prototype), { config: CFG, keysStart: Date.now() - 1000 });
+async function openWindow(config = CFG) {
+  const view = Object.assign(Object.create(Patchbay.prototype), { config, keysStart: Date.now() - 1000 });
   view.initAgentAsks({ spawn() {}, timer: { every() {} } });
   Object.assign(view, { queue: emptyQueue() });
   view.queueStart -= 15000;
@@ -115,6 +116,18 @@ test("the words of the request are in the shared memory only while one is open",
   assert.equal(H.shared["patchbay.owner.asks"].words["asks.keep"], "Keep it");
   await press("keep"); await tick(c, 1000, 2);
   assert.equal(H.shared["patchbay.owner.asks"].words, undefined);
+});
+
+test("the words of the request follow the language: changed while it is open, or known only after the list was read", async (c) => {
+  await ask({ why: WHY }); await tick(c);
+  const words = () => H.shared[OWNER_ASKS].words["asks.keep"];
+  v.config = { ...CFG, language: "ru" }; await tick(c);
+  assert.deepEqual([words(), listed()[0].text], [t("ru", "onNeed.asks.keep"), t("ru", "asks.lift", { name: HELD.name })]);
+  const late = await openWindow(null);
+  assert.equal(words(), t("en", "onNeed.asks.keep"));
+  late.config = { ...CFG, language: "ru" };
+  c.mock.timers.setTime(clock += 40000); late.reportsTick(cx); await settled();
+  assert.equal(words(), t("ru", "onNeed.asks.keep"));
 });
 
 test("a star put after the request does not keep the coordinator from hearing how it ended", async (c) => {

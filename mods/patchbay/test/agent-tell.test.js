@@ -13,7 +13,7 @@ import { parseConfig } from "../lib/config.js";
 import { isHeld } from "../lib/hold.js";
 import { ownerWrote } from "../lib/owner-words.js";
 import { toldIn } from "../lib/told.js";
-const { ANSWERS_PRESSED, OWNER_ASKS, PARK_REQ, SESSIONS_BOARD, SESSION_ACTS, TOLD } = await import("../roles/shared.js");
+const { OWNER_ASKS, PARK_REQ, SESSIONS_BOARD, SESSION_ACTS, TOLD } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
 const configOf = (coordinator = {}) => parseConfig(JSON.stringify({ version: 1, language: "en", coordinator, worlds: [{ id: "fw", name: "Eastley", projects: [{ id: "app", folder: "/w/app" }] }, { id: "sh", name: "Ashdown", projects: [] }] }), "/h");
@@ -45,14 +45,19 @@ function host([verb, ...args]) {
   return verb === "send" ? sending(args) : OK;
 }
 function exec(command, args) {
-  if (command === "mv" && isDiskDead) return { ...OK, code: 1 };
+  const isNote = command === "mv" && args[1].endsWith("reports-waiting.json");
+  if (isNote && isDiskDead) return { ...OK, code: 1 };
+  if (isNote && slowTurns) return turns(slowTurns).then(() => { execFileSync(command, args); return OK; });
+  if (log && command === "find") return { ...OK, stdout: "/h/.claude/projects/-w-app/s1.jsonl\n" };
+  if (log && command === "stat") return { ...OK, stdout: "100\n" };
+  if (log && args[0] === "-c") return { ...OK, stdout: log };
   if (["chmod", "mv"].includes(command)) execFileSync(command, args);
   return { ...OK, stdout: "" };
 }
 const board = (...cards) => { H.shared[SESSIONS_BOARD] = { boot: Date.now(), cards }; };
 const status = (address, value) => { H.agents = H.agents.filter((agent) => agent.address !== address).concat(value ? [{ address, status: value }] : []); };
 const sends = () => H.hcs.filter((args) => args[0] === "send").map((args) => [args[1], args[4]]);
-let isDiskDead = false;
+let isDiskDead = false, slowTurns = 0, log = null;
 const typed = (address = "t24") => sends().filter(([to]) => to === address).map(([, text]) => text);
 const tell = (args, terminal = "t3") => v.tellResult({ terminal, cwd: "/w/app", args: { session: "t24", text: "Dates come in UTC now", ...args } }, cx);
 const trace = (id = "c1") => { const file = join(app, `data/patchbay/told/${id}.json`); return existsSync(file) ? toldIn(readFileSync(file, "utf8")).map(({ state, why }) => (why ? `${state}:${why}` : state)) : []; };
@@ -82,7 +87,7 @@ afterEach(() => settled());
 beforeEach(async () => {
   mock.timers.setTime(NOW);
   rmSync(join(app, "data"), { recursive: true, force: true });
-  box = ""; sending = () => OK; windows = []; isDiskDead = false;
+  box = ""; sending = () => OK; windows = []; isDiskDead = false; slowTurns = 0; log = null;
   await startHerdr(COORD, LOANS, SCAN);
 });
 
@@ -244,7 +249,6 @@ test("an answer that came from the file lifts no block: it waits, says why, and 
   const doc = JSON.parse(readFileSync(asksFile, "utf8"));
   doc.worlds.fw.open[0].answer = { text: "go on", at: Date.now() };
   writeFileSync(asksFile, JSON.stringify(doc));
-  H.shared[ANSWERS_PRESSED] = [`fw/q1/${doc.worlds.fw.open[0].answer.at}`];
   mock.timers.tick(40000); board(COORD, BLOCKED, SCAN);
   v = await openWindow();
   await tick(5000, 6);
@@ -262,6 +266,55 @@ test("an answer pressed now lifts the block as before, whichever window sends it
   pressVerdict(two, cx, { action: "answer", id: "q1", text: "Monday" }); await settled();
   await tick(5000, 4, [v, two]);
   assert.deepEqual([typed(), unparks()], [["[Owner's answer to q1 / Home loans] Which date?\nMonday"], 1]);
+});
+
+const answerAbout = () => H.shared[OWNER_ASKS].worlds.fw[0].answer;
+const pressAnswer = async () => { pressVerdict(v, cx, { action: "answer", id: "q1", text: "Monday" }); await settled(); };
+const THE_ANSWER = "[Owner's answer to q1 / Home loans] Which date?\nMonday";
+
+test("a disk that is slower than the wait, and takes the note all the same, holds nothing for long: a message and an answer go, each once", async () => {
+  await askDirectly(); await settled();
+  slowTurns = 400;
+  await tell(); await settled();
+  await tick(5000, 3);
+  assert.equal(typed().length, 1, "the message");
+  await pressAnswer();
+  await tick(5000, 3);
+  assert.deepEqual(typed().slice(1), [THE_ANSWER]);
+  await tick(5000, 10);
+  assert.equal(typed().length, 2);
+});
+
+test("a report that waited over a draft goes as soon as the box is free, on a slow disk too", async () => {
+  box = "draft";
+  await v.reportAnswer({ terminal: "t24", args: { text: "All done" } }, cx); await tick(5000, 2);
+  slowTurns = 400; box = "";
+  await tick(5000, 4);
+  assert.equal(typed("t3").length, 1);
+});
+
+test("an answer that waits for the disk says so on its card", async () => {
+  await askDirectly(); await settled();
+  isDiskDead = true;
+  await pressAnswer(); await tick(5000, 2);
+  assert.deepEqual([typed(), answerAbout().held], [[], "Waits: the disk does not take Patchbay's notes"]);
+  isDiskDead = false;
+  await tick(11000, 2);
+  assert.deepEqual(typed(), [THE_ANSWER]);
+});
+
+test("Patchbay reloaded while a pressed answer is being typed: it is found, not typed again, and the block is lifted", async () => {
+  board(COORD, BLOCKED, SCAN);
+  await askDirectly(); await settled();
+  sending = () => new Promise(() => {});
+  await pressAnswer();
+  assert.deepEqual([typed(), unparks()], [[THE_ANSWER], 0]);
+  log = JSON.stringify({ type: "user", message: { role: "user", content: THE_ANSWER }, timestamp: new Date().toISOString() });
+  sending = () => OK;
+  mock.timers.tick(40000); board(COORD, BLOCKED, SCAN);
+  v = await openWindow();
+  await tick(5000, 10);
+  assert.deepEqual([typed(), unparks()], [[THE_ANSWER], 1]);
 });
 
 test("a box that is not seen makes it wait, never send", async () => {
