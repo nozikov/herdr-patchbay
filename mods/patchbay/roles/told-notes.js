@@ -23,7 +23,7 @@ export async function noteTold(view, { key, by, to, text, at }, state, why) {
 export const noteEntry = (view, entry, state, why) => noteTold(view, { ...entry.tell, to: entry.to, text: saidIn(entry.text), at: entry.at }, state, why)
   .catch((e) => console.log(`patchbay: a passed message was not noted: ${e?.message ?? e}`));
 
-const isShown = (entry) => entry.tell && !entry.sending && (entry.why || entry.cancelledAt);
+const isShown = (entry) => entry.tell && !entry.out && (entry.why || entry.cancelledAt);
 const shownIn = ({ tell, to, text, why, cancelledAt, at }) => ({ key: tell.key, to: to.id, address: to.address ?? null, by: tell.by.coordinator ? null : tell.by.name, text: saidIn(text).slice(0, SAID_SHOWN), why, at, ...(cancelledAt ? { cancelled: true } : {}) });
 
 export function publishTold(view) {

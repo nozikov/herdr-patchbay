@@ -17,7 +17,7 @@ export const ledError = (card) => `The owner leads ${named(card)}: nobody asks a
 export const liftTakenBack = (card) => `Your request about ${named(card)} is off the owner's list; the session stays blocked.`;
 export const noLiftToTakeBack = (card) => `No request of yours about ${named(card)} is on the owner's list.`;
 
-const keptError = (card, age) => `The owner kept the block on ${named(card)} ${age} ago. Nothing was asked. Ask again only when something has changed, and say what.`;
+const keptError = (card, age) => `The owner kept the block on ${named(card)} ${age === "now" ? "just now" : `${age} ago`}. Nothing was asked. Ask again only when something has changed, and say what.`;
 
 export const keptText = (session) => `${PATCHBAY_MARK} The owner keeps the block on ${named(session)}. Leave it alone.`;
 export const liftedAskedText = (card) => `${PATCHBAY_MARK} The owner lifted the block on ${named(card)}, as you asked.`;

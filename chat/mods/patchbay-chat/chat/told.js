@@ -47,13 +47,11 @@ export class ToldRows {
 }
 
 export const toldMethods = {
-  toldTick(cx) {
+  toldNow(cx) {
     if (this.side || this.shown === false) return;
     const told = shared(TOLD), waiting = (told?.waiting ?? []).filter((one) => waitsHere(this, one)), now = JSON.stringify(waiting);
     this.toldNotesSoon(told?.changed ?? {}, cx);
-    if (now === (this.toldSeen ?? "[]")) return;
-    Object.assign(this, { toldSeen: now, toldWaiting: waiting });
-    cx.notify();
+    if (now !== (this.toldSeen ?? "[]")) Object.assign(this, { toldSeen: now, toldWaiting: waiting });
   },
 
   toldNotesSoon(changed, cx) {

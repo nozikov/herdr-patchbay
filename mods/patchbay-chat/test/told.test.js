@@ -52,7 +52,7 @@ test("in the session it is a quiet row that names who wrote", () => {
 
 test("a message that waits stands over the box with the reason; the cross posts the press and «Undo» takes its place", () => {
   state.shared[TOLD] = { waiting: [{ key: "k1", to: "s1", address: "t1", by: null, text: "Dates are UTC\nmore", why: "draft" }, { key: "k2", to: "s2", address: "t2", by: null, text: "Other", why: "draft" }] };
-  c.toldTick(cx);
+  c.toldNow(cx);
   const { texts, clicks } = draw();
   assert.deepEqual(texts, ["From the coordinator:", "Dates are UTC", "Waits: your text is in the terminal", "Open terminal"]);
   clicks.at(-1)({ stop_propagation() {} }, { ...cx, stop_propagation() {} });
@@ -60,8 +60,16 @@ test("a message that waits stands over the box with the reason; the cross posts 
   assert.deepEqual(draw().texts.toSorted(), ["The coordinator's message is not sent, it will be told", "Undo"]);
 });
 
+test("the chat asks for it while it draws, so Herdr draws it again when the message comes, with no clock of its own", () => {
+  const asked = [];
+  c.toldNow = () => asked.push("told");
+  c.retarget = () => {};
+  try { c.draw(cx); } catch {}
+  assert.deepEqual(asked, ["told"]);
+});
+
 test("with nothing waiting nothing is drawn", () => {
-  c.toldTick(cx);
+  c.toldNow(cx);
   assert.equal(toldWaiting(c, c.tk), null);
 });
 
@@ -72,7 +80,7 @@ async function withNotes(told, items) {
   writeFileSync(join(home, "data/patchbay/told/s1.json"), JSON.stringify({ version: 1, told }));
   Object.assign(state, { appHome: home });
   Object.assign(c, { conv: { items }, status: () => "idle", busy: () => "idle", tail: { start: 0 } });
-  c.toldTick(cx);
+  c.toldNow(cx);
   await Promise.all(jobs);
   return c.rows().filter((x) => !["end", "gap", "day", "top", "band", "turn"].includes(x.kind));
 }

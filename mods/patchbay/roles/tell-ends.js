@@ -83,6 +83,7 @@ export const heldTell = (view, entry, target, look) => keepHeld(view, entry, loo
 export const noteRefusedByHerdr = (view, entry, target) => keepHeld(view, entry, waitsFor(target) ?? WHY.unseen, target);
 
 export function isRefusedAtTheLast(view, entry, target) {
+  if (!view.reportsWaiting.includes(entry)) return true;
   const card = sessionCard(reportCards(view), entry.to);
   return entry.cancelledAt !== undefined || !isLive(card) || card.address !== target.address || Boolean(refusedFor(view, entry.tell.by, card) ?? waitsFor(card));
 }
@@ -132,7 +133,7 @@ export function readyTell(view, entry, cards) {
   return target ? freeTarget(view, entry, target) : goneTarget(view, entry, card);
 }
 
-const heldBy = (view, key) => view.reportsWaiting.find((entry) => entry.tell?.key === key && !entry.sending && !entry.out);
+const heldBy = (view, key) => view.reportsWaiting.find((entry) => entry.tell?.key === key);
 
 export function pressOnTold(view, { action, id }) {
   const entry = heldBy(view, id);
@@ -144,7 +145,7 @@ export function pressOnTold(view, { action, id }) {
 
 export function takeBackTold(view, tellerId, card) {
   const mine = view.reportsWaiting.filter((entry) => entry.tell?.by.id === tellerId && entry.to.id === card.id);
-  const typed = mine.filter((entry) => entry.sending || entry.out), left = mine.filter((entry) => !typed.includes(entry));
+  const typed = mine.filter((entry) => entry.out), left = mine.filter((entry) => !typed.includes(entry));
   for (const entry of left) {
     endTell(view, entry);
     noteEntry(view, entry, STATES.failed, "back");
