@@ -1351,6 +1351,7 @@ export default {
   "asks.failed.noRoom": "все места для работающих сессий заняты",
   "asks.failed.itsDialog": "сессия ждёт ответа в своём окне вопроса",
   "asks.failed.itsTerminal": "терминал сессии его не принял",
+  "asks.heldByDisk": "Ждёт: диск не принимает записи Patchbay",
   "asks.heldByBlock": "Ждёт: сессия заблокирована. Уйдёт, когда снимешь блок",
   "asks.lift": "Снять блок с «{name}»?",
   "asks.gone": "Эта сессия закрыта",

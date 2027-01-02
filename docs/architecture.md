@@ -474,7 +474,10 @@ owner's answers that are not being typed (their list has its own file).
   reload and it would go twice. A message of `patchbay-tell` waits for the disk as long as it lives, and says so
   (`WHY.disk`). A report or an answer waits at most `DISK_WAIT_MS` (10 minutes) and then goes: late twice is better than
   never; a report the file never held goes at once. A message taken back while the disk takes nothing may return after a reload.
-  The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.
+  A slow disk is not a dead one: between the tries
+  the entry keeps the same note (`marking`), so a write that lands after the 3 s wait counts at the next tick. The note is the
+  entry's own until Herdr ends (`herdrRun`); in a new run it is taken for words that may have been typed and is looked for
+  first. An answer that waits for the disk says so on its card (`asks.heldByDisk`). The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.
 - An entry remembers the session it was meant for (`meant`). After a restart it does not go to the coordinator instead
   until the list of sessions can be believed (`canTell`). Nor is it dropped as the owner's own (a star) before that; if the
   session it was meant for is gone for good, it ends among the missed ones.
@@ -541,7 +544,7 @@ not read yet); a file that is there but cannot be read is never taken for an emp
 
 It is published as `patchbay.owner.asks` (`{ worlds: { <id>: [question] } }`) when it changes, and not at all while there
 never was a question. While a request to lift a block is open it carries `words`, the chat's words of the request in the owner's
-language (`lib/words-on-need.js`). The panel and the chat redraw from it, without a timer. `lib/owner-asks-count.js` puts the number
+language (`lib/words-on-need.js`), published anew when the language changes. The panel and the chat redraw from it, without a timer. `lib/owner-asks-count.js` puts the number
 on the world's newest live coordinator. «Решить» counts sessions and the number counts questions: a resting coordinator
 with questions is one row there, a working one stays under «Работают», so nothing is counted twice; when the session a
 question is about is itself waiting for the owner, the command answers with a note to take the question off.
@@ -693,10 +696,12 @@ A block («Заблокировать», `parkedAt` and `parkedReason` in the re
   was in the memory when the `keys` copy started is not taken for a lift, since Herdr keeps that memory in `shared.json`;
   the session's menu takes its items only with a ticket that Patchbay itself put into the memory a moment ago and that
   serves once (`roles/menu-ticket.js`), since `herdr-app do tab.new` opens any mod with any props.
-- An answer of the owner lifts a block only when it was pressed in this run (`roles/pressed-answers.js`): the press is noted
-  in `patchbay.answers.pressed`, and a window trusts no note that was there before it opened. An answer read from
-  `owner-asks.json`, after a restart or written there by a program, lifts nothing and is not typed while the session is
-  blocked: it waits, the card says why (`answer.held`), and goes once the owner lifts the block or presses "Send now".
+- An answer of the owner lifts a block only when it was pressed in this run of Herdr (`roles/herdr-run.js`). The press is
+  noted in `globalThis`, which all copies share, which outlives a reload of the mod and ends with Herdr (tried live on
+  2 January 2027), so no file and no shared value can forge it. An answer read from `owner-asks.json`, after a restart or
+  written there by a program, lifts nothing and is not typed while the session is blocked: it waits, the card says why
+  (`answer.held`), and goes once the owner lifts the block or presses "Send now". An answer Herdr was typing when Herdr itself
+  ended is only looked for after the restart; the block stays then.
 - What is not kept: everything runs as one user. A program that writes Patchbay's files or its mods, or types into the
   session's terminal as the owner does (`hc keys`, `herdr-app do terminal.send_key`, `hc send` without its tag), can still
   lift a block: the owner's own words in the session lift it. So does a line added to the agent's log that looks like a

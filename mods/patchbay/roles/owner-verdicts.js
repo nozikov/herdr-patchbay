@@ -9,7 +9,7 @@ import { reportCards } from "./report-place.js";
 import { sendNews } from "./news-to-lead.js";
 import { mayRun } from "./queue-lease.js";
 import { areAsksFresh } from "./asks-fresh.js";
-import { notePressed, trustNoEarlierPress } from "./pressed-answers.js";
+import { notePressed } from "./herdr-run.js";
 import { pressOnTold } from "./tell-ends.js";
 import { postAct } from "./session-acts.js";
 import { OWNER_VERDICTS } from "./shared.js";
@@ -87,7 +87,6 @@ function noteLiftedAlone(view, worldId, ask, cards) {
 
 export const ownerVerdictsMethods = {
   initVerdicts() {
-    trustNoEarlierPress(this);
     this.pressedBefore = new Set(pressedNow().map((press) => press.key));
   },
 

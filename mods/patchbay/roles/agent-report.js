@@ -60,7 +60,7 @@ function dropKeptByOwner(view, cards) {
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(view, entry, cards);
   if (isMoving(card?.id) || isUnopened(card?.id)) { holdAnswer(entry); return null; }
-  if (isHeldByBlock(view, card, entry)) { holdAnswer(entry); return null; }
+  if (isHeldByBlock(card, entry)) { holdAnswer(entry); return null; }
   if (target) entry.noRoomSince = undefined;
   else if (card?.resumable) wakeFor(view, entry, { card, cards });
   if (turnHolds(entry, target)) {
@@ -77,7 +77,7 @@ const isOwedLook = (entry, target) => readsBox(target?.program?.key) && (entry.t
 
 const readyByName = (view, entry, cards) => (entry.tell ? readyTell(view, entry, cards) : readySession(view, entry, cards));
 
-const isOnHold = (entry) => entry.sending || mayStillBeTyped(entry, Date.now()) || isDiskTriedJustNow(entry);
+const isOnHold = (view, entry) => entry.sending || mayStillBeTyped(entry, Date.now()) || isDiskTriedJustNow(view, entry);
 
 function readyTarget(view, entry, cards, cx) {
   if (entry.wake) return readyWake(view, entry, cards, cx);
@@ -158,7 +158,7 @@ export const agentReportMethods = {
     settleLead(this, cx);
     dropKeptByOwner(this, cards);
     for (const entry of [...this.reportsWaiting]) {
-      const target = isOnHold(entry) ? null : readyTarget(this, entry, cards, cx);
+      const target = isOnHold(this, entry) ? null : readyTarget(this, entry, cards, cx);
       if (!target) continue;
       const bundle = ready.get(target.address) ?? { target, entries: [] };
       if (bundle.entries.length < BUNDLE_MAX && sameSend(bundle.entries[0], entry)) bundle.entries.push(entry);
