@@ -16,7 +16,7 @@ export const ideasPickMethods = {
 
   ideaMark(id, cx) {
     const iw = this.iw;
-    this.ideaEdit(false, cx);
+    if (!this.ideaLeave(cx)) return;
     this.ideaPicking(false, cx);
     iw.marks = iw.marks.includes(id) ? iw.marks.filter((x) => x !== id) : [...iw.marks, id];
     iw.anchor = null;
@@ -44,7 +44,7 @@ export const ideasPickMethods = {
 
   ideaMarkAll(cx) {
     const iw = this.iw;
-    if (this.ideaTyped() || iw.picking || iw.editing) { cx.propagate?.(); return; }
+    if (this.ideaTyped() || iw.picking || iw.editing) { this.ideaFieldSelect(); return; }
     iw.marks = [...new Set([...iw.marks, ...this.ideaIdsShown()])];
     iw.anchor = null;
     cx.notify();
@@ -61,7 +61,10 @@ export const ideasPickMethods = {
     const iw = this.iw;
     if (modifiers.shift) { this.ideaMarkTo(id, cx); return; }
     if (modifiers.platform || iw.marks.length) { this.ideaMark(id, cx); return; }
-    if (iw.sel !== id) { this.ideaEdit(false, cx); this.ideaPicking(false, cx); }
+    if (iw.sel !== id) {
+      if (!this.ideaLeave(cx)) return;
+      this.ideaPicking(false, cx);
+    }
     this.ideaChoose(id);
     cx.notify();
   },
@@ -77,8 +80,7 @@ export const ideasPickMethods = {
       return;
     }
     const ids = iw.marks.length ? iw.marks : [row?.id].filter(Boolean);
-    if (iw.done || !ids.length) return;
-    this.ideaEdit(false, cx);
+    if (iw.done || !ids.length || !this.ideaLeave(cx)) return;
     const find = InputState.new({ placeholder: t(iw.lang, "new.find.ph") });
     find.on("submit", (_e, cx) => this.ideaMoveFound(cx));
     find.on("change", (_e, cx) => cx.notify());

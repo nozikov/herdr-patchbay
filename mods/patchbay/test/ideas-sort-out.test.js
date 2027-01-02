@@ -73,11 +73,10 @@ test("⇧↑↓ marks from where it began, back again unmarks, and a ⌘click ad
 
 test("⌘A marks the whole list on an empty line and is the field's own when something is typed", async () => {
   const v = await open();
-  let passed = 0;
-  const cx = { ...mkcx(), propagate() { passed++; } };
+  const cx = mkcx();
   v.iw.input.set_value("text"); rerender(v);
   state.actions.pb_ideas_mark_all({}, cx);
-  assert.deepEqual([v.iw.marks, passed], [[], 1]);
+  assert.deepEqual([v.iw.marks, v.iw.input.selected], [[], { start: 0, end: 4 }]);
   v.iw.input.set_value("");
   state.actions.pb_ideas_mark_all({}, cx);
   assert.equal(v.iw.marks.length, 5);
@@ -246,9 +245,8 @@ test("a narrow Herdr window: the places become a list to pick from, and everythi
 test("⌘P and ⌘⌫ are bound to the window, or Herdr opens its own Go to and the field deletes its line", async () => {
   const v = await open();
   v.iw.input.set_value("text"); rerender(v);
-  let passed = 0;
-  state.actions.pb_ideas_remove({}, { ...mkcx(), propagate() { passed++; } });
-  assert.deepEqual([passed, lastAct()], [1, null], "with text typed the field keeps its own ⌘⌫");
+  state.actions.pb_ideas_remove({}, mkcx());
+  assert.deepEqual([v.iw.input.value(), lastAct()], ["", null], "with text typed ⌘⌫ is the field's");
   state.actions.pb_ideas_project({}, mkcx());
   assert.ok(v.iw.picking);
 });

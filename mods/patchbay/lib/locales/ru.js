@@ -1097,6 +1097,7 @@ export default {
   "ideas.note.done": "Агент закончил",
   "ideas.note.free": "Агент свободен",
   "ideas.describe": "Добавить описание",
+  "ideas.lost": "Эту идею удалили в другом месте. «Сохранить» вернёт её с этим текстом.",
   "ideas.save": "Сохранить",
   "ideas.cancel": "Отмена",
   "ideas.project.none": "Без проекта",

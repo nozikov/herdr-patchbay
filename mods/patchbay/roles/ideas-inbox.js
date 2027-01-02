@@ -1,6 +1,6 @@
-import { watchFolder, shared, readTextFile } from "herdr";
+import { watchFolder, shared, setShared, readTextFile } from "herdr";
 import { terminals } from "./now.js";
-import { BY_COORDINATOR, IDEA_LIMITS, cleanRequest, addIdea, parseIdeas, ideaPrefill, newActs } from "../lib/ideas.js";
+import { BY_COORDINATOR, IDEA_LIMITS, cleanRequest, addIdea, parseIdeas, ideaPrefill, newActs, lighterActs } from "../lib/ideas.js";
 import { askerOf } from "../lib/state-summary.js";
 import { parentOf } from "../lib/side.js";
 import { signalAt } from "../lib/settings.js";
@@ -68,6 +68,11 @@ async function fileRequests(view, valid) {
   if (r.ok) return parseIdeas(r.text ?? "").ideas.length;
   if (view.published[IDEAS] === undefined) view.publishIdeas((await readIdeas()).ideas.length);
   return WRITE_FAILED_FILES_KEPT;
+}
+
+function dropSentItems() {
+  const asked = shared(IDEAS_ACT), lighter = lighterActs(asked);
+  if (lighter !== asked) setShared(IDEAS_ACT, lighter);
 }
 
 const OPENING_ACTS = ["start", "issue"];
@@ -153,6 +158,7 @@ export const ideasInboxMethods = {
     return cx.spawn((cx) => inTurn(this, cx, async () => {
       await Promise.race([this.ingestIdeas(), cx.sleep(ACTS_WAIT_FOR_FILING_MS)]);
       await ideaWrites(this, writes, cx);
+      if (this.ideasActAt >= (shared(IDEAS_ACT)?.at ?? 0)) dropSentItems();
       await ideaOpens(this, opens);
     }));
   },

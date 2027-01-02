@@ -27,8 +27,10 @@ export const withoutOld = (doc, now) => only(doc, removedSince(doc, now, KEPT_MS
 
 export const withoutIds = (doc, ids) => only(doc, doc.removed.filter((r) => !ids.includes(r.idea.id)));
 
-export function withRemoved(doc, ideas, now) {
-  const rest = withoutIds(withoutOld(doc, now), ideas.map((i) => i.id)).removed;
+const renewed = (doc, offered, now) => ({ ...doc, removed: doc.removed.map((r) => (offered.includes(r.idea.id) ? { ...r, removedAt: now } : r)) });
+
+export function withRemoved(doc, { ideas, offered = [], now }) {
+  const rest = withoutIds(withoutOld(renewed(doc, offered, now), now), ideas.map((i) => i.id)).removed;
   return { ...doc, removed: [...ideas.map((idea) => ({ idea, removedAt: now })), ...rest] };
 }
 

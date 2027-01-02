@@ -54,7 +54,7 @@ export const InputState = { new: (o = {}) => {
   let value = o.value ?? "", masked = false, released = 0, selected = null, focusAsked = 0;
   return { value: () => value, set_value(v) { value = v; }, on(ev, f) { (handlers[ev] ??= []).push(f); return true; },
     fire(ev, cx = { notify() {}, stop_propagation() {} }, payload = {}) { for (const f of handlers[ev] ?? []) f(payload, cx); },
-    focus() { focusAsked++; }, set_selected_range(r) { selected = r; }, get selected() { return selected; }, get focusAsked() { return focusAsked; },
+    focus() { focusAsked++; }, set_selected_range(r) { selected = r; }, selected_range: () => selected ?? { start: value.length, end: value.length }, get selected() { return selected; }, get focusAsked() { return focusAsked; },
     release() { released++; return true; }, set_min() {}, set_max() {}, set_step() {},
     set_masked(m) { masked = m; }, get masked() { return masked; }, get released() { return released; }, placeholder: o.placeholder ?? "" };
 } };

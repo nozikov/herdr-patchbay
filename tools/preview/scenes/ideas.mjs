@@ -33,11 +33,11 @@ function modelOf({ all = ROWS, place = "all", by = "all", query = "", removed = 
 }
 
 function uiOf(look, m) {
-  const { pick, marked = null, edit = null, picking = false, width = WINDOW.width } = look;
+  const { pick, marked = null, edit = null, lost = false, picking = false, width = WINDOW.width } = look;
   const first = m.rows.find((r) => !r.work) ?? m.rows[0] ?? null;
   return { input: field(tr("ideas.placeholder")), find: field(tr("ideas.find"), m.query), finding: Boolean(m.query), typed: () => false, scroll: ScrollHandle.new(),
     width, placesOpen: false, current: m.rows.find((r) => r.id === pick) ?? first, marked: marked && ROWS.filter((r) => marked.includes(r.id)),
-    editing: edit !== null, note: edit === null ? null : noteField(edit),
+    editing: edit !== null, lost, note: edit === null ? null : noteField(edit),
     picking: picking ? { find: field(tr("new.find.ph")), choices: filterChoices(projectChoices(CFG), "") } : null };
 }
 
@@ -57,6 +57,7 @@ scene("list_coordinator", "coordinator", { place: "w:sh", by: "co" });
 scene("list_old", "old", { place: "old" });
 scene("list_plain", "plain", { place: PATRONS, pick: P.plain });
 scene("list_edit", "edit", { place: PATRONS, pick: P.plain, edit: TX.editText });
+scene("list_lost", "lost", { place: PATRONS, pick: P.plain, edit: TX.editText, lost: true });
 scene("work_waiting", "waiting", { place: "work", pick: P.waiting });
 scene("work_working", "working", { place: "work", pick: P.working });
 scene("work_done", "done", { place: "work", pick: P.done });

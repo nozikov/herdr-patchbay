@@ -22,9 +22,8 @@ export const ideasUndoMethods = {
   },
 
   ideaRemove(row, cx) {
-    const iw = this.iw, ids = row ? [row.id] : iw.marks;
-    if (iw.done || !ids.length) return;
-    this.ideaEdit(false, cx);
+    const iw = this.iw, ids = (row ? [row.id] : iw.marks).filter((id) => !iw.gone.has(id));
+    if (iw.done || !ids.length || !this.ideaLeave(cx)) return;
     this.ideaPicking(false, cx);
     const going = this.ideasKnown().filter((i) => ids.includes(i.id)), now = Date.now();
     const order = this.ideaIdsShown(), at = order.indexOf(this.ideaCurrent()?.id);
@@ -33,8 +32,9 @@ export const ideasUndoMethods = {
     for (const id of ids) iw.gone.set(id, now);
     iw.marks = iw.marks.filter((id) => !ids.includes(id));
     iw.anchor = null;
-    this.ideaOfferBack([...going, ...this.ideasRemovedNow()], now, cx);
-    this.sendIdeaAct({ id: ids[0], ids, action: "delete" }, cx);
+    const offered = this.ideasRemovedNow().filter((i) => !ids.includes(i.id));
+    this.ideaOfferBack([...going, ...offered], now, cx);
+    this.sendIdeaAct({ id: ids[0], ids, action: "delete", offered: offered.map((i) => i.id) }, cx);
     iw.shown = this.ideaRowsNow();
     this.ideaChoose(next);
     cx.notify();
@@ -48,7 +48,7 @@ export const ideasUndoMethods = {
     iw.pending = [...items, ...iw.pending.filter((i) => !ids.includes(i.id))];
     iw.removed = null;
     iw.restoring = { items, at: Date.now() };
-    this.sendIdeaAct({ id: ids[0], ids, action: "restore" }, cx);
+    this.sendIdeaAct({ id: ids[0], ids, action: "restore", items }, cx);
     this.ideaFocusBack();
     this.ideaSettle();
     cx.notify();
