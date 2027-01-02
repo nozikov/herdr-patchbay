@@ -24,6 +24,7 @@ const failedBecause = (entry, target) => {
 };
 
 const holdOf = (entry) => {
+  if (entry.byBlock) return "held";
   if (entry.noRoomSince !== undefined) return "noRoom";
   return entry.draft ? "draft" : null;
 };
@@ -36,7 +37,7 @@ export const ownerAnswersMethods = {
     if (!roomSignature(this)) return worlds;
     const shown = (worldId) => (ask) => {
       const entry = holdFor(this, worldId, ask);
-      return entry ? { ...ask, answer: { ...ask.answer, [holdOf(entry)]: true } } : ask;
+      return entry ? { ...ask, answer: { ...ask.answer, [holdOf(entry)]: entry.byBlock ? t(this.config?.language, "asks.heldByBlock") : true } } : ask;
     };
     return Object.fromEntries(Object.entries(worlds).map(([worldId, asks]) => [worldId, asks.map(shown(worldId))]));
   },

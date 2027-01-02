@@ -8,7 +8,7 @@ import { quietBox } from "./steps.js";
 import { actOf, quietLine } from "./quiet-line.js";
 
 const TIP_MAX = 600;
-const WAITS_FOR = { draft: "waitsDraft", asks: "told.waitsAsks", unseen: "told.waitsUnseen" };
+const WAITS_FOR = { draft: "waitsDraft", asks: "told.waitsAsks", unseen: "told.waitsUnseen", disk: "told.waitsDisk" };
 const firstLine = (text) => text.split("\n").find((line) => line.trim()) ?? "";
 const byWhom = (T, key, { by }) => (by === null ? T[key] : say(T, `${key}By`, { name: by }));
 

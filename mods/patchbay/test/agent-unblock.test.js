@@ -116,6 +116,26 @@ test("the words of the request are in the shared memory only while one is open",
   assert.equal(H.shared["patchbay.owner.asks"].words, undefined);
 });
 
+test("a star put after the request does not keep the coordinator from hearing how it ended", async (c) => {
+  await ask({ why: WHY }); await tick(c);
+  board(COORD, { ...HELD, star: true }, REPORTER); await tick(c, 3000);
+  await press("lift");
+  board(COORD, { ...HELD, star: true, parked: null }, REPORTER);
+  await tick(c, 3000, 5);
+  assert.deepEqual(told(), [["t3", `[Patchbay] The owner lifted the block on ${NAMED}, as you asked.`]]);
+});
+
+test("with two windows the coordinator hears of a lift once, whichever looks first", async (c) => {
+  for (const isSecondFirst of [false, true]) {
+    await ask({ why: WHY }); await tick(c);
+    const two = await openWindow(), pair = isSecondFirst ? [two, v] : [v, two], before = told().length;
+    board(COORD, { ...HELD, parked: null }, REPORTER);
+    for (let i = 0; i < 16; i += 1) { c.mock.timers.setTime(clock += 2500); pair[i % 2].reportsTick(cx); await settled(); }
+    assert.deepEqual(told().slice(before).map(([, text]) => text), [`[Patchbay] The owner lifted the block on ${NAMED} without your request; the request is off the list.`], `second first: ${isSecondFirst}`);
+    board(COORD, { ...HELD, parked: { at: clock, reason: "Again" } }, REPORTER);
+  }
+});
+
 test("after the owner blocks it anew the old refusal does not count", async (c) => {
   await ask({ why: WHY }); await tick(c);
   await press("keep");

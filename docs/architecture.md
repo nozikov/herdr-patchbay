@@ -385,7 +385,8 @@ same name, removing it after reading. The `keys` copy answers (`roles/agent-asks
 board cards the sidebar publishes (`patchbay.sessions.board`) plus `tasks.json` and `ideas.json`, read on every
 ask: no cache, only the asker's world, at most 8000 characters by default. `--project <id>` shows one project in
 full, `--tasks` every task of the world. Without an answer in `PATCHBAY_ASK_WAIT_MS` (5 s by default) the command
-removes its ask and says Patchbay did not answer. Each ask carries a `kind`, so the folders and the watcher are
+removes its ask and says Patchbay did not answer; when the ask was taken already (Patchbay was reloaded in between), it says
+that the outcome is unclear and to look first. Each ask carries a `kind`, so the folders and the watcher are
 shared: `patchbay-start`, `patchbay-report` and `patchbay-idea --project` ask through the same pair.
 
 `patchbay-start` (`kind: "start"`) runs the New session window's own plan (`planSession`, `addWorktree`,
@@ -406,7 +407,8 @@ the setting keeps full access: `scripts/install.sh` runs `scripts/access.mjs` be
 writes `access: "full"` once, when the installed `patchbay` mod has no `lib/access.js` and the setting is not there.
 Starting a coordinator writes three files into its folder (`lib/coordinator-permits.js`), whatever the access and the
 agent: `.claude/settings.json`, `.codex/rules/patchbay.rules` and `opencode.json`. Each forbids typing into a terminal
-past Patchbay: `hc send`, `hc keys`, `herdr-app do terminal.send_key` and `terminal.paste`. With `ask` the first also
+past Patchbay: `hc send`, `hc keys`, `hc interrupt`, `hc attach`, `hc connect` (the API itself), each also with `--json`
+before the verb, the one option `hc` takes there, and `herdr-app do terminal.send_key` and `terminal.paste`. With `ask` the first also
 says what Claude Code may run without asking, and what always asks even where the person's own rules allow everything;
 with `full` it holds the bans only, never an `ask` rule, since that one would bring questions where there were none.
 Claude Code matches each part of a compound command and checks redirections as writes, which was tried against a real
@@ -468,7 +470,11 @@ owner's answers that are not being typed (their list has its own file).
   Sending does not wait for that read: what was delivered meanwhile is remembered (`reportsGone`) and a late read does not bring it back.
 - What is being typed is on disk with its `out` before it is typed, so after a restart it is looked for first and goes
   once. The box is looked at twice, before that write and after it: the write may take 3 s. Words seen the second time take
-  the `out` back. The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.
+  the `out` back. With that note not on the disk nothing is typed (`areMarked`): the older file would bring the entry back after a
+  reload and it would go twice. A message of `patchbay-tell` waits for the disk as long as it lives, and says so
+  (`WHY.disk`). A report or an answer waits at most `DISK_WAIT_MS` (10 minutes) and then goes: late twice is better than
+  never; a report the file never held goes at once. A message taken back while the disk takes nothing may return after a reload.
+  The look for a send of an earlier copy waits `HC_SEND_ENDS_MS` (35 s): that `hc send` may still be typing.
 - An entry remembers the session it was meant for (`meant`). After a restart it does not go to the coordinator instead
   until the list of sessions can be believed (`canTell`). Nor is it dropped as the owner's own (a star) before that; if the
   session it was meant for is gone for good, it ends among the missed ones.
@@ -681,14 +687,20 @@ A block («Заблокировать», `parkedAt` and `parkedReason` in the re
   that one block: lifted, set anew or its session gone, the request goes by itself (`settleLifts`). Only the button
   "Lift the block" lifts it (`patchbay.owner.verdicts`, then `patchbay.session.acts` with `upTo`); a typed answer does not.
   After "Keep it" the same words are refused for 7 days and any words for an hour (`KEPT_QUIET_MS`), until the block is
-  set anew. The coordinator hears of each end by one `[Patchbay]` message.
+  set anew. The coordinator hears of each end by one `[Patchbay]` message, a star put meanwhile or not; only the
+  leading window with the fresh list tells it.
 - What keeps the coordinator from lifting a block by itself: no ask file lifts one or gives the owner's word; a press that
   was in the memory when the `keys` copy started is not taken for a lift, since Herdr keeps that memory in `shared.json`;
   the session's menu takes its items only with a ticket that Patchbay itself put into the memory a moment ago and that
   serves once (`roles/menu-ticket.js`), since `herdr-app do tab.new` opens any mod with any props.
+- An answer of the owner lifts a block only when it was pressed in this run (`roles/pressed-answers.js`): the press is noted
+  in `patchbay.answers.pressed`, and a window trusts no note that was there before it opened. An answer read from
+  `owner-asks.json`, after a restart or written there by a program, lifts nothing and is not typed while the session is
+  blocked: it waits, the card says why (`answer.held`), and goes once the owner lifts the block or presses "Send now".
 - What is not kept: everything runs as one user. A program that writes Patchbay's files or its mods, or types into the
   session's terminal as the owner does (`hc keys`, `herdr-app do terminal.send_key`, `hc send` without its tag), can still
-  lift a block: the owner's own words in the session lift it. The role forbids it, and so do the agent's permissions where
+  lift a block: the owner's own words in the session lift it. So does a line added to the agent's log that looks like a
+  message of the owner (`liftParked` goes by the log, the only trace of words typed in the terminal). The role forbids it, and so do the agent's permissions where
   the agent has them.
 
 ### A message to another session
@@ -702,6 +714,11 @@ knows to write to a live session. Who may write to whom is the rule of waking (`
   its look into the box. It differs in this: the session is not waited out while it works; everything above is looked at
   anew at every tick and once more right before the typing (`isRefusedAtTheLast`), a block the owner has just pressed and
   the board does not show yet included; an unclear end is told and never sent again (`endUnsureTell`).
+- Between that last check and the Enter stands `hc send` itself: it waits for a draft begun in that moment, up to 60 s since
+  the last key (`draft_wait` in the person's own `hc` settings; no option of the command turns it off). A block or star put
+  in that time does not stop the message.
+- The teller and the session are known by their earlier ids too (`toldBy`), so after a clean slate the message can still be
+  taken back and is not doubled.
 - It waits `TELL_KEEP_MS` (a day) and outlives a restart. The command is answered once the message went, waits or is
   refused. What happens later is told by a `[Patchbay]` message only when it did not go.
 - It begins with `TOLD_MARK`, which `lib/owner-words.js` never takes for the owner, whatever the text quotes. So it lifts no

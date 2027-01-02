@@ -37,7 +37,7 @@ test("the coordinator cannot widen its own list: its settings are never edited, 
   assert.ok(ask.includes("Bash(*.claude*)"));
 });
 
-const TYPING = ["hc send", "hc keys", "herdr-app do terminal.send_key", "herdr-app do terminal.paste"];
+const TYPING = ["hc send", "hc keys", "hc interrupt", "hc attach", "hc connect", "hc -* send", "hc -* keys", "herdr-app do terminal.send_key", "herdr-app do terminal.paste"];
 const filesOf = (access) => permitsFor(access, WORLD, "/c", "/h");
 
 test("typing into a terminal past Patchbay is forbidden whatever the access, and never merely asked or allowed", () => {
@@ -48,7 +48,8 @@ test("typing into a terminal past Patchbay is forbidden whatever the access, and
       assert.ok(!starts([...allow, ...ask], command), `${access} ${command}`);
       assert.deepEqual([bash[command], bash[`${command} *`], bash[`*/${command} *`]], ["deny", "deny", "deny"]);
     }
-    assert.match(files[CODEX_RULES], /^prefix_rule\(pattern=\["hc",\["send","keys"\]\], decision="forbidden"/);
+    assert.match(files[CODEX_RULES], /^prefix_rule\(pattern=\["hc",\["send","keys","interrupt","attach","connect"\]\], decision="forbidden"/);
+    assert.ok(files[CODEX_RULES].includes('pattern=["hc","--json",["send","keys",'), "a key before the verb");
   }
 });
 

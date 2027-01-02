@@ -3,7 +3,7 @@ import { readsBox } from "../lib/sleep-rules.js";
 import { askerOf } from "../lib/state-summary.js";
 import { forgetUnseen } from "./report-unseen.js";
 import { noteMissed } from "./reports-missed.js";
-import { keepWaiting, takeFromDisk } from "./reports-kept.js";
+import { isDiskTriedJustNow, keepWaiting, takeFromDisk } from "./reports-kept.js";
 import { mayStillBeTyped } from "../lib/reports-kept.js";
 import { beginReports, claimLead, handOver, restOrKeep, settleLead } from "./report-lead.js";
 import { findsNobody, isHeld, isOverForGood, placeOfEntry, reportCards, turnHolds } from "./report-place.js";
@@ -13,7 +13,7 @@ import { reportText, reportState, reportTarget, ownerLeads, BUNDLE_MAX, REPORT_K
 import { REPORT_SESSION_ERROR, REPORT_OWNER_LEADS, REPORT_COORDINATOR_ERROR, noReportCoordinator, reportDelivered, reportQueued, reportHeld, reportAfterTurn, reportAfterDraft, reportExpired, reportRecipient } from "../lib/coordinator-texts.js";
 import { noteBlockNews } from "./block-news.js";
 import { keepCard } from "./report-cards.js";
-import { giveTimeToStart, holdAnswer, isBlockedSince, isUp, statusOf, wakeFor } from "./answer-wake.js";
+import { giveTimeToStart, holdAnswer, isHeldByBlock, isUp, statusOf, wakeFor } from "./answer-wake.js";
 import { readyWake, tellLateWakes } from "./agent-wake.js";
 import { postAct } from "./session-acts.js";
 import { publishTold, readyTell } from "./tell-ends.js";
@@ -45,7 +45,7 @@ function expired(view, entry, target) {
 }
 
 function keptByOwner(view, entry, cards) {
-  if (entry.ask || entry.sending || entry.out) return false;
+  if (entry.ask || entry.tell || entry.asked || entry.sending || entry.out) return false;
   if (entry.meant && !canTell(view)) return false;
   const card = (cards ?? []).find((item) => item.id === entry.cardId);
   return ownerLeads(card, entry.blockOf ? null : placeOfEntry(view, entry, cards).target);
@@ -60,7 +60,7 @@ function dropKeptByOwner(view, cards) {
 function readySession(view, entry, cards) {
   const { card, target } = placeOfEntry(view, entry, cards);
   if (isMoving(card?.id) || isUnopened(card?.id)) { holdAnswer(entry); return null; }
-  if (isBlockedSince(card, entry)) { holdAnswer(entry); return null; }
+  if (isHeldByBlock(view, card, entry)) { holdAnswer(entry); return null; }
   if (target) entry.noRoomSince = undefined;
   else if (card?.resumable) wakeFor(view, entry, { card, cards });
   if (turnHolds(entry, target)) {
@@ -77,8 +77,9 @@ const isOwedLook = (entry, target) => readsBox(target?.program?.key) && (entry.t
 
 const readyByName = (view, entry, cards) => (entry.tell ? readyTell(view, entry, cards) : readySession(view, entry, cards));
 
+const isOnHold = (entry) => entry.sending || mayStillBeTyped(entry, Date.now()) || isDiskTriedJustNow(entry);
+
 function readyTarget(view, entry, cards, cx) {
-  if (mayStillBeTyped(entry, Date.now())) return null;
   if (entry.wake) return readyWake(view, entry, cards, cx);
   if (entry.to) return readyByName(view, entry, cards);
   const { card, target } = placeOfEntry(view, entry, cards);
@@ -157,7 +158,7 @@ export const agentReportMethods = {
     settleLead(this, cx);
     dropKeptByOwner(this, cards);
     for (const entry of [...this.reportsWaiting]) {
-      const target = entry.sending ? null : readyTarget(this, entry, cards, cx);
+      const target = isOnHold(entry) ? null : readyTarget(this, entry, cards, cx);
       if (!target) continue;
       const bundle = ready.get(target.address) ?? { target, entries: [] };
       if (bundle.entries.length < BUNDLE_MAX && sameSend(bundle.entries[0], entry)) bundle.entries.push(entry);

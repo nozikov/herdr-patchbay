@@ -8,6 +8,8 @@ import { keepCard } from "./report-cards.js";
 import { reportCards } from "./report-place.js";
 import { sendNews } from "./news-to-lead.js";
 import { mayRun } from "./queue-lease.js";
+import { areAsksFresh } from "./asks-fresh.js";
+import { notePressed, trustNoEarlierPress } from "./pressed-answers.js";
 import { pressOnTold } from "./tell-ends.js";
 import { postAct } from "./session-acts.js";
 import { OWNER_VERDICTS } from "./shared.js";
@@ -22,7 +24,11 @@ const cardAsked = (view, ask) => reportCards(view)?.find((card) => isAbout(ask, 
 const isStillBlocked = (view, ask) => { const card = cardAsked(view, ask); return !card || isSameBlock(ask, card); };
 
 const ON_QUESTION = {
-  answer: (view, { world, id, text }) => view.editOwnerAsks((doc) => answerAsk(doc, world, id, String(text ?? "").slice(0, ASK_LIMITS.answer), Date.now())),
+  answer(view, { key, world, id, text }) {
+    const at = Date.now();
+    if (!view.pressedBefore.has(key)) notePressed(world, { id, at });
+    return view.editOwnerAsks((doc) => answerAsk(doc, world, id, String(text ?? "").slice(0, ASK_LIMITS.answer), at));
+  },
   dismiss: (view, { world, id }) => view.editOwnerAsks((doc) => dismissAsk(doc, world, id, Date.now())),
   back: (view, { world, id }) => view.editOwnerAsks((doc) => takeBack(doc, world, id)),
 };
@@ -30,7 +36,7 @@ const ON_QUESTION = {
 async function lift(view, press, ask, cx) {
   const card = cardAsked(view, ask);
   if (!card || !isSameBlock(ask, card) || view.pressedBefore.has(press.key)) return;
-  noteAsked(card, ASKED.lifted);
+  noteAsked(view, card, ASKED.lifted);
   postAct("unpark", card.id, { upTo: ask.lift.parkedAt });
   for (let waited = 0; waited < LIFT_WAIT_MS && isStillBlocked(view, ask); waited += LIFT_POLL_MS) await cx.sleep(LIFT_POLL_MS);
 }
@@ -72,8 +78,16 @@ function isGoneForGood(view, { ask }) {
   return askedAbout(ask.session.id) === ASKED.lifted || now - seen.get(ask.id) >= GONE_SETTLE_MS;
 }
 
+function noteLiftedAlone(view, worldId, ask, cards) {
+  const card = cards.find((item) => isAbout(ask, item)), told = (view.liftsTold ??= new Set()), lifted = `${worldId}/${ask.id}/${ask.at}`;
+  if (told.has(lifted)) return;
+  told.add(lifted);
+  if (card && !card.parked && askedAbout(card.id) !== ASKED.lifted) noteAsked(view, { ...card, parked: { at: ask.lift.parkedAt, reason: ask.lift.reason } }, ASKED.alone);
+}
+
 export const ownerVerdictsMethods = {
   initVerdicts() {
+    trustNoEarlierPress(this);
     this.pressedBefore = new Set(pressedNow().map((press) => press.key));
   },
 
@@ -92,11 +106,12 @@ export const ownerVerdictsMethods = {
 
   settleLifts(cards, cx) {
     if (!cards || !this.ownerAsks || !hasLifts(this.ownerAsks)) { this.liftsGone = undefined; return; }
+    if (!mayRun(this)) return;
+    if (!areAsksFresh(this)) { cx.spawn(() => this.loadOwnerAsks()); return; }
     const ended = endedLifts(this.ownerAsks, cards);
     for (const id of this.liftsGone?.keys() ?? []) if (!ended.some(({ ask }) => ask.id === id)) this.liftsGone.delete(id);
     for (const { worldId, ask } of ended.filter((item) => isGoneForGood(this, item))) {
-      const card = cards.find((item) => isAbout(ask, item));
-      if (card && !card.parked && askedAbout(card.id) !== ASKED.lifted) noteAsked({ ...card, parked: { at: ask.lift.parkedAt, reason: ask.lift.reason } }, ASKED.alone);
+      noteLiftedAlone(this, worldId, ask, cards);
       cx.spawn(() => this.editOwnerAsks((doc) => { const r = withdrawAsk(doc, worldId, ask.id); return r.error ? doc : r; }));
     }
   },

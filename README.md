@@ -181,7 +181,8 @@ want them.
 Removal leaves these behind; delete them yourself if you want them gone:
 
 - your worlds, settings and copies of conversations: `~/.config/herdr-app/data/patchbay`, `~/.local/share/patchbay`
-  and `~/.herdr/coordinators`;
+  and `~/.herdr/coordinators` (each coordinator's notes and rules, with the files that forbid an agent started there to type
+  into terminals: `.claude/settings.json`, `.codex/rules/patchbay.rules`, `opencode.json`);
 - the mods' own folders `~/.config/herdr-app/data/patchbay-*` and `data/usage-limits`, and the `patchbay.*` and
   `usage-limits.*` keys in `~/.config/herdr-app/shared.json`;
 - the backups in `~/.config/herdr-app/.patchbay-backup`;

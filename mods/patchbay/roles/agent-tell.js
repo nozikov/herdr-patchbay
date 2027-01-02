@@ -8,7 +8,7 @@ import { isLive } from "./answer-wake.js";
 import { claimLead } from "./report-lead.js";
 import { keepWaiting } from "./reports-kept.js";
 import { reportCards } from "./report-place.js";
-import { asksNow, refusedFor, takeBackTold } from "./tell-ends.js";
+import { asksNow, refusedFor, takeBackTold, toldBy } from "./tell-ends.js";
 import { noteTold } from "./told-notes.js";
 
 const TELL_ANSWER_BY_MS = 100000;
@@ -44,7 +44,7 @@ function entryOf(view, { who, card }, text) {
     tell: { key: `${at}-${card.address ?? card.id}`, by }, at, until: at + REPORT_KEEP_MS };
 }
 
-const sameTold = (view, { tell, to, text }) => view.reportsWaiting.some((entry) => entry.tell?.by.id === tell.by.id && entry.to.id === to.id && entry.text === text && !entry.cancelledAt);
+const sameTold = (view, { who, card }, text) => toldBy(view, who.card, card).some((entry) => saidIn(entry.text) === text && !entry.cancelledAt);
 
 function outcome(view, { tell }, card, cx) {
   view.tellers ??= new Map();
@@ -59,7 +59,7 @@ export const agentTellMethods = {
     if (!claimLead(this)) return refused(NOT_LISTED);
     if (!this.areReportsRead) await this.takeReportsFromDisk();
     if (!this.areReportsRead) return refused(NOT_LISTED);
-    if (ask.args?.cancel === true) return takeBackTold(this, who.card.id, card);
+    if (ask.args?.cancel === true) return takeBackTold(this, who.card, card);
     const text = String(ask.args?.text ?? "").trim(), isBad = textRefused(text);
     if (isBad) return refused(isBad);
     const entry = entryOf(this, { who, card }, text), why = whyNot(this, entry.tell.by, card);
@@ -67,7 +67,7 @@ export const agentTellMethods = {
       await noteTold(this, { ...entry.tell, to: entry.to, text: saidIn(entry.text), at: entry.at }, STATES.refused, why).catch(() => {});
       return refused(refusalOf(why, card));
     }
-    if (sameTold(this, entry)) return { ok: true, text: waitsAlready(card) };
+    if (sameTold(this, { who, card }, text)) return { ok: true, text: waitsAlready(card) };
     this.reportsWaiting.push(entry);
     keepWaiting(this);
     const answer = outcome(this, entry, card, cx);
