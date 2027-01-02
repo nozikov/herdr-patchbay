@@ -102,7 +102,7 @@ test("«Keep it» leaves the block, tells the coordinator, and the same request 
   await press("keep"); await tick(c, 1000, 2);
   assert.deepEqual([listed(), lifts()], [[], []]);
   assert.deepEqual(told(), [["t3", `[Patchbay] The owner keeps the block on ${NAMED}. Leave it alone.`]]);
-  const refusal = /^The owner kept the block on "Event posters" \(t5\) .* ago\. Nothing was asked\./;
+  const refusal = /^The owner kept the block on "Event posters" \(t5\) (just now|\d+ (min|h|d) ago)\. Nothing was asked\./;
   assert.match((await ask({ why: "Something else now" })).error, refusal);
   c.mock.timers.setTime(clock += KEPT_QUIET_MS + 1);
   assert.match((await ask({ why: " the POSTER came." })).error, refusal);
