@@ -2,16 +2,17 @@ import "./stubs/hooks.mjs";
 import { test, beforeEach, afterEach, after, mock } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
 import { pressVerdict } from "./press-verdict.mjs";
 import { emptyQueue } from "../lib/start-queue.js";
 import { parseConfig } from "../lib/config.js";
+import { isHeld } from "../lib/hold.js";
 import { ownerWrote } from "../lib/owner-words.js";
 import { toldIn } from "../lib/told.js";
-const { PARK_REQ, SESSIONS_BOARD, SESSION_ACTS, TOLD } = await import("../roles/shared.js");
+const { ANSWERS_PRESSED, OWNER_ASKS, PARK_REQ, SESSIONS_BOARD, SESSION_ACTS, TOLD } = await import("../roles/shared.js");
 const { default: Patchbay } = await import("../main.js");
 
 const configOf = (coordinator = {}) => parseConfig(JSON.stringify({ version: 1, language: "en", coordinator, worlds: [{ id: "fw", name: "Eastley", projects: [{ id: "app", folder: "/w/app" }] }, { id: "sh", name: "Ashdown", projects: [] }] }), "/h");
@@ -27,14 +28,14 @@ mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
 const turns = async (count) => { for (let i = 0; i < count; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
-const isWriting = () => windows.some((view) => view.writesInTurn?.size);
-const WRITING_MS = 9000;
+const isWriting = () => windows.some((view) => view.writesInTurn?.size || isHeld(view, "write reports"));
+const WRITING_MS = 9000, DISK_WAITED_MS = 3000;
 async function settled() {
   await turns(150);
   for (const started = performance.now(); isWriting() && performance.now() - started < WRITING_MS;) await turns(10);
   await turns(50);
 }
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => turns(ms > 50000 ? 2000 : 40), timer: { every() {} } };
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, async sleep(ms) { await turns(ms > 50000 ? 2000 : 40); if (ms === DISK_WAITED_MS) await settled(); }, timer: { every() {} } };
 let v, box, sending, windows = [];
 const screen = () => (box === null ? "Do you want to proceed?" : `${RULE}\n❯ ${box}\n${RULE}\n  ? for shortcuts`);
 
@@ -44,12 +45,14 @@ function host([verb, ...args]) {
   return verb === "send" ? sending(args) : OK;
 }
 function exec(command, args) {
+  if (command === "mv" && isDiskDead) return { ...OK, code: 1 };
   if (["chmod", "mv"].includes(command)) execFileSync(command, args);
   return { ...OK, stdout: "" };
 }
 const board = (...cards) => { H.shared[SESSIONS_BOARD] = { boot: Date.now(), cards }; };
 const status = (address, value) => { H.agents = H.agents.filter((agent) => agent.address !== address).concat(value ? [{ address, status: value }] : []); };
 const sends = () => H.hcs.filter((args) => args[0] === "send").map((args) => [args[1], args[4]]);
+let isDiskDead = false;
 const typed = (address = "t24") => sends().filter(([to]) => to === address).map(([, text]) => text);
 const tell = (args, terminal = "t3") => v.tellResult({ terminal, cwd: "/w/app", args: { session: "t24", text: "Dates come in UTC now", ...args } }, cx);
 const trace = (id = "c1") => { const file = join(app, `data/patchbay/told/${id}.json`); return existsSync(file) ? toldIn(readFileSync(file, "utf8")).map(({ state, why }) => (why ? `${state}:${why}` : state)) : []; };
@@ -79,7 +82,7 @@ afterEach(() => settled());
 beforeEach(async () => {
   mock.timers.setTime(NOW);
   rmSync(join(app, "data"), { recursive: true, force: true });
-  box = ""; sending = () => OK; windows = [];
+  box = ""; sending = () => OK; windows = []; isDiskDead = false;
   await startHerdr(COORD, LOANS, SCAN);
 });
 
@@ -190,6 +193,75 @@ test("the chat's words about passed messages travel with them, in the owner's la
   v.config = { ...v.config, language: "ru" };
   await tick();
   assert.equal(H.shared[TOLD].words["told.undo"], "Вернуть");
+});
+
+test("a message for a session that sleeps and that the owner takes over is not lost in silence, after a restart either", async () => {
+  const asleep = { ...LOANS, closed: true, address: null, resumable: true }, starred = { ...asleep, star: true };
+  const WAYS = { "star put on a sleeping one": async () => { board(COORD, asleep, SCAN); await tick(5000, 2); board(COORD, starred, SCAN); }, "Herdr restarted": () => startHerdr(COORD, starred, SCAN) };
+  for (const [name, happen] of Object.entries(WAYS)) {
+    await startHerdr(COORD, LOANS, SCAN);
+    box = "draft"; await tell({ text: name }); await settled();
+    await happen(); box = "";
+    await tick(5000, 6);
+    assert.deepEqual([typed("t3"), v.reportsWaiting.length], [['[Patchbay] Your message to "Home loans" was not sent: the owner leads the session now.'], 0], name);
+    assert.equal(trace().at(-1), "failed:star", name);
+  }
+});
+
+test("while the disk does not take the note that it goes, it waits and says so; after a reload it goes once", async () => {
+  box = "draft"; await tell(); await settled();
+  isDiskDead = true; box = "";
+  await tick(61000, 12);
+  assert.deepEqual([typed(), shown()[0].why], [[], "disk"]);
+  isDiskDead = false;
+  mock.timers.tick(40000); board(COORD, LOANS, SCAN);
+  v = await openWindow();
+  await tick(5000, 10);
+  assert.equal(typed().length, 1);
+});
+
+test("after a clean slate of the teller, or a new id of the session, it is still the teller's own: no second one, and it can be taken back", async () => {
+  const MOVES = { teller: [{ ...COORD, id: "c2", formerIds: ["c1"] }, LOANS], session: [COORD, { ...LOANS, id: "s9", formerIds: ["s1"] }] };
+  for (const [name, [coordinator, target]] of Object.entries(MOVES)) {
+    await startHerdr(COORD, LOANS, SCAN);
+    box = "draft"; await tell({ text: name }); await settled();
+    board(coordinator, target, SCAN);
+    assert.match((await tell({ text: name })).text, /waiting already; nothing was added/, name);
+    assert.match((await tell({ cancel: true })).text, /is taken back; it was not sent/, name);
+    box = ""; await tick(61000, 2);
+    assert.deepEqual(typed(), [], name);
+  }
+});
+
+const BLOCKED = { ...LOANS, parked: { at: NOW - 60000, reason: "Wait" } };
+const unparks = () => (H.shared[SESSION_ACTS] ?? []).filter((act) => act.kind === "unpark").length;
+const askDirectly = () => v.questionAnswer({ terminal: "t3", args: { action: "put", text: "Which date?", session: "t24", direct: true } }, cx);
+const asksFile = join(app, "data/patchbay/owner-asks.json");
+
+test("an answer that came from the file lifts no block: it waits, says why, and goes once the owner lifts the block", async () => {
+  board(COORD, BLOCKED, SCAN);
+  await askDirectly(); await settled();
+  const doc = JSON.parse(readFileSync(asksFile, "utf8"));
+  doc.worlds.fw.open[0].answer = { text: "go on", at: Date.now() };
+  writeFileSync(asksFile, JSON.stringify(doc));
+  H.shared[ANSWERS_PRESSED] = [`fw/q1/${doc.worlds.fw.open[0].answer.at}`];
+  mock.timers.tick(40000); board(COORD, BLOCKED, SCAN);
+  v = await openWindow();
+  await tick(5000, 6);
+  assert.deepEqual([typed(), unparks()], [[], 0]);
+  assert.match(H.shared[OWNER_ASKS].worlds.fw[0].answer.held, /^Waits: the session is blocked/);
+  board(COORD, LOANS, SCAN);
+  await tick(5000, 6);
+  assert.deepEqual([typed(), unparks()], [["[Owner's answer to q1 / Home loans] Which date?\ngo on"], 0]);
+});
+
+test("an answer pressed now lifts the block as before, whichever window sends it", async () => {
+  board(COORD, BLOCKED, SCAN);
+  await askDirectly(); await settled();
+  const two = await openWindow();
+  pressVerdict(two, cx, { action: "answer", id: "q1", text: "Monday" }); await settled();
+  await tick(5000, 4, [v, two]);
+  assert.deepEqual([typed(), unparks()], [["[Owner's answer to q1 / Home loans] Which date?\nMonday"], 1]);
 });
 
 test("a box that is not seen makes it wait, never send", async () => {

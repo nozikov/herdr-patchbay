@@ -656,6 +656,7 @@
       "readAnswer",
       "waitAnswer",
       "removeQuietly",
+      "noAnswerWords",
       "printAnswer",
       "askWorld",
       "cliMain"

@@ -20,13 +20,15 @@ export async function refreshRole(view, run) {
   if (written.changed?.includes(ROLE_FILE)) roleNews(view).add(run.sessionId);
   run.roleChanged = roleNews(view).has(run.sessionId);
   run.roleError = written.ok ? null : written.error;
+  run.ownFiles = written.kept ?? null;
   return null;
 }
 
 export function settleRole(view, run) {
   if (!run.cleared) return;
   roleNews(view).delete(run.sessionId);
-  if (!run.roleError) return;
   const say = (key, params) => t(view.config?.language, key, params);
+  if (run.ownFiles) notify({ title: say("coordinator.settingsKept", { files: run.ownFiles.join(", ") }), level: "info" });
+  if (!run.roleError) return;
   notify({ title: say("cleanSlate.oldRole", { world: run.world }), body: say("cleanSlate.oldRole.body", { error: run.roleError }), level: "warning" });
 }

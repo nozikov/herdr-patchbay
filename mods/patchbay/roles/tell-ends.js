@@ -1,6 +1,7 @@
 import { shared } from "herdr";
 import { TELL_KEEP_MS, WHY, beingTyped, deliveredText, lateNews, noneToTakeBack, refusalOf, takenBack, unsureNews, unsureText, waitingOf } from "../lib/session-tell.js";
 import { STATES } from "../lib/told.js";
+import { isOf } from "../lib/owner-asks.js";
 import { asksItself } from "../lib/state.js";
 import { readsBox } from "../lib/sleep-rules.js";
 import { IN_A_DIALOG, isLive, sessionCard, statusOf } from "./answer-wake.js";
@@ -80,6 +81,7 @@ function keepHeld(view, entry, why, card) {
 }
 
 export const heldTell = (view, entry, target, look) => keepHeld(view, entry, look === UNSEEN ? WHY.unseen : WHY.draft, target);
+export const heldByDisk = (view, entry, target) => keepHeld(view, entry, WHY.disk, target);
 export const noteRefusedByHerdr = (view, entry, target) => keepHeld(view, entry, waitsFor(target) ?? WHY.unseen, target);
 
 export function isRefusedAtTheLast(view, entry, target) {
@@ -143,8 +145,10 @@ export function pressOnTold(view, { action, id }) {
   publishTold(view);
 }
 
-export function takeBackTold(view, tellerId, card) {
-  const mine = view.reportsWaiting.filter((entry) => entry.tell?.by.id === tellerId && entry.to.id === card.id);
+export const toldBy = (view, teller, card) => view.reportsWaiting.filter((entry) => isOf(entry.tell?.by, teller) && isOf(entry.to, card));
+
+export function takeBackTold(view, teller, card) {
+  const mine = toldBy(view, teller, card);
   const typed = mine.filter((entry) => entry.out), left = mine.filter((entry) => !typed.includes(entry));
   for (const entry of left) {
     endTell(view, entry);

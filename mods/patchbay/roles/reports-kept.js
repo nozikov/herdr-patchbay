@@ -1,7 +1,7 @@
 import { setShared, shared } from "herdr";
 import { hold } from "../lib/hold.js";
 import { REPORT_KEEP_MS } from "../lib/coordinator-report.js";
-import { parseKept, returned, serializeKept, unknownTo, withDisk, withoutRun } from "../lib/reports-kept.js";
+import { keptAs, outlivesHerdr, parseKept, returned, serializeKept, unknownTo, withDisk, withoutRun } from "../lib/reports-kept.js";
 import { readReportsKept, writeReportsKept } from "../io.js";
 import { isRunner, mayRun } from "./queue-lease.js";
 import { REPORTS_WAITING } from "./shared.js";
@@ -42,6 +42,32 @@ export function keepWaiting(view, evenIfSame = false) {
     setShared(REPORTS_WAITING, waiting.map(withoutRun));
   }
   return writeDown(view);
+}
+
+const DISK_WAIT_MS = 600000, DISK_AGAIN_MS = 10000;
+
+export const isDiskTriedJustNow = (entry) => entry.diskAt !== undefined && Date.now() - entry.diskTriedAt < DISK_AGAIN_MS;
+
+function mayGoUnmarked(view, entry) {
+  if (entry.tell) return false;
+  if (!view.areReportsRead || (!entry.ask && keptAs(view.reportsOnDisk, entry) === "absent")) return true;
+  entry.diskAt ??= Date.now();
+  return Date.now() - entry.diskAt >= DISK_WAIT_MS;
+}
+
+function isMarked(view, entry) {
+  if (!outlivesHerdr(entry) || !isRunner(view)) return true;
+  if (!(view.areReportsRead && keptAs(view.reportsOnDisk, entry) === "marked") && !mayGoUnmarked(view, entry)) return false;
+  entry.diskAt = undefined;
+  return true;
+}
+
+export const areMarked = (view, entries) => entries.map((entry) => isMarked(view, entry)).every(Boolean);
+
+export function waitForDisk(view, entries) {
+  const now = Date.now();
+  for (const entry of entries) Object.assign(entry, { out: undefined, diskAt: entry.diskAt ?? now, diskTriedAt: now, until: now + REPORT_KEEP_MS });
+  keepWaiting(view, true);
 }
 
 export function takeKept(view) {

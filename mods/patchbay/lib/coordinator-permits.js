@@ -9,9 +9,10 @@ export const PERMIT_FILES = Object.freeze([PERMITS_FILE, CODEX_RULES, OPENCODE_F
 
 const COMMANDS = ["state", "start", "wake", "tell", "unblock", "close", "ask", "report", "beside", "idea"];
 const HC_ALLOWED = ["read", "get"];
-const HC_TYPES = ["send", "keys"];
+const HC_TYPES = ["send", "keys", "interrupt", "attach", "connect"];
+const HC_BEFORE_VERB = "--json";
 const APP_TYPES = ["terminal.send_key", "terminal.paste"];
-const TYPES_PAST_PATCHBAY = [...HC_TYPES.map((verb) => `hc ${verb}`), ...APP_TYPES.map((name) => `herdr-app do ${name}`)];
+const TYPES_PAST_PATCHBAY = [...HC_TYPES.flatMap((verb) => [`hc ${verb}`, `hc -* ${verb}`]), ...APP_TYPES.map((name) => `herdr-app do ${name}`)];
 const GIT_READS = ["status", "log", "show"];
 const GIT_DIFFS = ["diff", "diff --stat", "diff HEAD", "diff HEAD --stat", "diff --cached", "diff --cached --stat"];
 const ARCHIVE_NOTES = `mv -n notes/* ${NOTES_ARCHIVE}/`;
@@ -56,7 +57,7 @@ const bansOnly = (folder) => asJson({ permissions: { deny: denied(folder) } });
 
 const INSTEAD = "Use patchbay-tell: Patchbay checks the message first.";
 const codexRule = (pattern) => `prefix_rule(pattern=${JSON.stringify(pattern)}, decision="forbidden", justification=${JSON.stringify(INSTEAD)})\n`;
-const codexRules = () => codexRule(["hc", HC_TYPES]) + codexRule(["herdr-app", "do", APP_TYPES]);
+const codexRules = () => codexRule(["hc", HC_TYPES]) + codexRule(["hc", HC_BEFORE_VERB, HC_TYPES]) + codexRule(["herdr-app", "do", APP_TYPES]);
 
 const openCodeBans = () => asJson({ permission: { bash: Object.fromEntries(TYPES_PAST_PATCHBAY
   .flatMap((command) => [command, `${command} *`, `*/${command}`, `*/${command} *`]).map((pattern) => [pattern, "deny"])) } });

@@ -5,12 +5,13 @@ import { sentAgain } from "../lib/coordinator-texts.js";
 import { sendSurely, sendOnceMore } from "./sure-send.js";
 import { noteSeen, noteUnseen } from "./report-unseen.js";
 import { noteMissed } from "./reports-missed.js";
-import { keepWaiting } from "./reports-kept.js";
+import { areMarked, keepWaiting, waitForDisk } from "./reports-kept.js";
 import { boxForReports } from "./report-box.js";
 import { FREE, UNSEEN } from "./box-look.js";
 import { IN_A_DIALOG, giveTimeToStart, keepPlaceAWhile, statusOf } from "./answer-wake.js";
+import { isPressedHere } from "./pressed-answers.js";
 import { endUnsureWake, endWoken } from "./agent-wake.js";
-import { endSentTell, endUnsureTell, heldTell, isRefusedAtTheLast, noteRefusedByHerdr } from "./tell-ends.js";
+import { endSentTell, endUnsureTell, heldByDisk, heldTell, isRefusedAtTheLast, noteRefusedByHerdr } from "./tell-ends.js";
 import { postAct } from "./session-acts.js";
 import { REPORTS_SENDING, SEND_LOST_MS } from "./shared.js";
 import { isRunner } from "./queue-lease.js";
@@ -79,8 +80,8 @@ async function sendWhole(entries, { target, out, before }, cx) {
   return doubt && !before ? sendOnceMore(target, out, doubt, cx) : sendSurely(target, out, cx, Boolean(before));
 }
 
-function liftBlock(target, entries) {
-  const answeredAt = Math.max(...entries.filter((entry) => entry.to && entry.ask).map((entry) => entry.ask.at));
+function liftBlock(view, target, entries) {
+  const answeredAt = Math.max(...entries.filter((entry) => entry.to && entry.ask && isPressedHere(view, entry)).map((entry) => entry.ask.at));
   if (target.parked && Number.isFinite(answeredAt)) postAct("unpark", target.id, { upTo: answeredAt });
 }
 
@@ -93,7 +94,7 @@ async function afterSent(view, entries, target, cx) {
   removeReports(view, entries);
   keepWaiting(view);
   await view.answersSent(entries);
-  liftBlock(target, entries);
+  liftBlock(view, target, entries);
   for (const entry of entries) {
     if (entry.wake) endWoken(view, entry, target, cx);
     if (entry.tell) endSentTell(view, entry, target);
@@ -107,10 +108,17 @@ async function notedBeforeTyping(view, run, target, cx) {
   const out = before ?? { at: Date.now(), typed: bundleText(entries) };
   for (const entry of entries) Object.assign(entry, { out, draft: undefined });
   await keptSoon(view, cx);
+  if (!before && !areMarked(view, entries)) { holdForDisk(view, run, target); return null; }
   if (!isLookedAt || await mayType(view, run, target, cx, true)) return { out, before };
   for (const entry of entries) entry.out = undefined;
   keepWaiting(view, true);
   return null;
+}
+
+function holdForDisk(view, run, target) {
+  waitForDisk(view, run.entries);
+  leaveAlone(view, run, target);
+  for (const entry of run.entries) if (entry.tell) heldByDisk(view, entry, target);
 }
 
 function leaveAlone(view, run, target) {

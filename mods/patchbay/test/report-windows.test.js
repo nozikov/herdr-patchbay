@@ -49,6 +49,7 @@ const looks = (verb) => H.hcs.filter((args) => args[0] === verb).length;
 const onDisk = () => JSON.parse(readFileSync(file, "utf8")).reports.map((entry) => entry.text);
 const report = (view, text) => view.agentAnswer({ kind: "report", terminal: "t12", cwd: "/w/backend", args: { text } }, cx);
 const worldOf = async (view) => { const a = await view.agentAnswer({ kind: "state", terminal: "t3", cwd: "/w", args: {} }, cx); return a.text ?? a.error; };
+let isNoteRefused = false;
 let box, painted, moves, paper;
 
 function host([verb]) {
@@ -58,6 +59,7 @@ function host([verb]) {
 }
 
 function exec(command, args) {
+  if (command === "mv" && isNoteRefused && args[1] === file) return { ...OK, code: 1 };
   if (command === "mv" && moves.length) return moves.shift()();
   if (["chmod", "mv"].includes(command)) { execFileSync(command, args); return OK; }
   return { ...OK, stdout: "" };
@@ -92,6 +94,7 @@ beforeEach(async () => {
   disk.forget();
   mock.timers.setTime(NOW);
   rmSync(join(app, "data"), { recursive: true, force: true });
+  isNoteRefused = false;
   [box, painted, moves, paper] = [DRAFT, true, [], screen];
 });
 
@@ -368,6 +371,27 @@ test("the owner's answer given in a window that does not send is sent by the one
     assert.ok(sends().some(([, text]) => text.includes(DONE)));
     rmSync(join(app, "data"), { recursive: true, force: true });
   }
+});
+
+test("a disk that takes no more notes holds a report on it ten minutes at most; a report it never had goes at once", async () => {
+  const one = await startHerdr(COORD, API);
+  await report(one, "Done."); await settled();
+  isNoteRefused = true; box = "";
+  await tick([one], 15000, 6);
+  assert.deepEqual(sends(), []);
+  await tick([one], 60000, 12);
+  assert.deepEqual(sends(), [["t3", DONE]]);
+  await report(one, "New."); await tick([one], 5000, 3);
+  assert.deepEqual(sends().slice(1), [["t3", "[backend / API] New."]]);
+});
+
+test("the owner's answer that cannot be noted as going waits for the disk, ten minutes at most", async () => {
+  const [two] = await twoWindowsWithAQuestion();
+  isNoteRefused = true; box = ""; answerYes(two); await settled();
+  await tick([two], 15000, 6);
+  assert.deepEqual(sends(), []);
+  await tick([two], 60000, 12);
+  assert.deepEqual(sends(), [ANSWER]);
 });
 
 function slowReading(whenRead) {

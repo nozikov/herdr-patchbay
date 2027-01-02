@@ -6,7 +6,7 @@ import { oneLine } from "./state-lines.js";
 export const TELL_MAX = 20000;
 export const TELL_KEEP_MS = 24 * 3600 * 1000;
 export const TOLD_MARK = `${PATCHBAY_MARK} Message from `;
-export const WHY = Object.freeze({ off: "off", star: "star", blocked: "blocked", asks: "asks", asleep: "asleep", closed: "closed", draft: "draft", unseen: "unseen", day: "day", cancelled: "cancelled" });
+export const WHY = Object.freeze({ off: "off", star: "star", blocked: "blocked", asks: "asks", asleep: "asleep", closed: "closed", draft: "draft", unseen: "unseen", disk: "disk", day: "day", cancelled: "cancelled" });
 
 const named = (name) => `"${oneLine(name, 80) ?? ""}"`;
 const at = (card) => (card.address ? `${named(card.name)} (${card.address})` : named(card.name));
@@ -53,6 +53,7 @@ const WAITS = {
   [WHY.draft]: (card) => `Waiting: the owner has unfinished text in the input box of ${at(card)}. Your message goes by itself after that; do not send it again. ${takeBack(card)}`,
   [WHY.asks]: (card) => `Waiting: ${at(card)} asks something on its screen, and only the owner answers that. Your message goes by itself after that; do not send it again. ${takeBack(card)}`,
   [WHY.unseen]: (card) => `Waiting: Patchbay cannot see the input box of ${at(card)}. Your message goes by itself when it can; do not send it again. ${takeBack(card)}`,
+  [WHY.disk]: (card) => `Waiting: the disk does not take Patchbay's note that your message to ${at(card)} goes, and without it the message could go twice. It goes by itself when the disk takes it; do not send it again. ${takeBack(card)}`,
 };
 export const waitingOf = (why, card) => WAITS[why](card);
 
@@ -67,6 +68,7 @@ const STAYED = {
   [WHY.draft]: "the owner's unfinished text stayed in its input box",
   [WHY.asks]: "the question on its screen stayed unanswered",
   [WHY.unseen]: "Patchbay could not see its input box",
+  [WHY.disk]: "the disk did not take Patchbay's notes",
 };
 const LATE = {
   [WHY.off]: () => "writing to sessions was switched off in Patchbay settings meanwhile",

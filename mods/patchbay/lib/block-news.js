@@ -69,5 +69,5 @@ export function blockNews(known, cards, now) {
   const blocked = parked.map((card) => noteBlocked(next, card, now));
   const lifted = Object.keys(next).filter((id) => !parkedIds.has(id))
     .map((id) => noteLifted(next, id, watched.find((card) => card.id === id), now));
-  return { known: sameKnown(known, next) ? known : next, news: [...blocked, ...lifted].filter((item) => item && !item.card.star) };
+  return { known: sameKnown(known, next) ? known : next, news: [...blocked, ...lifted].filter((item) => item && (item.asked || !item.card.star)) };
 }
