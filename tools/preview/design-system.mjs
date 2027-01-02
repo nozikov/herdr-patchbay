@@ -198,7 +198,7 @@ const CARDS = [
   ...Object.entries(IDEAS_CARDS).map(([comp, names]) => [comp, WINDOWS, names, ABOUT_OF_FIRST_SCENE]),
   ["Ports", WINDOWS, ["ports", "ports_agents", "ports_apps", "ports_empty"], ABOUT_OF_FIRST_SCENE],
   ["PortsPlace", "Полосы", ["ports-place"], ABOUT_OF_FIRST_SCENE],
-  ["Disk", WINDOWS, ["disk", "disk_counting", "disk_low"], ABOUT_OF_FIRST_SCENE],
+  ["Disk", WINDOWS, ["disk", "disk_counting", "disk_low", "disk_looking", "disk_unread", "disk_partly"], ABOUT_OF_FIRST_SCENE],
   ["DiskAsk", WINDOWS, ["disk_ask", "disk_all", "disk_failed"], ABOUT_OF_FIRST_SCENE],
   ["DiskPlace", "Полосы", ["disk-place_calm", "disk-place_low", "disk-notice"], ABOUT_OF_FIRST_SCENE],
   ["StatusLine", "Полосы", ["status-line", "status-line_server", "status-line_hover-machine", "status-line_hover-ports"], ABOUT_OF_FIRST_SCENE],

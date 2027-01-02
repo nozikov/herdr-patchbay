@@ -1974,6 +1974,8 @@ width or `SIDEBAR_DEFAULT`.
   until `p` settles, which can fill the memory within days. Such a loop subscribes to `p` once and
   wakes its nap from there (`settledAcrossNaps` in `patchbay-files/open.js`, `watchDir` in the chat's `follow.js`).
 - A hidden copy's timers still run.
+- A mod replaced while the app gets little processor time can leave a shown copy on the old build while every new overlay is
+  of the new one, with no error in `herdr-app status`. The two share no module state, only `shared` (`docs/disk-space.md`).
 - A pointer release outside the panel never reaches the mod, so a drag is cancelled when the pointer leaves the
   list, and nothing stays held.
 - A popup menu keeps the keyboard for a moment after it closes. So a rename field asks for focus again at 120 and

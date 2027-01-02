@@ -91,7 +91,7 @@ test("the press that closed the window does not open it again", async () => {
 test("the window stands over the status row at the work area's edge even when the pointer never was over the button", async () => {
   const { view } = await start({ gb: 103 });
   globalThis.window = { viewport_size: () => ({ width: 1280, height: 800 }) };
-  try { view.open(cxFake()); } finally { delete globalThis.window; }
+  try { view.open(Object.assign(cxFake(), { spawn() {} })); } finally { delete globalThis.window; }
   const [{ at, width, height }] = state.overlays;
   assert.deepEqual([at.x + width, at.y + height], [1280 - 48, 800 - 28 - 6]);
 });
@@ -123,13 +123,76 @@ test("Herdr started behind other windows still looks at the disk, but a check of
 
 test("opened by the warning, the mod closes that copy and the button opens the window in its place", async () => {
   const { view } = await start({ gb: 103 });
-  view.open = () => { view.opened = true; };
+  view.open = () => { view.opened = (view.opened ?? 0) + 1; };
   state.props = { overlay: "o1" };
   made(cxFake());
   assert.deepEqual(state.closed, ["o1"]);
   state.props = {};
   view.render(cxFake());
-  assert.equal(view.opened, true);
+  view.render(cxFake());
+  assert.equal(view.opened, 1);
+});
+
+async function otherBuild() {
+  const { default: Other } = await import(`../main.js?build=${++builds}`);
+  return Other;
+}
+let builds = 0;
+const FOUND = { code: 0, stderr: "", stdout: "/Users/a/.herdr/worktrees/app/one\n--\n--\n--\n" };
+
+test("a window of another build than the button's finds everything by itself and writes that down", async () => {
+  const { view } = await start({ gb: 103 });
+  const Newer = await otherBuild();
+  const { reply } = state;
+  state.reply = (command, args) => (args.includes("patchbay-disk") ? FOUND : reply(command, args));
+  view.press(Object.assign(cxFake(), { spawn() {} }));
+  state.props = { ...state.overlays[0].props, overlay: "o1" };
+  const cx = cxFake(), popup = new Newer();
+  cx.sleep = () => new Promise((done) => { setTimeout(done, 1); });
+  popup.init({}, cx);
+  const [[, beat]] = cx.timers;
+  beat(cx);
+  await new Promise((done) => { setTimeout(done, 200); });
+  const shown = texts(tree(popup.render(cx)));
+  assert.ok(shown.includes("103 GB free") && shown.includes("app"), shown.join("|"));
+  const [error] = JSON.parse(state.files["/app/data/patchbay/disk-errors.json"]);
+  assert.deepEqual([error.by, error.what], ["window", "button"]);
+  await popup.close();
+});
+
+test("a window that worked by itself leaves its confirmed removals to the button, which takes them once", async () => {
+  const { view } = await start({ gb: 103 });
+  const Newer = await otherBuild();
+  state.props = { view: "popup", overlay: "o1" };
+  const cx = cxFake(), popup = new Newer();
+  cx.sleep = () => new Promise(() => {});
+  state.reply = (command, args) => (args.includes("patchbay-disk") ? FOUND : new Promise(() => {}));
+  popup.init({}, cx);
+  cx.timers[0][1](cx);
+  await new Promise((done) => { setTimeout(done, 20); });
+  popup.popupHandlers().remove(["/Users/a/.herdr/worktrees/app/one"], cx);
+  await popup.close();
+  const { ids } = state.shared["patchbay.disk.left"];
+  assert.deepEqual(ids, ["/Users/a/.herdr/worktrees/app/one"]);
+  state.props = {};
+  const taken = [];
+  view.finish = (left) => taken.push(left);
+  view.render(cxFake());
+  view.render(cxFake());
+  assert.deepEqual(taken, [ids]);
+});
+
+test("until an answer comes the window says it is looking; only a failure is called one, with what failed and Try again", () => {
+  const looking = texts(draw({ items: [], listed: false, space: null }));
+  assert.ok(looking.includes("Looking how much is free"));
+  assert.ok(!looking.includes("Free space could not be read") && !looking.includes("Try again"));
+  const failed = draw({ items: [], listed: false, space: null, failed: { space: true, folders: true, programs: true } });
+  assert.ok(["Free space could not be read", "No list of folders", "free space, folders, copies in use", "Try again"].every((text) => texts(failed).includes(text)));
+  assert.ok(!texts(failed).includes("Looking for folders") && idsIn(failed).includes("pb-disk-again"));
+  const measuring = texts(draw({ items: [copy("a", null, "ready")] }));
+  assert.ok(measuring.includes("Measuring folders") && !measuring.some((text) => text.includes("0 MB")));
+  const unsized = draw({ items: [copy("a", null, "ready", { sizeFailed: true })] });
+  assert.ok(texts(unsized).includes("sizes") && texts(unsized).includes("?"));
 });
 
 const copy = (name, kb, why, over) => ({ id: name, kind: "copy", group: "app", title: "APP", name, kb, verdict: { why, base: "main", n: 2, name: "x" }, ...over });
