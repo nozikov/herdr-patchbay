@@ -48,7 +48,7 @@ export const ownerAnswersMethods = {
   },
 
   tellOfRoom() {
-    const now = roomSignature(this), isSaidInAnother = this.ownerAsks && areAsksFresh(this) && this.asksSaidIn !== undefined && this.asksSaidIn !== languageOf(this);
+    const now = roomSignature(this), isSaidInAnother = this.asksSaidIn !== undefined && this.asksSaidIn !== languageOf(this) && this.ownerAsks && areAsksFresh(this);
     if (now === (this.roomTold ?? "") && !isSaidInAnother) return;
     this.roomTold = now;
     this.publishOwnerAsks();
