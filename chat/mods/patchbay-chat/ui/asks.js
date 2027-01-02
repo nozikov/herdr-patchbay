@@ -4,14 +4,18 @@ import { say } from "../phrases.js";
 import { askAge, askState } from "../asks.js";
 import { askedState, goesToSession, isHeld, isWorking } from "../talks.js";
 import { ownAnswerKey } from "../chat/asks.js";
+import { cardRoom, stripRoom } from "../asks-room.js";
+import { designPx } from "../zoom.js";
 import { BTN, chevron, rBox, tint } from "./look.js";
 import { led } from "./led.js";
 import { button } from "./question-form.js";
+import { BAR_ROOM, scrollBox } from "./scroll-box.js";
 
 const ITEM_GAP = 4, ITEM_PX = 10, ACTS_GAP = 6;
 const OPEN_PY = 4, FIRST_LINE_BESIDE_BUTTON = 4;
-const OWN_MIN_W = 180, WHY_MAX_W = 620;
-const LIST_SHARE = 0.4, LIST_MIN_H = 160;
+const OWN_MIN_W = 180, OWN_ROW_MIN_W = 270, WHY_MAX_W = 620;
+const SHORT_OPTION = 32, FEW_OPTIONS = 3;
+const HEIGHT_NOISE = 0.5;
 
 function headNote(T, { asks, folded, fresh, now }) {
   if (!folded) return T.foldForm.toLowerCase();
@@ -35,6 +39,13 @@ function under(tk, ask, { state, now, talk, open }) {
   return div().w_full().when(!open, (el) => el.truncate()).text_size(12).text_color(c.fg3).child([ask.session?.name, askAge(T, now - ask.at), askedState(T, talk)].filter(Boolean).join(" · "));
 }
 
+const measured = (chat, id, part, el) => el.on_size_change(({ height }, cx) => {
+  const seen = chat.askSizes.get(id) ?? {}, now = designPx(height);
+  if (Math.abs((seen[part] ?? 0) - now) <= HEIGHT_NOISE) return;
+  chat.askSizes.set(id, { ...seen, [part]: now });
+  cx.notify();
+});
+
 function askLine(chat, tk, ask, { shown, state, talk }) {
   const c = tk.color;
   const open = shown.opened === ask.id;
@@ -55,13 +66,15 @@ const ownField = (tk, ask, input) => h_flex().flex_1().min_w(OWN_MIN_W).h(BTN).p
   .child(input ? Input.new(input).flex_1().min_w(0).text_size(12).text_color(tk.color.fg)
     : div().flex_1().min_w(0).truncate().text_size(12).text_color(tk.color.fg3).child(tk.text[ownAnswerKey(ask)]));
 
-function answers(chat, tk, ask, shown) {
-  const T = tk.text;
-  return actsRow([
-    ...ask.options.map((o, i) => button(`pb-ask-${ask.id}-${i}`, o, { kind: i ? "plain" : "primary", onClick: (_e, cx) => chat.answerOwner(ask.id, o, cx) }, tk)),
-    ownField(tk, ask, shown.input),
-    button(`pb-ask-drop-${ask.id}`, T.remove, { kind: "ghost", onClick: (_e, cx) => chat.tellVerdict("dismiss", ask.id, "", cx) }, tk),
-  ]);
+const wordy = ({ options }) => options.length > FEW_OPTIONS || options.some((o) => o.length > SHORT_OPTION);
+
+function answers(chat, tk, ask, { shown, room }) {
+  const ready = ask.options.map((o, i) => button(`pb-ask-${ask.id}-${i}`, o, { kind: i ? "plain" : "primary", wraps: true, onClick: (_e, cx) => chat.answerOwner(ask.id, o, cx) }, tk));
+  const own = [ownField(tk, ask, shown.input),
+    button(`pb-ask-drop-${ask.id}`, tk.text.remove, { kind: "ghost", onClick: (_e, cx) => chat.tellVerdict("dismiss", ask.id, "", cx) }, tk)];
+  if (!wordy(ask)) return actsRow([...ready, h_flex().flex_1().min_w(OWN_ROW_MIN_W).gap(ACTS_GAP).items_center().children(own)]);
+  return v_flex().w_full().gap(ACTS_GAP).child(scrollBox(`pb-ask-options-${ask.id}`, room.options, actsRow(ready).pr(BAR_ROOM)))
+    .child(measured(chat, ask.id, "own", actsRow(own)));
 }
 
 function resend(chat, tk, ask, state) {
@@ -73,28 +86,46 @@ function resend(chat, tk, ask, state) {
 
 const saidLine = (tk, state) => div().w_full().text_size(13).text_color(tk.color.fg).child(say(tk.text, "asks.yours", { text: state.text }));
 
-function details(chat, tk, ask, shown, state) {
-  return v_flex().w_full().px(ITEM_PX).pb(ITEM_PX).gap(8)
-    .when(Boolean(ask.why), (el) => el.child(div().max_w(WHY_MAX_W).text_size(13).text_color(tk.color.fg2).child(ask.why)))
-    .when(Boolean((state?.failed || state?.held) && state.text), (el) => el.child(saidLine(tk, state)))
-    .child(ask.answer && state ? resend(chat, tk, ask, state) : answers(chat, tk, ask, shown));
+function textToRead(tk, ask, state) {
+  const why = ask.why ? [div().max_w(WHY_MAX_W).text_size(13).text_color(tk.color.fg2).child(ask.why)] : [];
+  return (state?.failed || state?.held) && state.text ? [...why, saidLine(tk, state)] : why;
 }
 
-function item(chat, tk, ask, shown) {
+function details(chat, tk, ask, { shown, state, room }) {
+  const text = textToRead(tk, ask, state);
+  const acts = ask.answer && state ? resend(chat, tk, ask, state) : answers(chat, tk, ask, { shown, room });
+  return v_flex().w_full().flex_none().pb(ITEM_PX).gap(8)
+    .when(text.length > 0, (el) => el.child(scrollBox(`pb-ask-text-${ask.id}`, room.text,
+      div().child(measured(chat, ask.id, "text", v_flex().w_full().px(ITEM_PX).gap(8).children(text))))))
+    .child(measured(chat, ask.id, "acts", v_flex().w_full().px(ITEM_PX).child(acts)));
+}
+
+function item(chat, tk, ask, { shown, room }) {
   const talk = chat.talkAsked(ask), itsTurn = goesToSession(ask) ? Boolean(talk && isWorking(talk)) : chat.busy() === "working";
   const state = askState(tk.text, ask, shown.posted(ask), { busy: itsTurn, asleep: talk?.asleep, held: isHeld(talk, ask) });
   return v_flex().flex_none().mx(ITEM_GAP).mb(ITEM_GAP).rounded(tk.size.r).bg(tk.color.panel)
-    .child(askLine(chat, tk, ask, { shown, state, talk }))
-    .when(shown.opened === ask.id, (el) => el.child(details(chat, tk, ask, shown, state)));
+    .child(room ? measured(chat, ask.id, "line", askLine(chat, tk, ask, { shown, state, talk })) : askLine(chat, tk, ask, { shown, state, talk }))
+    .when(Boolean(room), (el) => el.child(details(chat, tk, ask, { shown, state, room })));
 }
 
-const listRoom = (chat) => Math.max(LIST_MIN_H, Math.round((chat.height ?? 0) * LIST_SHARE));
+function listed(chat, tk, asks, { shown, id, most }) {
+  return asks.length ? [scrollBox(id, most, v_flex().children(asks.map((ask) => item(chat, tk, ask, { shown }))))] : [];
+}
+
+function questions(chat, tk, shown) {
+  const { asks, opened } = shown, at = asks.findIndex((ask) => ask.id === opened);
+  if (at < 0) return listed(chat, tk, asks, { shown, id: "pb-asks-list", most: stripRoom(chat.height) });
+  const before = asks.slice(0, at), after = asks.slice(at + 1), { text, ...sizes } = chat.askSizes.get(opened) ?? {};
+  const room = cardRoom({ height: chat.height, row: tk.size.row2, ...sizes, text: asks[at].why || asks[at].answer ? text : 0, before: before.length, after: after.length });
+  return [...listed(chat, tk, before, { shown, id: "pb-asks-before", most: room.before }),
+    item(chat, tk, asks[at], { shown, room }),
+    ...listed(chat, tk, after, { shown, id: "pb-asks-after", most: room.after })];
+}
 
 export function asksStrip(chat, tk, cx) {
   const shown = chat.asksShown(cx);
   if (!shown) return null;
   return v_flex().id("pb-asks").flex_none().w_full().mb(8).rounded(rBox(tk)).bg(tint(tk).wait)
     .child(head(chat, tk, shown))
-    .when(!shown.folded, (el) => el.child(v_flex().id("pb-asks-list").w_full().max_h(listRoom(chat)).overflow_y_scroll()
-      .children(shown.asks.map((ask) => item(chat, tk, ask, shown)))));
+    .when(!shown.folded, (el) => el.children(questions(chat, tk, shown)));
 }

@@ -29,6 +29,7 @@ const newestAt = (asks) => asks.reduce((at, a) => Math.max(at, a.at), 0);
 
 function dropGone(chat, world, asks) {
   const kept = new Set(asks.map((a) => keyOf(world, a.id)));
+  for (const id of chat.askSizes.keys()) if (!kept.has(keyOf(world, id))) chat.askSizes.delete(id);
   for (const map of [chat.askInputs, chat.askPosted]) {
     for (const key of map.keys()) {
       if (!key.startsWith(`${world}/`) || kept.has(key)) continue;
@@ -49,6 +50,7 @@ function makeAskInput(chat, { id, placeholder }, key) {
 export const asksMethods = {
   initAsks() {
     this.askInputs = new Map();
+    this.askSizes = new Map();
     this.askPosted = new Map();
     this.askChosen = new Map();
     this.askSeenAt = new Map();
@@ -86,7 +88,9 @@ export const asksMethods = {
   asksSig() {
     const world = this.askWorld(), asks = world ? this.asksHere(world) : [];
     if (!asks.length) return "";
-    return shared(PREFS)?.asksFolded === true ? "folded" : `${openedAsk(asks, this.askChosen.get(world))?.id}:${asks.map((a) => `${a.id}${a.answer ? "a" : ""}`)}`;
+    if (shared(PREFS)?.asksFolded === true) return "folded";
+    const opened = openedAsk(asks, this.askChosen.get(world))?.id, sizes = Object.values(this.askSizes.get(opened) ?? {}).map(Math.round);
+    return `${opened}:${sizes}:${asks.map((a) => `${a.id}${a.answer ? "a" : ""}`)}`;
   },
 
   askInputSoon(asked, key, cx) {

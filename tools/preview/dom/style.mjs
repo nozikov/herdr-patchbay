@@ -151,7 +151,7 @@ export function scaled(k) {
   return (n) => M[base](n, value);
 }
 
-const NO_VISUAL_MEANING = new Set(["tooltip", "track_focus", "key_context", "accessibility_label", "selectable", "scrollable",
+const NO_VISUAL_MEANING = new Set(["mode", "tooltip", "track_focus", "key_context", "accessibility_label", "selectable", "scrollable",
   "occlude", "block_mouse_except_scroll", "debug", "group", "group_hover", "active", "focus", "focus_visible", "in_focus",
   "loop", "spin", "transition", "drag_over", "can_drop", "anchor", "transition_when", "role", "tab_index", "tab_stop",
   "context_menu", "stop_mouse_events_except_scroll"]);

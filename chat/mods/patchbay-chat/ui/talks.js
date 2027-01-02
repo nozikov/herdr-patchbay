@@ -5,6 +5,7 @@ import { glyph, onPress, words } from "./blocks.js";
 import { BTN } from "./look.js";
 import { led } from "./led.js";
 import { button } from "./question-form.js";
+import { scrollBox } from "./scroll-box.js";
 import { quietStrip, stripHead, stripRow } from "./quiet-strip.js";
 
 const ROWS_SEEN = 4, BACK_PX = 10, BEFORE_THE_SWITCH = 8;
@@ -28,8 +29,8 @@ export function talksStrip(chat, tk) {
   const mark = running.length ? markOf(tk, "run", running[0].id) : glyph(tk, "comment", tk.color.fg3);
   const strip = quietStrip(tk, "pb-talks", stripHead(tk, "pb-talks-head", { mark, title: tk.text["talks.title"], count: talksCount(running.length, resting.length, tk.text, tk.lang),
     busy: running.length > 0, open, press: () => chat.foldTalks(open) }));
-  return open ? strip.child(v_flex().id("pb-talks-list").w_full().pb(4).max_h(tk.size.row2 * ROWS_SEEN).overflow_y_scroll()
-    .children([...running, ...resting].map((talk) => talkRow(chat, tk, talk)))) : strip;
+  return open ? strip.child(scrollBox("pb-talks-list", tk.size.row2 * ROWS_SEEN, v_flex().pb(4)
+    .children([...running, ...resting].map((talk) => talkRow(chat, tk, talk))))) : strip;
 }
 
 export function wayBack(chat, tk) {
