@@ -28,7 +28,7 @@ mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
 const disk = diskWatch(), settled = () => disk.atRest();
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => (isPatient && ms >= REPORT_SEND_WAIT_MS ? new Promise(() => {}) : turns(40)) };
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => (isPatient && ms >= REPORT_SEND_WAIT_MS ? new Promise(() => {}) : disk.atRest(40)) };
 const sent = () => H.hcs.filter((args) => args[0] === "send").map((args) => args[4]);
 const looks = (verb) => H.hcs.filter((args) => args[0] === verb).length;
 const report = (text) => v.agentAnswer({ kind: "report", terminal: "t12", cwd: "/w/backend", args: { text } }, cx);
