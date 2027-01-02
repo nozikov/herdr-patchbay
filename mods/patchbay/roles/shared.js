@@ -31,6 +31,7 @@ export const SESSION_ACTS = "patchbay.session.acts";
 export const START_QUEUE = "patchbay.start.queue";
 export const QUEUE_RUNNER = "patchbay.start.queue.runner";
 export const QUEUE_ACTS = "patchbay.start.queue.acts";
+export const TOLD = "patchbay.told";
 export const TALKS = "patchbay.talks";
 export const OWNER_ASKS = "patchbay.owner.asks";
 export const OWNER_VERDICTS = "patchbay.owner.verdicts";

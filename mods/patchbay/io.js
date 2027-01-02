@@ -31,5 +31,6 @@ export { asksDir, answersDir, ASK_NAME, ANSWER_KEEP_MS, makeAskFolders, askNames
 export { pictureFromSite, pictureFromFile, dropPicture, pickPicture, withWholePictures } from "./io/world-pictures.js";
 export { readOwnerAsks, writeOwnerAsks } from "./io/owner-asks.js";
 export { keepSpoiledQueue, readStartQueue, writeStartQueue } from "./io/start-queue.js";
+export { readTold, writeTold } from "./io/told.js";
 export { writeReportCard } from "./io/report-cards.js";
 export { installedBrowsers } from "./io/browsers.js";
