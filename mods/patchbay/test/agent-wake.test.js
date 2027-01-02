@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
+import { isDiskBusy } from "./disk-at-rest.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
 import { ownerWrote } from "../lib/owner-words.js";
@@ -30,7 +31,7 @@ async function settled() {
   for (let i = 0; i < TURNS_MAX && quiet < QUIET_TURNS; i += 1) {
     await new Promise((resolve) => setTimeout(resolve, 1));
     const now = `${running.size} ${H.execs.length} ${H.hcs.length} ${said.length}`;
-    quiet = now === seen ? quiet + 1 : 0;
+    quiet = now === seen && !isDiskBusy() ? quiet + 1 : 0;
     seen = now;
   }
 }

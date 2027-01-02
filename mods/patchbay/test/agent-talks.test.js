@@ -3,6 +3,7 @@ import { test, beforeEach } from "node:test";
 import { emptyQueue } from "../lib/start-queue.js";
 import assert from "node:assert/strict";
 import { H, resetHost } from "./stubs/ui.mjs";
+import { diskAtRest } from "./disk-at-rest.mjs";
 import { pressVerdict } from "./press-verdict.mjs";
 import { parseConfig } from "../lib/config.js";
 import { boardCards } from "../lib/parked.js";
@@ -23,7 +24,7 @@ const MENU = { ...TALK, id: "k2", name: "Menu", address: "t13" };
 const PLAIN = { ...TALK, id: "s9", name: "API", address: "t14", talk: false };
 const SENT = { code: 0, stdout: "{}", stderr: "" }, BLOCKED = { code: 9, stdout: "", stderr: "blocked" };
 const NEVER = () => new Promise(() => {});
-const settled = async () => { for (let i = 0; i < 50; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
+const settled = () => diskAtRest(50);
 const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: NEVER, timer: { every() {} } };
 let v, clock;
 

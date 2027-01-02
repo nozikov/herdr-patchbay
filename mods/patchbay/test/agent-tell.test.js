@@ -6,6 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { H, resetHost } from "./stubs/ui.mjs";
+import { diskAtRest, turns } from "./disk-at-rest.mjs";
 import { pressVerdict } from "./press-verdict.mjs";
 import { emptyQueue } from "../lib/start-queue.js";
 import { parseConfig } from "../lib/config.js";
@@ -27,15 +28,14 @@ const app = mkdtempSync(join(tmpdir(), "pb-tell-"));
 mock.timers.enable({ apis: ["Date"], now: NOW });
 after(() => { mock.timers.reset(); rmSync(app, { recursive: true, force: true }); });
 
-const turns = async (count) => { for (let i = 0; i < count; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
 const isWriting = () => windows.some((view) => view.writesInTurn?.size || isHeld(view, "write reports"));
-const WRITING_MS = 9000, DISK_WAITED_MS = 3000;
+const WRITING_MS = 9000;
 async function settled() {
-  await turns(150);
+  await diskAtRest(150);
   for (const started = performance.now(); isWriting() && performance.now() - started < WRITING_MS;) await turns(10);
-  await turns(50);
+  await diskAtRest(50);
 }
-const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, async sleep(ms) { await turns(ms > 50000 ? 2000 : 40); if (ms === DISK_WAITED_MS) await settled(); }, timer: { every() {} } };
+const cx = { spawn(f) { Promise.resolve().then(() => f(cx)); }, sleep: (ms) => diskAtRest(ms > 50000 ? 2000 : 40), timer: { every() {} } };
 let v, box, sending, windows = [];
 const screen = () => (box === null ? "Do you want to proceed?" : `${RULE}\n❯ ${box}\n${RULE}\n  ? for shortcuts`);
 
