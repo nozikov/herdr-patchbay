@@ -43,8 +43,9 @@ const says = (v) => v_flex().flex_none().p(8).gap(2).rounded(v.tk.size.r).bg(v.c
 function description(v) {
   const { cur: r, ui, tk, c, h } = v;
   if (ui.editing) {
-    return v_flex().flex_none().px(10).py(8).rounded(tk.size.rBox).bg(c.panel).border_1().border_color(c.acc)
+    const field = v_flex().flex_none().px(10).py(8).rounded(tk.size.rBox).bg(c.panel).border_1().border_color(c.acc)
       .child(Textarea.new(ui.note).w_full().text_size(13).text_color(c.fg));
+    return ui.lost ? v_flex().flex_none().gap(8).child(div().whitespace_normal().text_size(12).line_height(LINE).text_color(c.fg2).child(v.t("ideas.lost"))).child(field) : field;
   }
   const box = div().id("pb-idea-body").w_full().flex_none().cursor_pointer().on_click(on(h.edit, r));
   if (!r.body) return box.text_size(12).line_height(LINE).text_color(c.fg3).hover((s) => s.text_color(c.fg)).child(v.t("ideas.describe"));

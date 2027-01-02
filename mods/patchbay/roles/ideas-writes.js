@@ -25,7 +25,7 @@ async function editIdeas(view, edit, failure) {
   return r.ok;
 }
 
-const dropIdeas = (view, ids) => editIdeas(view, (doc) => ids.reduce(removeIdea, doc), "the removal of a done or deleted idea was not written");
+const dropIdeas = (view, ids, stays = () => false) => editIdeas(view, (doc) => ids.filter((id) => !stays(id)).reduce(removeIdea, doc), "the removal of a done or deleted idea was not written");
 
 export async function forgetOldRemoved() {
   const { removed } = await readRemoved();
@@ -37,18 +37,23 @@ function forgetLater(cx) {
 }
 
 async function deleteStep(view, acts, cx) {
-  const ids = allIds(acts);
+  const ids = allIds(acts), offered = acts.flatMap((a) => a.offered ?? []);
+  const askedAt = Math.max(...acts.map((a) => a.at));
   const going = (await readIdeas()).ideas.filter((i) => ids.includes(i.id));
   if (!going.length) return;
-  const kept = await saveRemoved((doc) => withRemoved(doc, going, Date.now()));
+  const kept = await saveRemoved((doc) => withRemoved(doc, { ideas: going, offered, now: Date.now() }));
   if (!kept.ok) { note("a deleted idea stays: its copy for taking the deletion back was not written"); return; }
-  await dropIdeas(view, ids);
+  await dropIdeas(view, ids, (id) => view.ideasReturned?.get(id) > askedAt);
   forgetLater(cx);
 }
 
 async function restoreStep(view, acts) {
   const ids = allIds(acts);
-  const back = (await readRemoved()).removed.map((r) => r.idea).filter((i) => ids.includes(i.id));
+  view.ideasReturned ??= new Map();
+  for (const a of acts) for (const id of a.ids) view.ideasReturned.set(id, a.at);
+  const copies = (await readRemoved()).removed.map((r) => r.idea).filter((i) => ids.includes(i.id));
+  const sent = new Map(acts.flatMap((a) => a.items ?? []).map((i) => [i.id, i]));
+  const back = [...copies, ...[...sent.values()].filter((i) => !copies.some((c) => c.id === i.id))];
   if (!back.length) return;
   const ok = await editIdeas(view, (doc) => restoreIdeas(doc, back), "a deleted idea was not put back");
   if (ok) await saveRemoved((doc) => withoutIds(doc, ids));

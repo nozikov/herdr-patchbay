@@ -166,7 +166,8 @@ test("the edited idea stays the unfolded one when the list changes; Save describ
   assert.ok(state.ids.includes("pb-idea-i2") && state.ids.includes("pb-idea-n9") && state.ids.filter((i) => i === "pb-idea-save").length === 1);
   v.iw.sel = "n9";
   rerender(v);
-  assert.ok(!state.ids.includes("pb-idea-save"), "with the selection moved under the edit, the field is still drawn only in the edited idea's card");
+  assert.equal(v.ideaCurrent().id, "i2", "the edited idea is the current one wherever the selection went");
+  assert.ok(state.ids.includes("pb-idea-save"));
   v.iw.sel = "i2"; rerender(v);
   v.iw.note.set_value("mine");
   state.clicks["pb-idea-save"]({}, mkcx());

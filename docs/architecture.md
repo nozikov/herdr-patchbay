@@ -1368,7 +1368,7 @@ holds is still open (`closeIfOpen`).
   the shown Claude session created since its log was first read (`lib/created.js`).
 - Ideas (⌘I): the panel column's Ideas button (`patchbay-tabs`) asks with `patchbay.ideas.request` `{ at }`; the popup's close posts
   `patchbay.ideas.closed` `{ id }`; its Start, Issue and delete go to the keys copy as `patchbay.ideas.act`
-  `{ id, ids?, action, at, earlier }` (`lib/ideas.js` `newActs`; `ids` when one act is for several ideas). A New session started from an Issue says so with
+  `{ id, ids?, action, at, earlier, offered?, items? }` (`lib/ideas.js` `newActs`; `ids` when one act is for several ideas). A New session started from an Issue says so with
   `patchbay.ideas.done` `{ id, at }`, and the keys copy removes that idea. The sidebar publishes which ideas have
   a live session and what it does as `patchbay.ideas.work` `{ boot, work }` (`lib/ideas.js` `ideaWork`), for the
   popup.
@@ -1818,9 +1818,13 @@ The acts of one look run as `ideaWrites` (`roles/ideas-writes.js`), one batch af
 and a write of `ideas.json` as it is then, so ideas filed meanwhile stay. A deletion first copies the whole ideas to
 `ideas-removed.json` (`{ version, removed: [{ idea, removedAt }] }`, `lib/ideas-removed.js`), then removes them;
 "restore" puts them back whole, in their places by time. A copy is dropped after `KEPT_MS` (1 min) and at start; the
-window offers it back for `UNDO_MS` (10 s), also when it was closed in between.
+window offers it back for `UNDO_MS` (10 s), also when it was closed in between. Each deletion prolongs the offer, so
+it names the ideas still offered (`offered`) and their copies begin their minute anew; the return carries the ideas
+themselves (`items`) for a copy that is gone, and the keys copy takes them out of the shared value once used
+(`lighterActs`). A deletion held up between the two files deletes nothing that was asked back since (`ideasReturned`).
+A broken `ideas-removed.json` is begun anew (`startsOverWhenBroken`); a broken `ideas.json` is never written over.
 
-`roles/ideas-window.js` is the window copy (role `ideas`; its parts are `ideas-pick.js` marks and moves,
+`roles/ideas-window.js` is the window copy (role `ideas`; its parts are `ideas-edit.js` the description, `ideas-pick.js` marks and moves,
 `ideas-undo.js` deletion and return, `ideas-view.js` filters, focus and drawing). It reads `ideas.json` at start and again whenever
 `patchbay.ideas` changes, and follows `config.json` for the projects' names. Enter with text shows and selects the new idea at
 once (`pending`, kept over rereads until `ideas.json` has it) and drops an inbox request under the same id (the keys
@@ -1831,7 +1835,8 @@ Start and Issue go to the keys copy and close the popup, which ends this copy; d
 the popup stays. Go on an idea in work selects its session's tab (it is read when the owner leaves it, as for any shown session), and nothing goes
 to the keys copy. While a description is edited the top line does nothing; a click into it ends the edit.
 The selection is an id: ideas that arrive move neither it nor the marks, the search or the typed text, and the
-selected row is scrolled to again only if it was in view. When a filter hides the selected idea the first shown one
+selected row is scrolled to again only if it was in view. The idea under edit is shown and current whatever the filters
+say; gone from the file with its text changed, it stays (`iw.lost`) and Save restores it with that text. When a filter hides the selected idea the first shown one
 is taken; an idea just written lifts the filters that would hide it. An act that has not reached the file in
 `ACT_LOST_MS` (5 s) is taken back: a deleted idea shows again, a return is offered again.
 
@@ -1979,7 +1984,8 @@ width or `SIDEBAR_DEFAULT`.
   the field's key context (the ideas popup's description: `pb_idea_edit > Input|TextArea|Textarea`), and leaves
   Shift+Enter to the field for a new line. A key that Herdr's `keys.json` or the field itself has (`cmd-p`, `cmd-f`,
   `cmd-backspace`, `cmd-a`) never reaches `on_key_down`: the ideas window binds these in `pb_ideas > Input|…` too, and
-  an act that leaves the key to the field calls `cx.propagate()`.
+  the field's own act is then done by hand (`ideaFieldSelect`, `ideaFieldErase`): after a bound action `cx.propagate()`
+  does not give the key back to the field.
 - A click beside a text field takes the focus from it, and then no key of the window is heard: the ideas window gives
   it back on every press (`ideaFocusBack`). A window in the background gets no `focus` events.
 - A textarea with no height is one row high; the ideas description grows from 3 to 16 rows (`set_auto_grow`).

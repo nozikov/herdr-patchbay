@@ -95,7 +95,7 @@ test("an idea that became an issue is not offered back", async () => {
 });
 
 test("deleted ideas do not stay on disk: a minute later and at the next start they are forgotten", () => {
-  const doc = withRemoved(parseRemoved(""), [FULL], 1000);
+  const doc = withRemoved(parseRemoved(""), { ideas: [FULL], now: 1000 });
   assert.equal(removedSince(doc, 1000 + KEPT_MS - 1, KEPT_MS).length, 1);
   assert.deepEqual(withoutOld(doc, 1000 + KEPT_MS).removed, []);
   assert.equal(withoutOld(doc, 1001), doc, "nothing old: the same document, so nothing is written");

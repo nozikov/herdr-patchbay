@@ -91,14 +91,24 @@ export const IDEA_ACTIONS = ["start", "issue", "delete", "restore", "describe", 
 const ACT_FIELDS = {
   describe: (a) => ({ body: typeof a.body === "string" ? a.body.slice(0, IDEA_LIMITS.body) : "" }),
   project: (a) => ({ projectId: orNull(a.projectId) }),
+  delete: (a) => ({ offered: idList(a.offered) }),
+  restore: (a) => ({ items: (Array.isArray(a.items) ? a.items : []).map(cleanIdea).filter((i) => i && idsOf(a).includes(i.id)) }),
 };
-const idsOf = (a) => (Array.isArray(a.ids) ? a.ids.filter((id) => typeof id === "string" && id) : [a.id]);
+const idList = (ids) => (Array.isArray(ids) ? ids.filter((id) => typeof id === "string" && id) : []);
+const idsOf = (a) => (Array.isArray(a.ids) ? idList(a.ids) : [a.id]);
 export function newActs(v, last) {
   if (!isObj(v)) return [];
   const all = [...(Array.isArray(v.earlier) ? v.earlier : []), v];
   return all.filter((a) => isObj(a) && typeof a.id === "string" && a.id && IDEA_ACTIONS.includes(a.action)
     && Number.isFinite(a.at) && a.at > last).map((a) => ({ id: a.id, ids: idsOf(a), action: a.action, at: a.at, ...ACT_FIELDS[a.action]?.(a) }))
     .sort((a, b) => a.at - b.at);
+}
+
+const withoutItems = ({ items: _items, ...act }) => act;
+export function lighterActs(v) {
+  const earlier = Array.isArray(v?.earlier) ? v.earlier : [];
+  if (![v, ...earlier].some((a) => isObj(a) && a.items)) return v;
+  return { ...withoutItems(v), earlier: earlier.map((a) => (isObj(a) ? withoutItems(a) : a)) };
 }
 
 const WORK_ORDER = ["waiting", "working", "done"];

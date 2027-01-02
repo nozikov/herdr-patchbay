@@ -5,8 +5,8 @@ import { dataDir } from "./data.js";
 
 const throwUnlessJson = (raw) => { if (raw !== null && raw.trim()) JSON.parse(raw); };
 
-const editDocText = ({ parse, serialize }, edit) => (raw) => {
-  throwUnlessJson(raw);
+const editDocText = ({ parse, serialize, startsOverWhenBroken = false }, edit) => (raw) => {
+  if (!startsOverWhenBroken) throwUnlessJson(raw);
   const doc = parse(raw ?? "");
   const next = edit(doc);
   return next === doc ? raw : serialize(next);

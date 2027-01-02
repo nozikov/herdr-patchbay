@@ -38,7 +38,7 @@ function keyMode(ui) {
 
 export function removeKey(v, cx) {
   const row = v.ui.marked ? null : v.cur;
-  if (v.ui.picking || v.ui.typed()) cx.propagate?.();
+  if (v.ui.picking || v.ui.typed()) v.h.erase(cx);
   else if (row || v.ui.marked) v.h.remove(row, cx);
 }
 

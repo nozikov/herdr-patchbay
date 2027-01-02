@@ -2839,7 +2839,7 @@
    [
     "action:pb_ideas_remove",
     "action",
-    "[]",
+    "[[\"erase\"]]",
     0,
     null
    ]

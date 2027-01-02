@@ -10,7 +10,7 @@ import { registerFileHooks, resetTimers, data, inbox, dir, NOW, MIN, CONFIG, IDE
 registerFileHooks();
 
 const WORK = { id: "s1", tab: "t1", state: "waiting", glyph: null, line: "Commit to main?" };
-const EVENTS = ["click", "go", "start", "issue", "remove", "edit", "save", "cancel", "move", "escape", "mark"];
+const EVENTS = ["click", "go", "start", "issue", "remove", "edit", "save", "cancel", "move", "escape", "mark", "erase"];
 function draw(ui = {}, work = {}, rowsOver = null) {
   const ev = [];
   const rec = (name) => (x, ...rest) => ev.push([name, typeof x === "object" && x ? x.id : x, ...rest.filter((r) => typeof r !== "object")]);
@@ -113,13 +113,13 @@ test("clicks give the events", () => {
   assert.deepEqual(ev, [["save", "i2"], ["cancel", undefined]]);
 });
 
-test("the keys in the input give the events; with text typed ⌘⌫ and ⌘Enter are the input's own; while editing only Esc is the window's", () => {
+test("the keys in the input give the events; with text typed ⌘⌫ erases it and ⌘Enter does nothing; while editing only Esc is the window's", () => {
   let ev = press({}, ["down", "down"], ["up", "up"], ["tab", "tab"], ["enter", "cmd-enter"], ["backspace", "cmd-backspace"], ["escape", "escape"]);
   assert.deepEqual(ev, [["move", 1], ["move", -1], ["edit", "i2"], ["issue", "i2"], ["remove", "i2"], ["escape"]]);
   ev = press({ currentId: "i1", work: { i1: WORK } }, ["enter", "cmd-enter"], ["backspace", "cmd-backspace"]);
   assert.deepEqual(ev, [["remove", "i1"]], "⌘Enter on an idea in work: nothing");
   ev = press({ typed: "draft" }, ["backspace", "cmd-backspace"], ["enter", "cmd-enter"]);
-  assert.deepEqual(ev, [], "with text typed ⌘⌫ and ⌘Enter are the input's own");
+  assert.deepEqual(ev, [["erase", undefined]], "with text typed ⌘⌫ erases it and ⌘Enter does nothing");
   ev = press({ editing: true }, ["escape", "escape"], ["enter", "cmd-enter"], ["down", "down"], ["tab", "tab"], ["backspace", "cmd-backspace"]);
   assert.deepEqual(ev, [["cancel", undefined]], "editing: Esc cancels, the rest (Enter saves by the field's submit) is the field's");
 });

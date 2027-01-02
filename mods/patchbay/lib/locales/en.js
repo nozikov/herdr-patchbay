@@ -1096,6 +1096,7 @@ export default {
   "ideas.note.done": "Agent has finished",
   "ideas.note.free": "Agent is free",
   "ideas.describe": "Add a description",
+  "ideas.lost": "This idea was deleted elsewhere. Save brings it back with this text.",
   "ideas.save": "Save",
   "ideas.cancel": "Cancel",
   "ideas.project.none": "No project",

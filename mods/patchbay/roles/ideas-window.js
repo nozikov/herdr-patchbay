@@ -1,4 +1,4 @@
-import { InputState, ScrollHandle, TextareaState } from "gpui-base";
+import { InputState, ScrollHandle } from "gpui-base";
 import { props, setShared, shared, closeOverlay } from "herdr";
 import { showTab } from "./open-tab.js";
 import { ideaRows, ideaGroups, ideaChildIndex, IDEA_LIMITS } from "../lib/ideas.js";
@@ -11,7 +11,6 @@ import { readIdeas, writeIdeaRequest, newIdeaId, IDEAS, IDEAS_WORK } from "../io
 import { CMD_TICK, LATE, IDEAS_ACT, TEXT_FIELD_CONTEXTS } from "./shared.js";
 import { focusWhenShown } from "./focus.js";
 
-const DESCRIPTION_ROWS = { min: 3, max: 16 };
 const IN_LIST = [["escape", "pb_ideas_escape"], ["cmd-f", "pb_ideas_find"], ["cmd-p", "pb_ideas_project"], ["cmd-backspace", "pb_ideas_remove"], ["cmd-a", "pb_ideas_mark_all"],
   ["shift-up", "pb_ideas_mark_up"], ["shift-down", "pb_ideas_mark_down"], ["cmd-up", "pb_ideas_place_up"], ["cmd-down", "pb_ideas_place_down"]];
 const IN_EDIT = [["escape", "pb_idea_edit_cancel"], ["enter", "pb_idea_edit_save"]];
@@ -33,7 +32,7 @@ function ideaState(p) {
   return { lang, dark: p.dark !== false, density: p.density, projectId: p.projectId ?? null,
     session: p.session ?? null, ideas: [], pending: [], writing: new Map(), shown: [], sel: null,
     want: typeof p.idea === "string" && p.idea ? p.idea : null, editId: null, gone: new Map(), acts: [], done: false,
-    work: {}, workKey: "{}", editing: false, note: null, picks: 0, picking: null,
+    work: {}, workKey: "{}", editing: false, note: null, noteWas: "", lost: null, picks: 0, picking: null,
     place: ALL, by: "all", finding: false, placesOpen: false, marks: [], anchor: null, marksBefore: [], removed: null, restoring: null, width: null,
     at: shared(IDEAS)?.at ?? null, scroll: ScrollHandle.new(),
     input: InputState.new({ placeholder: t(lang, "ideas.placeholder") }), find: InputState.new({ placeholder: t(lang, "ideas.find") }) };
@@ -69,11 +68,11 @@ export const ideasWindowMethods = {
   },
 
   async ideasRead(cx) {
-    const iw = this.iw, inView = this.ideaInView();
+    const iw = this.iw, inView = this.ideaInView(), edited = this.ideaEdited();
     try { iw.ideas = (await readIdeas()).ideas; } catch {}
     iw.pending = iw.pending.filter((n) => !iw.ideas.some((i) => i.id === n.id));
+    this.ideaEditKept(edited, cx);
     const known = new Set(this.ideasKnown().map((i) => i.id));
-    if (iw.editing && !known.has(iw.editId)) this.ideaEdit(false, cx);
     iw.marks = iw.marks.filter((id) => known.has(id) && !iw.gone.has(id));
     this.ideaLand();
     this.ideaSettle();
@@ -95,8 +94,9 @@ export const ideasWindowMethods = {
   },
 
   ideaRowsNow() {
-    const iw = this.iw;
-    return inPlace(among(this.ideasAll(), { query: iw.find.value(), by: iw.by }), iw.place, this.config, Date.now());
+    const iw = this.iw, all = this.ideasAll();
+    const found = new Set(inPlace(among(all, { query: iw.find.value(), by: iw.by }), iw.place, this.config, Date.now()));
+    return all.filter((r) => found.has(r) || (iw.editing && r.id === iw.editId));
   },
 
   ideaChoose(id) {
@@ -129,8 +129,8 @@ export const ideasWindowMethods = {
     const iw = this.iw;
     if (iw.editing) return;
     const title = iw.input.value().trim();
-    if (!title) { this.ideaOpen(e?.secondary === true, cx); return; }
-    if (e?.secondary) return;
+    if (!iw.input.value()) { this.ideaOpen(e?.secondary === true, cx); return; }
+    if (!title || e?.secondary) return;
     iw.input.set_value("");
     const projectId = projectOfPlace(this.config, iw.place)?.id ?? iw.projectId;
     const idea = { id: newIdeaId(), title: title.slice(0, IDEA_LIMITS.title).trim(), body: "", projectId,
@@ -159,23 +159,24 @@ export const ideasWindowMethods = {
 
   async ideaRequest(idea, req, cx) {
     if (await writeIdeaRequest(req, idea.id)) return true;
-    const iw = this.iw;
-    iw.pending = iw.pending.filter((p) => p !== idea);
+    const iw = this.iw, edited = this.ideaEdited();
+    iw.pending = iw.pending.filter((p) => p.id !== idea.id);
     try {
-      if (!iw.input.value()) iw.input.set_value(req.title);
+      this.ideaEditKept(edited, cx);
+      if (!iw.lost && !iw.input.value()) iw.input.set_value(req.title);
       cx.notify();
     } catch {}
     return false;
   },
 
   ideasKnown() {
-    const { pending, ideas } = this.iw, ids = new Set(pending.map((i) => i.id));
-    return [...pending, ...ideas.filter((i) => !ids.has(i.id))];
+    const { pending, ideas, lost } = this.iw, first = lost ? [lost, ...pending] : pending, ids = new Set(first.map((i) => i.id));
+    return [...first, ...ideas.filter((i) => !ids.has(i.id))];
   },
 
   ideaCurrent() {
-    const rows = ideaGroups(this.iw.shown).order;
-    return rows.find((r) => r.id === this.iw.sel) ?? rows[0] ?? null;
+    const { editing, editId, sel, shown } = this.iw, rows = ideaGroups(shown).order;
+    return rows.find((r) => r.id === (editing ? editId : sel)) ?? rows[0] ?? null;
   },
 
   ideaAct(row, action, cx) {
@@ -210,34 +211,6 @@ export const ideasWindowMethods = {
     closeOverlay(props().overlay);
   },
 
-  ideaEdit(on, cx, row = null) {
-    const iw = this.iw;
-    if (!on) {
-      if (!iw.editing) return;
-      iw.editing = false; iw.editId = null; iw.note?.release?.(); iw.note = null;
-      this.ideaFocusBack();
-      cx.notify();
-      return;
-    }
-    if (iw.editing || !row) return;
-    iw.note = TextareaState.new({ placeholder: t(iw.lang, "ideas.describe"), value: row.body });
-    iw.note.set_auto_grow(DESCRIPTION_ROWS.min, DESCRIPTION_ROWS.max);
-    iw.note.on("submit", (e, cx) => { if (!e?.shift) this.ideaSave(null, cx); });
-    iw.editing = true; iw.editId = row.id;
-    this.ideaChoose(row.id);
-    iw.note.focus();
-    cx.notify();
-  },
-
-  ideaSave(_row, cx) {
-    const iw = this.iw, id = iw.editId;
-    if (iw.done || !iw.editing || !id) return;
-    const body = iw.note.value();
-    this.sendIdeaAct({ id, action: "describe", body }, cx);
-    this.ideaPatch([id], { body: body.trim() });
-    this.ideaEdit(false, cx);
-  },
-
   ideaPatch(ids, change) {
     const iw = this.iw, patched = (list) => list.map((x) => (ids.includes(x.id) ? { ...x, ...change } : x));
     iw.ideas = patched(iw.ideas);
@@ -246,8 +219,7 @@ export const ideasWindowMethods = {
 
   moveIdeas(delta, cx) {
     const rows = ideaGroups(this.iw.shown).order;
-    if (!rows.length) return;
-    this.ideaEdit(false, cx);
+    if (!rows.length || !this.ideaLeave(cx)) return;
     this.iw.anchor = null;
     const at = Math.max(0, rows.findIndex((r) => r.id === this.iw.sel));
     this.ideaChoose(rows[moveSel(at, delta, rows.length)].id);

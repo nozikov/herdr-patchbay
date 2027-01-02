@@ -17,8 +17,8 @@ const WIDER = [(iw) => iw.find.set_value(""), (iw) => { iw.by = "all"; }, (iw) =
 
 export const ideasViewMethods = {
   ideaFieldTaken(finding, cx) {
+    if (!this.ideaLeave(cx)) return;
     this.iw.finding = finding;
-    this.ideaEdit(false, cx);
     cx.notify();
   },
 
@@ -30,14 +30,31 @@ export const ideasViewMethods = {
   },
 
   ideaFocusBack() {
-    const { done, editing, note, picking, finding, find, input } = this.iw;
-    if (done) return;
-    ((editing && note) || picking?.find || (finding ? find : input)).focus();
+    const { done, editing, note } = this.iw;
+    if (!done) ((editing && note) || this.ideaFieldNow()).focus();
+  },
+
+  ideaFieldNow() {
+    const { picking, finding, find, input } = this.iw;
+    return picking?.find || (finding ? find : input);
   },
 
   ideaTyped() {
-    const iw = this.iw;
-    return (iw.finding ? iw.find : iw.input).value().trim() !== "";
+    return this.ideaFieldNow().value() !== "";
+  },
+
+  ideaFieldSelect() {
+    const field = this.ideaFieldNow();
+    field.set_selected_range({ start: 0, end: field.value().length });
+  },
+
+  ideaFieldErase(cx) {
+    const field = this.ideaFieldNow(), text = field.value(), { start, end } = field.selected_range();
+    const from = start === end ? 0 : start;
+    field.set_value(text.slice(0, from) + text.slice(end));
+    field.set_selected_range({ start: from, end: from });
+    if (field === this.iw.find) this.ideasRefiltered(cx);
+    cx.notify();
   },
 
   ideaWidthRead(cx) {
@@ -72,7 +89,7 @@ export const ideasViewMethods = {
 
   ideaPlace(place, cx) {
     Object.assign(this.iw, { place, placesOpen: false });
-    this.ideaEdit(false, cx);
+    this.ideaLeave(cx);
     this.ideasRefiltered(cx);
   },
 
@@ -88,7 +105,7 @@ export const ideasViewMethods = {
   },
 
   ideasWriteIn(finding, cx) {
-    this.ideaEdit(false, cx);
+    if (!this.ideaLeave(cx)) return;
     this.ideaPicking(false, cx);
     this.iw.finding = finding;
     this.ideaFocusBack();
@@ -99,7 +116,7 @@ export const ideasViewMethods = {
     const iw = this.iw;
     iw.find.set_value("");
     iw.finding = false;
-    iw.input.focus();
+    this.ideaFocusBack();
     this.ideasRefiltered(cx);
   },
 
@@ -152,6 +169,7 @@ export const ideasViewMethods = {
       toggleList: () => {},
       move: (delta, cx) => this.moveIdeas(delta, cx),
       placeMove: (delta, cx) => this.ideaPlaceMove(delta, cx),
+      erase: (cx) => this.ideaFieldErase(cx),
       find: (cx) => this.ideasWriteIn(true, cx),
       write: (cx) => this.ideasWriteIn(false, cx),
       clear: (cx) => this.ideasFindClear(cx),
@@ -172,7 +190,7 @@ export const ideasViewMethods = {
     return ideasView({ lang: iw.lang, now: Date.now(), rows: iw.shown, total: all.length, places: this.ideasPlaces(), place: iw.place, by: iw.by,
       query: iw.find.value().trim(), target: target ? target.name || target.id : null, oneProject: Boolean(own), removed: this.ideasRemovedNow().length },
     { input: iw.input, find: iw.find, finding: iw.finding, typed: () => this.ideaTyped(), scroll: iw.scroll, width: iw.width ?? windowWidth(), placesOpen: iw.placesOpen,
-      current, marked, editing: iw.editing && current?.id === iw.editId, note: iw.note,
+      current, marked, editing: iw.editing && current?.id === iw.editId, lost: Boolean(iw.lost), note: iw.note,
       picking: pickingNow ? { find: iw.picking.find, choices: this.ideaChoices() } : null }, tk, (k, p) => t(iw.lang, k, p), this.ideaHandlers());
   },
 };

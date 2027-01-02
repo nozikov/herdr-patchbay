@@ -21,7 +21,7 @@ export async function readRemoved() {
   return parseRemoved((await readText(removedFile())) ?? "");
 }
 
-export const saveRemoved = (edit) => saveDocFile(removedFile(), { parse: parseRemoved, serialize: serializeRemoved }, edit);
+export const saveRemoved = (edit) => saveDocFile(removedFile(), { parse: parseRemoved, serialize: serializeRemoved, startsOverWhenBroken: true }, edit);
 
 export async function makeInbox() {
   try { await makePrivateFolders(inboxDir()); } catch {}
